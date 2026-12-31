@@ -43,7 +43,7 @@
    "src/routes/route-config.ts"
   ],
   "docs": [
-   "docs (42)",
+   "docs (43)",
    "(raiz) (5)",
    ".github (1)"
   ]
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)",
+   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)",
    "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)",
    "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)",
-   "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)",
-   "fix(tipos): os tipos do front voltam a bater com o banco (#1883)",
-   "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)"
+   "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

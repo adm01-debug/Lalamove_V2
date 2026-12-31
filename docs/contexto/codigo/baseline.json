@@ -2,142 +2,142 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "2cd8733c74f857e4b251fc6ad817e412c1805133",
+  "commit": "f28364b1a5176f9e54f85ad157a4f81875477a5e",
   "branch": "main",
-  "data_commit": "2026-12-31T10:42:20-03:00",
+  "data_commit": "2026-12-31T16:36:58-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
    {
-    "sha": "2cd8733c",
+    "sha": "f28364b",
+    "data": "2026-12-31",
+    "assunto": "ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)"
+   },
+   {
+    "sha": "4d531f7",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)"
+   },
+   {
+    "sha": "2cd8733",
     "data": "2026-12-31",
     "assunto": "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)"
    },
    {
-    "sha": "ad67549b",
+    "sha": "ad67549",
     "data": "2026-12-31",
     "assunto": "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)"
    },
    {
-    "sha": "a04d331e",
+    "sha": "a04d331",
     "data": "2026-12-30",
     "assunto": "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)"
    },
    {
-    "sha": "4977e481",
+    "sha": "4977e48",
     "data": "2026-12-30",
     "assunto": "fix(tipos): os tipos do front voltam a bater com o banco (#1883)"
    },
    {
-    "sha": "f1277480",
+    "sha": "f127748",
     "data": "2026-12-30",
     "assunto": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)"
    },
    {
-    "sha": "0dff10e5",
+    "sha": "0dff10e",
     "data": "2026-12-30",
     "assunto": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)"
    },
    {
-    "sha": "027d0130",
+    "sha": "027d013",
     "data": "2026-12-30",
     "assunto": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)"
    },
    {
-    "sha": "9daadbc7",
+    "sha": "9daadbc",
     "data": "2026-12-30",
     "assunto": "feat(db): visões de paradas e de mensagens para as telas (#1842)"
    },
    {
-    "sha": "05e7ae67",
+    "sha": "05e7ae6",
     "data": "2026-12-30",
     "assunto": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)"
    },
    {
-    "sha": "7f30b4d2",
+    "sha": "7f30b4d",
     "data": "2026-12-29",
     "assunto": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)"
    },
    {
-    "sha": "40c73c44",
+    "sha": "40c73c4",
     "data": "2026-12-29",
     "assunto": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)"
    },
    {
-    "sha": "623d5505",
+    "sha": "623d550",
     "data": "2026-12-29",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1865)"
    },
    {
-    "sha": "f6e1b6d5",
+    "sha": "f6e1b6d",
     "data": "2026-12-28",
     "assunto": "chore(inventario): estado real do repo e do banco [auto] (#1854)"
    },
    {
-    "sha": "b0390220",
+    "sha": "b039022",
     "data": "2026-12-28",
     "assunto": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)"
    },
    {
-    "sha": "c70ad566",
+    "sha": "c70ad56",
     "data": "2026-12-28",
     "assunto": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
    },
    {
-    "sha": "e99970fe",
+    "sha": "e99970f",
     "data": "2026-12-28",
     "assunto": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)"
    },
    {
-    "sha": "efefe132",
+    "sha": "efefe13",
     "data": "2026-12-28",
     "assunto": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)"
    },
    {
-    "sha": "e40f95c3",
+    "sha": "e40f95c",
     "data": "2026-12-28",
     "assunto": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)"
    },
    {
-    "sha": "34547131",
+    "sha": "3454713",
     "data": "2026-12-28",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1852)"
    },
    {
-    "sha": "cf002075",
+    "sha": "cf00207",
     "data": "2026-12-27",
     "assunto": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)"
    },
    {
-    "sha": "97e298fb",
+    "sha": "97e298f",
     "data": "2026-12-27",
     "assunto": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)"
    },
    {
-    "sha": "1519b1cc",
+    "sha": "1519b1c",
     "data": "2026-12-27",
     "assunto": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)"
    },
    {
-    "sha": "1a796e13",
+    "sha": "1a796e1",
     "data": "2026-12-27",
     "assunto": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)"
-   },
-   {
-    "sha": "2664c1a7",
-    "data": "2026-12-27",
-    "assunto": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)"
-   },
-   {
-    "sha": "d94a2133",
-    "data": "2026-12-27",
-    "assunto": "ci(db): replay das migrations do zero em Postgres descartavel (#1838)"
    }
   ],
-  "arquivos_mudados_7d": 475,
+  "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 222
+    "mudancas": 221
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 130
+    "mudancas": 128
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -164,23 +164,23 @@
     "mudancas": 88
    },
    {
-    "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 56
-   },
-   {
     "pasta": "src/components/dashboard",
     "mudancas": 55
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 52
+    "pasta": "supabase/functions/lalamove-api",
+    "mudancas": 55
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 47
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 51
    },
    {
     "pasta": "src/integrations/supabase",
+    "mudancas": 46
+   },
+   {
+    "pasta": "src/lib/__tests__",
     "mudancas": 46
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 112
+    "mudancas": 110
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "package-lock.json",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 14
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "performance-budget.json",
@@ -250,16 +250,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/deploy-edges.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/deploy-edges.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/CRON_JOBS.md",
@@ -286,12 +286,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/lalamove-webhook/index.ts",
+    "arquivo": "supabase/tests/run.sh",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/tests/run.sh",
-    "mudancas": 8
+    "arquivo": ".github/workflows/contexto.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "scripts/ci/migration-data-futura-baseline.json",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2469,
+  "arquivos_total": 2470,
   "arquivos_codigo": 1678,
   "linhas_codigo": 244699,
   "rotas": 56,
@@ -331,7 +331,7 @@
   "testes": 704,
   "workflows": 13,
   "scripts": 151,
-  "docs_md": 194
+  "docs_md": 195
  },
  "por_pasta": {
   "e2e/a11y.e2e.ts": {

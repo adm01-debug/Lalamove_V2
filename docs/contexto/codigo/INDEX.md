@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `2cd8733c74f857e4b251fc6ad817e412c1805133` (2026-12-31T10:42:20-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f28364b1a5176f9e54f85ad157a4f81875477a5e` (2026-12-31T16:36:58-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1510), SQL (434), Markdown (194), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1510), SQL (434), Markdown (195), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2469 |
+| arquivos_total | 2470 |
 | arquivos_codigo | 1678 |
 | linhas_codigo | 244699 |
 | rotas | 56 |
@@ -52,7 +52,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | testes | 704 |
 | workflows | 13 |
 | scripts | 151 |
-| docs_md | 194 |
+| docs_md | 195 |
 
 ## Onde ficam as coisas
 - telas: src/pages (52)
@@ -65,7 +65,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - scripts: scripts/ci (50), scripts/legacy (21), scripts/db-audit (20)
 - rotas: src/App.tsx
 - menu: src/components/layout/AppLayout.tsx, src/components/layout/MobileBottomNav.tsx, src/components/layout/sidebar-config.ts, src/lib/shortcuts.ts, src/routes/route-config.ts
-- docs: docs (42), (raiz) (5), .github (1)
+- docs: docs (43), (raiz) (5), .github (1)
 - nomenclatura: {"componentes":"PascalCase (80%)","hooks":"use + PascalCase","servicos":"camelCase (78%)","edge_functions":"kebab-case (97%)","tabelas":"snake_case (94%)"}
 - instruções para agentes no repo: .hermes.md, AGENTS.md, CLAUDE.md, docs/agentes/banco.md, docs/agentes/deploy.md, docs/agentes/github-ci.md, docs/agentes/incidentes.md, docs/agentes/lalamove-api.md, docs/agentes/mapa-repo.md, docs/agentes/mensageria.md, docs/agentes/navegacao.md, docs/agentes/pendencias-dono.md
 
@@ -327,24 +327,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- não gerado neste run (o gerador segue sem ele). npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.
+- 16851 nós · 37460 arestas · 1133 comunidades · grafo do commit `f28364b1`
+- comunidades maiores: cn (251), card.tsx (247), vitest (243), contract.ts (213), icones-lucide.tsx (198), lucide-react (165), react (159), Sidebar.tsx (122), OrdersTableDesktop.tsx (120), client.ts (116), schemas.ts (116), ref_node_assert (114)
+- símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (112)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (110)
 - inventario/estado/rotas.json (25)
-- supabase/migrations-ledger.txt (24)
+- supabase/migrations-ledger.txt (25)
 - package-lock.json (23)
 - package.json (20)
-- supabase/functions/lalamove-api/index.ts (14)
+- supabase/functions/lalamove-api/index.ts (13)
+- .github/workflows/ci.yml (12)
 - docs/ci/MATRIZ_EDGE_TABELA.md (12)
-- .github/workflows/ci.yml (11)
 - performance-budget.json (11)
 - src/components/layout/Header.tsx (11)
 - src/components/layout/Sidebar.tsx (11)
 - supabase/functions/send-notification/index.ts (11)
 - docs/agentes/mapa-repo.md (10)
+- .github/workflows/deploy-edges.yml (9)
 - src/components/layout/MobileSidebar.tsx (9)
-- src/components/ui/smart-breadcrumbs.tsx (9)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -435,26 +437,27 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `docs/UX_QUERY_PARAMS.md` — Contrato de query params de tela (UX-145, UX-147, UX-148, UX-149, UX-151) (117 linhas)
 - `docs/WEBHOOK_HANDLER.md` — 📡 Webhook Handler - Lalamove Guardian (152 linhas)
 - `docs/audit_report.md` — 🏆 Relatório de Auditoria Enterprise - Lalamove Guardian (131 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches — 31/12/2026 (402 linhas)
 - `docs/revisao-seguranca-mensageria.md` — Revisão de segurança da mensageria (etapa 143) (75 linhas)
 - subpastas de docs/: docs/planos (33), docs/auditorias (26), docs/pendencias (22), docs/agentes (10), docs/adr (6), docs/qa (6), docs/auditoria-design (4), docs/ci (3), docs/backups (2), docs/contexto (2), docs/integracoes (2), docs/arquivo (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
-- 2026-12-31 `2cd8733c` fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)
-- 2026-12-31 `ad67549b` fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)
-- 2026-12-30 `a04d331e` fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)
-- 2026-12-30 `4977e481` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
-- 2026-12-30 `f1277480` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
-- 2026-12-30 `0dff10e5` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
-- 2026-12-30 `027d0130` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
-- 2026-12-30 `9daadbc7` feat(db): visões de paradas e de mensagens para as telas (#1842)
-- 2026-12-30 `05e7ae67` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
-- 2026-12-29 `7f30b4d2` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
-- 2026-12-29 `40c73c44` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
-- 2026-12-29 `623d5505` chore: atualiza o grafo do Graphify [auto] (#1865)
-- 2026-12-28 `f6e1b6d5` chore(inventario): estado real do repo e do banco [auto] (#1854)
-- 2026-12-28 `b0390220` fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)
-- 2026-12-28 `c70ad566` chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)
+- 2026-12-31 `f28364b` ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)
+- 2026-12-31 `4d531f7` docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)
+- 2026-12-31 `2cd8733` fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)
+- 2026-12-31 `ad67549` fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)
+- 2026-12-30 `a04d331` fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)
+- 2026-12-30 `4977e48` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
+- 2026-12-30 `f127748` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
+- 2026-12-30 `0dff10e` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
+- 2026-12-30 `027d013` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
+- 2026-12-30 `9daadbc` feat(db): visões de paradas e de mensagens para as telas (#1842)
+- 2026-12-30 `05e7ae6` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
+- 2026-12-29 `7f30b4d` infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)
+- 2026-12-29 `40c73c4` fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)
+- 2026-12-29 `623d550` chore: atualiza o grafo do Graphify [auto] (#1865)
+- 2026-12-28 `f6e1b6d` chore(inventario): estado real do repo e do banco [auto] (#1854)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

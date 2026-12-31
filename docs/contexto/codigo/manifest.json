@@ -1,21 +1,21 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "gerado_em": "2026-12-31T14:06:01.094Z",
- "commit": "2cd8733c74f857e4b251fc6ad817e412c1805133",
+ "gerado_em": "2026-12-31T20:01:20.780Z",
+ "commit": "f28364b1a5176f9e54f85ad157a4f81875477a5e",
  "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
- "node": "v22.24.0",
+ "node": "v22.23.5",
  "arquivos": {
-  "INDEX.md": "696fc7a1d084c9aa",
+  "INDEX.md": "d6f12f1dfc2b628a",
   "banco.json": "ff9918e812e985db",
-  "baseline.json": "43216b0753f8f9c1",
+  "baseline.json": "64b145fd3426b1c5",
   "componentes.json": "ac7791390a935645",
-  "convencoes.json": "5276d40fde735d25",
+  "convencoes.json": "30e347e2c174fc6f",
   "edge-functions.json": "733d661bc73da423",
-  "ferramentas.json": "3971686f46b0b1ee",
+  "ferramentas.json": "f69dfc403ab78451",
   "grafo-arestas.json": "c69bde329359810b",
-  "grafo-graphify.json": "02a31453b7ded270",
+  "grafo-graphify.json": "c5cde755c4fdca05",
   "grafo.json": "cd6873630e131a96",
   "hooks.json": "b4756ea14f0c3b7a",
   "logica.json": "474251202711c911",
@@ -26,7 +26,7 @@
   "testes.json": "ca6306c7ceee9dd7"
  },
  "contagens": {
-  "arquivos_total": 2469,
+  "arquivos_total": 2470,
   "arquivos_codigo": 1678,
   "linhas_codigo": 244699,
   "rotas": 56,
@@ -43,7 +43,7 @@
   "testes": 704,
   "workflows": 13,
   "scripts": 151,
-  "docs_md": 194
+  "docs_md": 195
  },
  "erros": []
 }

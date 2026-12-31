@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1510)",
    "SQL (434)",
-   "Markdown (194)",
+   "Markdown (195)",
    "JavaScript (170)",
    "JSON (60)",
    "YAML (20)",
@@ -810,6 +810,11 @@
    "arquivo": "docs/audit_report.md",
    "titulo": "🏆 Relatório de Auditoria Enterprise - Lalamove Guardian",
    "linhas": 131
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches — 31/12/2026",
+   "linhas": 402
   },
   {
    "arquivo": "docs/revisao-seguranca-mensageria.md",
