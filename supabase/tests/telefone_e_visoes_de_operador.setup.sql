@@ -34,7 +34,9 @@ ALTER TABLE public.lalamove_orders
   ADD COLUMN IF NOT EXISTS customer_phone text, ADD COLUMN IF NOT EXISTS total_cost numeric,
   ADD COLUMN IF NOT EXISTS estimated_delivery timestamptz, ADD COLUMN IF NOT EXISTS actual_delivery timestamptz,
   ADD COLUMN IF NOT EXISTS driver_id uuid, ADD COLUMN IF NOT EXISTS metadata jsonb,
-  ADD COLUMN IF NOT EXISTS created_at timestamptz, ADD COLUMN IF NOT EXISTS updated_at timestamptz;
+  ADD COLUMN IF NOT EXISTS created_at timestamptz, ADD COLUMN IF NOT EXISTS updated_at timestamptz,
+  -- Existem em producao (20261122120100 e 20261122130100) e a 025000 as le da tabela.
+  ADD COLUMN IF NOT EXISTS driver_phone text, ADD COLUMN IF NOT EXISTS pickup_contact_phone text;
 -- Copia de supabase/tests/05_policies_rls.sql (o run.sh regenera aquele arquivo das migrations; este setup
 -- roda sozinho, antes dele): SECURITY DEFINER, `auth.uid() = _user_id` e vigencia. Sem isso a policy nao
 -- avalia como na producao — nem `permission denied for user_roles`, nem update do operador passando.
@@ -58,6 +60,10 @@ CREATE OR REPLACE FUNCTION public.current_aal2() RETURNS boolean LANGUAGE sql ST
   SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false) $f$;
 CREATE POLICY "Managers can insert alert configs" ON public.alert_configurations FOR INSERT TO authenticated
   WITH CHECK ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
+-- `INSERT ... RETURNING id` / `DELETE ... RETURNING id` (o `.select('id')` do PostgREST) exigem SELECT da
+-- coluna devolvida, e a policy de leitura e por papel (20260306010037) — sem ela a escrita da tela falha.
+CREATE POLICY "Admins managers can view alert configs" ON public.alert_configurations FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 CREATE POLICY "Managers can update alert configs" ON public.alert_configurations FOR UPDATE TO authenticated
   USING ((public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2());
 CREATE POLICY "Admins can delete alert configs" ON public.alert_configurations FOR DELETE TO authenticated
@@ -126,7 +132,8 @@ CREATE VIEW public.orders_operator_view AS
         NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id,
         NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude,
         NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) AS delivery_longitude,
-        o.metadata, o.created_at, o.updated_at
+        o.metadata, o.created_at, o.updated_at,
+        NULL::text AS driver_phone, NULL::text AS pickup_contact_phone
    FROM public.lalamove_orders o
   WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
      OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer');

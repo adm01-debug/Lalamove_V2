@@ -255,12 +255,13 @@ $$;
 
 DO $$
 BEGIN
-  IF NOT has_table_privilege('authenticated', 'public.lalamove_stops', 'SELECT') THEN
-    RAISE EXCEPTION 'a volta nao devolveu o SELECT da tabela lalamove_stops';
+  -- A volta reabre coluna a coluna (o SELECT de tabela reabriria `contact_phone`).
+  IF NOT has_column_privilege('authenticated', 'public.lalamove_stops', 'id', 'SELECT') THEN
+    RAISE EXCEPTION 'a volta nao devolveu a leitura de lalamove_stops';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.orders_safe_view'::regclass
-                   AND coalesce(array_to_string(c.reloptions, ','), '') LIKE '%security_invoker=true%') THEN
-    RAISE EXCEPTION 'a volta nao devolveu orders_safe_view a security_invoker = true';
+                   AND coalesce(array_to_string(c.reloptions, ','), '') LIKE '%security_invoker=false%') THEN
+    RAISE EXCEPTION 'orders_safe_view ficou em security_invoker = true: a tela de pedidos pararia';
   END IF;
   RAISE NOTICE 'OK: volta da 20270110023000 devolve o estado anterior';
 END
