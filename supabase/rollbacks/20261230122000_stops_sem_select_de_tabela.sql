@@ -1,8 +1,57 @@
 -- Reversao de 20261230122000_stops_sem_select_de_tabela.sql
--- Volta exatamente ao estado de producao registrado na migration: lalamove_stops com SELECT
--- de tabela para authenticated e orders_safe_view com security_invoker = true.
+-- Volta ao estado de antes da migration: lalamove_stops aceita escrita (INSERT/UPDATE) e
+-- leitura por coluna das colunas abertas - `contact_phone` fica SEM leitura para
+-- authenticated e anon (o numero so sai pela visao com mascara por papel). SELECT de tabela
+-- no lalamove_stops continua fechado. orders_safe_view volta a security_invoker = true.
 
-GRANT SELECT ON public.lalamove_stops TO authenticated;
+-- `contact_phone` continua sem leitura de tabela mesmo depois do desfazer: a mascara
+-- por papel e feita pela visao `lalamove_stops_operator_view`, e o REVOKE por coluna
+-- deixa as demais legiveis (a tela de paradas le `address`, `contact_name`, `remarks`
+-- e as colunas de POD direto da tabela). Sem esta linha o desfazer devolveria o numero
+-- inteiro a qualquer usuario logado.
+-- Estado de antes da 20261230122000, com a excecao pedida: leitura de tabela devolvida, escrita
+-- mantida e `contact_phone` SEM leitura.
+--
+-- Medido neste Postgres (17):
+--   * `GRANT SELECT ON tabela` devolve a leitura de TODAS as colunas: o `REVOKE SELECT (coluna)`
+--     feito ANTES e anulado por ele;
+--   * `REVOKE SELECT (coluna)` feito DEPOIS do GRANT de tabela nao cria ACL da coluna e nao fecha nada;
+--   * o que fecha a coluna e `REVOKE SELECT ON tabela` + `GRANT SELECT (colunas abertas)` — foi
+--     assim que a 20270110017000 fechou. Depois, INSERT/UPDATE por tabela ou por coluna.
+-- Lista aberta = todas as colunas menos `contact_phone`: o numero so sai pela visao com mascara
+-- por papel. A escrita continua inteira, inclusive em contact_phone.
+REVOKE SELECT ON public.lalamove_stops FROM authenticated, anon;
+DO $$
+DECLARE
+  cols text;
+BEGIN
+  SELECT string_agg(quote_ident(a.attname), ', ' ORDER BY a.attnum)
+    INTO cols
+    FROM pg_attribute a
+   WHERE a.attrelid = 'public.lalamove_stops'::regclass
+     AND a.attnum > 0 AND NOT a.attisdropped
+     AND a.attname <> 'contact_phone';
+  IF cols IS NULL THEN
+    RAISE EXCEPTION 'lalamove_stops sem colunas para reabrir';
+  END IF;
+  EXECUTE 'GRANT SELECT (' || cols || ') ON public.lalamove_stops TO authenticated';
+END
+$$;
+GRANT INSERT, UPDATE ON public.lalamove_stops TO authenticated;
+GRANT INSERT (contact_phone), UPDATE (contact_phone) ON public.lalamove_stops TO authenticated;
+
+DO $$
+BEGIN
+  IF has_column_privilege('authenticated', 'public.lalamove_stops', 'contact_phone', 'SELECT')
+     OR has_column_privilege('anon', 'public.lalamove_stops', 'contact_phone', 'SELECT') THEN
+    RAISE EXCEPTION 'lalamove_stops.contact_phone ficou legivel depois do desfazer';
+  END IF;
+  IF NOT has_column_privilege('authenticated', 'public.lalamove_stops', 'contact_name', 'SELECT')
+     OR NOT has_column_privilege('authenticated', 'public.lalamove_stops', 'remarks', 'SELECT') THEN
+    RAISE EXCEPTION 'lalamove_stops perdeu coluna que a tela de paradas le';
+  END IF;
+END
+$$;
 
 ALTER VIEW public.orders_safe_view SET (security_invoker = true);
 
