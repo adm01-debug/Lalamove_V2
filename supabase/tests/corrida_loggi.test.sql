@@ -9,6 +9,7 @@ DECLARE
   v_o1 uuid := '00000000-0000-0000-0000-0000000000a1';
   v_o2 uuid := '00000000-0000-0000-0000-0000000000a2';
   v_o3 uuid := '00000000-0000-0000-0000-0000000000a3';
+  v_o4 uuid := '00000000-0000-0000-0000-0000000000a4';
   v_row record;
   v_erro text;
   v_sqlstate text;
@@ -20,7 +21,8 @@ BEGIN
   INSERT INTO public.lalamove_orders (id, lalamove_id, status, pickup_address, delivery_address, customer_name, customer_phone, vehicle_type, total_cost, currency, driver_phone, pickup_contact_phone, driver_id)
   VALUES (v_o1, 'LALA-1', 'PENDING', 'Rua A', 'Rua B', 'Maria Cliente', '+5511999990001', 'MOTORCYCLE', 20, 'BRL', '+5511988880001', '+5511977770001', '00000000-0000-0000-0000-0000000000d1'),
          (v_o2, 'LALA-2', 'PENDING', 'Rua C', 'Rua D', 'Joao Cliente', '+5511999990002', 'MOTORCYCLE', 30, 'BRL', NULL, NULL, NULL),
-         (v_o3, 'LALA-3', 'PENDING', 'Rua E', 'Rua F', 'Ana Cliente', '+5511999990003', 'MOTORCYCLE', 40, 'BRL', NULL, NULL, NULL);
+         (v_o3, 'LALA-3', 'PENDING', 'Rua E', 'Rua F', 'Ana Cliente', '+5511999990003', 'MOTORCYCLE', 40, 'BRL', NULL, NULL, NULL),
+         (v_o4, 'LALA-4', 'PENDING', 'Rua G', 'Rua H', 'Pedro Cliente', '+5511999990004', 'MOTORCYCLE', 50, 'BRL', NULL, NULL, NULL);
   INSERT INTO public.drivers (id, name, vehicle_plate) VALUES ('00000000-0000-0000-0000-0000000000d1', 'Joao Silva', ' ABC1D23 ');
 
   -- ------------------------------ C1: vincular ------------------------------
@@ -100,7 +102,7 @@ BEGIN
   VALUES ('C4', v_o2, 'corrida');
   v_falhou := false;
   BEGIN
-    PERFORM public.promo_corrida_do_loggi_vincular('C4', v_o3);
+    PERFORM public.promo_corrida_do_loggi_vincular('C4', v_o4);
   EXCEPTION WHEN OTHERS THEN v_falhou := true; v_erro := SQLERRM; v_sqlstate := SQLSTATE;
   END;
   IF NOT v_falhou OR v_sqlstate <> '23505' OR v_erro <> format('corrida_ja_vinculada: corrida C4 ja tem o pedido %s', v_o2) THEN
@@ -116,7 +118,7 @@ BEGIN
     RAISE EXCEPTION 'FALHOU: motorista de C1: %', v_json;
   END IF;
   v_json := public.promo_corrida_do_loggi_motorista(v_o2);
-  IF v_json IS DISTINCT FROM jsonb_build_object('loggi_corrida_id', 'C2') THEN
+  IF v_json IS DISTINCT FROM jsonb_build_object('loggi_corrida_id', 'C4') THEN
     RAISE EXCEPTION 'FALHOU: motorista sem motorista/pedido pendente: %', v_json;
   END IF;
 
@@ -236,7 +238,7 @@ BEGIN
     EXCEPTION WHEN others THEN v_falhou := true; v_erro := SQLERRM;
     END;
     IF v_falhou THEN RAISE EXCEPTION 'FALHOU: % nao leu orders_safe_view: %', v_papel, v_erro; END IF;
-    IF v_qtd <> 3 THEN RAISE EXCEPTION 'FALHOU: % viu % pedidos (esperado 3)', v_papel, v_qtd; END IF;
+    IF v_qtd <> 4 THEN RAISE EXCEPTION 'FALHOU: % viu % pedidos (esperado 4)', v_papel, v_qtd; END IF;
     IF v_papel IN ('admin', 'manager') AND v_fone NOT LIKE '+55%' THEN
       RAISE EXCEPTION 'FALHOU: % deveria ver o telefone real, viu %', v_papel, v_fone;
     END IF;
