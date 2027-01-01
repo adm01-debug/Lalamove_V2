@@ -259,9 +259,9 @@ begin
       return jsonb_build_object('resultado',
         public.promo_corrida_do_loggi_receber(i.ids, i.dados, i.evento_id));
     exception when others then
-      -- O `raise` desfaz tudo o que foi escrito no mesmo bloco, inclusive o motivo gravado.
-      -- O dado invalido fica registrado em transacao propria, que sobrevive ao raise, e o
-      -- erro do tratador vai para evento_inbox_erros como o de qualquer outro tipo.
+      -- Nao relanca: o `raise` desfaria o evento_inbox_erros e o ultimo_erro gravados aqui.
+      -- O processador (evento_inbox_processar) fecha o evento quando o tratador retorna,
+      -- entao a resposta de falha e `sem_tratador: false` com o erro gravado nas duas tabelas.
       v_erro := SQLERRM;
       insert into public.evento_inbox_erros (evento_id, tipo, erro)
       values (i.evento_id, i.tipo, left(v_erro, 2000))
@@ -271,13 +271,20 @@ begin
             ultimo_em = now(),
             resolvido_em = null;
       begin
-        insert into public.promo_corrida_do_loggi (loggi_corrida_id, criada_por, ultimo_erro)
-        values (nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), ''), 'evento', left(v_erro, 500))
-        on conflict (loggi_corrida_id) do update
-          set ultimo_erro = left(v_erro, 500), atualizada_em = now();
+        -- Subtransacao propria: quando o erro e de validacao de OUTRA corrida ja existente
+        -- (corrida_ja_vinculada, corrida_duplicada), a subtransacao desfaz a gravacao e a
+        -- excecao nao aborta o registro em evento_inbox_erros. Se a falha for na propria
+        -- gravacao, nem o insere nem o assinala. Por isso so quem tem a corrida NA TABELA
+        -- recebe ultimo_erro: criar uma linha fantasma aqui faria a proxima corrida valida
+        -- com o mesmo id ser recusada como duplicada.
+        update public.promo_corrida_do_loggi
+           set ultimo_erro = left(v_erro, 500), atualizada_em = now()
+         where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
       exception when others then
-        null;                                  -- corrida sem id: so o evento_inbox_erros registra
+        null;                                  -- so o evento_inbox_erros registra
       end;
+      -- Pelo kit, erro e excecao: o processador deixa o evento sem processado_em
+      -- (volta por eventos_reprocessar_entrada) e nao marca evento_inbox_erros como resolvido.
       raise;
     end;
   end if;
@@ -418,7 +425,7 @@ begin
     perform cron.unschedule('promo-eventos-despachante-1min');
   end if;
   perform cron.schedule('promo-eventos-despachante-1min', '* * * * *',
-    $job$select public.invoke_edge('eventos-despachante')$job$);
+    $job$select public.eventos_invoke_despachante()$job$);
 end
 $cron$;
 
