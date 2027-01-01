@@ -469,4 +469,23 @@ echo "--- corrida_loggi.test.sql"
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
+# E167: depois da 20270101120000 nenhum papel apaga pedido, motorista ou parada em aal1 nem em
+# aal2; a correcao e a insercao de parada continuam. Banco proprio, como o de arquivamento.
+echo "--- stops_sem_delete.test.sql"
+STOPS_VOLTA="/tmp/lala_volta_20270101120000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  STOPS_VOLTA="$HERE/../rollbacks/20270101120000_stops_sem_delete.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $STOPS_VOLTA" \
+    < "$HERE/../rollbacks/20270101120000_stops_sem_delete.sql"
+fi
+sed "s#\\i supabase/rollbacks/20270101120000_stops_sem_delete.sql#\\i $STOPS_VOLTA#" \
+  "$HERE/stops_sem_delete.test.sql" > /tmp/lala_stops_sem_delete.filtrado.sql
+{
+  cat "$HERE/stops_sem_delete.setup.sql"
+  cat "$MIG/20270101120000_stops_sem_delete.sql"
+  cat /tmp/lala_stops_sem_delete.filtrado.sql
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+
 echo "OK — harness completo"

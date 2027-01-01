@@ -1,4 +1,4 @@
--- Reversao de 20270110027000_stops_sem_delete.sql.
+-- Reversao de 20270101120000_stops_sem_delete.sql.
 -- Devolve o estado de antes da migration. A regra da E167 continua: nada volta a ser apagavel.
 -- O DELETE de parada (policy "Admins can delete stops") NAO e recriado — a propria 20261231123000
 -- ja avisava "nao se recria DELETE sem pedido do dono", e o apagamento de parada e exatamente o que
