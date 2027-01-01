@@ -1,6 +1,8 @@
--- Volta da 20270110028000: restaura as tres RPCs com o corpo da main (20270104000000), sem a
--- exigencia de 2FA. Volta da 20270110027000: restaura as mesmas tres RPCs com a checagem inline
--- que esta no ar (sem 2FA). Ver supabase/rollbacks/20270110028000_*.sql e 20270110027000_*.sql.
+-- E166: corpo igual ao da main (20270104000000) + exigencia de segundo fator (2FA).
+-- A main troca a checagem inline de admin/manager da 20270101120100 por
+-- public.exigir_papel_de_aprovacao(); esta migration parte do corpo da main e so acrescenta
+-- public.current_aal2() nas tres RPCs da fila de motorista.
+-- Idempotente. Volta: supabase/rollbacks/, mesmo nome.
 
 BEGIN;
 
@@ -18,6 +20,12 @@ DECLARE
   v_linhas integer;
 BEGIN
   PERFORM public.exigir_papel_de_aprovacao();
+
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'aprovacao de motorista exige segundo fator (2FA)'
+      USING ERRCODE = '42501';
+  END IF;
 
   UPDATE public.driver_approval_queue
      SET status = 'APPROVED',
@@ -61,6 +69,12 @@ DECLARE
   v_linhas integer;
 BEGIN
   PERFORM public.exigir_papel_de_aprovacao();
+
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'rejeicao de motorista exige segundo fator (2FA)'
+      USING ERRCODE = '42501';
+  END IF;
 
   UPDATE public.driver_approval_queue
      SET status = 'REJECTED',
@@ -110,6 +124,12 @@ DECLARE
   v_linhas integer;
 BEGIN
   PERFORM public.exigir_papel_de_aprovacao();
+
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'classificacao de motorista exige segundo fator (2FA)'
+      USING ERRCODE = '42501';
+  END IF;
 
   UPDATE public.driver_approval_queue
      SET status = p_queue_status,

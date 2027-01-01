@@ -476,9 +476,7 @@ echo "--- corrida_loggi.test.sql"
 echo "--- papel_e_segundo_fator.test.sql"
 {
   cat "$HERE/papel_e_segundo_fator.setup.sql"
-  # base da main (20270104000000): corpo da funcao guardada por exigir_papel_de_aprovacao()
-  cat "$MIG/20270104000000_aprovacao_motorista_exige_papel.sql"
-  cat "$MIG/20270110028000_aprovacao_motorista_papel_igual_a_main.sql" "$MIG/20270110028000_aprovacao_motorista_papel_igual_a_main.sql"
+    cat "$MIG/20270101120200_aprovacao_motorista_papel_igual_a_main.sql" "$MIG/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
   # O setup conectou no banco proprio: volta para a base para os testes seguintes.
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"

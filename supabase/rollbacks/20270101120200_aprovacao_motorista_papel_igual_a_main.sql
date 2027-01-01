@@ -1,6 +1,6 @@
--- Desfaz 20270110027000_segundo_fator_nas_funcoes_de_motorista: devolve as tres
--- RPCs da fila de motorista ao corpo que esta em producao (so papel, sem 2FA).
--- Rodar de novo da o mesmo resultado.
+-- Volta da 20270101120200: restaura as tres RPCs com o corpo da main (20270104000000), sem a
+-- exigencia de 2FA. Volta da 20270101120100: restaura as mesmas tres RPCs com a checagem inline
+-- que esta no ar (sem 2FA). Ver supabase/rollbacks/20270101120200_*.sql e 20270101120100_*.sql.
 
 BEGIN;
 
@@ -17,16 +17,7 @@ DECLARE
   v_driver_id uuid;
   v_linhas integer;
 BEGIN
-  IF auth.uid() IS NULL THEN
-    RAISE EXCEPTION 'aprovacao exige usuario autenticado' USING ERRCODE = '42501';
-  END IF;
-
-  -- Item 858: decidir fila de motorista e privilegio de admin/manager.
-  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
-       OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
-    RAISE EXCEPTION 'aprovacao de motorista exige papel admin ou manager'
-      USING ERRCODE = '42501';
-  END IF;
+  PERFORM public.exigir_papel_de_aprovacao();
 
   UPDATE public.driver_approval_queue
      SET status = 'APPROVED',
@@ -69,15 +60,7 @@ DECLARE
   v_driver_id uuid;
   v_linhas integer;
 BEGIN
-  IF auth.uid() IS NULL THEN
-    RAISE EXCEPTION 'rejeicao exige usuario autenticado' USING ERRCODE = '42501';
-  END IF;
-
-  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
-       OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
-    RAISE EXCEPTION 'rejeicao de motorista exige papel admin ou manager'
-      USING ERRCODE = '42501';
-  END IF;
+  PERFORM public.exigir_papel_de_aprovacao();
 
   UPDATE public.driver_approval_queue
      SET status = 'REJECTED',
@@ -126,15 +109,7 @@ DECLARE
   v_driver_id uuid;
   v_linhas integer;
 BEGIN
-  IF auth.uid() IS NULL THEN
-    RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501';
-  END IF;
-
-  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
-       OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
-    RAISE EXCEPTION 'classificacao de motorista exige papel admin ou manager'
-      USING ERRCODE = '42501';
-  END IF;
+  PERFORM public.exigir_papel_de_aprovacao();
 
   UPDATE public.driver_approval_queue
      SET status = p_queue_status,
