@@ -16,6 +16,8 @@
 --
 -- A escrita que a tela usa (INSERT e UPDATE) volta coluna a coluna, com todas as colunas.
 
+BEGIN;
+
 DO $$
 DECLARE
   alvo text;
@@ -54,3 +56,5 @@ BEGIN
   END LOOP;
 END
 $$;
+
+COMMIT;
