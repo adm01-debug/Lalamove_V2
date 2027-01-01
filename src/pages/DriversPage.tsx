@@ -43,7 +43,7 @@ export function DriversPage() {
     selectedIds, setSelectedIds, toggleSelected, filteredDrivers,
     listaProgressiva, sentinelaRef, bulkProcessing,
     handleBulkApprove, handleBulkBlock, handleBulkWhitelist, handleBulkBlacklist,
-    handleBulkExport, approveMutation, blockMutation,
+    approveMutation, blockMutation,
     addWhitelistMutation, addBlacklistMutation,
     removeWhitelistMutation, removeBlacklistMutation,
     getSwipeActions, openDialog, handleDialogConfirm,
@@ -254,7 +254,6 @@ export function DriversPage() {
               onBlock={handleBulkBlock}
               onWhitelist={handleBulkWhitelist}
               onBlacklist={handleBulkBlacklist}
-              onExport={handleBulkExport}
               onClearSelection={() => setSelectedIds(new Set())}
               isProcessing={bulkProcessing}
             />

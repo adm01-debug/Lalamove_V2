@@ -83,7 +83,7 @@ jobs:
     name: O que precisa rodar
     # O dispatch não deve executar código de uma ref arbitrária com token de escrita.
     if: github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 5
     outputs:
       codigo: ${{ steps.g.outputs.codigo }}
@@ -124,7 +124,7 @@ jobs:
     name: Produtor codigo/ (gerar.mjs)
     needs: gate
     if: needs.gate.outputs.codigo == 'true'
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -202,7 +202,7 @@ jobs:
     name: Produtor supabase/ (snapshot.py)
     needs: gate
     if: needs.gate.outputs.banco == 'true'
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -303,7 +303,7 @@ jobs:
     name: Produtor regras/ (generate.py)
     needs: gate
     if: needs.gate.outputs.regras == 'true'
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -336,7 +336,7 @@ jobs:
   tipos:
     name: Tipos do front x schema do banco (item 785)
     needs: gate
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -368,7 +368,7 @@ jobs:
     needs: [gate, codigo, banco, regras, tipos]
     # roda mesmo com produtor pulado ou vermelho: publica o que saiu e mantém o resto como estava
     if: ${{ !cancelled() && needs.gate.result == 'success' }}
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 10
     permissions:  # zizmor: ignore[excessive-permissions]
       contents: write # push na branch gerada contexto

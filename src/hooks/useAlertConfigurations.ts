@@ -59,7 +59,7 @@ export interface AlertConfiguration {
 
 async function fetchAlertConfigurations(): Promise<AlertConfiguration[]> {
   const { data, error } = await supabase
-    .from('alert_configurations')
+    .from('alert_configurations_operator_view')
     .select(`alert_type,channel,conditions,config,created_at,created_by,\
 dedup_window_seconds,email_addresses,escalation_after_seconds,escalation_email_addresses,\
 escalation_enabled,escalation_slack_channels,escalation_whatsapp_numbers,fallback_channel,\
@@ -101,7 +101,7 @@ async function updateAlertConfiguration(
 
 async function createAlertConfiguration(
   config: Omit<AlertConfiguration, 'id' | 'created_at' | 'updated_at'>
-): Promise<AlertConfiguration> {
+): Promise<Pick<AlertConfiguration, 'id'>> {
   const insertData: AlertConfigInsert = {
     alert_type: config.alert_type,
     channel: config.channel,
@@ -132,14 +132,16 @@ async function createAlertConfiguration(
     conditions: config.conditions,
   };
 
+  // `.select('id')`: com a tabela fechada para leitura, o retorno do insert so
+  // pode pedir coluna liberada; o resto da linha a tela le da visao.
   const { data, error } = await supabase
     .from('alert_configurations')
     .insert(insertData)
-    .select()
+    .select('id')
     .single();
 
   if (error) throw error;
-  return data as AlertConfiguration;
+  return data as Pick<AlertConfiguration, 'id'>;
 }
 
 async function deleteAlertConfiguration(id: string): Promise<void> {

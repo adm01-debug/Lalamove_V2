@@ -20,7 +20,6 @@ import {
   Loader2,
   X,
   AlertTriangle,
-  Download,
   Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -31,7 +30,6 @@ export interface BulkActionsProps {
   onBlock: (reason: string) => void;
   onWhitelist: (reason: string) => void;
   onBlacklist: (reason: string) => void;
-  onExport: () => void;
   onClearSelection: () => void;
   isProcessing: boolean;
 }
@@ -42,7 +40,6 @@ export function BulkActions({
   onBlock,
   onWhitelist,
   onBlacklist,
-  onExport,
   onClearSelection,
   isProcessing,
 }: BulkActionsProps) {
@@ -168,18 +165,6 @@ export function BulkActions({
                 <span className="hidden sm:inline">Blacklist</span>
               </Button>
 
-              <div className="w-px h-8 bg-border hidden sm:block" />
-
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onExport}
-                disabled={isProcessing}
-                className="gap-1.5 hidden sm:flex"
-              >
-                <Download aria-hidden="true" className="w-4 h-4" />
-                Exportar
-              </Button>
             </div>
 
             <div className="w-px h-8 bg-border" />

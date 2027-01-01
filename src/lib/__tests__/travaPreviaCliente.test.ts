@@ -5,6 +5,10 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 const REF = 'iecgydonctmabiijadsf';
 let contador = 0;
 
+type Resposta = { error?: { code?: string }; status?: number };
+type Chamavel = (a: unknown, b?: unknown) => Resposta;
+type Tabela = Record<string, Chamavel>;
+
 async function carregarCliente(host: string, urlSupabase = `https://${REF}.supabase.co`) {
   vi.resetModules();
   vi.stubEnv('VITE_SUPABASE_REF_PRODUCAO__RAW', REF);
@@ -16,7 +20,12 @@ async function carregarCliente(host: string, urlSupabase = `https://${REF}.supab
     writable: true,
   });
   contador += 1;
-  return import(/* @vite-ignore */ `@/integrations/supabase/client?cliente=${contador}`);
+  const mod = await import(/* @vite-ignore */ `@/integrations/supabase/client?cliente=${contador}`);
+  return mod.supabase as unknown as {
+    from: (t: string) => Tabela;
+    rpc: (f: string) => Resposta;
+    storage: { from: (b: string) => Tabela };
+  };
 }
 
 afterEach(() => {
@@ -26,33 +35,33 @@ afterEach(() => {
 
 describe('cliente Supabase na previa', () => {
   it('recusa insert, update, upsert, delete e rpc com PREVIA_SO_LEITURA', async () => {
-    const { supabase } = await carregarCliente('projeto-a1b2c3-team.vercel.app');
-    const tabela = supabase.from('lalamove_orders') as never as Record<string, (v: unknown) => any>;
+    const supabase = await carregarCliente('projeto-a1b2c3-team.vercel.app');
+    const tabela = supabase.from('lalamove_orders');
     for (const metodo of ['insert', 'update', 'upsert', 'delete']) {
       const r = tabela[metodo]({ id: '1' });
       expect(r.error?.code).toBe('PREVIA_SO_LEITURA');
       expect(r.status).toBe(403);
     }
-    expect((supabase as any).rpc('qualquer_coisa').error?.code).toBe('PREVIA_SO_LEITURA');
+    expect(supabase.rpc('acknowledge_alert').error?.code).toBe('PREVIA_SO_LEITURA');
   });
 
-  it('deixa a leitura passar (sem trava, o select nao recebe o erro da previa)', async () => {
-    const { supabase } = await carregarCliente('projeto-a1b2c3-team.vercel.app');
-    const select = (supabase.from('lalamove_orders') as any).select('*');
-    expect(select?.error?.code).not.toBe('PREVIA_SO_LEITURA');
+  it('deixa a leitura passar', async () => {
+    const supabase = await carregarCliente('projeto-a1b2c3-team.vercel.app');
+    expect(supabase.from('lalamove_orders').select('*').error?.code).not.toBe('PREVIA_SO_LEITURA');
   });
 
   it('em producao nao existe trava: insert nao e recusado de imediato', async () => {
-    const { supabase } = await carregarCliente('lalamoveguardian.vercel.app');
-    const r = (supabase.from('lalamove_orders') as any).insert({ id: '1' });
-    expect(r?.error?.code).not.toBe('PREVIA_SO_LEITURA');
+    const supabase = await carregarCliente('lalamoveguardian.vercel.app');
+    expect(supabase.from('lalamove_orders').insert({ id: '1' }).error?.code).not.toBe(
+      'PREVIA_SO_LEITURA',
+    );
   });
 });
 
 describe('storage na previa', () => {
   it('recusa upload, remove, copy e move no bucket', async () => {
-    const { supabase } = await carregarCliente('projeto-a1b2c3-team.vercel.app');
-    const bucket = (supabase as any).storage.from('avatares');
+    const supabase = await carregarCliente('projeto-a1b2c3-team.vercel.app');
+    const bucket = supabase.storage.from('avatares');
     for (const metodo of ['upload', 'remove', 'copy', 'move']) {
       expect(bucket[metodo]('a.png', 'b.png').error?.code).toBe('PREVIA_SO_LEITURA');
     }
