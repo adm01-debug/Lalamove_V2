@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a51ac2a370` · branch `main` · 2027-01-01 03:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `421cf574f9` · branch `main` · 2027-01-01 04:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -237,18 +237,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `driver_incidents` | Operators can insert incidents | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `driver_incidents` | Managers can update incidents | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `driver_incidents` | Admins can delete incidents | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `drivers` | Managers can insert drivers | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
-| `drivers` | Managers can update drivers | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
-| `drivers` | Admins can delete drivers | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `lalamove_orders` | Operators can insert orders | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
-| `lalamove_orders` | Operators can update orders | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |  |
-| `lalamove_orders` | Managers can delete orders | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `lalamove_status_history` | Operators can insert status history | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `lalamove_status_history` | Managers can update status history | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `lalamove_status_history` | Admins can delete status history | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `lalamove_stops` | Operators can insert stops | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
-| `lalamove_stops` | Managers can update stops | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
-| `lalamove_stops` | Admins can delete stops | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `tracking_events` | Operators can insert tracking events | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `tracking_events` | Managers can update tracking events | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `tracking_events` | Admins can delete tracking events | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
@@ -304,20 +297,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
-| `drivers` | `id` | PK; default gen_random_uuid() |
-| `drivers` | `lalamove_id` | único |
-| `drivers` | `name` | obrigatório |
-| `drivers` | `vehicle_type` | default 'MOTORCYCLE' |
-| `drivers` | `risk_score` | default 5.0; CHECK risk_score >= 0 AND risk_score <= 10 |
-| `drivers` | `status` | default 'PENDING_APPROVAL' |
-| `drivers` | `total_deliveries` | default 0 |
-| `drivers` | `completed_deliveries` | default 0 |
-| `drivers` | `rating` | default 5.0; CHECK rating >= 0 AND rating <= 5 |
-| `drivers` | `created_at` | default now() |
-| `drivers` | `updated_at` | default now() |
-| `drivers` | `failed_deliveries` | default 0 |
-| `drivers` | `whatsapp_status` | default 'unknown' |
-| `drivers` | `(tabela)` | constraint drivers_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID |
+| `drivers` | `id` | PK |
 | `lalamove_orders` | `id` | PK |
 | `lalamove_orders` | `status` | obrigatório |
 | `lalamove_orders` | `updated_at` | default '2000-01-01' |
@@ -595,7 +575,20 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events` | `id` | default gen_random_uuid() |
 | `tracking_events` | `order_id` | FK → lalamove_orders.id ON DELETE CASCADE |
 | `tracking_events` | `driver_id` | FK → drivers.id ON DELETE CASCADE |
-| … +547 linhas — lista completa em `context.json` | | |
+| `tracking_events` | `latitude` | obrigatório |
+| `tracking_events` | `longitude` | obrigatório |
+| `tracking_events` | `created_at` | default now() |
+| `tracking_events` | `(tabela)` | constraint tracking_events_latitude_check CHECK (latitude >= -90 AND latitude <= 90), ADD CONSTRAINT tracking_events_longitude_check CHECK (longitude >= -180 AND longitude <= 180), ADD CONSTRAINT tracking_events_speed_check CHECK (speed IS NULL OR speed >= 0), ADD CONSTRAINT tracking_events_heading_ … |
+| `tracking_events` | `(tabela)` | constraint tracking_events_order_id_fkey FOREIGN KEY (order_id) REFERENCES public.lalamove_orders(id) ON DELETE CASCADE |
+| `tracking_events` | `(tabela)` | constraint tracking_events_driver_id_fkey FOREIGN KEY (driver_id) REFERENCES public.drivers(id) ON DELETE CASCADE |
+| `map_settings_overrides` | `id` | PK; default gen_random_uuid() |
+| `map_settings_overrides` | `user_id` | FK → users.id ON DELETE CASCADE |
+| `map_settings_overrides` | `context_key` | obrigatório |
+| `map_settings_overrides` | `created_at` | default now() |
+| `map_settings_overrides` | `updated_at` | default now() |
+| `map_settings_overrides` | `(tabela)` | UNIQUE(user_id, context_key) |
+| `contract_version_usage` | `id` | PK; default gen_random_uuid() |
+| … +534 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -697,6 +690,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `navegacao_visao_geral` | sem permissao para ler a navegacao | `supabase/migrations/20261219121010_navegacao_alerta_regressao.sql` |
 | `lgpd_esquecer_telefone` | telefone invalido: informe DDD + numero | `supabase/migrations/20261222091000_lgpd_esquecer_telefone.sql` |
 | `lalamove_api_gravar_cotacao_ref` | p_quotation_id obrigatorio | `supabase/migrations/20261222121500_lalamove_cotacao_ref.sql` |
+| `guard_lalamove_order_archive` | E167: so admin ou gerencia arquiva pedido | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
+| `guard_lalamove_order_archive` | E167: so admin ou gerencia arquiva ou desarquiva pedido | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
+| `guard_lalamove_order_archive` | E167: autor, data e motivo do arquivamento nao mudam depois de arquivado; so arquivar e desarquivar | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
+| `guard_lalamove_order_archive` | E167: arquivar pedido exige motivo | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `guard_lalamove_order_status_transition` | pedido % ja esta em estado final (%): transicao para % bloqueada | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
 | `guard_lalamove_order_status_transition` | pedido %: transicao regressiva bloqueada (% -> %) | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
 | `exigir_papel_de_aprovacao` | aprovacao exige usuario autenticado | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
@@ -780,8 +777,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
-| `drivers` | `status` | `APPROVED`, `PENDING_APPROVAL`, `BLOCKED`, `WHITELIST`, `BLACKLIST` | `PENDING_APPROVAL` |
-| `drivers` | `whatsapp_status` | **livre (sem enum/CHECK)** | `unknown` |
 | `lalamove_orders` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
 | `lalamove_orders` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `status` | **livre (sem enum/CHECK)** |  |
@@ -2957,7 +2952,7 @@ _nenhum item encontrado_
 | Teste executado | `src/hooks/useTestNotification.ts` |
 | Erro: ${error.message} | `src/hooks/useUserDevices.ts` |
 | Autenticacao cancelada pelo usuario | `src/hooks/useWebAuthn.ts` |
-| … +254 linhas — lista completa em `context.json` | |
+| … +253 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3005,6 +3000,8 @@ _nenhum item encontrado_
 | `service_role` | `supabase/functions/simulate-driver-movement/index.ts` |
 | `admin` | `supabase/migrations/20260813125422_795480be_mcp_helpers_2.sql` |
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
+| `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
+| `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
 ## K. Testes como especificação (4744 testes em 588 arquivos — nomes completos em `context.json`)
 
@@ -3768,6 +3765,7 @@ _nenhum item encontrado_
 | dispara WhatsApp real ao fornecedor). Em producao o botao nao deve existir. | `src/pages/LiveMapPage.tsx` |
 | Item 464: cancelar nao pode jogar quem ja esta logado de volta na | `src/pages/MFAVerifyPage.tsx` |
 | de correcao abaixo (item 572) nao pode reescrever a URL sem precisar. | `src/pages/OrdersPage.tsx` |
+| endereco de cliente e motorista para fora do sistema, o que a regra do dono | `src/pages/OrdersPage.tsx` |
 | A-FE-20: falha de rede ou de permissao nao pode aparecer como "zero | `src/pages/ReportsPage.tsx` |
 | * Fonte única dos campos de regra. Cada item aqui precisa ter um `case` no | `src/pages/RiskRulesPage.dialogs.tsx` |
 | `evaluateCondition` da edge evaluate-driver — campo sem case vira regra | `src/pages/RiskRulesPage.dialogs.tsx` |
@@ -3853,5 +3851,4 @@ _nenhum item encontrado_
 | 20261228120000) e devolve 403 com motivo quando a requisicao nao pode seguir. | `supabase/functions/_shared/networkGuard.ts` |
 | um Promise literal — por isso o tipo e minimo e o `await` normaliza. | `supabase/functions/_shared/networkGuard.ts` |
 | ia de aviso de motorista que nunca sai a negocio do CRM que volta para | `supabase/functions/_shared/order-status-vocabulary.ts` |
-| o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
-| … +319 linhas — lista completa em `context.json` | |
+| … +320 linhas — lista completa em `context.json` | |

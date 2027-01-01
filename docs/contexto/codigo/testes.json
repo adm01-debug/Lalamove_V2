@@ -14,7 +14,7 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 709,
+ "total": 711,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
@@ -6376,6 +6376,8 @@
   "supabase/tests/agenda_job.test.sql",
   "supabase/tests/agregados_de_entrega.setup.sql",
   "supabase/tests/agregados_de_entrega.test.sql",
+  "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+  "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",

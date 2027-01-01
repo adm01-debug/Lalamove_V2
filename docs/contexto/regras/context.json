@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a51ac2a37081d40e2ed6169fadb23f1c79326f74",
+  "sha": "421cf574f9ff6f391231aacb0eca1091d4aed08d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 03:18 UTC",
-  "files_total": 2456,
-  "code_files": 2132,
-  "code_lines": 295697
+  "generated_at": "2027-01-01 04:40 UTC",
+  "files_total": 2460,
+  "code_files": 2136,
+  "code_lines": 296119
  },
  "version": "1.3.2",
- "facts_hash": "452b98774cb6e3d2",
+ "facts_hash": "951983bb06ead907",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 982,
    ".tsx": 533,
-   ".sql": 446,
+   ".sql": 450,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -344,135 +344,21 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/arquiva_pedido_so_gerencia.setup.sql"
      },
      {
       "name": "lalamove_id",
-      "type": "TEXT UNIQUE",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "phone",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "photo_url",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "vehicle_type",
-      "type": "public.vehicle_type NOT NULL DEFAULT 'MOTORCYCLE'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "vehicle_plate",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "risk_score",
-      "type": "DECIMAL(3,1) DEFAULT 5.0 CHECK (risk_score >= 0 AND risk_score <= 10)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "status",
-      "type": "public.driver_status NOT NULL DEFAULT 'PENDING_APPROVAL'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "total_deliveries",
-      "type": "INTEGER DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "completed_deliveries",
-      "type": "INTEGER DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "rating",
-      "type": "DECIMAL(2,1) DEFAULT 5.0 CHECK (rating >= 0 AND rating <= 5)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "last_active_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "external_rating",
-      "type": "NUMERIC(3",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
-     },
-     {
-      "name": "failed_deliveries",
-      "type": "integer DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251225194242_ab4f75da-94a4-4a98-85e6-4f1170dc4e8a.sql"
-     },
-     {
-      "name": "whatsapp_status",
-      "type": "text NOT NULL DEFAULT 'unknown'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
-    "constraints": [
-     "constraint drivers_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID"
-    ],
-    "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
+    "constraints": [],
+    "src": "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
     "comment": "Cadastro de motoristas com metricas de performance e score de risco.",
     "origin": "migration"
    },
@@ -11622,36 +11508,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Managers can insert drivers",
-    "table": "drivers",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can update drivers",
-    "table": "drivers",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete drivers",
-    "table": "drivers",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Operators can insert orders",
     "table": "lalamove_orders",
     "cmd": "INSERT",
@@ -11659,26 +11515,6 @@
     "mode": "permissive",
     "using": "",
     "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Operators can update orders",
-    "table": "lalamove_orders",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can delete orders",
-    "table": "lalamove_orders",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -11719,26 +11555,6 @@
     "mode": "permissive",
     "using": "",
     "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can update stops",
-    "table": "lalamove_stops",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete stops",
-    "table": "lalamove_stops",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -19038,6 +18854,14 @@
     "src": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql"
    },
    {
+    "name": "lalamove_orders_arquivados_idx",
+    "table": "lalamove_orders",
+    "columns": "archived_at",
+    "unique": false,
+    "where": "WHERE archived_at IS NOT NULL",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
     "name": "idx_geo_blocks_active",
     "table": "geo_blocks",
     "columns": "is_blocked",
@@ -20125,6 +19949,7 @@
    "supabase/migrations/20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
    "supabase/migrations/20261230120000_network_access_blocked_ips.sql",
    "supabase/migrations/20261230130000_rate_limit_logs_sem_insert_usuario.sql",
+   "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
    "supabase/migrations/20261231100000_zapp_grupos_colaboradores.sql",
    "supabase/migrations/20261231110000_email_has_account.sql",
    "supabase/migrations/20261231120000_geo_status_live_vocabulary.sql",
@@ -20180,6 +20005,7 @@
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
    "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
@@ -20199,6 +20025,8 @@
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/agregados_de_entrega.setup.sql",
    "supabase/tests/agregados_de_entrega.test.sql",
+   "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+   "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -25493,6 +25321,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "guard_lalamove_order_archive",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "email_has_account",
     "objkind": "function",
@@ -28143,6 +27979,26 @@
     "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
    },
    {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: so admin ou gerencia arquiva pedido",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: so admin ou gerencia arquiva ou desarquiva pedido",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: autor, data e motivo do arquivamento nao mudam depois de arquivado; so arquivar e desarquivar",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: arquivar pedido exige motivo",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
     "function": "guard_lalamove_order_status_transition",
     "msg": "pedido % ja esta em estado final (%): transicao para % bloqueada",
     "src": "supabase/migrations/20261231190000_recupera_migrations_orfas.sql"
@@ -28674,6 +28530,8 @@
    "table:lalamove_cotacao_ref": "Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref.",
    "column:alert_configurations.notify_zapp_message": "Envia o alerta como mensagem pelo Zapp Web (contato ou grupo @g.us). Substitui notify_bitrix24_task.",
    "column:alert_configurations.zapp_recipients": "Destinatarios do Zapp: telefone com DDI (ex.: 5511999998888) ou id de grupo (1203630...@g.us).",
+   "column:lalamove_orders.archived_at": "E167: preenchido = pedido arquivado. Nunca apague a linha; ela e a prova da corrida.",
+   "column:drivers.archived_at": "E167: preenchido = motorista arquivado. Nunca apague a linha; ela carrega o historico de corridas.",
    "column:alert_configurations.notify_zapp_group": "Liga o aviso aos grupos de trabalho do WhatsApp, enviado pelo Zapp Web V2.",
    "column:alert_configurations.zapp_group_jids": "JIDs dos grupos de trabalho no formato <digitos>@g.us (id do grupo no WhatsApp).",
    "column:alert_configurations.notify_bitrix24_task": "DEPRECADO como canal de mensagem (dono, 14/12/2026): mensagem a colaborador sai pelo Zapp Web V2. Mantido para nao perder configuracao historica.",
@@ -33649,7 +33507,7 @@
   {
    "module": "src/pages",
    "files": 190,
-   "lines": 33909,
+   "lines": 33851,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -34213,8 +34071,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 382,
-   "lines": 30421,
+   "files": 383,
+   "lines": 30601,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34322,14 +34180,15 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 9,
-   "lines": 419,
+   "files": 10,
+   "lines": 506,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
     "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
@@ -34343,8 +34202,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 21,
-   "lines": 5637,
+   "files": 23,
+   "lines": 5850,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34361,6 +34220,8 @@
     "supabase/tests/agenda_job.test.sql",
     "supabase/tests/agregados_de_entrega.setup.sql",
     "supabase/tests/agregados_de_entrega.test.sql",
+    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+    "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
@@ -37437,7 +37298,15 @@
    },
    {
     "table": "drivers",
+    "column": "completed_deliveries"
+   },
+   {
+    "table": "drivers",
     "column": "count"
+   },
+   {
+    "table": "drivers",
+    "column": "created_at"
    },
    {
     "table": "drivers",
@@ -37445,7 +37314,23 @@
    },
    {
     "table": "drivers",
+    "column": "name"
+   },
+   {
+    "table": "drivers",
+    "column": "phone"
+   },
+   {
+    "table": "drivers",
+    "column": "photo_url"
+   },
+   {
+    "table": "drivers",
     "column": "preferred_channel"
+   },
+   {
+    "table": "drivers",
+    "column": "rating"
    },
    {
     "table": "drivers",
@@ -37453,7 +37338,31 @@
    },
    {
     "table": "drivers",
+    "column": "risk_score"
+   },
+   {
+    "table": "drivers",
+    "column": "status"
+   },
+   {
+    "table": "drivers",
     "column": "success_rate"
+   },
+   {
+    "table": "drivers",
+    "column": "total_deliveries"
+   },
+   {
+    "table": "drivers",
+    "column": "vehicle_plate"
+   },
+   {
+    "table": "drivers",
+    "column": "vehicle_type"
+   },
+   {
+    "table": "drivers",
+    "column": "whatsapp_status"
    },
    {
     "table": "drivers",
@@ -40753,10 +40662,6 @@
    },
    {
     "file": "src/pages/OrdersPage.tsx",
-    "msg": "Falha ao exportar"
-   },
-   {
-    "file": "src/pages/OrdersPage.tsx",
     "msg": "Pedido não encontrado"
    },
    {
@@ -41708,6 +41613,14 @@
    {
     "file": "supabase/migrations/20261219140000_webhook_status_de_job.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+    "value": "manager"
    }
   ],
   "comments": [
@@ -42566,6 +42479,10 @@
    {
     "file": "src/pages/OrdersPage.tsx",
     "text": "de correcao abaixo (item 572) nao pode reescrever a URL sem precisar."
+   },
+   {
+    "file": "src/pages/OrdersPage.tsx",
+    "text": "endereco de cliente e motorista para fora do sistema, o que a regra do dono"
    },
    {
     "file": "src/pages/ReportsPage.tsx",
@@ -44237,72 +44154,7 @@
    {
     "table": "drivers",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "drivers",
-    "column": "lalamove_id",
-    "rule": "único"
-   },
-   {
-    "table": "drivers",
-    "column": "name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "drivers",
-    "column": "vehicle_type",
-    "rule": "default 'MOTORCYCLE'"
-   },
-   {
-    "table": "drivers",
-    "column": "risk_score",
-    "rule": "default 5.0; CHECK risk_score >= 0 AND risk_score <= 10"
-   },
-   {
-    "table": "drivers",
-    "column": "status",
-    "rule": "default 'PENDING_APPROVAL'"
-   },
-   {
-    "table": "drivers",
-    "column": "total_deliveries",
-    "rule": "default 0"
-   },
-   {
-    "table": "drivers",
-    "column": "completed_deliveries",
-    "rule": "default 0"
-   },
-   {
-    "table": "drivers",
-    "column": "rating",
-    "rule": "default 5.0; CHECK rating >= 0 AND rating <= 5"
-   },
-   {
-    "table": "drivers",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "drivers",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "drivers",
-    "column": "failed_deliveries",
-    "rule": "default 0"
-   },
-   {
-    "table": "drivers",
-    "column": "whatsapp_status",
-    "rule": "default 'unknown'"
-   },
-   {
-    "table": "drivers",
-    "column": "(tabela)",
-    "rule": "constraint drivers_risk_level_valid CHECK (risk_level IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')) NOT VALID"
+    "rule": "PK"
    },
    {
     "table": "lalamove_orders",
@@ -78612,36 +78464,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Managers can insert drivers",
-    "table": "drivers",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can update drivers",
-    "table": "drivers",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete drivers",
-    "table": "drivers",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Operators can insert orders",
     "table": "lalamove_orders",
     "cmd": "INSERT",
@@ -78649,26 +78471,6 @@
     "mode": "permissive",
     "using": "",
     "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Operators can update orders",
-    "table": "lalamove_orders",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can delete orders",
-    "table": "lalamove_orders",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -78709,26 +78511,6 @@
     "mode": "permissive",
     "using": "",
     "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Managers can update stops",
-    "table": "lalamove_stops",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete stops",
-    "table": "lalamove_stops",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -83885,6 +83667,26 @@
     "src": "supabase/migrations/20261222121500_lalamove_cotacao_ref.sql"
    },
    {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: so admin ou gerencia arquiva pedido",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: so admin ou gerencia arquiva ou desarquiva pedido",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: autor, data e motivo do arquivamento nao mudam depois de arquivado; so arquivar e desarquivar",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "function": "guard_lalamove_order_archive",
+    "msg": "E167: arquivar pedido exige motivo",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
     "function": "guard_lalamove_order_status_transition",
     "msg": "pedido % ja esta em estado final (%): transicao para % bloqueada",
     "src": "supabase/migrations/20261231190000_recupera_migrations_orfas.sql"
@@ -84620,28 +84422,6 @@
   ],
   "state_machines": {
    "columns": [
-    {
-     "table": "drivers",
-     "column": "status",
-     "enum": "driver_status",
-     "allowed": [
-      "APPROVED",
-      "PENDING_APPROVAL",
-      "BLOCKED",
-      "WHITELIST",
-      "BLACKLIST"
-     ],
-     "default": "PENDING_APPROVAL",
-     "type": "public.driver_status NOT NULL DEFAULT 'PENDING_APPROVAL'"
-    },
-    {
-     "table": "drivers",
-     "column": "whatsapp_status",
-     "enum": "",
-     "allowed": [],
-     "default": "unknown",
-     "type": "text NOT NULL DEFAULT 'unknown'"
-    },
     {
      "table": "lalamove_orders",
      "column": "status",
@@ -86463,15 +86243,12 @@
      "service_role: true"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "service_role: true"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "service_role: true"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')",
      "service_role: true"
     ]
    },
@@ -86755,11 +86532,9 @@
      "service_role: true"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
      "service_role: true"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "service_role: true"
     ]
    },
@@ -86842,11 +86617,9 @@
      "service_role: true"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "service_role: true"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin')",
      "service_role: true"
     ]
    },
@@ -87942,6 +87715,7 @@
    "supabase/migrations/20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
    "supabase/migrations/20261230120000_network_access_blocked_ips.sql",
    "supabase/migrations/20261230130000_rate_limit_logs_sem_insert_usuario.sql",
+   "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
    "supabase/migrations/20261231110000_email_has_account.sql",
    "supabase/migrations/20261231123000_escrita_sensivel_exige_mfa.sql",
    "supabase/migrations/20261231130000_retry_job_manual.sql",
@@ -87981,6 +87755,7 @@
    "supabase/tests/05_policies_rls.sql",
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/agregados_de_entrega.setup.sql",
+   "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
@@ -93357,6 +93132,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "guard_lalamove_order_archive",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "email_has_account",
     "objkind": "function",
@@ -96107,10 +95890,7 @@
     "created_at",
     "updated_at"
    ],
-   "drivers": [
-    "created_at",
-    "updated_at"
-   ],
+   "drivers": [],
    "lalamove_orders": [
     "updated_at"
    ],
@@ -96439,10 +96219,6 @@
   },
   "pii": [
    [
-    "drivers",
-    "phone"
-   ],
-   [
     "driver_locations",
     "latitude"
    ],
@@ -96557,11 +96333,6 @@
   ],
   "money_float": [],
   "money_cols": [
-   [
-    "drivers",
-    "total_deliveries",
-    "INTEGER"
-   ],
    [
     "driver_evaluations",
     "total_deliveries",
@@ -96899,7 +96670,17 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `completed_deliveries` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `count` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -96909,7 +96690,27 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `name` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `phone` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `photo_url` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `preferred_channel` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `rating` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -96919,7 +96720,37 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `risk_score` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `status` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `success_rate` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `total_deliveries` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `vehicle_plate` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `vehicle_type` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `whatsapp_status` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -97725,8 +97556,6 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
-   "`drivers.status` tem valores ['APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "`drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -122160,12 +121989,11 @@
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 517,
+   "lines": 459,
    "exports": [
     "function OrdersPage"
    ],
    "errors": [
-    "Falha ao exportar",
     "Pedido não encontrado"
    ],
    "status_values": [
@@ -122176,7 +122004,8 @@
     }
    ],
    "rule_comments": [
-    "de correcao abaixo (item 572) nao pode reescrever a URL sem precisar."
+    "de correcao abaixo (item 572) nao pode reescrever a URL sem precisar.",
+    "endereco de cliente e motorista para fora do sistema, o que a regra do dono"
    ]
   },
   "src/pages/PasswordResetApprovalsPage.tsx": {
@@ -140113,6 +139942,15 @@
    "lines": 30,
    "uses_service_role": true
   },
+  "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql": {
+   "path": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+   "lines": 180,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261231100000_zapp_grupos_colaboradores.sql": {
    "path": "supabase/migrations/20261231100000_zapp_grupos_colaboradores.sql",
    "lines": 39,
@@ -140447,6 +140285,10 @@
    "lines": 170,
    "uses_service_role": true
   },
+  "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql": {
+   "path": "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+   "lines": 87
+  },
   "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql": {
    "path": "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
    "lines": 22
@@ -140554,7 +140396,7 @@
   },
   "supabase/tests/05_policies_rls.sql": {
    "path": "supabase/tests/05_policies_rls.sql",
-   "lines": 1218,
+   "lines": 1300,
    "is_test": true,
    "uses_service_role": true
   },
@@ -140584,6 +140426,21 @@
    "path": "supabase/tests/agregados_de_entrega.test.sql",
    "lines": 53,
    "is_test": true
+  },
+  "supabase/tests/arquiva_pedido_so_gerencia.setup.sql": {
+   "path": "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+   "lines": 31,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/arquiva_pedido_so_gerencia.test.sql": {
+   "path": "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+   "lines": 100,
+   "is_test": true,
+   "temporal": [
+    "SELECT archived_by = '00000000-0000-0000-0000-00000000aaaa' AS autor_da_sessao, archived_at > now() - interval '1 minute' AS data_do_banco, archive_reason",
+    "archived_at > now() - interval '1 minute' AS data_do_arquivamento,"
+   ]
   },
   "supabase/tests/geo_functions.test.sql": {
    "path": "supabase/tests/geo_functions.test.sql",
@@ -140652,10 +140509,28 @@
   }
  },
  "git": {
-  "sha": "a51ac2a37081d40e2ed6169fadb23f1c79326f74",
+  "sha": "421cf574f9ff6f391231aacb0eca1091d4aed08d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "421cf57",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "scripts/ci/migration-data-futura-baseline.json",
+     "src/pages/OrdersPage.tsx",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+     "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+     "supabase/tests/05_policies_rls.sql",
+     "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+     "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
    {
     "sha": "a51ac2a",
     "date": "2027-01-01",
@@ -141048,41 +140923,24 @@
     "files": [
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "2664c1a",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "ci(deploy-edges): confere as edges afetadas e volta ao SHA verde em falha (#1837)",
-    "files": [
-     ".github/workflows/deploy-edges.yml",
-     "docs/DEPLOYMENT.md",
-     "docs/agentes/deploy.md",
-     "docs/ci/README.md",
-     "scripts/ci/deploy-edges.unit.mjs",
-     "scripts/ci/edges-afetadas.mjs",
-     "scripts/ci/edges-afetadas.unit.mjs",
-     "scripts/ci/edges-health-check.mjs",
-     "scripts/ci/edges-health-check.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
-    6
+    7
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
-    5
+    6
    ],
    [
     "inventario/estado/rotas.json",
-    4
+    5
    ],
    [
     "supabase/tests/run.sh",
-    3
+    4
    ],
    [
     ".github/workflows/apply-migrations.yml",
@@ -141093,16 +140951,20 @@
     3
    ],
    [
-    ".github/workflows/deploy-edges.yml",
-    3
-   ],
-   [
     ".github/workflows/migrations-pendentes.yml",
     3
    ],
    [
     ".github/workflows/restore-drill.yml",
     3
+   ],
+   [
+    "src/pages/OrdersPage.tsx",
+    2
+   ],
+   [
+    "supabase/tests/05_policies_rls.sql",
+    2
    ],
    [
     "e2e/helpers/fluxo.ts",
@@ -141133,19 +140995,15 @@
     2
    ],
    [
+    ".github/workflows/deploy-edges.yml",
+    2
+   ],
+   [
     ".github/workflows/e2e-autenticado.yml",
     2
    ],
    [
     ".github/workflows/graphify-diario.yml",
-    2
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    2
-   ],
-   [
-    ".github/workflows/kpi-actions.yml",
     2
    ]
   ]

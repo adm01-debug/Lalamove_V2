@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a51ac2a370` · branch `main` · 2027-01-01 03:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `421cf574f9` · branch `main` · 2027-01-01 04:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -33,7 +33,7 @@
 | `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
 | `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 9 colunas | migration |
 | `driver_locations` | Historico detalhado de posicoes GPS dos motoristas. | 9 colunas | migration |
-| `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 18 colunas | migration |
+| `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 2 colunas | migration |
 | `edge_secrets` | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. | 4 colunas | migration |
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
 | `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -352,11 +352,23 @@ _nenhum item encontrado_
 | status | valor `invalid` para `whatsapp_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/zapp-callback/ledger.ts` |
 | coluna | coluna `blacklist_reason` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `blacklisted` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `completed_deliveries` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `count` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `failure_rate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `name` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `phone` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `photo_url` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `preferred_channel` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `rating` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_level` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `risk_score` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `status` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `total_deliveries` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `vehicle_plate` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `vehicle_type` usada no código não existe no schema de `drivers` |  |
+| coluna | coluna `whatsapp_status` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `auto_notify_supplier` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `lalamove_orders` |  |
@@ -500,8 +512,6 @@ _nenhum item encontrado_
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
-- `drivers.status` tem valores ['APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `drivers.whatsapp_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

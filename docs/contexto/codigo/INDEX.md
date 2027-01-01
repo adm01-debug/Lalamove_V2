@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a51ac2a37081d40e2ed6169fadb23f1c79326f74` (2027-01-01T00:16:19-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `421cf574f9ff6f391231aacb0eca1091d4aed08d` (2027-01-01T01:39:30-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1516), SQL (446), Markdown (195), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1516), SQL (450), Markdown (195), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2488 |
+| arquivos_total | 2492 |
 | arquivos_codigo | 1684 |
-| linhas_codigo | 245208 |
+| linhas_codigo | 245150 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -47,9 +47,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 159 |
 | edge_functions | 37 |
 | tabelas | 107 |
-| migrations | 382 |
+| migrations | 383 |
 | cron_jobs | 39 |
-| testes | 709 |
+| testes | 711 |
 | workflows | 13 |
 | scripts | 151 |
 | docs_md | 195 |
@@ -327,14 +327,14 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16922 nós · 37567 arestas · 1175 comunidades · grafo do commit `a51ac2a3`
-- comunidades maiores: cn (270), vitest (243), contract.ts (217), card.tsx (208), icones-lucide.tsx (198), react (179), lalamove-api/index.ts (148), useLalamoveUapi.ts (144), ref_node_url (140), MobileBottomNav.tsx (136), AppLayout.tsx (132), send-notification/index.ts (128)
+- 16939 nós · 37563 arestas · 1158 comunidades · grafo do commit `421cf574`
+- comunidades maiores: card.tsx (244), contract.ts (234), cn (227), vitest (220), @tanstack/react-query (202), icones-lucide.tsx (198), react (187), send-notification/index.ts (183), lalamove-api/index.ts (169), DashboardRedesigned.tsx (163), lalamove-webhook/index.ts (155), OrdersPage.tsx (150)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (106)
-- inventario/estado/rotas.json (27)
-- supabase/migrations-ledger.txt (27)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (105)
+- inventario/estado/rotas.json (28)
+- supabase/migrations-ledger.txt (28)
 - package-lock.json (23)
 - package.json (20)
 - .github/workflows/ci.yml (12)
@@ -344,9 +344,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - src/components/layout/Header.tsx (11)
 - src/components/layout/Sidebar.tsx (11)
 - docs/agentes/mapa-repo.md (10)
+- scripts/ci/migration-data-futura-baseline.json (10)
 - supabase/functions/send-notification/index.ts (10)
-- .github/workflows/deploy-edges.yml (9)
-- scripts/ci/migration-data-futura-baseline.json (9)
+- supabase/tests/run.sh (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -443,6 +443,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-01 `421cf57` fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)
 - 2027-01-01 `a51ac2a` fix: escrita sensível exige papel e segundo fator (E166) (#1884)
 - 2026-12-31 `bb603e0` fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)
 - 2026-12-31 `c6b2c64` fix(pedidos): paradas, codigos de entrega e edicao voltam a abrir (#1906)
@@ -457,7 +458,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-30 `0dff10e` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
 - 2026-12-30 `027d013` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
 - 2026-12-30 `9daadbc` feat(db): visões de paradas e de mensagens para as telas (#1842)
-- 2026-12-30 `05e7ae6` fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

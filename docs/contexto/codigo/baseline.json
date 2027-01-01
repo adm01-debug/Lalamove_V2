@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a51ac2a37081d40e2ed6169fadb23f1c79326f74",
+  "commit": "421cf574f9ff6f391231aacb0eca1091d4aed08d",
   "branch": "main",
-  "data_commit": "2027-01-01T00:16:19-03:00",
+  "data_commit": "2027-01-01T01:39:30-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "421cf57",
+    "data": "2027-01-01",
+    "assunto": "fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)"
+   },
    {
     "sha": "a51ac2a",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "e40f95c",
     "data": "2026-12-28",
     "assunto": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)"
-   },
-   {
-    "sha": "3454713",
-    "data": "2026-12-28",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1852)"
    }
   ],
-  "arquivos_mudados_7d": 483,
+  "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 124
+    "mudancas": 123
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -172,11 +172,11 @@
     "mudancas": 55
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 50
+    "pasta": "src/integrations/supabase",
+    "mudancas": 47
    },
    {
-    "pasta": "src/integrations/supabase",
+    "pasta": "supabase/functions/lalamove-webhook",
     "mudancas": 47
    },
    {
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 106
+    "mudancas": 105
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
@@ -246,15 +246,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/deploy-edges.yml",
-    "mudancas": 9
+    "arquivo": "supabase/tests/run.sh",
+    "mudancas": 10
    },
    {
-    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
+    "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 9
    },
    {
@@ -266,7 +270,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/tests/run.sh",
+    "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 9
    },
    {
@@ -290,10 +294,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/OrdersPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/contexto.yml",
     "mudancas": 7
    }
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2488,
+  "arquivos_total": 2492,
   "arquivos_codigo": 1684,
-  "linhas_codigo": 245208,
+  "linhas_codigo": 245150,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 107,
-  "migrations": 382,
+  "migrations": 383,
   "cron_jobs": 39,
-  "testes": 709,
+  "testes": 711,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 190,
-   "linhas": 33909
+   "linhas": 33851
   },
   "src/routes": {
    "arquivos": 8,
@@ -739,7 +739,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 10,
-  "arquivos_acima_500_linhas": 32
+  "arquivos_acima_500_linhas": 31
  },
  "todos": [
   {
@@ -768,7 +768,7 @@
   },
   {
    "arquivo": "src/pages/OrdersPage.tsx",
-   "linha": 199,
+   "linha": 194,
    "tipo": "XXX",
    "texto": "(item 572): `?page=999` levava o range para além do fim e a tela"
   },
