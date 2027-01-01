@@ -399,6 +399,22 @@ fi
   cat "$HERE/telefone_e_visoes_de_operador.test.sql"
 } | run_sql -v fila_volta="$TELEFONE_VOLTA"
 
+# E167: arquivar e da gerencia, o operador nao arquiva nem desarquiva, e o desfazer do
+# 20261230140000 nao retira as colunas quando ha arquivamento. A volta e rodada solta,
+# como o conferente roda.
+echo "--- arquiva_pedido_so_gerencia.test.sql"
+ARQUIVA_VOLTA="/tmp/lala_volta_20261230140000.sql"
+ARQUIVA_TMP="/tmp/lala_volta_20261230140000.filtrado.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  ARQUIVA_VOLTA="$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $ARQUIVA_VOLTA" \
+    < "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+fi
+for m in "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"; do
+  sed "s#\\\\i supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql#\\\\i $ARQUIVA_VOLTA#" "$HERE/arquiva_pedido_so_gerencia.test.sql" > "$ARQUIVA_TMP"
+  cat "$HERE/arquiva_pedido_so_gerencia.setup.sql" "$m" "$ARQUIVA_TMP" | run_sql
+done
 # Mural 9225: o desfazer do 20270110017000 tem de recusar de verdade. O conferente roda os arquivos de
 # desfazer sem `--single-transaction`, entao o isolamento tem de vir do proprio arquivo, com BEGIN/COMMIT:
 # quando o desfazer para no meio, o que ja rodou volta atras em vez de ficar aplicado pela metade.

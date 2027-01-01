@@ -67,9 +67,11 @@ CREATE POLICY "Managers can update drivers" ON public.drivers
     AND current_aal2()
   );
 
+DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
 CREATE POLICY "Managers can delete orders" ON public.lalamove_orders
   FOR DELETE TO authenticated
   USING (public.has_role(auth.uid(), 'manager'::public.app_role) AND current_aal2());
+DROP POLICY IF EXISTS "Admins can delete drivers" ON public.drivers;
 CREATE POLICY "Admins can delete drivers" ON public.drivers
   FOR DELETE TO authenticated
   USING (public.has_role(auth.uid(), 'admin'::public.app_role) AND current_aal2());

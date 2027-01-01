@@ -3,8 +3,11 @@
 DROP DATABASE IF EXISTS lalamove_arquiva;
 CREATE DATABASE lalamove_arquiva;
 \c lalamove_arquiva
-CREATE SCHEMA auth;
-GRANT USAGE ON SCHEMA auth TO PUBLIC;
+DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+CREATE SCHEMA auth;GRANT USAGE ON SCHEMA auth TO PUBLIC;
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
   $$ SELECT nullif(current_setting('teste.uid', true), '')::uuid $$;
 CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'operator', 'viewer');
