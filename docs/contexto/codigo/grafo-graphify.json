@@ -4,21 +4,21 @@
  "presente": true,
  "como_gerar": "npm run graph:setup (uma vez) e `graphify update .` depois de mexer no código; saída em graphify-out/, não versionada. Consulta: graphify query/path/explain.",
  "relatorio": null,
- "commit_do_grafo": "a87ec0798afc3ca7ff75a1ee9ec51ff98cc546a1",
+ "commit_do_grafo": "0231c21e0fda8f80c43f4f8777bf4d79a8a5bf84",
  "grafo_atual": true,
  "nos": 17001,
- "arestas": 37640,
+ "arestas": 37637,
  "comunidades_total": 1183,
  "relacoes": {
-  "calls": 4552,
+  "calls": 4551,
   "case_of": 4,
   "cites": 12,
   "contains": 13583,
   "defines": 17,
   "dynamic_import": 181,
   "implements": 2,
-  "imports": 7798,
-  "imports_from": 7042,
+  "imports": 7797,
+  "imports_from": 7041,
   "indexes": 371,
   "indirect_call": 246,
   "inherits": 22,
@@ -30,7 +30,7 @@
   "triggers": 69
  },
  "origem": {
-  "EXTRACTED": 35053,
+  "EXTRACTED": 35050,
   "INFERRED": 2587
  },
  "comunidades": [

@@ -3683,7 +3683,6 @@
    "src/hooks/useListaProgressiva.ts",
    "src/hooks/useSearchParamsState.ts",
    "src/lib/driverFiltersUrl.ts",
-   "src/lib/exportUtils.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/queryKeys.ts",
    "src/pages/drivers/driverStats.ts",

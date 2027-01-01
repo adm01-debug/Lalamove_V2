@@ -4086,7 +4086,7 @@
    "hooks_exportados": [
     "useDriversPageController"
    ],
-   "linhas": 443,
+   "linhas": 427,
    "dominio": "pages/drivers",
    "tabelas": [],
    "rpcs": [],

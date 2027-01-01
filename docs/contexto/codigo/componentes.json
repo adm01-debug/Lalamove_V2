@@ -824,7 +824,7 @@
     "SelectionCheckbox"
    ],
    "export_default": null,
-   "linhas": 334,
+   "linhas": 319,
    "dominio": "components/drivers",
    "hooks_locais": [],
    "tabelas": [],
@@ -4332,7 +4332,7 @@
     "DriversPageController"
    ],
    "export_default": null,
-   "linhas": 443,
+   "linhas": 427,
    "dominio": "pages/drivers",
    "hooks_locais": [
     "useAddToBlacklist",
@@ -4358,7 +4358,7 @@
     "DriversPage"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 367,
    "dominio": "pages",
    "hooks_locais": [
     "useDriver",

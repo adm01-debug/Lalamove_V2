@@ -4101,11 +4101,11 @@
   {
    "arquivo": "src/pages/__tests__/DriversPage.bulk.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 197,
+   "linhas": 207,
    "testa": [
     "src/pages/DriversPage.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/pages/__tests__/ErrorMonitoringPage.excluir.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a87ec0798afc3ca7ff75a1ee9ec51ff98cc546a1",
+  "commit": "0231c21e0fda8f80c43f4f8777bf4d79a8a5bf84",
   "branch": "main",
-  "data_commit": "2027-01-01T08:49:48-03:00",
+  "data_commit": "2027-01-01T08:49:54-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0231c21",
+    "data": "2027-01-01",
+    "assunto": "fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)"
+   },
    {
     "sha": "a87ec07",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "f6e1b6d",
     "data": "2026-12-28",
     "assunto": "chore(inventario): estado real do repo e do banco [auto] (#1854)"
-   },
-   {
-    "sha": "b039022",
-    "data": "2026-12-28",
-    "assunto": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)"
    }
   ],
-  "arquivos_mudados_7d": 386,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2503,
   "arquivos_codigo": 1685,
-  "linhas_codigo": 245289,
+  "linhas_codigo": 245267,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 406,
-   "linhas": 51132
+   "linhas": 51117
   },
   "src/contracts": {
    "arquivos": 3,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 190,
-   "linhas": 33851
+   "linhas": 33844
   },
   "src/routes": {
    "arquivos": 8,

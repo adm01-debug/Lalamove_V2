@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a87ec0798a` · branch `main` · 2027-01-01 11:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0231c21e0f` · branch `main` · 2027-01-01 11:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3023,7 +3023,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4750 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4751 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3261,6 +3261,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/html.test.ts` | 7 | escapeHtml · escapa as 5 entidades de HTML · escapa cada símbolo individualmente · não altera strings sem caracteres especiais … |
 | `src/lib/__tests__/lalamoveConfig554.test.ts` | 7 | lalamove-config — estado vindo do servidor (item 554) · começa tentando: sem resposta do servidor não esconde telas · não usa mais o localStorage · desliga só quando o servidor diz que falta credencial … |
 | `src/lib/__tests__/postgrest.test.ts` | 7 | escapeIlike · entrega o valor entre aspas, unico jeito de a virgula sobreviver · escapa a aspa e a barra invertida, que fecham o valor · nao mutila o termo … |
+| `src/pages/__tests__/DriversPage.bulk.test.tsx` | 7 | DriversPage — acao em massa · marcar todos seleciona os dois e mostra a barra de acoes · a barra de acoes nao oferece exportar motoristas (E167) · aprovar em massa chama a mutation uma vez por motorista … |
 | `src/pages/__tests__/abaNaUrl.test.ts` | 7 | aba na URL (UX-154) · %s le a aba de ?aba= · %s nao voltou a usar aba fixa · cada pagina declara os valores validos da propria aba … |
 | `src/pages/map-tools/__tests__/GeocodingRouteTabs.test.tsx` | 7 | GeocodingTab · mostra a sugestao escolhida com as coordenadas retornadas pelo provedor · lista os resultados da geocodificacao direta ao clicar em Buscar coordenadas · RouteTab … |
 | `supabase/functions/_shared/dispatcher.test.ts` | 7 | bearerToken: extrai o token e recusa header sem Bearer · isCronCaller: chave do vault entra sem consultar a Auth API · isCronCaller: apikey sozinho nao autoriza (o cron manda os dois) · isCronCaller: token de anon nega … |
@@ -3305,7 +3306,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/icones-lucide.test.tsx` | 6 | icones do lucide-react - decorativos por padrao (item 218) · icone sem rotulo sai como aria-hidden · icone com aria-label continua exposto ao leitor de tela · icone com role proprio nao e escondido … |
 | `src/pages/__tests__/ApprovalsPage.atalhoFoco.test.tsx` | 6 | ApprovalsPage — atalho destrutivo so com foco na fila (WCAG 2.1.4) · tecla  · tecla  · tecla  … |
-| `src/pages/__tests__/DriversPage.bulk.test.tsx` | 6 | DriversPage — acao em massa · marcar todos seleciona os dois e mostra a barra de acoes · aprovar em massa chama a mutation uma vez por motorista · desfazer devolve cada motorista ao estado anterior (etapa 152) … |
 | `src/pages/drivers/__tests__/driverStats.test.ts` | 6 | buildDriverStats (item 732) · conta cada status sem somar BLACKLIST em aprovados · conta como recente apenas quem foi cadastrado nos ultimos 30 dias · nao inventa recente quando a data e invalida e lida com lista vazia … |
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
 | `src/routes/__tests__/rotaAtiva.test.ts` | 6 | rotaAtiva — regra unica de item de menu ativo · acende a rota exata e as filhas de URL · a raiz so acende na raiz · nao acende por prefixo de texto (o bug do startsWith) … |

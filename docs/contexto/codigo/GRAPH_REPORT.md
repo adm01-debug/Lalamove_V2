@@ -1,17 +1,17 @@
 # Graph Report - Lalamove_V2  (2027-01-01)
 
 ## Corpus Check
-- 2422 files · ~2,258,173 words
+- 2422 files · ~2,258,137 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: .csv 9, .toml 5, (none) 5)
 
 ## Summary
-- 17001 nodes · 37640 edges · 1183 communities (718 shown, 465 thin omitted)
+- 17001 nodes · 37637 edges · 1183 communities (718 shown, 465 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2587 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a87ec079`
+- Built from commit: `0231c21e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

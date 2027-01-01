@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)",
    "fix(e167): retira o apagar de parada (lalamove_stops) (#1923)",
    "test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)",
    "feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)",
-   "chore: atualiza o grafo do Graphify [auto] (#1920)",
-   "fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)"
+   "chore: atualiza o grafo do Graphify [auto] (#1920)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
