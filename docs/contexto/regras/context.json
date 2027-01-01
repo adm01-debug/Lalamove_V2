@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5de511f0119882ca6c571c08800c0d889ef5a717",
+  "sha": "c7a036458248f53356ea67f92ae74e4621c10876",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 20:07 UTC",
-  "files_total": 2484,
-  "code_files": 2160,
-  "code_lines": 300106
+  "generated_at": "2027-01-01 22:56 UTC",
+  "files_total": 2487,
+  "code_files": 2163,
+  "code_lines": 300251
  },
  "version": "1.3.2",
- "facts_hash": "0b2529b6ab8fe656",
+ "facts_hash": "c496ccdbcd1566e7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,9 +238,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 986,
+   ".ts": 987,
    ".tsx": 535,
-   ".sql": 466,
+   ".sql": 468,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -20275,6 +20275,7 @@
    "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql",
+   "supabase/migrations/20270110019000_paradas_de_emergencia_das_integracoes.sql",
    "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
    "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
    "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
@@ -20295,6 +20296,7 @@
    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+   "supabase/rollbacks/20270110019000_paradas_de_emergencia_das_integracoes.sql",
    "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
    "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
    "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
@@ -34648,16 +34650,22 @@
   },
   {
    "module": "src/test",
-   "files": 1,
-   "lines": 16,
+   "files": 2,
+   "lines": 112,
    "tables": [],
    "exports": [],
-   "docs": [],
+   "docs": [
+    "e212-teste-nao-atinge-producao.test.ts: E212: nada de teste encosta em pedido ou motorista de verdade. O banco de producao e reconhecido pelo project-ref. Um teste que sobe a tela ou chama uma edge apontando para ele le e escreve os mesmos dados do cliente. Esta trava e de proposito estatica e sem rede: falha em qualquer ambiente, sem pre …"
+   ],
    "deps": [
-    "@testing-library/jest-dom"
+    "@testing-library/jest-dom",
+    "node:fs",
+    "node:path",
+    "vitest"
    ],
    "imports_modules": [],
    "file_list": [
+    "src/test/e212-teste-nao-atinge-producao.test.ts",
     "src/test/setup.ts"
    ]
   },
@@ -34947,8 +34955,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 388,
-   "lines": 31827,
+   "files": 389,
+   "lines": 31871,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35056,8 +35064,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 15,
-   "lines": 1081,
+   "files": 16,
+   "lines": 1086,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35073,6 +35081,7 @@
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
     "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+    "supabase/rollbacks/20270110019000_paradas_de_emergencia_das_integracoes.sql",
     "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
     "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
     "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
@@ -69224,6 +69233,18 @@
    {
     "file": "src/services/__tests__/reportData.test.ts",
     "name": "erro do PostgREST propaga em vez de devolver relatorio vazio"
+   },
+   {
+    "file": "src/test/e212-teste-nao-atinge-producao.test.ts",
+    "name": "E212: teste nao aponta para o Supabase de producao"
+   },
+   {
+    "file": "src/test/e212-teste-nao-atinge-producao.test.ts",
+    "name": "nenhum workflow define a URL do Supabase como valor fixo de producao"
+   },
+   {
+    "file": "src/test/e212-teste-nao-atinge-producao.test.ts",
+    "name": "nenhum teste tem o ref de producao escrito no codigo"
    },
    {
     "file": "src/types/__tests__/tiposUnicos.test.ts",
@@ -127264,6 +127285,27 @@
     "erro do PostgREST propaga em vez de devolver relatorio vazio"
    ]
   },
+  "src/test/e212-teste-nao-atinge-producao.test.ts": {
+   "path": "src/test/e212-teste-nao-atinge-producao.test.ts",
+   "lines": 96,
+   "is_test": true,
+   "rule_comments": [
+    "o proprio verificador nao pode conter o ref, senao ele acusa a si mesmo. */"
+   ],
+   "doc": "E212: nada de teste encosta em pedido ou motorista de verdade. O banco de producao e reconhecido pelo project-ref. Um teste que sobe a tela ou chama uma edge apontando para ele le e escreve os mesmos dados do cliente. Esta trava e de proposito estatica e sem rede: falha em qualquer ambiente, sem pre …",
+   "calc_fns": [
+    {
+     "name": "valorDepoisDaTag",
+     "params": "linha: string",
+     "body": "return linha .slice(linha.indexOf(\"=\") + 1) .trim() .replace(/^['\"]|['\"];?$/g, \"\") .replace(/;$/g, \"\") .trim(); } describe(\"E212: teste nao aponta para o Supabase de producao\", () => { it(\"nenhum workflow define a URL do Supabase como valor fixo de producao\", () => { const culpados: string[] = []; const arquivosWorkflow = arquivos(join(RAIZ, \".github\", \"workflows\"), (n) => /\\.ya?ml$/.test(n)); for (const cami"
+    }
+   ],
+   "tests": [
+    "E212: teste nao aponta para o Supabase de producao",
+    "nenhum workflow define a URL do Supabase como valor fixo de producao",
+    "nenhum teste tem o ref de producao escrito no codigo"
+   ]
+  },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
    "lines": 16,
@@ -142310,6 +142352,10 @@
    "path": "supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql",
    "lines": 188
   },
+  "supabase/migrations/20270110019000_paradas_de_emergencia_das_integracoes.sql": {
+   "path": "supabase/migrations/20270110019000_paradas_de_emergencia_das_integracoes.sql",
+   "lines": 44
+  },
   "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql": {
    "path": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
    "lines": 121,
@@ -142420,6 +142466,10 @@
   "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql": {
    "path": "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
    "lines": 61
+  },
+  "supabase/rollbacks/20270110019000_paradas_de_emergencia_das_integracoes.sql": {
+   "path": "supabase/rollbacks/20270110019000_paradas_de_emergencia_das_integracoes.sql",
+   "lines": 5
   },
   "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql": {
    "path": "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
@@ -142669,10 +142719,23 @@
   }
  },
  "git": {
-  "sha": "5de511f0119882ca6c571c08800c0d889ef5a717",
+  "sha": "c7a036458248f53356ea67f92ae74e4621c10876",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c7a0364",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(ambiente): resgate da #1877 - parada de emergencia das integracoes e teste E212 com o ref real (#1934)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "src/test/e212-teste-nao-atinge-producao.test.ts",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270110019000_paradas_de_emergencia_das_integracoes.sql",
+     "supabase/rollbacks/20270110019000_paradas_de_emergencia_das_integracoes.sql"
+    ]
+   },
    {
     "sha": "5de511f",
     "date": "2027-01-01",
@@ -143095,21 +143158,16 @@
      "inventario/estado/banco.json",
      "inventario/estado/edges.json"
     ]
-   },
-   {
-    "sha": "b039022",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)",
-    "files": [
-     ".github/workflows/migrations-pendentes.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
-    9
+    10
+   ],
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
+    7
    ],
    [
     "supabase/tests/run.sh",
@@ -143117,10 +143175,6 @@
    ],
    [
     "inventario/estado/rotas.json",
-    6
-   ],
-   [
-    "scripts/ci/migration-data-futura-baseline.json",
     6
    ],
    [
@@ -143133,10 +143187,6 @@
    ],
    [
     ".github/workflows/backup-diario.yml",
-    3
-   ],
-   [
-    ".github/workflows/migrations-pendentes.yml",
     3
    ],
    [
@@ -143185,6 +143235,10 @@
    ],
    [
     ".github/workflows/contexto.yml",
+    2
+   ],
+   [
+    ".github/workflows/deploy-edges.yml",
     2
    ]
   ]

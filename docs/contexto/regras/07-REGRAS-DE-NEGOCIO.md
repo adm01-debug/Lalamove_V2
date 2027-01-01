@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5de511f011` · branch `main` · 2027-01-01 20:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7a0364582` · branch `main` · 2027-01-01 22:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3029,7 +3029,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4771 testes em 592 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4774 testes em 593 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3333,7 +3333,7 @@ _nenhum item encontrado_
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/passkey-login/limite.test.ts` | 6 | pedirDesafio: devolve o desafio gerado quando o banco grava · pedirDesafio: 429 quando o banco devolve null (limite estourado) · pedirDesafio: 500 quando a RPC da erro, sem expor a mensagem do banco · pedirDesafio: x-forwarded-for usa o cliente, nao o proxy … |
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
-| … +292 linhas — lista completa em `context.json` | | |
+| … +293 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "5de511f0119882ca6c571c08800c0d889ef5a717",
+  "commit": "c7a036458248f53356ea67f92ae74e4621c10876",
   "branch": "main",
-  "data_commit": "2027-01-01T17:05:49-03:00",
+  "data_commit": "2027-01-01T19:56:20-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c7a0364",
+    "data": "2027-01-01",
+    "assunto": "feat(ambiente): resgate da #1877 - parada de emergencia das integracoes e teste E212 com o ref real (#1934)"
+   },
    {
     "sha": "5de511f",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "9daadbc",
     "data": "2026-12-30",
     "assunto": "feat(db): visões de paradas e de mensagens para as telas (#1842)"
-   },
-   {
-    "sha": "05e7ae6",
-    "data": "2026-12-30",
-    "assunto": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)"
    }
   ],
-  "arquivos_mudados_7d": 408,
+  "arquivos_mudados_7d": 409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 114
+    "mudancas": 113
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -226,15 +226,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 12
    },
    {
     "arquivo": "performance-budget.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2516,
-  "arquivos_codigo": 1692,
-  "linhas_codigo": 245653,
+  "arquivos_total": 2519,
+  "arquivos_codigo": 1693,
+  "linhas_codigo": 245749,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 108,
-  "migrations": 388,
+  "migrations": 389,
   "cron_jobs": 40,
-  "testes": 722,
+  "testes": 723,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -603,8 +603,8 @@
    "linhas": 2175
   },
   "src/test": {
-   "arquivos": 1,
-   "linhas": 16
+   "arquivos": 2,
+   "linhas": 112
   },
   "src/types": {
    "arquivos": 6,
