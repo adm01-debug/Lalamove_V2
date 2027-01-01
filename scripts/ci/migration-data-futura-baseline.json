@@ -280,7 +280,6 @@
   "20261228140000_network_access_guard.sql",
   "20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
   "20261230120000_network_access_blocked_ips.sql",
-  "20261230121000_corrida_loggi_ponta_a_ponta.sql",
   "20261230130000_rate_limit_logs_sem_insert_usuario.sql",
   "20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
   "20261231100000_zapp_grupos_colaboradores.sql",
@@ -334,5 +333,7 @@
   "20270110021000_telefone_por_papel_demais_leituras.sql",
   "20270110023000_telefones_e_visoes_de_operador.sql",
   "20270110024000_alerta_enviado_sem_telefone_cru.sql",
-  "20270110025000_observacoes_das_visoes_mascaradas.sql"
+  "20270110025000_observacoes_das_visoes_mascaradas.sql",
+  "20270110026000_corrida_loggi_ponta_a_ponta.sql",
+  "20270110026100_stops_sem_select_de_tabela.sql"
 ]
