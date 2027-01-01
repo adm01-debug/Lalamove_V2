@@ -305,7 +305,7 @@ CREATE TABLE vault.secrets (
 CREATE VIEW vault.decrypted_secrets AS
   SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets;
 GRANT USAGE ON SCHEMA vault TO anon, authenticated, service_role;
-GRANT SELECT ON vault.decrypted_secrets TO anon, authenticated, service_role;
+GRANT SELECT ON vault.decrypted_secrets TO service_role;
 
 CREATE SEQUENCE net.request_id_seq;
 CREATE TABLE net.http_chamadas (
@@ -343,3 +343,7 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'could not find valid entry for job ''%''', job_name; END IF;
   RETURN true;
 END $f$;
+REVOKE ALL ON FUNCTION public.evento_inbox_ao_receber() FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.evento_inbox_ao_receber() TO service_role;
+REVOKE ALL ON FUNCTION public.eventos_reprocessar_entrada(uuid) FROM public, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.eventos_reprocessar_entrada(uuid) TO service_role;

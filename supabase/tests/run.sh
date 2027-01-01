@@ -461,6 +461,6 @@ echo "--- corrida_loggi.test.sql"
     cat "$MIG/$m.sql" "$MIG/$m.sql"
   done
   cat "$HERE/corrida_loggi.test.sql"
-} | run_sql
+} | { if [ "$EXTERNAL_PG" = 1 ]; then psql -q -v ON_ERROR_STOP=1 -f -; else docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -; fi; }
 
 echo "OK — harness completo"
