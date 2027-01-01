@@ -13,10 +13,14 @@ BEGIN;
 
 -- 0. Conferencia antes de qualquer DROP: com dado gravado a migration nao sai.
 DO $g$
+DECLARE
+  v_achou int;
 BEGIN
-  IF to_regclass('public.promo_corrida_do_loggi') IS NOT NULL
-     AND EXISTS (SELECT 1 FROM public.promo_corrida_do_loggi) THEN
-    RAISE EXCEPTION 'desfazer recusado: promo_corrida_do_loggi tem dado';
+  IF to_regclass('public.promo_corrida_do_loggi') IS NOT NULL THEN
+    EXECUTE 'SELECT 1 FROM public.promo_corrida_do_loggi LIMIT 1' INTO v_achou;
+    IF FOUND THEN
+      RAISE EXCEPTION 'desfazer recusado: promo_corrida_do_loggi tem dado';
+    END IF;
   END IF;
 END
 $g$;
