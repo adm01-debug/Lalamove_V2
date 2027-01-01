@@ -6,8 +6,7 @@ import { useOrderStopProofs } from '../useOrderStopProofs';
 
 const mockEq = vi.fn();
 const mockSelect = vi.fn(() => ({ eq: mockEq }));
-const mockFrom = vi
-  .fn<(table: string) => { select: typeof mockSelect }>()
+const mockFrom = vi.fn<(table: string) => { select: typeof mockSelect }>()
   .mockReturnValue({ select: mockSelect });
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -39,13 +38,13 @@ describe('useOrderStopProofs', () => {
     expect(result.current.data).toEqual(proofs);
   });
 
-  it.each([
-    [undefined, true],
-    ['order-1', false],
-  ] as const)('não busca sem pedido ou com o modal fechado', (orderId, open) => {
-    renderHook(() => useOrderStopProofs(orderId, open), { wrapper: createWrapper() });
-    expect(mockFrom).not.toHaveBeenCalled();
-  });
+  it.each([[undefined, true], ['order-1', false]] as const)(
+    'não busca sem pedido ou com o modal fechado',
+    (orderId, open) => {
+      renderHook(() => useOrderStopProofs(orderId, open), { wrapper: createWrapper() });
+      expect(mockFrom).not.toHaveBeenCalled();
+    },
+  );
 
   it('propaga erros da consulta', async () => {
     const error = new Error('Falha ao buscar comprovantes');
