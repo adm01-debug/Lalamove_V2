@@ -1,4 +1,4 @@
--- E167: depois da 20270110027000, nenhum papel apaga linha de pedido, motorista ou parada, em
+-- E167: depois da 20270101120000, nenhum papel apaga linha de pedido, motorista ou parada, em
 -- nenhum dos dois niveis de login; a correcao de parada e a insercao continuam funcionando.
 -- Cada papel roda como o usuario logado roda: SET ROLE authenticated com a sessao de teste.
 \set QUIET on
@@ -20,8 +20,8 @@ SELECT count(*) AS policy_de_apagar_parada_na_partida FROM pg_policies
 --    retira a policy de parada; rodada de novo, nao muda nada.
 \echo '-- aplica a migration duas vezes'
 \o /dev/null
-\i supabase/migrations/20270110027000_stops_sem_delete.sql
-\i supabase/migrations/20270110027000_stops_sem_delete.sql
+\i supabase/migrations/20270101120000_stops_sem_delete.sql
+\i supabase/migrations/20270101120000_stops_sem_delete.sql
 \o
 SELECT 'depois_da_migration' AS marca,
        (SELECT count(*) FROM pg_policies
@@ -128,7 +128,7 @@ SELECT 'escrita_da_tela' AS marca,
 -- 6. O desfazer roda solto (como o conferente roda) e nao devolve o poder de apagar.
 \echo 'desfazer'
 \o /dev/null
-\i supabase/rollbacks/20270110027000_stops_sem_delete.sql
+\i supabase/rollbacks/20270101120000_stops_sem_delete.sql
 \o
 SELECT 'apos_desfazer' AS marca,
        (SELECT count(*) FROM pg_policies

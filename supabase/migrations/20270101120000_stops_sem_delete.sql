@@ -13,11 +13,21 @@
 -- Dependencia: nasce depois da 20270110026100 (leitura de stops por coluna) e nao depende dela:
 -- a leitura de "contact_phone" e tratada la, aqui so a escrita de DELETE sai.
 --
--- Reversao: supabase/rollbacks/20270110027000_stops_sem_delete.sql
+-- Fecho do replay do zero (conferido em Postgres descartavel, 01/01/2027): a 20261230140000,
+-- que derruba o DELETE de pedido e motorista, roda ANTES da 20261231123000, que recria as tres
+-- policies de DELETE (pedido, motorista e parada) com segundo fator. Numa base migrada pela
+-- ordem, por isso, a de pedido e a de motorista voltavam a existir. Por isso esta migration
+-- derruba as tres: a de parada e a novidade pedida no mural 12963; as outras duas sao as que a
+-- 20261231123000 ressuscita. Em producao a de pedido e a de motorista ja nao existiam, entao
+-- o DROP nao muda nada la.
+--
+-- Reversao: supabase/rollbacks/20270101120000_stops_sem_delete.sql
 
 begin;
 
-DROP POLICY IF EXISTS "Admins can delete stops" ON public.lalamove_stops;
+DROP POLICY IF EXISTS "Admins can delete stops"   ON public.lalamove_stops;
+DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
+DROP POLICY IF EXISTS "Admins can delete drivers"  ON public.drivers;
 
 -- Conferencia: nenhuma das tres tabelas de pessoa pode ter policy de DELETE por papel, e a
 -- escrita que a tela usa (UPDATE de parada por gerencia) tem de continuar de pe.
