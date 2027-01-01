@@ -336,9 +336,11 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229000000 | [alerta_canal_zapp_substitui_bitrix](migrations/20261229000000_alerta_canal_zapp_substitui_bitrix.sql) | 8 |
 | 20261230120000 | [network_access_blocked_ips](migrations/20261230120000_network_access_blocked_ips.sql) | 0 |
 | 20261230130000 | [rate_limit_logs_sem_insert_usuario](migrations/20261230130000_rate_limit_logs_sem_insert_usuario.sql) | 0 |
+| 20261230140000 | [pedido_arquiva_em_vez_de_apagar](migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql) | 0 |
 | 20261231100000 | [zapp_grupos_colaboradores](migrations/20261231100000_zapp_grupos_colaboradores.sql) | 0 |
 | 20261231110000 | [email_has_account](migrations/20261231110000_email_has_account.sql) | 0 |
 | 20261231120000 | [geo_status_live_vocabulary](migrations/20261231120000_geo_status_live_vocabulary.sql) | 0 |
+| 20261231123000 | [escrita_sensivel_exige_mfa](migrations/20261231123000_escrita_sensivel_exige_mfa.sql) | 0 |
 | 20261231130000 | [retry_job_manual](migrations/20261231130000_retry_job_manual.sql) | 0 |
 | 20261231140000 | [process_job_queue_stale_attempts](migrations/20261231140000_process_job_queue_stale_attempts.sql) | 0 |
 | 20261231150000 | [audit_log_insert_fechado](migrations/20261231150000_audit_log_insert_fechado.sql) | 0 |
@@ -381,3 +383,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270110008000 | [permissoes_visoes_de_operador](migrations/20270110008000_permissoes_visoes_de_operador.sql) | 0 |
 | 20270110009000 | [visoes_de_paradas_e_mensagens](migrations/20270110009000_visoes_de_paradas_e_mensagens.sql) | 0 |
 | 20270110009500 | [telefone_digitado_fica_no_pedido](migrations/20270110009500_telefone_digitado_fica_no_pedido.sql) | 0 |
+| 20270110017000 | [visoes_e_telefone_por_papel](migrations/20270110017000_visoes_e_telefone_por_papel.sql) | 0 |
+| 20270110021000 | [telefone_por_papel_demais_leituras](migrations/20270110021000_telefone_por_papel_demais_leituras.sql) | 0 |
+| 20270110023000 | [telefones_e_visoes_de_operador](migrations/20270110023000_telefones_e_visoes_de_operador.sql) | 0 |
+| 20270110024000 | [alerta_enviado_sem_telefone_cru](migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql) | 0 |
+| 20270110025000 | [observacoes_das_visoes_mascaradas](migrations/20270110025000_observacoes_das_visoes_mascaradas.sql) | 0 |

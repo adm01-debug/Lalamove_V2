@@ -2,7 +2,9 @@
   "api": {
     "enabled": false
   },
-  "carried": [],
+  "carried": [
+    "grants"
+  ],
   "db": {
     "columns": [
       {
@@ -882,6 +884,461 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "alert_type",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "alert_type"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_enabled",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipients",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "config",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "message_template",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "min_interval_seconds",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_whatsapp",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp_numbers",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_email",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_addresses",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_slack",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "slack_channels",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_sms",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sms_numbers",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_n8n_webhook",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "n8n_webhook_url",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conditions",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dedup_window_seconds",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_enabled",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_after_seconds",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_email_addresses",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_whatsapp_numbers",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalation_slack_channels",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fallback_channel",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fallback_recipients",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_zapp_group",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "zapp_group_jids",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notify_zapp_message",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "zapp_recipients",
+        "nullable": true,
+        "position": 35,
+        "schema": "public",
+        "table": "alert_configurations_operator_view",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "dedup_key",
         "nullable": false,
         "position": 1,
@@ -1290,6 +1747,149 @@
         "position": 11,
         "schema": "public",
         "table": "alerts_sent",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "alert_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "channel",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recipient",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sent_at",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "error_message",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "delivered_at",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "retry_count",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "alerts_sent_operator_view",
         "type": "integer"
       },
       {
@@ -3878,6 +4478,45 @@
         "schema": "public",
         "table": "drivers",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "E167: preenchido = motorista arquivado. Nunca apague a linha; ela carrega o historico de corridas.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived_at",
+        "nullable": true,
+        "position": 37,
+        "schema": "public",
+        "table": "drivers",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived_by",
+        "nullable": true,
+        "position": 38,
+        "schema": "public",
+        "table": "drivers",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archive_reason",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "drivers",
+        "type": "text"
       },
       {
         "comment": null,
@@ -8581,6 +9220,45 @@
         "name": "geocode_match_confidence",
         "nullable": true,
         "position": 72,
+        "schema": "public",
+        "table": "lalamove_orders",
+        "type": "text"
+      },
+      {
+        "comment": "E167: preenchido = pedido arquivado. Nunca apague a linha; ela e a prova da corrida.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived_at",
+        "nullable": true,
+        "position": 73,
+        "schema": "public",
+        "table": "lalamove_orders",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archived_by",
+        "nullable": true,
+        "position": 74,
+        "schema": "public",
+        "table": "lalamove_orders",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "archive_reason",
+        "nullable": true,
+        "position": 75,
         "schema": "public",
         "table": "lalamove_orders",
         "type": "text"
@@ -16634,6 +17312,136 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "driver_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "latitude",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "longitude",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "heading",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "speed",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event_type",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "metadata",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "nextval('ui_navigation_events_id_seq'::regclass)",
         "generated": null,
         "identity": null,
@@ -24469,6 +25277,130 @@
       },
       {
         "columns": [
+          "driver_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (driver_id) REFERENCES drivers(id) ON DELETE CASCADE",
+        "name": "tracking_events_driver_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "drivers",
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "heading"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (heading IS NULL OR heading >= 0::numeric AND heading <= 360::numeric)",
+        "name": "tracking_events_heading_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "latitude"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (latitude >= '-90'::integer::numeric AND latitude <= 90::numeric)",
+        "name": "tracking_events_latitude_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "longitude"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (longitude >= '-180'::integer::numeric AND longitude <= 180::numeric)",
+        "name": "tracking_events_longitude_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES lalamove_orders(id) ON DELETE CASCADE",
+        "name": "tracking_events_order_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "lalamove_orders",
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "speed"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (speed IS NULL OR speed >= 0::numeric)",
+        "name": "tracking_events_speed_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id",
+          "created_at"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id, created_at)",
+        "name": "tracking_events_y2027m03_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "click_grid"
         ],
         "deferrable": false,
@@ -26367,6 +27299,14 @@
               "hits": 4
             },
             {
+              "file": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261231123000_escrita_sensivel_exige_mfa.sql",
+              "hits": 12
+            },
+            {
               "file": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
               "hits": 3
             },
@@ -26387,7 +27327,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.admin_assign_user_role",
@@ -28448,6 +29388,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.lalamove_orders.lalamove_orders_arquiva_so_gerencia"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "58e0d175823ae4f0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_lalamove_order_archive",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261231190000_recupera_migrations_orfas.sql",
               "hits": 1
             }
@@ -28713,7 +29690,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 96,
+          "code_total_files": 102,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
@@ -28734,6 +29711,7 @@
             "public.get_http_cron_health",
             "public.get_user_permissions",
             "public.get_user_roles",
+            "public.guard_lalamove_order_archive",
             "public.hourly_metrics_manager",
             "public.listar_operadores_mensagem",
             "public.navegacao_experimentos",
@@ -28750,6 +29728,8 @@
           ],
           "triggers": [],
           "views": [
+            "public.alert_configurations_operator_view",
+            "public.alerts_sent_operator_view",
             "public.drivers_safe_view",
             "public.lalamove_stops_operator_view",
             "public.notification_messages_operator_view",
@@ -29789,15 +30769,32 @@
             {
               "file": "supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.mascarar_telefones_json"
+          ],
           "triggers": [],
           "views": [
+            "public.alerts_sent_operator_view",
+            "public.drivers_safe_view",
             "public.lalamove_stops_operator_view",
-            "public.notification_messages_operator_view"
+            "public.notification_messages_operator_view",
+            "public.orders_operator_view"
           ]
         },
         "comment": null,
@@ -29805,7 +30802,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "55e7864632fa5a05",
+        "definition_sha": "ee23ee7981a75156",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -29815,6 +30812,52 @@
         "name": "mascarar_telefones",
         "owner": "postgres",
         "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_valor jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": [
+            "public.alerts_sent_operator_view",
+            "public.orders_operator_view"
+          ]
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "62971bca598613a9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mascarar_telefones_json",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -36971,6 +38014,20 @@
       },
       {
         "columns": [
+          "archived_at"
+        ],
+        "definition": "CREATE INDEX lalamove_orders_arquivados_idx ON public.lalamove_orders USING btree (archived_at) WHERE (archived_at IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lalamove_orders_arquivados_idx",
+        "predicate": "(archived_at IS NOT NULL)",
+        "schema": "public",
+        "table": "lalamove_orders"
+      },
+      {
+        "columns": [
           "lalamove_id"
         ],
         "definition": "CREATE UNIQUE INDEX lalamove_orders_lalamove_id_key ON public.lalamove_orders USING btree (lalamove_id)",
@@ -39425,6 +40482,79 @@
         "columns": [
           "created_at"
         ],
+        "definition": "CREATE INDEX tracking_events_y2027m03_created_at_idx ON public.tracking_events_y2027m03 USING brin (created_at) WITH (pages_per_range='32')",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "brin",
+        "name": "tracking_events_y2027m03_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX tracking_events_y2027m03_created_brin ON public.tracking_events_y2027m03 USING brin (created_at) WITH (pages_per_range='32')",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "brin",
+        "name": "tracking_events_y2027m03_created_brin",
+        "predicate": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03"
+      },
+      {
+        "columns": [
+          "driver_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX tracking_events_y2027m03_driver_id_created_at_idx ON public.tracking_events_y2027m03 USING btree (driver_id, created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tracking_events_y2027m03_driver_id_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03"
+      },
+      {
+        "columns": [
+          "order_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX tracking_events_y2027m03_order_id_created_at_idx ON public.tracking_events_y2027m03 USING btree (order_id, created_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tracking_events_y2027m03_order_id_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03"
+      },
+      {
+        "columns": [
+          "id",
+          "created_at"
+        ],
+        "definition": "CREATE UNIQUE INDEX tracking_events_y2027m03_pkey ON public.tracking_events_y2027m03 USING btree (id, created_at)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tracking_events_y2027m03_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tracking_events_y2027m03"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
         "definition": "CREATE INDEX idx_ui_navigation_events_created ON public.ui_navigation_events USING btree (created_at DESC)",
         "is_primary": false,
         "is_unique": false,
@@ -39825,6 +40955,18 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.alert_configurations_operator_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.alerts_sent_operator_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.drivers_safe_view",
         "severity": "ALTA"
       },
@@ -39844,6 +40986,12 @@
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.orders_operator_view",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.orders_safe_view",
         "severity": "ALTA"
       },
       {
@@ -39933,13 +41081,49 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.drivers.Managers can insert drivers",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.drivers.Managers can update drivers",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lalamove_cotacao_ref.lalamove_cotacao_ref_leitura_autenticada",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lalamove_orders.Operators can update orders",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lalamove_stops.Admins can delete stops",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lalamove_stops.Managers can update stops",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lalamove_uapi_write_queue.Operational roles can view uapi write queue",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.tracking_events_y2027m03.Operational roles can view tracking",
         "severity": "BAIXA"
       },
       {
@@ -41679,6 +42863,11 @@
         "version": "20261230130000"
       },
       {
+        "name": "pedido_arquiva_em_vez_de_apagar",
+        "statements": null,
+        "version": "20261230140000"
+      },
+      {
         "name": "zapp_grupos_colaboradores",
         "statements": null,
         "version": "20261231100000"
@@ -41692,6 +42881,11 @@
         "name": "geo_status_live_vocabulary",
         "statements": null,
         "version": "20261231120000"
+      },
+      {
+        "name": "escrita_sensivel_exige_mfa",
+        "statements": null,
+        "version": "20261231123000"
       },
       {
         "name": "retry_job_manual",
@@ -41913,6 +43107,31 @@
         "name": "telefone_digitado_fica_no_pedido",
         "statements": null,
         "version": "20270110009500"
+      },
+      {
+        "name": "visoes_e_telefone_por_papel",
+        "statements": null,
+        "version": "20270110017000"
+      },
+      {
+        "name": "telefone_por_papel_demais_leituras",
+        "statements": null,
+        "version": "20270110021000"
+      },
+      {
+        "name": "telefones_e_visoes_de_operador",
+        "statements": null,
+        "version": "20270110023000"
+      },
+      {
+        "name": "alerta_enviado_sem_telefone_cru",
+        "statements": null,
+        "version": "20270110024000"
+      },
+      {
+        "name": "observacoes_das_visoes_mascaradas",
+        "statements": null,
+        "version": "20270110025000"
       }
     ],
     "policies": [
@@ -42023,18 +43242,6 @@
         "table": "alert_configurations",
         "using": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)) AND current_aal2())",
         "with_check": "((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)) AND current_aal2())"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Viewers can view alert configs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "alert_configurations",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role)",
-        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -42565,18 +43772,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete drivers",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "drivers",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Admins managers can view all drivers",
         "permissive": "PERMISSIVE",
@@ -42598,7 +43793,7 @@
         "schema": "public",
         "table": "drivers",
         "using": null,
-        "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))"
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())"
       },
       {
         "cmd": "UPDATE",
@@ -42609,8 +43804,8 @@
         ],
         "schema": "public",
         "table": "drivers",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())"
       },
       {
         "cmd": "SELECT",
@@ -43081,18 +44276,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Managers can delete orders",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_orders",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
         "cmd": "INSERT",
         "name": "Operators can insert orders",
         "permissive": "PERMISSIVE",
@@ -43113,8 +44296,8 @@
         ],
         "schema": "public",
         "table": "lalamove_orders",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))",
-        "with_check": null
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role))",
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)) AND current_aal2())"
       },
       {
         "cmd": "SELECT",
@@ -43329,7 +44512,7 @@
         ],
         "schema": "public",
         "table": "lalamove_stops",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())",
         "with_check": null
       },
       {
@@ -43353,8 +44536,8 @@
         ],
         "schema": "public",
         "table": "lalamove_stops",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
+        "using": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())",
+        "with_check": "((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())"
       },
       {
         "cmd": "INSERT",
@@ -43382,14 +44565,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "equipe le snapshot uapi",
+        "name": "gerencia le snapshot uapi",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "lalamove_uapi_snapshot",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
         "with_check": null
       },
       {
@@ -43793,11 +44976,11 @@
         "name": "order_geo_events_read",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "order_geo_events",
-        "using": "(( SELECT auth.role() AS role) = 'authenticated'::text)",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))",
         "with_check": null
       },
       {
@@ -44330,6 +45513,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "Operational roles can view tracking",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "tracking_events_y2027m03",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Navegacao: leitura para admin",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -44601,7 +45796,7 @@
         ],
         "schema": "public",
         "table": "webhook_events",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role))",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
         "with_check": null
       },
       {
@@ -46493,6 +47688,21 @@
         "schema": "public"
       },
       {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": true,
+        "kind": "table",
+        "name": "tracking_events_y2027m03",
+        "owner": "postgres",
+        "parent": "public.tracking_events",
+        "partition_bound": "FOR VALUES FROM ('2027-03-01 00:00:00+00') TO ('2027-04-01 00:00:00+00')",
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin.",
         "from_extension": false,
         "is_partition": false,
@@ -46877,6 +48087,17 @@
         "status": "enabled",
         "table": "lalamove_orders",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER lalamove_orders_arquiva_so_gerencia BEFORE INSERT OR UPDATE ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION guard_lalamove_order_archive()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.guard_lalamove_order_archive",
+        "level": "ROW",
+        "name": "lalamove_orders_arquiva_so_gerencia",
+        "schema": "public",
+        "status": "enabled",
+        "table": "lalamove_orders",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER trg_close_tracking_on_order_end AFTER INSERT OR UPDATE OF status ON lalamove_orders FOR EACH ROW EXECUTE FUNCTION trg_close_tracking_on_order_end()",
@@ -47489,6 +48710,38 @@
     ],
     "views": [
       {
+        "comment": null,
+        "definition": " SELECT id,\n    alert_type,\n    channel,\n    is_enabled,\n    recipients,\n    config,\n    created_at,\n    updated_at,\n    name,\n    message_template,\n    min_interval_seconds,\n    notify_whatsapp,\n    whatsapp_numbers,\n    notify_email,\n    email_addresses,\n    notify_slack,\n    slack_channels,\n    notify_sms,\n    sms_numbers,\n    notify_n8n_webhook,\n    n8n_webhook_url,\n    conditions,\n    created_by,\n    dedup_window_seconds,\n    escalation_enabled,\n    escalation_after_seconds,\n    escalation_email_addresses,\n    escalation_whatsapp_numbers,\n    escalation_slack_channels,\n    fallback_channel,\n    fallback_recipients,\n    notify_zapp_group,\n    zapp_group_jids,\n    notify_zapp_message,\n    zapp_recipients\n   FROM alert_configurations c\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
+        "depends_on": [
+          "public.alert_configurations"
+        ],
+        "kind": "view",
+        "name": "alert_configurations_operator_view",
+        "options": [
+          "security_invoker=false"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": "Avisos enviados para as telas; destinatario, texto de erro e dados do envio inteiros so para administrador e gerente. Manter security_invoker = false e sem SELECT na tabela.",
+        "definition": " SELECT id,\n    alert_id,\n    channel,\n        CASE\n            WHEN recipient IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN recipient\n            ELSE '***RESTRITO***'::text\n        END AS recipient,\n    status,\n    sent_at,\n        CASE\n            WHEN error_message IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN error_message\n            ELSE mascarar_telefones(error_message)\n        END AS error_message,\n        CASE\n            WHEN metadata IS NULL THEN NULL::jsonb\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata\n            ELSE mascarar_telefones_json(metadata)\n        END AS metadata,\n    created_at,\n    delivered_at,\n    retry_count\n   FROM alerts_sent s\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);",
+        "depends_on": [
+          "public.alerts_sent"
+        ],
+        "kind": "view",
+        "name": "alerts_sent_operator_view",
+        "options": [
+          "security_invoker=false"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
         "comment": "Status de cada materialized view de cache (stale/atualizada)",
         "definition": " SELECT v.view_name,\n        CASE\n            WHEN lr.refresh_completed_at IS NULL THEN cache_view_count(v.view_name)\n            ELSE lr.row_count\n        END AS row_count,\n    lr.refresh_completed_at AS last_refresh,\n    lr.refresh_duration_ms,\n    lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < (now() - '01:00:00'::interval) AS is_stale,\n        CASE\n            WHEN lr.refresh_completed_at IS NULL THEN 'never_refreshed'::text\n            WHEN lr.refresh_completed_at < (now() - '01:00:00'::interval) THEN 'stale'::text\n            ELSE 'success'::text\n        END AS status\n   FROM ( VALUES ('driver_stats_cache'::text), ('delivery_metrics_cache'::text), ('hourly_metrics_cache'::text)) v(view_name)\n     LEFT JOIN LATERAL ( SELECT c.refresh_completed_at,\n            c.refresh_duration_ms,\n            c.row_count\n           FROM cache_refresh_log c\n          WHERE c.view_name = v.view_name AND c.status = 'success'::text\n          ORDER BY c.refresh_completed_at DESC\n         LIMIT 1) lr ON true;",
         "depends_on": [
@@ -47519,8 +48772,8 @@
         "security_invoker": false
       },
       {
-        "comment": "Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796).",
-        "definition": " SELECT id,\n    name,\n    vehicle_type,\n    status,\n    rating,\n    risk_score,\n    risk_level,\n    total_deliveries,\n    completed_deliveries,\n    failed_deliveries,\n    cancelled_deliveries,\n    success_rate,\n    failure_rate,\n    avg_delay_minutes,\n    lalamove_id,\n    vehicle_plate,\n    photo_url,\n    blacklisted,\n    blacklist_reason,\n    whitelisted,\n    notes,\n    last_active_at,\n    last_delivery_at,\n    last_evaluated_at,\n    first_seen_at,\n    external_rating,\n    external_success_rate,\n    external_total_deliveries,\n    risk_reasons,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone\n            ELSE '***RESTRITO***'::text\n        END AS phone\n   FROM drivers\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
+        "comment": "Motoristas para as telas; telefone, observacoes e motivo de blacklist inteiros so para administrador e gerente. Manter security_invoker = false: a visao decide pelo papel, nao abre a tabela.",
+        "definition": " SELECT id,\n    name,\n    vehicle_type,\n    status,\n    rating,\n    risk_score,\n    risk_level,\n    total_deliveries,\n    completed_deliveries,\n    failed_deliveries,\n    cancelled_deliveries,\n    success_rate,\n    failure_rate,\n    avg_delay_minutes,\n    lalamove_id,\n    vehicle_plate,\n    photo_url,\n    blacklisted,\n        CASE\n            WHEN blacklist_reason IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN blacklist_reason\n            ELSE mascarar_telefones(blacklist_reason)\n        END AS blacklist_reason,\n    whitelisted,\n        CASE\n            WHEN notes IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN notes\n            ELSE mascarar_telefones(notes)\n        END AS notes,\n    last_active_at,\n    last_delivery_at,\n    last_evaluated_at,\n    first_seen_at,\n    external_rating,\n    external_success_rate,\n    external_total_deliveries,\n    risk_reasons,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone\n            ELSE '***RESTRITO***'::text\n        END AS phone\n   FROM drivers d\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
         "depends_on": [
           "public.drivers"
         ],
@@ -47654,7 +48907,7 @@
         "security_invoker": false
       },
       {
-        "comment": "Paradas do pedido para as telas; telefone inteiro so para administrador e gerente.",
+        "comment": "Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false, WHERE por papel e lalamove_stops.contact_phone sem SELECT de tabela.",
         "definition": " SELECT id,\n    order_id,\n    stop_index,\n    stop_id,\n    address,\n    latitude,\n    longitude,\n    contact_name,\n        CASE\n            WHEN contact_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN contact_phone\n            ELSE '***RESTRITO***'::text\n        END AS contact_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN remarks\n            ELSE mascarar_telefones(remarks)\n        END AS remarks,\n    arrived_at,\n    completed_at,\n    created_at,\n    pod_status,\n    pod_image_url,\n    pod_delivered_at,\n    place_id,\n    address_components,\n    geocode_precision,\n    geocode_match_confidence\n   FROM lalamove_stops s\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);",
         "depends_on": [
           "public.lalamove_stops"
@@ -47670,7 +48923,7 @@
         "security_invoker": false
       },
       {
-        "comment": "Livro de mensagens para as telas; telefone inteiro so para administrador e gerente.",
+        "comment": "Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false.",
         "definition": " SELECT id,\n    alert_id,\n    order_id,\n    driver_id,\n    stop_id,\n    event,\n    role,\n    direction,\n    channel,\n    provider,\n        CASE\n            WHEN recipient_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN recipient_phone\n            ELSE '***RESTRITO***'::text\n        END AS recipient_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN client_message_id\n            ELSE NULL::text\n        END AS client_message_id,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN provider_message_id\n            ELSE NULL::text\n        END AS provider_message_id,\n    template_key,\n    template_version,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN body_preview\n            ELSE mascarar_telefones(body_preview)\n        END AS body_preview,\n    status,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN error_code\n            ELSE mascarar_telefones(error_code)\n        END AS error_code,\n    attempt,\n    fallback_of,\n    cost_cents,\n    segments,\n    provider_sequence,\n    occurred_at,\n    sent_at,\n    delivered_at,\n    read_at,\n    failed_at,\n    expires_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata\n            ELSE ( SELECT COALESCE(jsonb_object_agg(e.chave,\n                    CASE\n                        WHEN e.chave <> 'operator_id'::text AND jsonb_typeof(e.valor) = 'string'::text THEN to_jsonb(mascarar_telefones(e.valor #>> '{}'::text[]))\n                        ELSE e.valor\n                    END), '{}'::jsonb) AS \"coalesce\"\n               FROM jsonb_each(\n                    CASE\n                        WHEN jsonb_typeof(m.metadata) = 'object'::text THEN m.metadata\n                        ELSE NULL::jsonb\n                    END) e(chave, valor)\n              WHERE e.chave = ANY (ARRAY['source'::text, 'reason'::text, 'operator_id'::text, 'state'::text, 'instance'::text]))\n        END AS metadata,\n    created_at,\n    updated_at\n   FROM notification_messages m\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);",
         "depends_on": [
           "public.notification_messages"
@@ -47686,8 +48939,8 @@
         "security_invoker": false
       },
       {
-        "comment": "Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796).",
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n    internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    metadata,\n    created_at,\n    updated_at,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN driver_phone\n            ELSE '***RESTRITO***'::text\n        END AS driver_phone,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone\n            ELSE '***RESTRITO***'::text\n        END AS pickup_contact_phone\n   FROM lalamove_orders\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
+        "comment": "Pedidos para as telas; telefone do cliente, observacao interna e metadata inteiros so para administrador e gerente. Manter security_invoker = false e sem SELECT na tabela.",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    pickup_address,\n    delivery_address,\n        CASE\n            WHEN customer_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    customer_name,\n    vehicle_type,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    duration_minutes,\n    distance_meters,\n    tags,\n    department,\n    cost_center,\n    internal_status,\n    internal_order_id,\n    share_link,\n        CASE\n            WHEN internal_notes IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN internal_notes\n            ELSE mascarar_telefones(internal_notes)\n        END AS internal_notes,\n    custom_rating,\n    quotation_id,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n        CASE\n            WHEN metadata IS NULL THEN NULL::jsonb\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata\n            ELSE mascarar_telefones_json(metadata)\n        END AS metadata,\n    created_at,\n    updated_at,\n        CASE\n            WHEN driver_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN driver_phone\n            ELSE '***RESTRITO***'::text\n        END AS driver_phone,\n        CASE\n            WHEN pickup_contact_phone IS NULL THEN NULL::text\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone\n            ELSE '***RESTRITO***'::text\n        END AS pickup_contact_phone\n   FROM lalamove_orders o\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
         "depends_on": [
           "public.lalamove_orders"
         ],
@@ -47702,20 +48955,20 @@
         "security_invoker": false
       },
       {
-        "comment": null,
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders;",
+        "comment": "Pedido para as telas sem dado de pessoa inteiro; quem consulta precisa de papel (admin, manager, operator, viewer). Manter security_invoker = false e sem SELECT de tabela.",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders t\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role);",
         "depends_on": [
           "public.lalamove_orders"
         ],
         "kind": "view",
         "name": "orders_safe_view",
         "options": [
-          "security_invoker=true"
+          "security_invoker=false"
         ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": true
+        "security_invoker": false
       },
       {
         "comment": null,
@@ -47755,6 +49008,11 @@
     ],
     "webhooks": []
   },
-  "errors": [],
+  "errors": [
+    {
+      "error": "canceling statement due to statement timeout",
+      "section": "grants"
+    }
+  ],
   "format_version": 2
 }

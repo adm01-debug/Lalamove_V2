@@ -19,23 +19,23 @@ Gerado automaticamente pelo workflow `contexto` (job `banco`, 1×/dia no cron da
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 104 |
-| colunas | 1398 |
-| views | 16 |
-| functions | 165 |
-| triggers | 63 |
-| policies (RLS) | 226 |
-| índices | 366 |
+| tabelas | 105 |
+| colunas | 1460 |
+| views | 18 |
+| functions | 167 |
+| triggers | 64 |
+| policies (RLS) | 224 |
+| índices | 372 |
 | tipos/enums | 11 |
 | extensões | 8 |
 | cron jobs | 27 |
 | filas pgmq | 0 |
-| migrations | 377 |
+| migrations | 384 |
 | buckets | 0 |
 | edge functions | n/d |
 | webhooks | 0 |
-| lints ALTA | 4 |
-| lints total | 26 |
+| lints ALTA | 7 |
+| lints total | 35 |
 
 ## Estado das fontes do mapa de referências
 
@@ -88,3 +88,11 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 | `manifest.json` | data UTC da coleta concluída, erros e seções reaproveitadas; usado pelo índice de contexto |
 | `CHANGELOG.md` | diff semântico a cada mudança |
 | `errors.md` | seções que falharam na última coleta |
+
+## ⚠️ Problemas na última coleta
+
+Seções reaproveitadas da coleta anterior: `grants`.
+
+| seção | erro |
+|---|---|
+| grants | canceling statement due to statement timeout |

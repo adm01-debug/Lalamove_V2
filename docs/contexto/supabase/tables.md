@@ -5,7 +5,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [public.active_tracking](tables/public/active_tracking.md) | table | sim | 5 | 32 | não | Tracking em tempo real dos motoristas: velocidade, heading, ETA, deteccao de parada e desvio de rota. |
-| [public.alert_configurations](tables/public/alert_configurations.md) | table | sim | 5 | 35 | não | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. |
+| [public.alert_configurations](tables/public/alert_configurations.md) | table | sim | 4 | 35 | não | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. |
 | [public.alert_dedup](tables/public/alert_dedup.md) | table | sim | 1 | 6 | não | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. |
 | [public.alerts](tables/public/alerts.md) | table | sim | 5 | 15 | não | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. |
 | [public.alerts_sent](tables/public/alerts_sent.md) | table | sim | 4 | 11 | não | Historico de notificacoes enviadas por canal com status, retry e erro. |
@@ -24,7 +24,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.driver_evaluations](tables/public/driver_evaluations.md) | table | sim | 5 | 19 | não | Historico de avaliacoes de risco dos motoristas com fatores detalhados. |
 | [public.driver_incidents](tables/public/driver_incidents.md) | table | sim | 5 | 13 | não | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). |
 | [public.driver_locations](tables/public/driver_locations.md) | table | sim | 5 | 9 | não | Historico detalhado de posicoes GPS dos motoristas. |
-| [public.drivers](tables/public/drivers.md) | table | sim | 6 | 36 | não | Cadastro de motoristas com metricas de performance e score de risco. |
+| [public.drivers](tables/public/drivers.md) | table | sim | 5 | 39 | não | Cadastro de motoristas com metricas de performance e score de risco. |
 | [public.edge_secrets](tables/public/edge_secrets.md) | table | sim | 0 | 4 | não | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. |
 | [public.email_verifications](tables/public/email_verifications.md) | table | sim | 4 | 7 | não | Tokens de verificacao de email com expiracao. |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
@@ -51,7 +51,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.job_queue_processing_log](tables/public/job_queue_processing_log.md) | table | sim | 1 | 8 | não | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). |
 | [public.lalamove_cotacao_ref](tables/public/lalamove_cotacao_ref.md) | table | sim | 1 | 7 | não | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. |
 | [public.lalamove_order_replacements](tables/public/lalamove_order_replacements.md) | table | sim | 2 | 7 | sim | Registro de pedidos de reposicao/reescolha na Lalamove. |
-| [public.lalamove_orders](tables/public/lalamove_orders.md) | table | sim | 6 | 71 | não | Pedidos Lalamove com campos customizados e status em tempo real. |
+| [public.lalamove_orders](tables/public/lalamove_orders.md) | table | sim | 5 | 74 | não | Pedidos Lalamove com campos customizados e status em tempo real. |
 | [public.lalamove_priority_fee_history](tables/public/lalamove_priority_fee_history.md) | table | sim | 2 | 9 | não | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. |
 | [public.lalamove_quotations](tables/public/lalamove_quotations.md) | table | sim | 1 | 16 | não | Item 557 (AI-2.2): cotacao persistida com validade e stops. Nasce ao chamar a acao `quotation` e vence em `expires_at` (5 min na Lalamove). |
 | [public.lalamove_rate_limits](tables/public/lalamove_rate_limits.md) | table | sim | 2 | 12 | não | Controle de rate limit das chamadas a API Lalamove. |
@@ -100,6 +100,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tracking_events_y2026m12](tables/public/tracking_events_y2026m12.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2027m01](tables/public/tracking_events_y2027m01.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.tracking_events_y2027m02](tables/public/tracking_events_y2027m02.md) | table (partição) | sim | 1 | 10 | não |  |
+| [public.tracking_events_y2027m03](tables/public/tracking_events_y2027m03.md) | table (partição) | sim | 1 | 10 | não |  |
 | [public.ui_navigation_events](tables/public/ui_navigation_events.md) | table | sim | 1 | 13 | não | Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin. |
 | [public.user_devices](tables/public/user_devices.md) | table | sim | 5 | 14 | não | Dispositivos registrados dos usuarios para deteccao de novo login. |
 | [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 4 | 11 | não | Chaves WebAuthn/passkeys registradas por usuario. |

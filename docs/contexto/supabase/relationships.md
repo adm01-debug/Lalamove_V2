@@ -76,6 +76,8 @@
 | public.tracking_events_y2027m01 | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.tracking_events_y2027m02 | driver_id | public.drivers | id | CASCADE | NO ACTION |
 | public.tracking_events_y2027m02 | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
+| public.tracking_events_y2027m03 | driver_id | public.drivers | id | CASCADE | NO ACTION |
+| public.tracking_events_y2027m03 | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.user_passkeys | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_preferences | user_id | auth.users | id | CASCADE | NO ACTION |
 
@@ -1315,6 +1317,8 @@ erDiagram
     public_lalamove_orders ||--o{ public_tracking_events_y2027m01 : "tracking_events_order_id_fkey"
     public_drivers ||--o{ public_tracking_events_y2027m02 : "tracking_events_driver_id_fkey"
     public_lalamove_orders ||--o{ public_tracking_events_y2027m02 : "tracking_events_order_id_fkey"
+    public_drivers ||--o{ public_tracking_events_y2027m03 : "tracking_events_driver_id_fkey"
+    public_lalamove_orders ||--o{ public_tracking_events_y2027m03 : "tracking_events_order_id_fkey"
     auth_users ||--o{ public_user_passkeys : "user_passkeys_user_id_fkey"
     auth_users ||--o{ public_user_preferences : "user_preferences_user_id_fkey"
 ```

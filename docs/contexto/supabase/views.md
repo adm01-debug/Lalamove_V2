@@ -1,6 +1,98 @@
 # Views
 
 
+## public.alert_configurations_operator_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false |
+| depende de | public.alert_configurations |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT id,
+    alert_type,
+    channel,
+    is_enabled,
+    recipients,
+    config,
+    created_at,
+    updated_at,
+    name,
+    message_template,
+    min_interval_seconds,
+    notify_whatsapp,
+    whatsapp_numbers,
+    notify_email,
+    email_addresses,
+    notify_slack,
+    slack_channels,
+    notify_sms,
+    sms_numbers,
+    notify_n8n_webhook,
+    n8n_webhook_url,
+    conditions,
+    created_by,
+    dedup_window_seconds,
+    escalation_enabled,
+    escalation_after_seconds,
+    escalation_email_addresses,
+    escalation_whatsapp_numbers,
+    escalation_slack_channels,
+    fallback_channel,
+    fallback_recipients,
+    notify_zapp_group,
+    zapp_group_jids,
+    notify_zapp_message,
+    zapp_recipients
+   FROM alert_configurations c
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
+```
+
+## public.alerts_sent_operator_view (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false |
+| depende de | public.alerts_sent |
+| populada | n/a |
+| comentário | Avisos enviados para as telas; destinatario, texto de erro e dados do envio inteiros so para administrador e gerente. Manter security_invoker = false e sem SELECT na tabela. |
+
+
+```sql
+SELECT id,
+    alert_id,
+    channel,
+        CASE
+            WHEN recipient IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN recipient
+            ELSE '***RESTRITO***'::text
+        END AS recipient,
+    status,
+    sent_at,
+        CASE
+            WHEN error_message IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN error_message
+            ELSE mascarar_telefones(error_message)
+        END AS error_message,
+        CASE
+            WHEN metadata IS NULL THEN NULL::jsonb
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata
+            ELSE mascarar_telefones_json(metadata)
+        END AS metadata,
+    created_at,
+    delivered_at,
+    retry_count
+   FROM alerts_sent s
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role);
+```
+
 ## public.cache_status (view)
 
 | campo | valor |
@@ -74,7 +166,7 @@ SELECT date(created_at) AS delivery_date,
 | opções | security_invoker=false |
 | depende de | public.drivers |
 | populada | n/a |
-| comentário | Motoristas para operador/visualizador com telefone mascarado; numero real so para admin/manager (item 796). |
+| comentário | Motoristas para as telas; telefone, observacoes e motivo de blacklist inteiros so para administrador e gerente. Manter security_invoker = false: a visao decide pelo papel, nao abre a tabela. |
 
 
 ```sql
@@ -96,9 +188,17 @@ SELECT id,
     vehicle_plate,
     photo_url,
     blacklisted,
-    blacklist_reason,
+        CASE
+            WHEN blacklist_reason IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN blacklist_reason
+            ELSE mascarar_telefones(blacklist_reason)
+        END AS blacklist_reason,
     whitelisted,
-    notes,
+        CASE
+            WHEN notes IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN notes
+            ELSE mascarar_telefones(notes)
+        END AS notes,
     last_active_at,
     last_delivery_at,
     last_evaluated_at,
@@ -113,7 +213,7 @@ SELECT id,
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN phone
             ELSE '***RESTRITO***'::text
         END AS phone
-   FROM drivers
+   FROM drivers d
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 ```
 
@@ -343,7 +443,7 @@ SELECT date_trunc('hour'::text, created_at) AS hour,
 | opções | security_invoker=false |
 | depende de | public.lalamove_stops |
 | populada | n/a |
-| comentário | Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. |
+| comentário | Paradas do pedido para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false, WHERE por papel e lalamove_stops.contact_phone sem SELECT de tabela. |
 
 
 ```sql
@@ -387,7 +487,7 @@ SELECT id,
 | opções | security_invoker=false |
 | depende de | public.notification_messages |
 | populada | n/a |
-| comentário | Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. |
+| comentário | Livro de mensagens para as telas; telefone inteiro so para administrador e gerente. Manter security_invoker = false. |
 
 
 ```sql
@@ -465,7 +565,7 @@ SELECT id,
 | opções | security_invoker=false |
 | depende de | public.lalamove_orders |
 | populada | n/a |
-| comentário | Pedidos para operador/visualizador com telefones mascarados; numero real so para admin/manager (item 796). |
+| comentário | Pedidos para as telas; telefone do cliente, observacao interna e metadata inteiros so para administrador e gerente. Manter security_invoker = false e sem SELECT na tabela. |
 
 
 ```sql
@@ -475,6 +575,7 @@ SELECT id,
     pickup_address,
     delivery_address,
         CASE
+            WHEN customer_phone IS NULL THEN NULL::text
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone
             ELSE '***RESTRITO***'::text
         END AS customer_phone,
@@ -497,25 +598,35 @@ SELECT id,
     internal_status,
     internal_order_id,
     share_link,
-    internal_notes,
+        CASE
+            WHEN internal_notes IS NULL THEN NULL::text
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN internal_notes
+            ELSE mascarar_telefones(internal_notes)
+        END AS internal_notes,
     custom_rating,
     quotation_id,
     pickup_latitude,
     pickup_longitude,
     delivery_latitude,
     delivery_longitude,
-    metadata,
+        CASE
+            WHEN metadata IS NULL THEN NULL::jsonb
+            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN metadata
+            ELSE mascarar_telefones_json(metadata)
+        END AS metadata,
     created_at,
     updated_at,
         CASE
+            WHEN driver_phone IS NULL THEN NULL::text
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN driver_phone
             ELSE '***RESTRITO***'::text
         END AS driver_phone,
         CASE
+            WHEN pickup_contact_phone IS NULL THEN NULL::text
             WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN pickup_contact_phone
             ELSE '***RESTRITO***'::text
         END AS pickup_contact_phone
-   FROM lalamove_orders
+   FROM lalamove_orders o
   WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
 ```
 
@@ -524,11 +635,11 @@ SELECT id,
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | sim |
-| opções | security_invoker=true |
+| security_invoker | não |
+| opções | security_invoker=false |
 | depende de | public.lalamove_orders |
 | populada | n/a |
-| comentário |  |
+| comentário | Pedido para as telas sem dado de pessoa inteiro; quem consulta precisa de papel (admin, manager, operator, viewer). Manter security_invoker = false e sem SELECT de tabela. |
 
 
 ```sql
@@ -570,7 +681,8 @@ SELECT id,
     delivery_longitude,
     created_at,
     updated_at
-   FROM lalamove_orders;
+   FROM lalamove_orders t
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role);
 ```
 
 ## public.vw_cadastros_externos (view)

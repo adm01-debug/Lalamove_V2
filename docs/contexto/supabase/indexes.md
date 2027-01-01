@@ -172,6 +172,7 @@ Uso e tamanho em `stats.md`.
 | public.lalamove_orders | idx_orders_driver | btree | driver_id | não | sim |  |
 | public.lalamove_orders | idx_orders_pickup_place_id | btree | pickup_place_id | não | sim | `(pickup_place_id IS NOT NULL)` |
 | public.lalamove_orders | idx_orders_urgent | btree | is_urgent | não | sim | `(is_urgent = true)` |
+| public.lalamove_orders | lalamove_orders_arquivados_idx | btree | archived_at | não | sim | `(archived_at IS NOT NULL)` |
 | public.lalamove_orders | lalamove_orders_lalamove_id_key | btree | lalamove_id | sim | sim |  |
 | public.lalamove_orders | lalamove_orders_pkey | btree | id | sim | sim |  |
 | public.lalamove_priority_fee_history | idx_lalamove_priority_fee_history_changed_by | btree | changed_by | não | sim | `(changed_by IS NOT NULL)` |
@@ -342,6 +343,11 @@ Uso e tamanho em `stats.md`.
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
 | public.tracking_events_y2027m02 | tracking_events_y2027m02_pkey | btree | id, created_at | sim | sim |  |
+| public.tracking_events_y2027m03 | tracking_events_y2027m03_created_at_idx | brin | created_at | não | sim |  |
+| public.tracking_events_y2027m03 | tracking_events_y2027m03_created_brin | brin | created_at | não | sim |  |
+| public.tracking_events_y2027m03 | tracking_events_y2027m03_driver_id_created_at_idx | btree | driver_id, created_at | não | sim |  |
+| public.tracking_events_y2027m03 | tracking_events_y2027m03_order_id_created_at_idx | btree | order_id, created_at | não | sim |  |
+| public.tracking_events_y2027m03 | tracking_events_y2027m03_pkey | btree | id, created_at | sim | sim |  |
 | public.ui_navigation_events | idx_ui_navigation_events_created | btree | created_at | não | sim |  |
 | public.ui_navigation_events | idx_ui_navigation_events_event_created | btree | event, created_at | não | sim |  |
 | public.ui_navigation_events | ui_navigation_events_pkey | btree | id | sim | sim |  |

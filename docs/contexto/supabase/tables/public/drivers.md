@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -55,6 +55,9 @@
 | 34 | `whatsapp_checked_at` | `timestamp with time zone` | sim |  |  |  |
 | 35 | `preferred_channel` | `text` | não | `'auto'::text` |  |  |
 | 36 | `last_reply_at` | `timestamp with time zone` | sim |  |  |  |
+| 37 | `archived_at` | `timestamp with time zone` | sim |  |  | E167: preenchido = motorista arquivado. Nunca apague a linha; ela carrega o historico de corridas. |
+| 38 | `archived_by` | `uuid` | sim |  |  |  |
+| 39 | `archive_reason` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -91,6 +94,7 @@
 | public.tracking_events_y2026m12 | tracking_events_driver_id_fkey | driver_id | CASCADE |
 | public.tracking_events_y2027m01 | tracking_events_driver_id_fkey | driver_id | CASCADE |
 | public.tracking_events_y2027m02 | tracking_events_driver_id_fkey | driver_id | CASCADE |
+| public.tracking_events_y2027m03 | tracking_events_driver_id_fkey | driver_id | CASCADE |
 
 
 ## Índices
@@ -107,16 +111,6 @@
 
 
 ## Policies (RLS)
-
-### `Admins can delete drivers`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| WITH CHECK |  |
 
 ### `Admins managers can view all drivers`
 
@@ -136,7 +130,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
+| WITH CHECK | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())` |
 
 ### `Managers can update drivers`
 
@@ -145,8 +139,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
-| WITH CHECK |  |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| WITH CHECK | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) AND current_aal2())` |
 
 ### `Operators can view drivers limited`
 

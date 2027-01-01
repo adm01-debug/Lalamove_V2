@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -90,6 +90,9 @@
 | 70 | `approach_eta_min` | `integer` | sim |  |  |  |
 | 71 | `notify_delivery_contact` | `boolean` | sim |  |  |  |
 | 72 | `geocode_match_confidence` | `text` | sim |  |  | Etapa 13: confiança bruta do provedor de geocode (Mapbox match_code.confidence / Google location_type / LALAMOVE). Complementa geocode_precision (escala normalizada). |
+| 73 | `archived_at` | `timestamp with time zone` | sim |  |  | E167: preenchido = pedido arquivado. Nunca apague a linha; ela e a prova da corrida. |
+| 74 | `archived_by` | `uuid` | sim |  |  |  |
+| 75 | `archive_reason` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -148,6 +151,7 @@
 | public.tracking_events_y2026m12 | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_y2027m01 | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_y2027m02 | tracking_events_order_id_fkey | order_id | CASCADE |
+| public.tracking_events_y2027m03 | tracking_events_order_id_fkey | order_id | CASCADE |
 
 
 ## Índices
@@ -168,6 +172,7 @@
 | idx_orders_driver | btree | driver_id | não | sim |  | `CREATE INDEX idx_orders_driver ON public.lalamove_orders USING btree (driver_id)` |
 | idx_orders_pickup_place_id | btree | pickup_place_id | não | sim | `(pickup_place_id IS NOT NULL)` | `CREATE INDEX idx_orders_pickup_place_id ON public.lalamove_orders USING btree (pickup_place_id) WHERE (pickup_place_id IS NOT NULL)` |
 | idx_orders_urgent | btree | is_urgent | não | sim | `(is_urgent = true)` | `CREATE INDEX idx_orders_urgent ON public.lalamove_orders USING btree (is_urgent) WHERE (is_urgent = true)` |
+| lalamove_orders_arquivados_idx | btree | archived_at | não | sim | `(archived_at IS NOT NULL)` | `CREATE INDEX lalamove_orders_arquivados_idx ON public.lalamove_orders USING btree (archived_at) WHERE (archived_at IS NOT NULL)` |
 | lalamove_orders_lalamove_id_key | btree | lalamove_id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_orders_lalamove_id_key ON public.lalamove_orders USING btree (lalamove_id)` |
 | lalamove_orders_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX lalamove_orders_pkey ON public.lalamove_orders USING btree (id)` |
 
@@ -179,16 +184,6 @@
 | campo | valor |
 |---|---|
 | comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
-| WITH CHECK |  |
-
-### `Managers can delete orders`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))` |
@@ -211,8 +206,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))` |
-| WITH CHECK |  |
+| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role))` |
+| WITH CHECK | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)) AND current_aal2())` |
 
 ### `Operators can view orders`
 
@@ -240,6 +235,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | guardar_telefones_do_pedido | AFTER | INSERT OR UPDATE | ROW | enabled | public.guardar_telefones_do_pedido |
+| lalamove_orders_arquiva_so_gerencia | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_lalamove_order_archive |
 | trg_close_tracking_on_order_end | AFTER | INSERT OR UPDATE | ROW | enabled | public.trg_close_tracking_on_order_end |
 | trg_guard_order_status_transition | BEFORE | UPDATE | ROW | enabled | public.guard_lalamove_order_status_transition |
 | trg_prazo_do_pedido_bi | BEFORE | INSERT | ROW | enabled | public.prazo_do_pedido_antes_de_gravar |

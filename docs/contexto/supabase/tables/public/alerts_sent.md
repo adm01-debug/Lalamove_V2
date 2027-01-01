@@ -12,6 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.alerts_sent_operator_view |
 
 
 ## Colunas
