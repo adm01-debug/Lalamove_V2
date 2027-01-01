@@ -480,7 +480,7 @@ echo "--- papel_e_segundo_fator.test.sql"
   # O setup conectou no banco proprio: volta para a base para os testes seguintes.
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
-RUN_TX=1 run_sql -v RUN_TX=1 -d lalamove_papel_mfa -f "$HERE/papel_e_segundo_fator.test.sql"
+RUN_TX=1 run_sql -v RUN_TX=1 -d lalamove_papel_mfa -f - < "$HERE/papel_e_segundo_fator.test.sql"
 # E167: depois da 20270101120000 nenhum papel apaga pedido, motorista ou parada em aal1 nem em
 # aal2; a correcao e a insercao de parada continuam. Banco proprio, como o de arquivamento.
 echo "--- stops_sem_delete.test.sql"

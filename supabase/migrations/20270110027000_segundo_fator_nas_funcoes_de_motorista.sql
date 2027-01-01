@@ -26,7 +26,7 @@ CREATE OR REPLACE FUNCTION public.aprovar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_driver_id uuid;
@@ -84,7 +84,7 @@ CREATE OR REPLACE FUNCTION public.rejeitar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_driver_id uuid;
@@ -147,7 +147,7 @@ CREATE OR REPLACE FUNCTION public.classificar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_driver_id uuid;
