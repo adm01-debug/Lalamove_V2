@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19a6a2513d` · branch `main` · 2027-01-01 12:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ffbdc6d94` · branch `main` · 2027-01-01 16:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -148,7 +148,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notification_optouts` | service role escreve opt-outs | ALL | service_role | permissive | `true` | `true` |
 | `notification_messages` | operator le ledger de mensagens | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `notification_messages` | service role escreve ledger de mensagens | ALL | service_role | permissive | `true` | `true` |
-| `messaging_settings` | equipe le configuracao de mensageria | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `messaging_settings` | service role gerencia configuracao de mensageria | ALL | service_role | permissive | `true` | `true` |
 | `message_templates` | equipe le templates | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `message_templates` | admin edita templates | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` | `public.has_role(auth.uid(), 'admin'::public.app_role)` |
@@ -184,7 +183,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | Admins can update reset requests | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can view reset requests | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
-| `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `pedido_telefones_digitados` | Telefones digitados: administrador e gerente leem | SELECT | authenticated | permissive | `(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))` |  |
 | `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = public.acesso_meu_time_id()` |  |
@@ -225,7 +223,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts_sent` | Managers can update alerts sent | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `alerts_sent` | Admins can delete alerts sent | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `driver_approval_queue` | Managers can insert approvals | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
-| `driver_approval_queue` | Managers can update approvals | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `driver_approval_queue` | Admins can delete approvals | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `driver_incidents` | Operators can insert incidents | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `driver_incidents` | Managers can update incidents | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
@@ -238,11 +235,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events` | Admins can delete tracking events | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `active_tracking` | Authorized roles can view tracking | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `alerts_sent` | Authorized roles can view alerts sent | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
-| `driver_approval_queue` | Authorized roles can view approvals | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `driver_incidents` | Authorized roles can view incidents | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `lalamove_status_history` | Authorized roles can view status history | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `tracking_events` | Authorized roles can view tracking events | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
-| `permissions` | Authorized roles can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `role_permissions` | Authorized roles can view role_permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `drivers` | Service role full access drivers | ALL | service_role | permissive | `true` | `true` |
 | `lalamove_orders` | Service role full access orders | ALL | service_role | permissive | `true` | `true` |
@@ -260,16 +255,21 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Admins can insert role permissions | INSERT | authenticated | permissive |  | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `role_permissions` | Admins can update role permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `role_permissions` | Admins can delete role permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
-| `permissions` | Admins can insert permissions | INSERT | authenticated | permissive |  | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
-| `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
-| `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `lalamove_orders` | ve_quem_tem_papel | SELECT | authenticated | permissive | `current_setting('teste.papel', true) = 'operador'` |  |
 | `lalamove_orders` | Admins managers can view all orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')` |  |
 | `lalamove_orders` | Viewers can view orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'viewer')` |  |
 | `lalamove_stops` | Admins managers can view all stops | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')` |  |
-| `drivers` | Admins managers can view all drivers | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')` |  |
 | `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin')` |  |
 | `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
+| `drivers` | Admins managers can view all drivers | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `driver_approval_queue` | Managers can update approvals | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `driver_approval_queue` | Authorized roles can view approvals | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |
+| `permissions` | Admins can insert permissions | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |
+| `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |  |
+| `permissions` | Authorized roles can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |
+| `messaging_settings` | equipe le configuracao de mensageria | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |  |
 | `lalamove_orders` | Operators can insert orders | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `lalamove_orders` | Operators can update orders | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')) AND public.current_aal2()` |
 | `lalamove_orders` | Operators can view orders | SELECT | authenticated | permissive | `true` |  |
@@ -322,9 +322,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `driver_incidents` | `metadata` | default '{}' |
 | `driver_incidents` | `created_at` | default now() |
 | `driver_incidents` | `(tabela)` | constraint driver_incidents_resolution_consistency CHECK ( (resolved IS NOT TRUE AND resolved_at IS NULL) OR (resolved IS TRUE) ) |
-| `driver_approval_queue` | `id` | PK; default gen_random_uuid() |
+| `driver_approval_queue` | `id` | PK |
+| `driver_approval_queue` | `driver_id` | obrigatório; FK → drivers.id |
 | `driver_approval_queue` | `status` | default 'PENDING' |
-| `driver_approval_queue` | `created_at` | default now() |
+| `driver_approval_queue` | `risk_score` | default 5.0 |
 | `active_tracking` | `id` | PK; default gen_random_uuid() |
 | `active_tracking` | `order_id` | obrigatório; único; FK → lalamove_orders.id ON DELETE CASCADE |
 | `active_tracking` | `driver_id` | obrigatório |
@@ -432,16 +433,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `geo_blocks` | `blocked_by` | FK → users.id ON DELETE SET NULL |
 | `geo_blocks` | `created_at` | default now() |
 | `geo_blocks` | `updated_at` | default now() |
-| `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório |
 | `user_roles` | `role` | obrigatório |
 | `user_roles` | `is_active` | default true |
-| `user_roles` | `created_at` | default now() |
-| `user_roles` | `updated_at` | default now() |
-| `permissions` | `id` | PK; default gen_random_uuid() |
-| `permissions` | `name` | obrigatório; único |
-| `permissions` | `module` | obrigatório |
+| `permissions` | `id` | PK |
+| `permissions` | `role` | obrigatório |
+| `permissions` | `resource` | obrigatório |
 | `permissions` | `action` | obrigatório |
+| `permissions` | `allowed` | default false |
 | `role_permissions` | `id` | PK; default gen_random_uuid() |
 | `role_permissions` | `role` | obrigatório |
 | `role_permissions` | `permission_id` | FK → permissions.id ON DELETE CASCADE |
@@ -593,7 +592,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `map_settings_overrides` | `context_key` | obrigatório |
 | `map_settings_overrides` | `created_at` | default now() |
 | `map_settings_overrides` | `updated_at` | default now() |
-| … +548 linhas — lista completa em `context.json` | | |
+| `map_settings_overrides` | `(tabela)` | UNIQUE(user_id, context_key) |
+| … +538 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -647,7 +647,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_prazo_do_pedido_bi | BEFORE INSERT | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_prazo_do_pedido_bu | BEFORE UPDATE | `lalamove_orders` | `prazo_do_pedido_antes_de_gravar` |  |
 | trg_auditar_decisao_da_fila | AFTER UPDATE OF STATUS | `driver_approval_queue` | `auditar_decisao_da_fila` |  |
-| so_acrescenta | BEFORE UPDATE OR DELETE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
 | so_acrescenta_truncate | BEFORE TRUNCATE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -659,6 +658,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
+| so_acrescenta | BEFORE UPDATE OR DELETE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
 | trg_job_queue_webhook_status | AFTER UPDATE OF STATUS | `job_queue` | `entregar_webhook_status_job` | `NEW.status IN ('COMPLETED', 'FAILED') AND OLD.status IS DISTINCT FROM NEW.status` |
 | trg_job_queue_alerta_status | AFTER UPDATE OF STATUS | `job_queue` | `registrar_alerta_status_job` | `NEW.status = 'FAILED' AND OLD.status IS DISTINCT FROM NEW.status` |
 
@@ -703,16 +703,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_lalamove_order_status_transition` | pedido %: transicao regressiva bloqueada (% -> %) | `supabase/migrations/20261231190000_recupera_migrations_orfas.sql` |
 | `exigir_papel_de_aprovacao` | aprovacao exige usuario autenticado | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
 | `exigir_papel_de_aprovacao` | aprovacao de motorista exige papel admin ou manager | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
-| `aprovar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
-| `rejeitar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
-| `classificar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql` |
 | `admin_list_user_roles` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql` |
 | `admin_revoke_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql` |
 | `admin_revoke_user_role` | papel % nao encontrado para o usuario | `supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql` |
 | `pedir_desafio_de_passkey` | challenge invalido | `supabase/migrations/20270109110000_limite_de_desafio_de_passkey.sql` |
 | `admin_assign_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
 | `admin_assign_user_role` | usuario nao encontrado: informe uuid ou e-mail cadastrado | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
-| `pedido_telefones_digitados_so_acrescenta` | telefone_digitado_nao_se_apaga | `supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql` |
 | `promo_corrida_do_loggi_receber` | corrida_sem_id: corrida.solicitada sem loggi_corrida_id | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `promo_corrida_do_loggi_receber` | corrida_tipo_invalido: % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `promo_corrida_do_loggi_receber` | corrida_sem_paradas: corrida % precisa de coleta e entrega | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
@@ -787,6 +783,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 | `conferir_agregados` | % divergiu do fixture: % | `supabase/tests/agregados_de_entrega.test.sql` |
 | `unschedule` | could not find valid entry for job ''%'' | `supabase/tests/corrida_loggi.setup.sql` |
+| `pedido_telefones_digitados_so_acrescenta` | telefone_digitado_nao_se_apaga | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `aprovar_motorista_da_fila` | aprovacao exige usuario autenticado | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `aprovar_motorista_da_fila` | aprovacao de motorista exige papel admin ou manager | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `aprovar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `rejeitar_motorista_da_fila` | rejeicao exige usuario autenticado | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `rejeitar_motorista_da_fila` | rejeicao de motorista exige papel admin ou manager | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `rejeitar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `classificar_motorista_da_fila` | classificacao exige usuario autenticado | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `classificar_motorista_da_fila` | classificacao de motorista exige papel admin ou manager | `supabase/tests/papel_e_segundo_fator.setup.sql` |
+| `classificar_motorista_da_fila` | motorista nao esta mais aguardando aprovacao | `supabase/tests/papel_e_segundo_fator.setup.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -794,11 +800,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
-| `lalamove_orders` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
+| `lalamove_orders` | `status` | `PENDING`, `ASSIGNING_DRIVER`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
 | `lalamove_orders` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `old_status` | **livre (sem enum/CHECK)** |  |
-| `driver_approval_queue` | `status` | **livre (sem enum/CHECK)** | `PENDING` |
+| `driver_approval_queue` | `status` | `PENDING`, `APPROVED`, `REJECTED` | `PENDING` |
 | `active_tracking` | `tracking_status` | **livre (sem enum/CHECK)** | `ACTIVE` |
 | `alerts_sent` | `status` | `failed`, `pending`, `sent` | `pending` |
 | `job_queue` | `status` | **livre (sem enum/CHECK)** | `pending` |
@@ -1086,7 +1092,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 
 | Nome | Valores | Onde |
 |---|---|---|
-| order_status | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` | banco |
+| order_status | `PENDING`, `ASSIGNING_DRIVER`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` | banco |
 | vehicle_type | `MOTORCYCLE`, `CAR`, `VAN`, `TRUCK` | banco |
 | driver_status | `APPROVED`, `PENDING_APPROVAL`, `BLOCKED`, `WHITELIST`, `BLACKLIST` | banco |
 | incident_type | `ROUTE_DEVIATION`, `LONG_STOP`, `LATE_DELIVERY`, `CUSTOMER_COMPLAINT`, `DAMAGE`, `OTHER` | banco |

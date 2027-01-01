@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19a6a2513d` · branch `main` · 2027-01-01 12:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ffbdc6d94` · branch `main` · 2027-01-01 16:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -30,7 +30,7 @@
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cron_job_logs` | Historico de execucoes dos cron jobs do sistema com duracao e resultado. | 9 colunas | migration |
-| `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 4 colunas | migration |
+| `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 8 colunas | migration |
 | `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
 | `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 9 colunas | migration |
 | `driver_locations` | Historico detalhado de posicoes GPS dos motoristas. | 9 colunas | migration |
@@ -79,7 +79,7 @@
 | `map_settings_overrides` | Overrides de configuracao de mapa por usuario/contexto. | 8 colunas | migration |
 | `mcp_diagnostics_grants` | Grants de acesso a diagnosticos via MCP (query_telemetry). | 7 colunas | migration |
 | `message_templates` | Textos aprovados por evento x canal (etapas 76/77). O SMS tem linha propria por causa do limite de 160 caracteres. | 13 colunas | migration |
-| `messaging_settings` | Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada. | 10 colunas | migration |
+| `messaging_settings` | Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada. | 2 colunas | migration |
 | `messaging_usage` | Consumo diario de mensageria por canal e provedor (etapa 81). Alimenta o teto mensal (Z5). | 7 colunas | migration |
 | `mfa_sessions` | Sessoes MFA (TOTP) registradas por usuario. | 10 colunas | migration |
 | `net.http_chamadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -93,7 +93,7 @@
 | `password_reset_requests` | Requisicoes de reset de senha com aprovacao de admin. | 11 colunas | migration |
 | `password_reset_tokens` | Tokens de reset de senha com expiracao. | 7 colunas | migration |
 | `pedido_telefones_digitados` | Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500. | 9 colunas | migration |
-| `permissions` | Permissoes granulares do sistema por modulo e acao. | 4 colunas | migration |
+| `permissions` | Permissoes granulares do sistema por modulo e acao. | 5 colunas | migration |
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
@@ -131,13 +131,13 @@
 | `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
 | `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
 | `user_preferences` | Preferencias de UI por usuario (tema, idioma, densidade, acessibilidade). Espelho do localStorage. | 4 colunas | migration |
-| `user_roles` | Roles atribuidas a cada usuario (RBAC). | 10 colunas | migration |
+| `user_roles` | Roles atribuidas a cada usuario (RBAC). | 4 colunas | migration |
 | `vault.decrypted_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `vault.secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `web_vitals` | Web Vitals enviados pelo navegador em producao (edge web-vitals). Leitura: manager/admin. | 10 colunas | migration |
 | `webauthn_challenges` | Challenges WebAuthn para fluxo de autenticacao sem senha. | 7 colunas | migration |
 | `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 1 colunas | migration |
-| `order_status` (enum) | PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED |  | banco |
+| `order_status` (enum) | PENDING, ASSIGNING_DRIVER, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED |  | banco |
 | `vehicle_type` (enum) | MOTORCYCLE, CAR, VAN, TRUCK |  | banco |
 | `driver_status` (enum) | APPROVED, PENDING_APPROVAL, BLOCKED, WHITELIST, BLACKLIST |  | banco |
 | `incident_type` (enum) | ROUTE_DEVIATION, LONG_STOP, LATE_DELIVERY, CUSTOMER_COMPLAINT, DAMAGE, OTHER |  | banco |
@@ -398,6 +398,12 @@ _nenhum item encontrado_
 | coluna | coluna `supplier_contact` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `total_cost` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `vehicle_type` usada no código não existe no schema de `lalamove_orders` |  |
+| coluna | coluna `assigned_at` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `assigned_by` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `id` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `notes` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
@@ -418,8 +424,6 @@ _nenhum item encontrado_
 | coluna | coluna `config` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `driver_name` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `requested_at` usada no código não existe no schema de `driver_approval_queue` |  |
-| coluna | coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue` |  |
-| coluna | coluna `risk_score` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `late_tolerance_min` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `quiet_hours_end` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `quiet_hours_start` usada no código não existe no schema de `geo_defaults` |  |
@@ -440,8 +444,19 @@ _nenhum item encontrado_
 | coluna | coluna `started_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `type` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
+| coluna | coluna `monthly_budget_cents` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `pilot_mode` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `quiet_hours_by_role` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `shadow_mode` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `sms_fallback_after_min` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `sms_provider` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `updated_by` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `whatsapp_provider` usada no código não existe no schema de `messaging_settings` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `description` usada no código não existe no schema de `permissions` |  |
+| coluna | coluna `module` usada no código não existe no schema de `permissions` |  |
+| coluna | coluna `name` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `address` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `latitude` usada no código não existe no schema de `lalamove_stops` |  |
@@ -511,11 +526,11 @@ _nenhum item encontrado_
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
-- `lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `lalamove_orders.status` tem valores ['PENDING', 'ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `alerts_sent.status` tem valores ['failed', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.

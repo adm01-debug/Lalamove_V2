@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
+  "commit": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
   "branch": "main",
-  "data_commit": "2027-01-01T09:59:14-03:00",
+  "data_commit": "2027-01-01T13:51:39-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "2ffbdc6",
+    "data": "2027-01-01",
+    "assunto": "feat(e166): segundo fator nas decisoes de motorista e teste por papel (#1926)"
+   },
    {
     "sha": "19a6a25",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "40c73c4",
     "data": "2026-12-29",
     "assunto": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)"
-   },
-   {
-    "sha": "623d550",
-    "data": "2026-12-29",
-    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1865)"
    }
   ],
-  "arquivos_mudados_7d": 398,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -218,15 +218,15 @@
     "mudancas": 20
    },
    {
+    "arquivo": "supabase/tests/run.sh",
+    "mudancas": 13
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
     "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "supabase/tests/run.sh",
     "mudancas": 12
    },
    {
@@ -250,15 +250,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 9
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2507,
+  "arquivos_total": 2513,
   "arquivos_codigo": 1689,
   "linhas_codigo": 245565,
   "rotas": 56,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 108,
-  "migrations": 386,
+  "migrations": 388,
   "cron_jobs": 40,
-  "testes": 718,
+  "testes": 720,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195

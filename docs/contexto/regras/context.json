@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
+  "sha": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 12:59 UTC",
-  "files_total": 2475,
-  "code_files": 2151,
-  "code_lines": 298798
+  "generated_at": "2027-01-01 16:52 UTC",
+  "files_total": 2481,
+  "code_files": 2157,
+  "code_lines": 300018
  },
  "version": "1.3.2",
- "facts_hash": "52c68f50cb7e334e",
+ "facts_hash": "1929323cd364f442",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 986,
    ".tsx": 534,
-   ".sql": 460,
+   ".sql": 466,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -589,35 +589,63 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "driver_id",
+      "type": "uuid NOT NULL REFERENCES public.drivers(id)",
+      "fk": "drivers.id",
+      "generated": "",
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+     },
+     {
+      "name": "order_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "status",
-      "type": "text DEFAULT 'PENDING'",
+      "type": "public.approval_status NOT NULL DEFAULT 'PENDING'",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
-      "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "name": "risk_score",
+      "type": "numeric NOT NULL DEFAULT 5.0",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+     },
+     {
+      "name": "reviewed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+     },
+     {
+      "name": "reviewed_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+     },
+     {
+      "name": "decision_notes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Fila de aprovacao de motoristas com score de risco, prioridade e status.",
     "origin": "migration"
    },
@@ -1616,78 +1644,36 @@
    "user_roles": {
     "columns": [
      {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
       "name": "user_id",
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "role",
       "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
-      "name": "assigned_by",
-      "type": "uuid",
+      "name": "is_active",
+      "type": "boolean NOT NULL DEFAULT true",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "assigned_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "expires_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "is_active",
-      "type": "boolean DEFAULT true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "notes",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Roles atribuidas a cada usuario (RBAC).",
     "origin": "migration"
    },
@@ -1695,35 +1681,42 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
-      "name": "name",
-      "type": "text NOT NULL UNIQUE",
+      "name": "role",
+      "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
-      "name": "module",
+      "name": "resource",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "action",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+     },
+     {
+      "name": "allowed",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Permissoes granulares do sistema por modulo e acao.",
     "origin": "migration"
    },
@@ -5018,77 +5011,21 @@
     "columns": [
      {
       "name": "id",
-      "type": "boolean PRIMARY KEY DEFAULT true CHECK (id)",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
-      "name": "whatsapp_provider",
-      "type": "text NOT NULL DEFAULT 'zapp' CHECK (whatsapp_provider IN ('zapp','evolution','off'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "sms_provider",
-      "type": "text NOT NULL DEFAULT 'none' CHECK (sms_provider IN ('none','zenvia','comtele','twilio'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "sms_fallback_after_min",
-      "type": "integer NOT NULL DEFAULT 10 CHECK (sms_fallback_after_min BETWEEN 0 AND 1440)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "monthly_budget_cents",
-      "type": "integer NOT NULL DEFAULT 0 CHECK (monthly_budget_cents >= 0)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "quiet_hours_by_role",
-      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "pilot_mode",
+      "name": "auto_notify_supplier",
       "type": "boolean NOT NULL DEFAULT false",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "shadow_mode",
-      "type": "boolean NOT NULL DEFAULT true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "updated_by",
-      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
-      "fk": "users.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261126120000_messaging_foundation.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada.",
     "origin": "migration"
    },
@@ -6872,67 +6809,67 @@
       "type": "bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "order_id",
       "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE RESTRICT",
       "fk": "lalamove_orders.id ON DELETE RESTRICT",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "papel",
       "type": "text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "stop_index",
-      "type": "integer CHECK ((papel = 'parada') = (stop_index IS NOT NULL))",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "nome",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "telefone",
       "type": "text NOT NULL CHECK (btrim(telefone) <> '')",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "origem",
       "type": "text NOT NULL DEFAULT 'digitado' CHECK (origem = 'digitado')",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "informado_por",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      },
      {
       "name": "informado_em",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
     "origin": "migration"
    },
@@ -10812,16 +10749,6 @@
     "src": "supabase/migrations/20261125120000_notification_ledger.sql"
    },
    {
-    "name": "equipe le configuracao de mensageria",
-    "table": "messaging_settings",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-   },
-   {
     "name": "service role gerencia configuracao de mensageria",
     "table": "messaging_settings",
     "cmd": "ALL",
@@ -11170,16 +11097,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "admin edita configuracao de mensageria",
-    "table": "messaging_settings",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
     "name": "Telefones digitados: administrador e gerente leem",
@@ -11582,16 +11499,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Managers can update approvals",
-    "table": "driver_approval_queue",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Admins can delete approvals",
     "table": "driver_approval_queue",
     "cmd": "DELETE",
@@ -11712,16 +11619,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Authorized roles can view approvals",
-    "table": "driver_approval_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Authorized roles can view incidents",
     "table": "driver_incidents",
     "cmd": "SELECT",
@@ -11748,16 +11645,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Authorized roles can view permissions",
-    "table": "permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
     "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
@@ -11932,36 +11819,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Admins can insert permissions",
-    "table": "permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can update permissions",
-    "table": "permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete permissions",
-    "table": "permissions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "ve_quem_tem_papel",
     "table": "lalamove_orders",
     "cmd": "SELECT",
@@ -12002,16 +11859,6 @@
     "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
-    "name": "Admins managers can view all drivers",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
-    "check": "",
-    "src": "supabase/tests/corrida_loggi.setup.sql"
-   },
-   {
     "name": "Users can view own roles",
     "table": "user_roles",
     "cmd": "SELECT",
@@ -12030,6 +11877,96 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all drivers",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Managers can update approvals",
+    "table": "driver_approval_queue",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view approvals",
+    "table": "driver_approval_queue",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can update permissions",
+    "table": "permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can insert permissions",
+    "table": "permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can delete permissions",
+    "table": "permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view permissions",
+    "table": "permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "admin edita configuracao de mensageria",
+    "table": "messaging_settings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "equipe le configuracao de mensageria",
+    "table": "messaging_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    },
    {
     "name": "Operators can insert orders",
@@ -12646,15 +12583,6 @@
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
    },
    {
-    "name": "so_acrescenta",
-    "when": "BEFORE UPDATE OR DELETE",
-    "table": "pedido_telefones_digitados",
-    "function": "pedido_telefones_digitados_so_acrescenta",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
-   },
-   {
     "name": "so_acrescenta_truncate",
     "when": "BEFORE TRUNCATE",
     "table": "pedido_telefones_digitados",
@@ -12752,6 +12680,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "so_acrescenta",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    },
    {
     "name": "trg_job_queue_webhook_status",
@@ -14154,14 +14091,16 @@
     ]
    },
    "aprovar_motorista_da_fila": {
-    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'APPROVED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRCODE = 'P0001'; END IF; RETURN true; END;",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'aprovacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'aprovacao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPD …",
     "raises": [
+     "aprovacao exige usuario autenticado",
+     "aprovacao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -14171,14 +14110,16 @@
     ]
    },
    "rejeitar_motorista_da_fila": {
-    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'BLOCKED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRCODE = 'P0001'; END IF; RETURN true; END;",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'rejeicao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'rejeicao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDA …",
     "raises": [
+     "rejeicao exige usuario autenticado",
+     "rejeicao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -14191,11 +14132,13 @@
     "args": "p_approval_id uuid, p_queue_status public.approval_status, p_driver_status public.driver_status, p_risk_level text, p_risk_score numeric, p_notes text, p_blacklist_reason text, p_whitelisted boolean",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = p_driver_status, whitelisted = p_whitelisted, blacklisted = NOT p_whitelisted, risk_level = p_risk_level, risk_score = p_risk_score, blacklist_reason = p_blacklist_reason WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPT …",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'classificacao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET …",
     "raises": [
+     "classificacao exige usuario autenticado",
+     "classificacao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -14855,7 +14798,7 @@
     "args": "p_order_id uuid, p_status_esperado text, p_novo_status text, p_lalamove_status text, p_change_reason text, p_metadata jsonb",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN UPDATE public.lalamove_orders SET status = p_novo_status::public.order_status, updated_at = now(), lalamove_status = COALESCE(NULLIF(p_lalamove_status, ''), lalamove_status), actual_delivery = CASE WHEN p_novo_status = 'COMPLETED' THEN now() ELSE actual_delivery END WHERE id = p_order_id AND (p_status_esperado IS NULL OR status::text = p_status_esperado); IF NOT FOUND THEN RETURN false; END IF; INSERT INTO public.lalamove_status_history (order_id, status, old_status, change_reason, metadata) VALUES (p_order_id, p_novo_status, p_status_esperado, p_change_reason, COALESCE(p_metadata, '{}'::jsonb)); RETURN true; END;",
@@ -15238,7 +15181,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN RAISE EXCEPTION 'telefone_digitado_nao_se_apaga' USING ERRCODE = '42501'; END;",
@@ -16627,7 +16570,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
@@ -16732,6 +16675,56 @@
      "cron"
     ]
    },
+   "uuid_nil": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT '00000000-0000-0000-0000-000000000000'::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "guardar_telefone_digitado": {
+    "args": "p_order_id uuid, p_papel text, p_stop_index integer, p_nome text, p_telefone text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.pedido_telefones_digitados (order_id, papel, stop_index, nome, telefone, informado_por) SELECT p_order_id, p_papel, p_stop_index, nullif(btrim(p_nome), ''), btrim(p_telefone), auth.uid() WHERE nullif(btrim(p_telefone), '') IS NOT NULL AND position('*' IN p_telefone) = 0 AND btrim(p_telefone) IS DISTINCT FROM ( SELECT t.telefone FROM public.pedido_telefones_digitados t WHERE t.order_id = p_order_id AND t.papel = p_papel AND t.stop_index IS NOT DISTINCT FROM p_stop_index ORDER BY t.id DESC LIMIT 1);",
+    "raises": [],
+    "tables": [
+     "p_stop_index",
+     "pedido_telefones_digitados"
+    ]
+   },
+   "guardar_telefones_do_pedido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_TABLE_NAME = 'lalamove_orders' THEN PERFORM public.guardar_telefone_digitado(NEW.id, 'coleta', NULL, NEW.pickup_contact_phone, NEW.pickup_contact_phone); PERFORM public.guardar_telefone_digitado(NEW.id, 'entrega', NULL, NEW.customer_phone, NEW.customer_phone); ELSE PERFORM public.guardar_telefone_digitado(NEW.order_id, 'parada', NEW.stop_index, NULL, NEW.contact_phone); END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": []
+   },
+   "tenta": {
+    "args": "p_caso text, p_papel text, p_aal text, p_via text, p_sql text, p_espera text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/papel_e_segundo_fator.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_n integer; v_msg text := 'ok'; v_res text; v_fila text := split_part(p_espera, ' ', 1); v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera); BEGIN IF p_papel = 'servidor' THEN RESET ROLE; END IF; IF p_papel <> 'servidor' THEN DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa'; END IF; IF p_papel IN ('admin', 'manager', 'operator', 'viewer') THEN INSERT INTO public.user_roles (user_id, role, is_active) VALUES ('00000000-0000-0000-0000-00000000aaaa', p_papel::app_role, true); END IF; PERFORM set_config('request.jwt.claims', CASE WHEN p_papel = 'anonimo' THEN '{}' ELSE json_build_object('sub', '00000000-0000-0000-0000-00000000 …",
+    "raises": [],
+    "tables": [
+     "f164",
+     "user_roles"
+    ]
+   },
    "role": {
     "args": "",
     "returns": "text",
@@ -16747,7 +16740,7 @@
   "enums": {
    "order_status": [
     "PENDING",
-    "MATCHED",
+    "ASSIGNING_DRIVER",
     "ON_GOING",
     "PICKED_UP",
     "COMPLETED",
@@ -20249,6 +20242,8 @@
    "supabase/migrations/20261231230000_alert_configs_select_fechado.sql",
    "supabase/migrations/20270101000000_retry_job_manager_e_enfileirar.sql",
    "supabase/migrations/20270101120000_stops_sem_delete.sql",
+   "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
    "supabase/migrations/20270103000000_performance_por_periodo.sql",
    "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
    "supabase/migrations/20270104000100_etapa_do_pedido_grava_prazo.sql",
@@ -20294,6 +20289,8 @@
    "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
    "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
    "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
+   "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
@@ -20321,6 +20318,8 @@
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
+   "supabase/tests/papel_e_segundo_fator.setup.sql",
+   "supabase/tests/papel_e_segundo_fator.test.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/stops_sem_delete.setup.sql",
    "supabase/tests/stops_sem_delete.test.sql",
@@ -25848,6 +25847,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "get_performance_por_periodo",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -28022,6 +28117,102 @@
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "orders_operator_view",
@@ -28228,6 +28419,118 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefone_digitado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefones_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "public",
+    "objkind": "sequences",
+    "roles": "service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "f164",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/papel_e_segundo_fator.test.sql"
    },
    {
     "kind": "grant",
@@ -28497,21 +28800,6 @@
     "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
    },
    {
-    "function": "aprovar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
-    "function": "rejeitar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
-    "function": "classificar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
     "function": "admin_list_user_roles",
     "msg": "gestao de papeis exige admin com MFA validada (aal2)",
     "src": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql"
@@ -28540,11 +28828,6 @@
     "function": "admin_assign_user_role",
     "msg": "usuario nao encontrado: informe uuid ou e-mail cadastrado",
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
-   },
-   {
-    "function": "pedido_telefones_digitados_so_acrescenta",
-    "msg": "telefone_digitado_nao_se_apaga",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
     "function": "promo_corrida_do_loggi_receber",
@@ -28915,6 +29198,56 @@
     "function": "unschedule",
     "msg": "could not find valid entry for job ''%''",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "msg": "telefone_digitado_nao_se_apaga",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    }
   ],
   "seed": [],
@@ -34614,8 +34947,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 386,
-   "lines": 31434,
+   "files": 388,
+   "lines": 31827,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34723,8 +35056,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 13,
-   "lines": 744,
+   "files": 15,
+   "lines": 1081,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34734,6 +35067,8 @@
     "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
     "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
     "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
+    "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+    "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
@@ -34748,8 +35083,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 27,
-   "lines": 7038,
+   "files": 29,
+   "lines": 7528,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34772,6 +35107,8 @@
     "supabase/tests/corrida_loggi.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
+    "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "supabase/tests/papel_e_segundo_fator.test.sql",
     "supabase/tests/retry_job.test.sql",
     "supabase/tests/stops_sem_delete.setup.sql",
     "supabase/tests/stops_sem_delete.test.sql",
@@ -38045,6 +38382,30 @@
     "column": "vehicle_type"
    },
    {
+    "table": "user_roles",
+    "column": "assigned_at"
+   },
+   {
+    "table": "user_roles",
+    "column": "assigned_by"
+   },
+   {
+    "table": "user_roles",
+    "column": "created_at"
+   },
+   {
+    "table": "user_roles",
+    "column": "id"
+   },
+   {
+    "table": "user_roles",
+    "column": "notes"
+   },
+   {
+    "table": "user_roles",
+    "column": "updated_at"
+   },
+   {
     "table": "alerts",
     "column": "acknowledged_at"
    },
@@ -38123,14 +38484,6 @@
    {
     "table": "driver_approval_queue",
     "column": "requested_at"
-   },
-   {
-    "table": "driver_approval_queue",
-    "column": "reviewed_at"
-   },
-   {
-    "table": "driver_approval_queue",
-    "column": "risk_score"
    },
    {
     "table": "geo_defaults",
@@ -38213,12 +38566,56 @@
     "column": "updated_at"
    },
    {
+    "table": "messaging_settings",
+    "column": "monthly_budget_cents"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "pilot_mode"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "quiet_hours_by_role"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "shadow_mode"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "sms_fallback_after_min"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "sms_provider"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "updated_at"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "updated_by"
+   },
+   {
+    "table": "messaging_settings",
+    "column": "whatsapp_provider"
+   },
+   {
     "table": "permissions",
     "column": "created_at"
    },
    {
     "table": "permissions",
     "column": "description"
+   },
+   {
+    "table": "permissions",
+    "column": "module"
+   },
+   {
+    "table": "permissions",
+    "column": "name"
    },
    {
     "table": "lalamove_stops",
@@ -44810,7 +45207,12 @@
    {
     "table": "driver_approval_queue",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "rule": "PK"
+   },
+   {
+    "table": "driver_approval_queue",
+    "column": "driver_id",
+    "rule": "obrigatório; FK → drivers.id"
    },
    {
     "table": "driver_approval_queue",
@@ -44819,8 +45221,8 @@
    },
    {
     "table": "driver_approval_queue",
-    "column": "created_at",
-    "rule": "default now()"
+    "column": "risk_score",
+    "rule": "default 5.0"
    },
    {
     "table": "active_tracking",
@@ -45359,11 +45761,6 @@
    },
    {
     "table": "user_roles",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "user_roles",
     "column": "user_id",
     "rule": "obrigatório"
    },
@@ -45378,34 +45775,29 @@
     "rule": "default true"
    },
    {
-    "table": "user_roles",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "user_roles",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
     "table": "permissions",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "rule": "PK"
    },
    {
     "table": "permissions",
-    "column": "name",
-    "rule": "obrigatório; único"
+    "column": "role",
+    "rule": "obrigatório"
    },
    {
     "table": "permissions",
-    "column": "module",
+    "column": "resource",
     "rule": "obrigatório"
    },
    {
     "table": "permissions",
     "column": "action",
     "rule": "obrigatório"
+   },
+   {
+    "table": "permissions",
+    "column": "allowed",
+    "rule": "default false"
    },
    {
     "table": "role_permissions",
@@ -46960,52 +47352,12 @@
    {
     "table": "messaging_settings",
     "column": "id",
-    "rule": "PK; default true; CHECK id"
+    "rule": "PK"
    },
    {
     "table": "messaging_settings",
-    "column": "whatsapp_provider",
-    "rule": "default 'zapp'; CHECK whatsapp_provider IN ('zapp','evolution','off')"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "sms_provider",
-    "rule": "default 'none'; CHECK sms_provider IN ('none','zenvia','comtele','twilio')"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "sms_fallback_after_min",
-    "rule": "default 10; CHECK sms_fallback_after_min BETWEEN 0 AND 1440"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "monthly_budget_cents",
-    "rule": "default 0; CHECK monthly_budget_cents >= 0"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "quiet_hours_by_role",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "pilot_mode",
+    "column": "auto_notify_supplier",
     "rule": "default false"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "shadow_mode",
-    "rule": "default true"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "updated_by",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "messaging_settings",
-    "column": "updated_at",
-    "rule": "default now()"
    },
    {
     "table": "message_templates",
@@ -47761,11 +48113,6 @@
     "table": "pedido_telefones_digitados",
     "column": "papel",
     "rule": "obrigatório; CHECK papel IN ('coleta', 'entrega', 'parada')"
-   },
-   {
-    "table": "pedido_telefones_digitados",
-    "column": "stop_index",
-    "rule": "obrigatório; CHECK (papel = 'parada') = (stop_index IS NOT NULL)"
    },
    {
     "table": "pedido_telefones_digitados",
@@ -78288,16 +78635,6 @@
     "src": "supabase/migrations/20261125120000_notification_ledger.sql"
    },
    {
-    "name": "equipe le configuracao de mensageria",
-    "table": "messaging_settings",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-   },
-   {
     "name": "service role gerencia configuracao de mensageria",
     "table": "messaging_settings",
     "cmd": "ALL",
@@ -78646,16 +78983,6 @@
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "admin edita configuracao de mensageria",
-    "table": "messaging_settings",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/migrations/20270110003000_mfa_em_permissions_e_mensageria.sql"
    },
    {
     "name": "Telefones digitados: administrador e gerente leem",
@@ -79058,16 +79385,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Managers can update approvals",
-    "table": "driver_approval_queue",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Admins can delete approvals",
     "table": "driver_approval_queue",
     "cmd": "DELETE",
@@ -79188,16 +79505,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Authorized roles can view approvals",
-    "table": "driver_approval_queue",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Authorized roles can view incidents",
     "table": "driver_incidents",
     "cmd": "SELECT",
@@ -79224,16 +79531,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Authorized roles can view permissions",
-    "table": "permissions",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
     "check": "",
     "src": "supabase/tests/05_policies_rls.sql"
    },
@@ -79408,36 +79705,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Admins can insert permissions",
-    "table": "permissions",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can update permissions",
-    "table": "permissions",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Admins can delete permissions",
-    "table": "permissions",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "ve_quem_tem_papel",
     "table": "lalamove_orders",
     "cmd": "SELECT",
@@ -79478,16 +79745,6 @@
     "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
-    "name": "Admins managers can view all drivers",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
-    "check": "",
-    "src": "supabase/tests/corrida_loggi.setup.sql"
-   },
-   {
     "name": "Users can view own roles",
     "table": "user_roles",
     "cmd": "SELECT",
@@ -79506,6 +79763,96 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all drivers",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Managers can update approvals",
+    "table": "driver_approval_queue",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view approvals",
+    "table": "driver_approval_queue",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can update permissions",
+    "table": "permissions",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can insert permissions",
+    "table": "permissions",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Admins can delete permissions",
+    "table": "permissions",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view permissions",
+    "table": "permissions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "admin edita configuracao de mensageria",
+    "table": "messaging_settings",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "equipe le configuracao de mensageria",
+    "table": "messaging_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "check": "",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    },
    {
     "name": "Operators can insert orders",
@@ -80122,15 +80469,6 @@
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
    },
    {
-    "name": "so_acrescenta",
-    "when": "BEFORE UPDATE OR DELETE",
-    "table": "pedido_telefones_digitados",
-    "function": "pedido_telefones_digitados_so_acrescenta",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
-   },
-   {
     "name": "so_acrescenta_truncate",
     "when": "BEFORE TRUNCATE",
     "table": "pedido_telefones_digitados",
@@ -80228,6 +80566,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "so_acrescenta",
+    "when": "BEFORE UPDATE OR DELETE",
+    "table": "pedido_telefones_digitados",
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    },
    {
     "name": "trg_job_queue_webhook_status",
@@ -81630,14 +81977,16 @@
     ]
    },
    "aprovar_motorista_da_fila": {
-    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'APPROVED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRCODE = 'P0001'; END IF; RETURN true; END;",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'aprovacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'aprovacao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'APPROVED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Aprovado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPD …",
     "raises": [
+     "aprovacao exige usuario autenticado",
+     "aprovacao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -81647,14 +81996,16 @@
     ]
    },
    "rejeitar_motorista_da_fila": {
-    "args": "p_approval_id uuid, p_notes text DEFAULT NULL",
+    "args": "p_approval_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = 'BLOCKED' WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPTION 'motorista nao esta mais aguardando aprovacao' USING ERRCODE = 'P0001'; END IF; RETURN true; END;",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'rejeicao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'rejeicao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = 'REJECTED', reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = COALESCE(p_notes, 'Rejeitado manualmente') WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDA …",
     "raises": [
+     "rejeicao exige usuario autenticado",
+     "rejeicao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -81667,11 +82018,13 @@
     "args": "p_approval_id uuid, p_queue_status public.approval_status, p_driver_status public.driver_status, p_risk_level text, p_risk_score numeric, p_notes text, p_blacklist_reason text, p_whitelisted boolean",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN PERFORM public.exigir_papel_de_aprovacao(); UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET status = p_driver_status, whitelisted = p_whitelisted, blacklisted = NOT p_whitelisted, risk_level = p_risk_level, risk_score = p_risk_score, blacklist_reason = p_blacklist_reason WHERE id = v_driver_id AND status = 'PENDING_APPROVAL'; GET DIAGNOSTICS v_linhas = ROW_COUNT; IF v_linhas = 0 THEN RAISE EXCEPT …",
+    "body": "DECLARE v_driver_id uuid; v_linhas integer; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN RAISE EXCEPTION 'classificacao de motorista exige papel admin ou manager' USING ERRCODE = '42501'; END IF; UPDATE public.driver_approval_queue SET status = p_queue_status, reviewed_at = now(), reviewed_by = auth.uid(), decision_notes = p_notes WHERE id = p_approval_id AND status = 'PENDING' RETURNING driver_id INTO v_driver_id; IF v_driver_id IS NULL THEN RETURN false; END IF; UPDATE public.drivers SET …",
     "raises": [
+     "classificacao exige usuario autenticado",
+     "classificacao de motorista exige papel admin ou manager",
      "motorista nao esta mais aguardando aprovacao"
     ],
     "tables": [
@@ -82331,7 +82684,7 @@
     "args": "p_order_id uuid, p_status_esperado text, p_novo_status text, p_lalamove_status text, p_change_reason text, p_metadata jsonb",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226161603_transicao_status_pedido_atomica.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN UPDATE public.lalamove_orders SET status = p_novo_status::public.order_status, updated_at = now(), lalamove_status = COALESCE(NULLIF(p_lalamove_status, ''), lalamove_status), actual_delivery = CASE WHEN p_novo_status = 'COMPLETED' THEN now() ELSE actual_delivery END WHERE id = p_order_id AND (p_status_esperado IS NULL OR status::text = p_status_esperado); IF NOT FOUND THEN RETURN false; END IF; INSERT INTO public.lalamove_status_history (order_id, status, old_status, change_reason, metadata) VALUES (p_order_id, p_novo_status, p_status_esperado, p_change_reason, COALESCE(p_metadata, '{}'::jsonb)); RETURN true; END;",
@@ -82714,7 +83067,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": false,
     "search_path": true,
     "body": "BEGIN RAISE EXCEPTION 'telefone_digitado_nao_se_apaga' USING ERRCODE = '42501'; END;",
@@ -84103,7 +84456,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
@@ -84208,6 +84561,56 @@
      "cron"
     ]
    },
+   "uuid_nil": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT '00000000-0000-0000-0000-000000000000'::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "guardar_telefone_digitado": {
+    "args": "p_order_id uuid, p_papel text, p_stop_index integer, p_nome text, p_telefone text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.pedido_telefones_digitados (order_id, papel, stop_index, nome, telefone, informado_por) SELECT p_order_id, p_papel, p_stop_index, nullif(btrim(p_nome), ''), btrim(p_telefone), auth.uid() WHERE nullif(btrim(p_telefone), '') IS NOT NULL AND position('*' IN p_telefone) = 0 AND btrim(p_telefone) IS DISTINCT FROM ( SELECT t.telefone FROM public.pedido_telefones_digitados t WHERE t.order_id = p_order_id AND t.papel = p_papel AND t.stop_index IS NOT DISTINCT FROM p_stop_index ORDER BY t.id DESC LIMIT 1);",
+    "raises": [],
+    "tables": [
+     "p_stop_index",
+     "pedido_telefones_digitados"
+    ]
+   },
+   "guardar_telefones_do_pedido": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF TG_TABLE_NAME = 'lalamove_orders' THEN PERFORM public.guardar_telefone_digitado(NEW.id, 'coleta', NULL, NEW.pickup_contact_phone, NEW.pickup_contact_phone); PERFORM public.guardar_telefone_digitado(NEW.id, 'entrega', NULL, NEW.customer_phone, NEW.customer_phone); ELSE PERFORM public.guardar_telefone_digitado(NEW.order_id, 'parada', NEW.stop_index, NULL, NEW.contact_phone); END IF; RETURN NULL; END;",
+    "raises": [],
+    "tables": []
+   },
+   "tenta": {
+    "args": "p_caso text, p_papel text, p_aal text, p_via text, p_sql text, p_espera text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/papel_e_segundo_fator.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_n integer; v_msg text := 'ok'; v_res text; v_fila text := split_part(p_espera, ' ', 1); v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera); BEGIN IF p_papel = 'servidor' THEN RESET ROLE; END IF; IF p_papel <> 'servidor' THEN DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa'; END IF; IF p_papel IN ('admin', 'manager', 'operator', 'viewer') THEN INSERT INTO public.user_roles (user_id, role, is_active) VALUES ('00000000-0000-0000-0000-00000000aaaa', p_papel::app_role, true); END IF; PERFORM set_config('request.jwt.claims', CASE WHEN p_papel = 'anonimo' THEN '{}' ELSE json_build_object('sub', '00000000-0000-0000-0000-00000000 …",
+    "raises": [],
+    "tables": [
+     "f164",
+     "user_roles"
+    ]
+   },
    "role": {
     "args": "",
     "returns": "text",
@@ -84223,7 +84626,7 @@
   "db_enums": {
    "order_status": [
     "PENDING",
-    "MATCHED",
+    "ASSIGNING_DRIVER",
     "ON_GOING",
     "PICKED_UP",
     "COMPLETED",
@@ -84494,21 +84897,6 @@
     "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
    },
    {
-    "function": "aprovar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
-    "function": "rejeitar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
-    "function": "classificar_motorista_da_fila",
-    "msg": "motorista nao esta mais aguardando aprovacao",
-    "src": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql"
-   },
-   {
     "function": "admin_list_user_roles",
     "msg": "gestao de papeis exige admin com MFA validada (aal2)",
     "src": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql"
@@ -84537,11 +84925,6 @@
     "function": "admin_assign_user_role",
     "msg": "usuario nao encontrado: informe uuid ou e-mail cadastrado",
     "src": "supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql"
-   },
-   {
-    "function": "pedido_telefones_digitados_so_acrescenta",
-    "msg": "telefone_digitado_nao_se_apaga",
-    "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
     "function": "promo_corrida_do_loggi_receber",
@@ -84912,6 +85295,56 @@
     "function": "unschedule",
     "msg": "could not find valid entry for job ''%''",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "function": "pedido_telefones_digitados_so_acrescenta",
+    "msg": "telefone_digitado_nao_se_apaga",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "aprovacao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "aprovar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "rejeicao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "rejeitar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao exige usuario autenticado",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "classificacao de motorista exige papel admin ou manager",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "function": "classificar_motorista_da_fila",
+    "msg": "motorista nao esta mais aguardando aprovacao",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    }
   ],
   "db_generated": [],
@@ -85283,7 +85716,7 @@
      "enum": "order_status",
      "allowed": [
       "PENDING",
-      "MATCHED",
+      "ASSIGNING_DRIVER",
       "ON_GOING",
       "PICKED_UP",
       "COMPLETED",
@@ -85321,10 +85754,14 @@
     {
      "table": "driver_approval_queue",
      "column": "status",
-     "enum": "",
-     "allowed": [],
+     "enum": "approval_status",
+     "allowed": [
+      "PENDING",
+      "APPROVED",
+      "REJECTED"
+     ],
      "default": "PENDING",
-     "type": "text DEFAULT 'PENDING'"
+     "type": "public.approval_status NOT NULL DEFAULT 'PENDING'"
     },
     {
      "table": "active_tracking",
@@ -86722,6 +87159,11 @@
     "public.app_role NOT NULL"
    ],
    [
+    "permissions",
+    "role",
+    "public.app_role NOT NULL"
+   ],
+   [
     "role_permissions",
     "role",
     "public.app_role NOT NULL"
@@ -87028,16 +87470,16 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
-     "public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "service_role: true"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "DELETE": [
      "authenticated: public.has_role(auth.uid(), 'admin')",
@@ -87101,7 +87543,7 @@
     "SELECT": [
      "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
      "service_role: true",
-     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), ",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
      "authenticated: true"
     ],
     "INSERT": [
@@ -87612,21 +88054,21 @@
    "messaging_settings": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public",
      "service_role: true",
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
     ],
     "INSERT": [
      "service_role: true",
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "UPDATE": [
      "service_role: true",
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "DELETE": [
      "service_role: true",
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ]
    },
    "messaging_usage": {
@@ -87806,13 +88248,13 @@
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "INSERT": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "UPDATE": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "DELETE": [
-     "authenticated: public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ]
    },
    "query_telemetry": {
@@ -88607,6 +89049,8 @@
    "supabase/migrations/20261231200000_escalonamento_inclui_canal_zapp.sql",
    "supabase/migrations/20261231220000_cron_jobs_so_service_role.sql",
    "supabase/migrations/20270101000000_retry_job_manager_e_enfileirar.sql",
+   "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
    "supabase/migrations/20270103000000_performance_por_periodo.sql",
    "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
    "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
@@ -88631,6 +89075,8 @@
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
    "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
@@ -88641,6 +89087,8 @@
    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
+   "supabase/tests/papel_e_segundo_fator.setup.sql",
+   "supabase/tests/papel_e_segundo_fator.test.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/stops_sem_delete.setup.sql",
    "supabase/tests/telefone_digitado.setup.sql",
@@ -88728,6 +89176,8 @@
    "get_pending_escalations",
    "get_user_permissions",
    "get_user_roles",
+   "guardar_telefone_digitado",
+   "guardar_telefones_do_pedido",
    "has_permission",
    "has_role",
    "hourly_metrics_manager",
@@ -94251,6 +94701,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "get_performance_por_periodo",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -96425,6 +96971,102 @@
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select",
     "object": "orders_operator_view",
@@ -96631,6 +97273,118 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_transicao_status_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefone_digitado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guardar_telefones_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aprovar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rejeitar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "classificar_motorista_da_fila",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "public",
+    "objkind": "sequences",
+    "roles": "service_role",
+    "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "f164",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/papel_e_segundo_fator.test.sql"
    },
    {
     "kind": "grant",
@@ -96973,9 +97727,7 @@
    "driver_incidents": [
     "created_at"
    ],
-   "driver_approval_queue": [
-    "created_at"
-   ],
+   "driver_approval_queue": [],
    "active_tracking": [],
    "alerts": [
     "created_at"
@@ -97007,10 +97759,7 @@
     "created_at",
     "updated_at"
    ],
-   "user_roles": [
-    "created_at",
-    "updated_at"
-   ],
+   "user_roles": [],
    "permissions": [],
    "role_permissions": [],
    "rate_limit_logs": [
@@ -97147,10 +97896,7 @@
     "created_at",
     "updated_at"
    ],
-   "messaging_settings": [
-    "updated_at",
-    "updated_by"
-   ],
+   "messaging_settings": [],
    "message_templates": [
     "created_at",
     "updated_at",
@@ -97968,6 +98714,36 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `assigned_at` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `assigned_by` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `id` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `notes` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_at` usada no código não existe no schema de `user_roles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `acknowledged_at` usada no código não existe no schema de `alerts`",
     "where": []
    },
@@ -98064,16 +98840,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `requested_at` usada no código não existe no schema de `driver_approval_queue`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `risk_score` usada no código não existe no schema de `driver_approval_queue`",
     "where": []
    },
    {
@@ -98178,12 +98944,67 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `monthly_budget_cents` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pilot_mode` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `quiet_hours_by_role` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `shadow_mode` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `sms_fallback_after_min` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `sms_provider` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_at` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_by` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `whatsapp_provider` usada no código não existe no schema de `messaging_settings`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `created_at` usada no código não existe no schema de `permissions`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `description` usada no código não existe no schema de `permissions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `module` usada no código não existe no schema de `permissions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `name` usada no código não existe no schema de `permissions`",
     "where": []
    },
    {
@@ -98623,11 +99444,11 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
-   "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`lalamove_orders.status` tem valores ['PENDING', 'ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`driver_approval_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`alerts_sent.status` tem valores ['failed', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -141233,6 +142054,16 @@
    "path": "supabase/migrations/20270101120000_stops_sem_delete.sql",
    "lines": 54
   },
+  "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql": {
+   "path": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "lines": 217,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql": {
+   "path": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+   "lines": 176,
+   "uses_service_role": true
+  },
   "supabase/migrations/20270103000000_performance_por_periodo.sql": {
    "path": "supabase/migrations/20270103000000_performance_por_periodo.sql",
    "lines": 106,
@@ -141494,6 +142325,16 @@
    "path": "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
    "lines": 33
   },
+  "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql": {
+   "path": "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+   "lines": 181,
+   "uses_service_role": true
+  },
+  "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql": {
+   "path": "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+   "lines": 156,
+   "uses_service_role": true
+  },
   "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql": {
    "path": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 5
@@ -141678,6 +142519,18 @@
    "lines": 51,
    "is_test": true
   },
+  "supabase/tests/papel_e_segundo_fator.setup.sql": {
+   "path": "supabase/tests/papel_e_segundo_fator.setup.sql",
+   "lines": 336,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/papel_e_segundo_fator.test.sql": {
+   "path": "supabase/tests/papel_e_segundo_fator.test.sql",
+   "lines": 154,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/retry_job.test.sql": {
    "path": "supabase/tests/retry_job.test.sql",
    "lines": 139,
@@ -141746,10 +142599,26 @@
   }
  },
  "git": {
-  "sha": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
+  "sha": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "2ffbdc6",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(e166): segundo fator nas decisoes de motorista e teste por papel (#1926)",
+    "files": [
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+     "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+     "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+     "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+     "supabase/tests/papel_e_segundo_fator.setup.sql",
+     "supabase/tests/papel_e_segundo_fator.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
    {
     "sha": "19a6a25",
     "date": "2027-01-01",
@@ -142175,34 +143044,24 @@
      "src/services/orders.ts",
      "src/services/reportData.ts"
     ]
-   },
-   {
-    "sha": "efefe13",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): fixture le a view de pedidos e nao conta telemetria como escrita (#1829)",
-    "files": [
-     "e2e/confirmacoes-destrivas.e2e.ts",
-     "e2e/helpers/fluxo.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
-    8
+    9
    ],
    [
     "inventario/estado/rotas.json",
     7
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
+    "supabase/tests/run.sh",
     6
    ],
    [
-    "supabase/tests/run.sh",
-    5
+    "scripts/ci/migration-data-futura-baseline.json",
+    6
    ],
    [
     ".github/workflows/apply-migrations.yml",
@@ -142249,10 +143108,6 @@
     2
    ],
    [
-    "e2e/helpers/fluxo.ts",
-    2
-   ],
-   [
     "src/integrations/supabase/types/views.tables.ts",
     2
    ],
@@ -142266,6 +143121,10 @@
    ],
    [
     ".github/workflows/avisa-falha.yml",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ]
   ]
