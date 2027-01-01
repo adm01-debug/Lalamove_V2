@@ -255,37 +255,17 @@ begin
   end if;
 
   if i.tipo = 'corrida.solicitada' then
+    -- Erro de validacao da corrida: o tratador devolve `falha` (nao relanca), e quem
+    -- chama o registra fora do bloco onde o erro aconteceu. O `raise` no mesmo bloco
+    -- desfazia o evento_inbox_erros e o ultimo_erro que tinham sido gravados ali.
+    -- O processador (evento_inbox_processar) fecha o evento quando o tratador retorna,
+    -- entao ele so carimba processado_em quando o tratador tambem nao deixou falha.
     begin
       return jsonb_build_object('resultado',
         public.promo_corrida_do_loggi_receber(i.ids, i.dados, i.evento_id));
     exception when others then
-      -- Nao relanca: o `raise` desfaria o evento_inbox_erros e o ultimo_erro gravados aqui.
-      -- O processador (evento_inbox_processar) fecha o evento quando o tratador retorna,
-      -- entao a resposta de falha e `sem_tratador: false` com o erro gravado nas duas tabelas.
-      v_erro := SQLERRM;
-      insert into public.evento_inbox_erros (evento_id, tipo, erro)
-      values (i.evento_id, i.tipo, left(v_erro, 2000))
-      on conflict (evento_id) do update
-        set erro = excluded.erro,
-            tentativas = public.evento_inbox_erros.tentativas + 1,
-            ultimo_em = now(),
-            resolvido_em = null;
-      begin
-        -- Subtransacao propria: quando o erro e de validacao de OUTRA corrida ja existente
-        -- (corrida_ja_vinculada, corrida_duplicada), a subtransacao desfaz a gravacao e a
-        -- excecao nao aborta o registro em evento_inbox_erros. Se a falha for na propria
-        -- gravacao, nem o insere nem o assinala. Por isso so quem tem a corrida NA TABELA
-        -- recebe ultimo_erro: criar uma linha fantasma aqui faria a proxima corrida valida
-        -- com o mesmo id ser recusada como duplicada.
-        update public.promo_corrida_do_loggi
-           set ultimo_erro = left(v_erro, 500), atualizada_em = now()
-         where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
-      exception when others then
-        null;                                  -- so o evento_inbox_erros registra
-      end;
-      -- Pelo kit, erro e excecao: o processador deixa o evento sem processado_em
-      -- (volta por eventos_reprocessar_entrada) e nao marca evento_inbox_erros como resolvido.
-      raise;
+      v_erro := left(SQLERRM, 2000);
+      return jsonb_build_object('falha', v_erro);
     end;
   end if;
 
