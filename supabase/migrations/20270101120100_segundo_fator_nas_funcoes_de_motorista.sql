@@ -1,6 +1,21 @@
--- Desfaz 20270110027000_segundo_fator_nas_funcoes_de_motorista: devolve as tres
--- RPCs da fila de motorista ao corpo que esta em producao (so papel, sem 2FA).
--- Rodar de novo da o mesmo resultado.
+-- E166: decisoes da fila de motorista exigem papel (admin/manager) e segundo fator (2FA).
+--
+-- As policies das tabelas ja exigem papel + segundo fator (current_aal2) em
+-- 20261231123000 e 20270110003000. As tres RPCs de decisao da fila de motorista
+-- (aprovar_motorista_da_fila, rejeitar_motorista_da_fila e
+-- classificar_motorista_da_fila) sao SECURITY DEFINER, tem EXECUTE para
+-- authenticated e, em producao, so conferem o papel: quem tem admin ou manager e
+-- entrou so com a senha (aal1) mudava o cadastro do motorista chamando a RPC
+-- direto pelo PostgREST, sem passar pelas policies que exigem 2FA.
+--
+-- Correcao: o segundo fator entra na mesma condicao de papel, dentro das tres
+-- funcoes. O corpo de cada uma continua igual ao que esta no ar (o do repo,
+-- 20270104000000, chamava exigir_papel_de_aprovacao; aqui a guarda e inline,
+-- como em producao). A transacao unica fila + motorista e o retorno TRUE/FALSE
+-- continuam iguais. Quem ja tem 2FA (aal2) e admin/manager nao sente diferenca.
+--
+-- Idempotente (CREATE OR REPLACE com a mesma assinatura). Rodar de novo da o
+-- mesmo resultado. Volta: supabase/rollbacks/, mesmo nome.
 
 BEGIN;
 
@@ -25,6 +40,12 @@ BEGIN
   IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
        OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
     RAISE EXCEPTION 'aprovacao de motorista exige papel admin ou manager'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'aprovar de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 
@@ -76,6 +97,12 @@ BEGIN
   IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
        OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
     RAISE EXCEPTION 'rejeicao de motorista exige papel admin ou manager'
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'rejeitar de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 
@@ -136,6 +163,12 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'classificar de motorista exige segundo fator (2FA)'
+      USING ERRCODE = '42501';
+  END IF;
+
   UPDATE public.driver_approval_queue
      SET status = p_queue_status,
          reviewed_at = now(),
@@ -169,6 +202,9 @@ BEGIN
 END;
 $$;
 
+-- Least privilege: o guard do CI cobra REVOKE explicito em toda migration com
+-- SECURITY DEFINER. Os grants ficam como em producao: so quem esta logado
+-- (authenticated) e o servidor (service_role) executam, nunca anon.
 REVOKE ALL ON FUNCTION public.aprovar_motorista_da_fila(uuid, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.rejeitar_motorista_da_fila(uuid, text) FROM PUBLIC, anon;
 REVOKE ALL ON FUNCTION public.classificar_motorista_da_fila(uuid, public.approval_status, public.driver_status, text, numeric, text, text, boolean) FROM PUBLIC, anon;
