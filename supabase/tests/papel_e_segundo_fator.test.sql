@@ -19,6 +19,10 @@ DECLARE
   v_fila text := split_part(p_espera, ' ', 1);
   v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera);
 BEGIN
+  DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa';
+  IF p_papel IN ('admin', 'manager', 'operator', 'viewer') THEN
+    INSERT INTO public.user_roles (user_id, role, is_active) VALUES ('00000000-0000-0000-0000-00000000aaaa', p_papel::app_role, true);
+  END IF;
   PERFORM set_config('request.jwt.claims', CASE WHEN p_papel = 'anonimo' THEN '{}' ELSE json_build_object('sub', '00000000-0000-0000-0000-00000000aaaa', 'aal', p_aal, 'role', 'authenticated')::text END, true);
   INSERT INTO f164 (caso, papel, aal, via, resultado, det) VALUES (p_caso, p_papel, p_aal, p_via, 'erro', '?');
   BEGIN
