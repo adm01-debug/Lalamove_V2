@@ -33,7 +33,7 @@ defaults:
 jobs:
   regerar:
     name: Regerar o grafo
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     timeout-minutes: 30
     permissions:  # zizmor: ignore[excessive-permissions]
       contents: write

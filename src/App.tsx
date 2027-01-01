@@ -24,6 +24,7 @@ import {
 } from "@/routes/route-config";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { OfflineIndicator, InstallPrompt } from "@/components/pwa/OfflineIndicator";
+import { AvisoPreviaSoLeitura } from "@/components/pwa/AvisoPreviaSoLeitura";
 import { KeyboardShortcutsHelp } from "@/components/ui/keyboard-shortcuts-help";
 import { HintProvider } from "@/components/ui/contextual-hints";
 import { FallbackDeRota, RouteProgressBar } from "@/components/layout/RouteProgressBar";
@@ -238,6 +239,7 @@ const AppContent = () => {
                 <Toaster />
                 <DeviceDetector />
                 <CommandPaletteEnhanced />
+                <AvisoPreviaSoLeitura />
                 <OfflineIndicator />
                 <InstallPrompt />
                 {!isAuthPage && (

@@ -70,6 +70,44 @@ Deno.test("com destino, publica corrida.status@1 com ids e chave de negocio por 
   assertEquals(dados.motorista_id, "d1");
 });
 
+Deno.test("E284: corrida pedida pelo Loggi leva o loggi_corrida_id nos ids e o motorista so quando ha", async () => {
+  const { client, rpcs } = fakeSupabase(true);
+  await publicarCorridaStatus(client, {
+    ...env,
+    status: "ONGOING",
+    status_anterior: "ASSIGNED",
+    pedido_origem_id: "loggi-777",
+    motorista_primeiro_nome: "Carlos",
+    veiculo_placa: "ABC1D23",
+  });
+  const { args } = rpcs[0];
+  assertEquals(args.p_ids, {
+    lalamove_corrida_id: "c1",
+    lalamove_order_id: "L-1",
+    loggi_corrida_id: "loggi-777",
+  });
+  const dados = args.p_dados as Record<string, unknown>;
+  assertEquals(dados.pedido_origem_id, "loggi-777");
+  assertEquals(dados.motorista_primeiro_nome, "Carlos");
+  assertEquals(dados.veiculo_placa, "ABC1D23");
+});
+
+Deno.test("E284: corrida nascida na tela nao leva dado de motorista no barramento", async () => {
+  const { client, rpcs } = fakeSupabase(true);
+  await publicarCorridaStatus(client, {
+    ...env,
+    status: "ONGOING",
+    status_anterior: "ASSIGNED",
+    motorista_primeiro_nome: null,
+    veiculo_placa: null,
+  });
+  const { args } = rpcs[0];
+  assertEquals(args.p_ids, { lalamove_corrida_id: "c1", lalamove_order_id: "L-1" });
+  const dados = args.p_dados as Record<string, unknown>;
+  assertEquals("motorista_primeiro_nome" in dados, false);
+  assertEquals("veiculo_placa" in dados, false);
+});
+
 Deno.test("chave muda por estado e e estavel para o mesmo estado", () => {
   assertEquals(chaveCorridaStatus("c1", "PICKED_UP"), "lalamove:corrida:c1:PICKED_UP");
   assertEquals(chaveCorridaStatus("c1", "PICKED_UP"), chaveCorridaStatus("c1", "PICKED_UP"));

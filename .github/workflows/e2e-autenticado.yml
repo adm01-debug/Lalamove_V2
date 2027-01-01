@@ -29,7 +29,7 @@ jobs:
   autenticado:
     timeout-minutes: 20
     name: E2E por papel (admin/viewer)
-    runs-on: [self-hosted, Linux, X64, executor-local]
+    runs-on: ${{ vars.EXECUTOR_LOCAL == 'sim' && 'executor-local' || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -50,6 +50,13 @@ jobs:
           E2E_OPERATOR_PASSWORD: ${{ secrets.E2E_OPERATOR_PASSWORD }}
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+      - name: Confere que o banco do E2E nao e o de producao (E212)
+        # E212: o secret aponta para o banco de teste; se apontar para producao o
+        # job para antes de abrir o app. Imprime so IGUAL/DIFERENTE, nunca a ref.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/ci/confere-banco-de-teste.mjs e2e
       - name: Run E2E tests
         # Etapa 185: este job prova o RBAC com sessao real. Rodar
         # `npx playwright test` (a suite inteira) misturava regressao visual

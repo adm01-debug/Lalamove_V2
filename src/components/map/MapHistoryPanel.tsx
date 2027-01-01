@@ -1,11 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { History, X, Loader2, MapPin, Clock, Play, Pause, ChevronLeft, ChevronRight, Download, FileText } from 'lucide-react';
+import { History, X, Loader2, MapPin, Clock, Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { TrackingEvent } from '@/hooks/useTrackingHistory';
-import { formatDateTime, formatTime } from '@/lib/format';
 
 interface MapHistoryPanelProps {
   show: boolean;
@@ -41,84 +40,8 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
     return () => clearInterval(interval);
   }, [playbackActive, history, onPlaybackUpdate, playbackSpeed]);
 
-  const exportToCSV = () => {
-    if (!history || history.length === 0) return;
-    
-    const headers = ['ID', 'Data/Hora', 'Latitude', 'Longitude', 'Velocidade', 'Heading', 'Evento'];
-    const csvContent = [
-      headers.join(','),
-      ...history.map(e => [
-        e.id,
-        e.created_at ? new Date(e.created_at).toISOString() : 'N/A',
-        e.latitude || 0,
-        e.longitude || 0,
-        e.speed || 0,
-        e.heading || 0,
-        e.event_type || 'TRACK'
-      ].join(','))
-    ].join('\n');
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    link.setAttribute('href', url);
-    link.setAttribute('download', `trajetoria_${driverName.replace(/\s+/g, '_')}_${new Date().getTime()}.csv`);
-    link.style.visibility = 'hidden';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const exportToPDF = async () => {
-    if (!history || history.length === 0) return;
-
-    const { default: jsPDF } = await import('jspdf');
-    const { default: autoTable } = await import('jspdf-autotable');
-    const doc = new jsPDF();
-    const tableColumn = ["Data/Hora", "Lat", "Lng", "Vel (km/h)", "Tipo"];
-    const tableRows = history.map(e => [
-      e.created_at ? new Date(e.created_at).toLocaleString('pt-BR') : 'N/A',
-      typeof e.latitude === 'number' ? e.latitude.toFixed(6) : '0',
-      typeof e.longitude === 'number' ? e.longitude.toFixed(6) : '0',
-      e.speed ?? 0,
-      e.event_type || 'TRACK'
-    ]);
-
-    // Estatísticas: considera apenas leituras de velocidade válidas (não-nulas),
-    // evitando que registros sem GPS puxem a média para baixo.
-    const validSpeeds = history
-      .map(e => e.speed)
-      .filter((s): s is number => typeof s === 'number');
-    const maxSpeed = validSpeeds.length > 0 ? Math.max(...validSpeeds) : 0;
-    const avgSpeed = validSpeeds.length > 0
-      ? validSpeeds.reduce((acc, s) => acc + s, 0) / validSpeeds.length
-      : 0;
-    
-    const startTime = history[0]?.created_at ? new Date(history[0].created_at) : null;
-    const endTime = history[history.length - 1]?.created_at ? new Date(history[history.length - 1].created_at) : null;
-    const durationMin = (startTime && endTime) ? Math.floor((endTime.getTime() - startTime.getTime()) / 60000) : 0;
-
-    doc.setFontSize(18);
-    doc.text(`Relatório de Trajetória - ${driverName}`, 14, 20);
-    
-    doc.setFontSize(10);
-    // O relatorio sai do navegador de quem clicou; sem fuso explicito, o horario
-    // gravado dependia da maquina. Agora segue a convencao da operacao.
-    doc.text(`Gerado em: ${formatDateTime(new Date())}`, 14, 30);
-    doc.text(`Período: ${formatTime(startTime)} - ${formatTime(endTime)} (${durationMin} min)`, 14, 35);
-    doc.text(`Velocidade Máxima: ${maxSpeed} km/h | Média: ${avgSpeed.toFixed(1)} km/h`, 14, 40);
-    doc.text(`Total de eventos: ${history.length}`, 14, 45);
-
-    autoTable(doc, {
-      head: [tableColumn],
-      body: tableRows,
-      startY: 55,
-      theme: 'grid',
-      headStyles: { fillColor: [139, 92, 246] }
-    });
-
-    doc.save(`trajetoria_${driverName.replace(/\s+/g, '_')}_${new Date().getTime()}.pdf`);
-  };
+  // E167 — a trajetoria nao sai mais do sistema: sem download, nao ha arquivo
+  // com o nome de quem dirigiu nem com os pontos por onde passou.
 
   if (!show) return null;
 
@@ -290,24 +213,6 @@ export function MapHistoryPanel({ show, driverName, history, loading, onClose, o
                   </div>
                 </ScrollArea>
                 
-                <div className="grid grid-cols-2 gap-2">
-                  <Button 
-                    variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
-                    onClick={exportToCSV}
-                  >
-                    <Download aria-hidden="true" className="w-3 h-3 mr-1.5" />
-                    CSV
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    className="h-8 text-xs font-black uppercase tracking-widest bg-foreground/5 border-border/60 hover:bg-foreground/10"
-                    onClick={exportToPDF}
-                  >
-                    <FileText aria-hidden="true" className="w-3 h-3 mr-1.5" />
-                    PDF
-                  </Button>
-                </div>
               </>
             ) : (
               <div className="flex flex-col items-center justify-center py-10 gap-2 opacity-50">

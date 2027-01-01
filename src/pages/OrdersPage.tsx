@@ -8,14 +8,10 @@ import { PullToRefresh } from '@/components/ui/pull-to-refresh';
 import { DataRefreshIndicator } from '@/components/ui/data-refresh-indicator';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
-  Search, Plus, Download, Upload, Package, CheckCircle2, XCircle,
-  Truck, Sparkles, RefreshCw, AlertTriangle, ChevronLeft, ChevronRight, Loader2
+  Search, Plus, Upload, Package, CheckCircle2, XCircle,
+  Truck, Sparkles, RefreshCw, AlertTriangle, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
-import { format } from 'date-fns';
 import {
   useRecentOrders, useOrderStats, usePedidoPorId, PAGE_SIZE_OPTIONS, normalizarTamanho,
   type PageSize,
@@ -43,7 +39,6 @@ import { useHighlightParam } from '@/hooks/useHighlightParam';
 import { useOverlayParam } from '@/hooks/useOverlayParam';
 import { useSearchParamsState } from '@/hooks/useSearchParamsState';
 import { concluirTarefa, iniciarTarefa } from '@/services/navigationTelemetry';
-import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 
 /** `?status=` fora da lista cai em ALL; `normalizarTamanho` ja cobre `size`. */
 const OPCOES_STATUS = { replace: true, resetar: ['page'] } as const;
@@ -256,48 +251,10 @@ export function OrdersPage() {
   // de novo aqui esconderia pedidos de outras páginas.
   const filteredOrders = orders;
 
-  // Etapa 193: o botao Exportar nao tinha onClick. Exporta TODOS os pedidos do
-  // filtro atual (nao so os 20 da pagina), senao a planilha ficaria incompleta
-  // sem o usuario saber.
-  const [exporting, setExporting] = useState(false);
-  const handleExport = useCallback(async (formato: 'csv' | 'xlsx') => {
-    setExporting(true);
-    try {
-      const { fetchAllOrders } = await import('@/hooks/useRecentOrders');
-      const { exportToCSV } = await import('@/lib/exportUtils');
-      const { exportToExcel } = await import('@/lib/exportExcel');
-      const todos = await fetchAllOrders(statusFilter, q);
-      if (todos.length === 0) {
-        toast.info('Nada para exportar', { description: 'Nenhum pedido encontrado com os filtros atuais.' });
-        return;
-      }
-      const linhas = todos.map((o) => ({
-        'ID Lalamove': o.lalamoveId,
-        'Pedido interno': o.internalOrderId ?? '',
-        Status: o.status,
-        Cliente: o.customerName,
-        'Telefone cliente': o.customerPhone === TELEFONE_RESTRITO ? '' : o.customerPhone,
-        Coleta: o.pickupAddress,
-        Entrega: o.deliveryAddress,
-        Motorista: o.driverName ?? '',
-        'Telefone motorista': o.driverPhone === TELEFONE_RESTRITO ? '' : (o.driverPhone ?? ''),
-        'Agendado para': o.scheduledAt ? format(o.scheduledAt, 'dd/MM/yyyy HH:mm') : '',
-        'Entrega estimada': o.estimatedDelivery ? format(o.estimatedDelivery, 'dd/MM/yyyy HH:mm') : '',
-        'Entrega realizada': o.actualDelivery ? format(o.actualDelivery, 'dd/MM/yyyy HH:mm') : '',
-        'Custo': o.totalCost,
-        Moeda: o.currency,
-        Veiculo: o.vehicleType,
-      }));
-      const base = `pedidos-${format(new Date(), 'yyyyMMdd-HHmm')}`;
-      if (formato === 'csv') exportToCSV(linhas, base);
-      else await exportToExcel([{ name: 'Pedidos', rows: linhas }], base);
-      toast.success(`${linhas.length} pedido(s) exportado(s)`);
-    } catch (e) {
-      toast.error('Falha ao exportar', { description: e instanceof Error ? e.message : String(e) });
-    } finally {
-      setExporting(false);
-    }
-  }, [statusFilter, q]);
+  // E167: a exportacao de pedidos saiu. A planilha levava nome, telefone e
+  // endereco de cliente e motorista para fora do sistema, o que a regra do dono
+  // de 14/12 proibe. Quem precisa do dado consulta a tela, com o papel e o
+  // segundo fator exigidos. A tabela abaixo continua exportando so contagem.
 
   // Etapa 230: os quatro numeros vem do banco (useOrderStats), no escopo do
   // filtro inteiro — nao da pagina de 20. `totalCount` e o fallback enquanto a
@@ -358,21 +315,6 @@ export function OrdersPage() {
             <IconButton variant="outline" label="Atualizar pedidos" className="bg-secondary/50 hidden sm:flex h-9 w-9 sm:h-10 sm:w-10" onClick={handleRefresh} disabled={isFetching} icon={<RefreshCw aria-hidden="true" className={cn("w-4 h-4", isFetching && "animate-spin")} />} />
             <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setFetchDialogOpen(true)}><Search aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Buscar por ID</span></Button>
             <Button variant="outline" size="sm" className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" onClick={() => setImportDialogOpen(true)}><Upload aria-hidden="true" className="w-4 h-4 sm:mr-2" /><span className="hidden sm:inline">Importar CSV</span></Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" disabled={exporting} className="bg-secondary/50 h-9 sm:h-10 px-2.5 sm:px-4" title="Exporta todos os pedidos dos filtros atuais, não só os desta página">
-                  {exporting ? <Loader2 aria-hidden="true" className="w-4 h-4 sm:mr-2 animate-spin" /> : <Download aria-hidden="true" className="w-4 h-4 sm:mr-2" />}
-                  <span className="hidden sm:inline">{exporting ? 'Exportando...' : 'Exportar'}</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
-                  Todos os pedidos dos filtros atuais ({totalCount})
-                </DropdownMenuLabel>
-                <DropdownMenuItem onClick={() => void handleExport('csv')}>CSV (.csv)</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => void handleExport('xlsx')}>Excel (.xlsx)</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
           </div>
         </div>
 

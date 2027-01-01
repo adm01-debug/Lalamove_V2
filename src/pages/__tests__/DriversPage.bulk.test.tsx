@@ -130,6 +130,16 @@ describe('DriversPage — acao em massa', () => {
     expect(screen.getByRole('button', { name: /limpar sele/i })).toBeTruthy();
   });
 
+  it('a barra de acoes nao oferece exportar motoristas (E167)', async () => {
+    montar();
+    await screen.findByText('Ana Souza');
+    fireEvent.click(
+      document.querySelector('[class*="rounded-xl"] [role="checkbox"]') as HTMLElement,
+    );
+    await waitFor(() => expect(screen.getByText(/de 2 selecionados/)).toBeTruthy());
+    expect(screen.queryByRole('button', { name: /exportar/i })).toBeNull();
+  });
+
   it('aprovar em massa chama a mutation uma vez por motorista', async () => {
     montar();
     await screen.findByText('Ana Souza');

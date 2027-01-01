@@ -177,11 +177,17 @@ for path in sorted(mig.glob('*.sql')):
         linha = lines[i]
         if alvo.match(linha.strip()):
             out.append(f'-- {path.name}:{i + 1}')
+            inicio = len(out)
             while True:
                 out.append(lines[i])
                 if lines[i].rstrip().endswith(';'):
                     break
                 i += 1
+            # O harness roda sobre banco que pode ja ter as policies (rodada repetida no
+            # mesmo Postgres): sem o DROP antes, um CREATE da propria migration derruba tudo.
+            m = re.match(r'\s*CREATE POLICY (?:IF NOT EXISTS )?("[^"]+"|\w+)', out[inicio], re.I)
+            if m:
+                out.insert(inicio, f'DROP POLICY IF EXISTS {m[1]} ON public.{alvo.match(linha.strip())[1]};')
             out.append('')
         elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
             fim = i
@@ -268,9 +274,9 @@ PY
 # --- 3. sobe o Postgres descartavel (ou usa o service container do CI) -----
 run_sql() {
   if [ "$EXTERNAL_PG" = 1 ]; then
-    psql -q -v ON_ERROR_STOP=1 -f -
+    psql -q -v ON_ERROR_STOP=1 -f - "$@"
   else
-    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
+    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f - "$@"
   fi
 }
 
@@ -349,10 +355,14 @@ echo "--- transicao_status_pedido.test.sql"
 
 # O telefone digitado num pedido nao some. Banco proprio; a migration entra duas vezes.
 echo "--- telefone_digitado.test.sql"
-cat "$HERE/telefone_digitado.setup.sql" \
-  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
-  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
-  "$HERE/telefone_digitado.test.sql" | run_sql
+{
+  cat "$HERE/telefone_digitado.setup.sql" \
+    "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+    "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+    "$HERE/telefone_digitado.test.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
@@ -370,5 +380,124 @@ echo "--- agregados_de_entrega.test.sql"
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
 echo "--- 04_rls_negativa.sql"
 run_sql < "$HERE/04_rls_negativa.sql"
+
+# Telefone e visoes de operador: a base do 00_stubs.sql nao tem visao nem papel, entao o setup monta o
+# minimo, as duas migrations entram (cada uma duas vezes) e a conferencia falha se o telefone, o payload
+# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. A volta roda pelo
+# caminho real de supabase/rollbacks; o psql do `docker exec` nao ve o repositorio, entao o run.sh copia o
+# arquivo para dentro do container e passa o caminho em `fila_volta`.
+echo "--- telefone_e_visoes_de_operador.test.sql"
+# Dentro do container o `docker exec` nao ve o repositorio: a volta vai copiada para /tmp.
+TELEFONE_VOLTA="/tmp/lala_volta_20270110023000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  TELEFONE_VOLTA="$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $TELEFONE_VOLTA" \
+    < "$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+fi
+{
+  cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
+  for m in 20270110024000_alerta_enviado_sem_telefone_cru 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras 20270110025000_observacoes_das_visoes_mascaradas; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/telefone_e_visoes_de_operador.test.sql"
+} | run_sql -v fila_volta="$TELEFONE_VOLTA"
+
+# E167: arquivar e da gerencia, o operador nao arquiva nem desarquiva, e o desfazer do
+# 20261230140000 nao retira as colunas quando ha arquivamento. A volta e rodada solta,
+# como o conferente roda.
+echo "--- arquiva_pedido_so_gerencia.test.sql"
+ARQUIVA_VOLTA="/tmp/lala_volta_20261230140000.sql"
+ARQUIVA_TMP="/tmp/lala_volta_20261230140000.filtrado.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  ARQUIVA_VOLTA="$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $ARQUIVA_VOLTA" \
+    < "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"
+fi
+for m in "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$MIG/20261230140000_pedido_arquiva_em_vez_de_apagar.sql" "$HERE/../rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql"; do
+  sed "s#\\\\i supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql#\\\\i $ARQUIVA_VOLTA#" "$HERE/arquiva_pedido_so_gerencia.test.sql" > "$ARQUIVA_TMP"
+  cat "$HERE/arquiva_pedido_so_gerencia.setup.sql" "$m" "$ARQUIVA_TMP" | run_sql
+done
+# Mural 9225: o desfazer do 20270110017000 tem de recusar de verdade. O conferente roda os arquivos de
+# desfazer sem `--single-transaction`, entao o isolamento tem de vir do proprio arquivo, com BEGIN/COMMIT:
+# quando o desfazer para no meio, o que ja rodou volta atras em vez de ficar aplicado pela metade.
+# A prova e o estado que este desfazer deixa nas visoes (security_invoker=true), que nao passa pelo
+# laco da 20270110023000 visto acima. Sem transacao, a primeira visao ficaria em true mesmo com o erro.
+echo "--- desfazer_em_transacao.test.sql"
+VOLTA_SOLTA="/tmp/lala_volta_017000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  VOLTA_SOLTA="$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $VOLTA_SOLTA" \
+    < "$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+fi
+{
+  # Estado conhecido antes: false, que e o que a subida deixa.
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = false);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = false);"
+  echo "\\echo 'desfazer: recusa sem transacao solta'"
+  # Sem o `ON_ERROR_STOP` do laco: o desfazer vai parar no meio de proposito, como faria um operador.
+  echo "\\set ON_ERROR_STOP off"
+  echo "\\ir $VOLTA_SOLTA"
+  echo "\\set ON_ERROR_STOP on"
+  # `notification_messages` e o ultimo nome da lista: a primeira visao ja foi mudada quando o erro chega.
+  echo "DO \$\$ BEGIN"
+  echo "  IF to_regclass('public.notification_messages') IS NOT NULL THEN"
+  echo "    RAISE EXCEPTION 'o desfazer nao parou no meio: o caso de prova deixou de existir';"
+  echo "  END IF;"
+  echo "  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.orders_operator_view'::regclass"
+  echo "               AND coalesce(array_to_string(c.reloptions, ','), '') LIKE '%security_invoker=true%') THEN"
+  echo "    RAISE EXCEPTION 'desfazer abortado deixou a primeira visao mudada: falta BEGIN/COMMIT no arquivo';"
+  echo "  END IF;"
+  echo "  RAISE NOTICE 'OK: desfazer recusado volta atras inteiro';"
+  echo "END \$\$;"
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = true);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = true);"
+} | run_sql
+
+# corrida do Loggi de ponta a ponta: as duas migrations aplicadas duas vezes (subida e segunda
+# passada) num banco proprio, com barramento de eventos, pg_cron, Vault e pg_net em forma.
+echo "--- corrida_loggi.test.sql"
+{
+  cat "$HERE/corrida_loggi.setup.sql"
+  for m in 20270110026000_corrida_loggi_ponta_a_ponta 20270110026100_stops_sem_select_de_tabela; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/corrida_loggi.test.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+
+# E166: cancelar/editar pedido, editar/aprovar motorista e configurar exigem papel E 2FA. Banco
+# proprio, estrutura igual a producao (lal/usuarios, has_role lendo user_roles, current_aal2 lendo
+# o 'aal' do JWT). A migration nova e aplicada duas vezes (idempotencia). O teste abre e fecha a
+# transacao via RUN_TX, para o ON_ERROR_STOP=1 do run_sql nao abortar em RECUSA.
+echo "--- papel_e_segundo_fator.test.sql"
+{
+  cat "$HERE/papel_e_segundo_fator.setup.sql"
+    cat "$MIG/20270101120200_aprovacao_motorista_papel_igual_a_main.sql" "$MIG/20270101120200_aprovacao_motorista_papel_igual_a_main.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+RUN_TX=1 run_sql -v RUN_TX=1 -d lalamove_papel_mfa -f - < "$HERE/papel_e_segundo_fator.test.sql"
+# E167: depois da 20270101120000 nenhum papel apaga pedido, motorista ou parada em aal1 nem em
+# aal2; a correcao e a insercao de parada continuam. Banco proprio, como o de arquivamento.
+echo "--- stops_sem_delete.test.sql"
+STOPS_VOLTA="/tmp/lala_volta_20270101120000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  STOPS_VOLTA="$HERE/../rollbacks/20270101120000_stops_sem_delete.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $STOPS_VOLTA" \
+    < "$HERE/../rollbacks/20270101120000_stops_sem_delete.sql"
+fi
+sed "s#\\i supabase/rollbacks/20270101120000_stops_sem_delete.sql#\\i $STOPS_VOLTA#" \
+  "$HERE/stops_sem_delete.test.sql" > /tmp/lala_stops_sem_delete.filtrado.sql
+{
+  cat "$HERE/stops_sem_delete.setup.sql"
+  cat "$MIG/20270101120000_stops_sem_delete.sql"
+  cat /tmp/lala_stops_sem_delete.filtrado.sql
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
 echo "OK — harness completo"

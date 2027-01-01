@@ -43,6 +43,11 @@ export default defineConfig(({ mode }) => ({
     // Identifica a build em si (nao so a versao): dois deploys da mesma
     // versao precisam ser distinguiveis ao investigar um erro.
     "globalThis.__BUILD_ID__": JSON.stringify(BUILD_ID),
+    // E212: a previa da Vercel recebe o mesmo SUPABASE_PROJECT_REF da producao,
+    // entao o ref entra no bundle para a trava comparar em tempo de uso.
+    "import.meta.env.VITE_SUPABASE_REF_PRODUCAO__RAW": JSON.stringify(
+      process.env.SUPABASE_PROJECT_REF ?? "",
+    ),
   },
   server: {
     host: "::",

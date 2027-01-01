@@ -4,7 +4,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2 as ApproveIcon, Ban as BlockIcon, Shield as ShieldIcon, Trash2 as TrashIcon } from 'lucide-react';
 import { useUndoableAction } from '@/components/ui/undo-toast';
 import { showUndoToast } from '@/hooks/useGlobalUndo';
-import { exportToCSV } from '@/lib/exportUtils';
 import { createSwipeAction } from '@/components/ui/swipeable-list';
 import { defaultFilters, type DriverFilters } from '@/components/drivers/AdvancedFilters';
 import { filtrosDaUrl, filtrosParaUrl } from '@/lib/driverFiltersUrl';
@@ -155,21 +154,6 @@ export function useDriversPageController() {
       ),
     [runBulk, addBlacklistMutation],
   );
-
-  const handleBulkExport = useCallback(() => {
-    exportToCSV(
-      selectedDrivers.map((d) => ({
-        id: d.id,
-        nome: d.name,
-        telefone: d.phone ?? '',
-        placa: d.vehiclePlate ?? '',
-        status: d.status,
-        entregas: d.totalDeliveries,
-        concluidas: d.completedDeliveries,
-      })),
-      'motoristas-selecionados',
-    );
-  }, [selectedDrivers]);
 
   // Telefone so entra na busca quando o termo tem numero: quem ve o telefone mascarado
   // acharia todos os motoristas ao procurar um pedaco do texto da mascara.
@@ -432,7 +416,7 @@ export function useDriversPageController() {
     selectedIds, setSelectedIds, toggleSelected, filteredDrivers,
     listaProgressiva, sentinelaRef, bulkProcessing,
     handleBulkApprove, handleBulkBlock, handleBulkWhitelist, handleBulkBlacklist,
-    handleBulkExport, approveMutation, blockMutation,
+    approveMutation, blockMutation,
     addWhitelistMutation, addBlacklistMutation,
     removeWhitelistMutation, removeBlacklistMutation,
     getSwipeActions, openDialog, handleDialogConfirm,
