@@ -1,12 +1,15 @@
 import { Badge } from '@/components/ui/badge';
 import { Camera, ExternalLink } from 'lucide-react';
-import type { Stop } from './tipos';
+import type { Stop, StopProof } from './tipos';
 
 interface DeliveryProofsData {
   stopsData: Stop[] | undefined;
+  proofsData: StopProof[] | undefined;
 }
 
-export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
+export function DeliveryProofsSection({ stopsData, proofsData }: DeliveryProofsData) {
+  const provaDaParada = (stop: Stop) =>
+    stop.lalamove_stop_proofs?.[0] ?? proofsData?.find((p) => p.stop_id === stop.id);
   return (
     <>
       {/* POD/POP - Provas de Entrega */}
@@ -15,8 +18,8 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
         (stopsData as Stop[]).some(
           (s) =>
             s.pod_image_url ||
-            s.lalamove_stop_proofs?.[0]?.pod_image_url ||
-            s.lalamove_stop_proofs?.[0]?.pop_image_url,
+            provaDaParada(s)?.pod_image_url ||
+            provaDaParada(s)?.pop_image_url,
         ) && (
           <div className="glass-card p-4 rounded-lg">
             <h3 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
@@ -25,7 +28,7 @@ export function DeliveryProofsSection({ stopsData }: DeliveryProofsData) {
             </h3>
             <div className="grid grid-cols-2 gap-3">
               {(stopsData as Stop[]).map((stop) => {
-                const proof = stop.lalamove_stop_proofs?.[0];
+                const proof = provaDaParada(stop);
                 const imgUrl = proof?.pod_image_url ?? proof?.pop_image_url ?? stop.pod_image_url;
                 if (!imgUrl) return null;
                 const isPickup = stop.stop_index === 0 || !!proof?.pop_image_url;

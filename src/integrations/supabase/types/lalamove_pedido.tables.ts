@@ -468,4 +468,48 @@ export type lalamove_pedido_t = {
           },
         ]
   },
+  pedido_telefones_digitados: {
+        Row: {
+          id: number
+          informado_em: string
+          informado_por: string | null
+          nome: string | null
+          order_id: string
+          origem: string
+          papel: string
+          stop_index: number | null
+          telefone: string
+        }
+        Insert: {
+          id?: never
+          informado_em?: string
+          informado_por?: string | null
+          nome?: string | null
+          order_id: string
+          origem?: string
+          papel: string
+          stop_index?: number | null
+          telefone: string
+        }
+        Update: {
+          id?: never
+          informado_em?: string
+          informado_por?: string | null
+          nome?: string | null
+          order_id?: string
+          origem?: string
+          papel?: string
+          stop_index?: number | null
+          telefone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedido_telefones_digitados_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "lalamove_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+  },
 };

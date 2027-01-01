@@ -134,7 +134,7 @@ async function fetchLedger(filters: NotificationFilters): Promise<NotificationSe
 
 async function fetchLegacy(filters: NotificationFilters): Promise<NotificationSent[]> {
   let query = supabase
-    .from('alerts_sent')
+    .from('alerts_sent_operator_view')
     .select(`
       *,
       alert:alerts(id, title, type, severity, message)
@@ -215,7 +215,7 @@ export function summarizeNotificationStatus(rows: { status: string | null }[]) {
 async function fetchNotificationStats() {
   const [ledger, legacy] = await Promise.all([
     supabase.from('notification_messages').select('channel, status').limit(5000),
-    supabase.from('alerts_sent').select('channel, status'),
+    supabase.from('alerts_sent_operator_view').select('channel, status'),
   ]);
 
   if (ledger.error) throw ledger.error;

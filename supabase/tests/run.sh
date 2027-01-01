@@ -177,11 +177,17 @@ for path in sorted(mig.glob('*.sql')):
         linha = lines[i]
         if alvo.match(linha.strip()):
             out.append(f'-- {path.name}:{i + 1}')
+            inicio = len(out)
             while True:
                 out.append(lines[i])
                 if lines[i].rstrip().endswith(';'):
                     break
                 i += 1
+            # O harness roda sobre banco que pode ja ter as policies (rodada repetida no
+            # mesmo Postgres): sem o DROP antes, um CREATE da propria migration derruba tudo.
+            m = re.match(r'\s*CREATE POLICY (?:IF NOT EXISTS )?("[^"]+"|\w+)', out[inicio], re.I)
+            if m:
+                out.insert(inicio, f'DROP POLICY IF EXISTS {m[1]} ON public.{alvo.match(linha.strip())[1]};')
             out.append('')
         elif linha.strip().upper().startswith(('CREATE POLICY', 'DROP POLICY')):
             fim = i
@@ -268,9 +274,9 @@ PY
 # --- 3. sobe o Postgres descartavel (ou usa o service container do CI) -----
 run_sql() {
   if [ "$EXTERNAL_PG" = 1 ]; then
-    psql -q -v ON_ERROR_STOP=1 -f -
+    psql -q -v ON_ERROR_STOP=1 -f - "$@"
   else
-    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
+    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f - "$@"
   fi
 }
 
@@ -297,10 +303,25 @@ fi
 # --- 4. roda stubs -> funcoes -> fixture -> cenarios ----------------------
 # geo_functions.test.sql vinha do job "Geo geometry SQL tests" da main; entrou
 # aqui para que a consolidacao dos jobs geo nao perca os 7 asserts de geometria.
-for f in 00_stubs.sql 01_functions.sql 05_policies_rls.sql 03_fixture.sql 02_scenarios.sql; do
+for f in 00_stubs.sql 01_functions.sql 05_policies_rls.sql; do
   echo "--- $f"
   run_sql < "$HERE/$f"
 done
+# O portao abaixo prova que os stubs chegaram inteiros antes dos cenarios: se um passo falhar calado,
+# a fixture (e depois os cenarios) cai no meio e o banco fica sem as tabelas, nao com dado duplicado.
+echo "--- 03_fixture.sql"
+run_sql <<'SQL'
+do $guarda$
+begin
+  if to_regclass('public.lalamove_orders') is null then
+    raise exception 'harness: lalamove_orders ausente depois dos stubs (ON_ERROR_STOP caiu no meio)';
+  end if;
+end
+$guarda$;
+SQL
+run_sql < "$HERE/03_fixture.sql"
+echo "--- 02_scenarios.sql"
+run_sql < "$HERE/02_scenarios.sql"
 
 # Geo geometry: os 7 asserts que rodavam no job "Geo geometry SQL tests" da main.
 # GEO_ONLY=1 permite um job dedicado que roda so a geometria.
@@ -370,5 +391,64 @@ echo "--- agregados_de_entrega.test.sql"
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
 echo "--- 04_rls_negativa.sql"
 run_sql < "$HERE/04_rls_negativa.sql"
+
+# Telefone e visoes de operador: a base do 00_stubs.sql nao tem visao nem papel, entao o setup monta o
+# minimo, as duas migrations entram (cada uma duas vezes) e a conferencia falha se o telefone, o payload
+# bruto ou a tabela inteira voltarem a ser legiveis para quem consulta. Banco proprio. A volta roda pelo
+# caminho real de supabase/rollbacks; o psql do `docker exec` nao ve o repositorio, entao o run.sh copia o
+# arquivo para dentro do container e passa o caminho em `fila_volta`.
+echo "--- telefone_e_visoes_de_operador.test.sql"
+# Dentro do container o `docker exec` nao ve o repositorio: a volta vai copiada para /tmp.
+TELEFONE_VOLTA="/tmp/lala_volta_20270110023000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  TELEFONE_VOLTA="$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $TELEFONE_VOLTA" \
+    < "$HERE/../rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+fi
+{
+  cat "$HERE/telefone_e_visoes_de_operador.setup.sql"
+  for m in 20270110024000_alerta_enviado_sem_telefone_cru 20270110023000_telefones_e_visoes_de_operador 20270110021000_telefone_por_papel_demais_leituras 20270110025000_observacoes_das_visoes_mascaradas; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/telefone_e_visoes_de_operador.test.sql"
+} | run_sql -v fila_volta="$TELEFONE_VOLTA"
+
+# Mural 9225: o desfazer do 20270110017000 tem de recusar de verdade. O conferente roda os arquivos de
+# desfazer sem `--single-transaction`, entao o isolamento tem de vir do proprio arquivo, com BEGIN/COMMIT:
+# quando o desfazer para no meio, o que ja rodou volta atras em vez de ficar aplicado pela metade.
+# A prova e o estado que este desfazer deixa nas visoes (security_invoker=true), que nao passa pelo
+# laco da 20270110023000 visto acima. Sem transacao, a primeira visao ficaria em true mesmo com o erro.
+echo "--- desfazer_em_transacao.test.sql"
+VOLTA_SOLTA="/tmp/lala_volta_017000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  VOLTA_SOLTA="$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+else
+  docker exec -i "$CONT" sh -c "cat > $VOLTA_SOLTA" \
+    < "$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+fi
+{
+  # Estado conhecido antes: false, que e o que a subida deixa.
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = false);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = false);"
+  echo "\\echo 'desfazer: recusa sem transacao solta'"
+  # Sem o `ON_ERROR_STOP` do laco: o desfazer vai parar no meio de proposito, como faria um operador.
+  echo "\\set ON_ERROR_STOP off"
+  echo "\\ir $VOLTA_SOLTA"
+  echo "\\set ON_ERROR_STOP on"
+  # `notification_messages` e o ultimo nome da lista: a primeira visao ja foi mudada quando o erro chega.
+  echo "DO \$\$ BEGIN"
+  echo "  IF to_regclass('public.notification_messages') IS NOT NULL THEN"
+  echo "    RAISE EXCEPTION 'o desfazer nao parou no meio: o caso de prova deixou de existir';"
+  echo "  END IF;"
+  echo "  IF EXISTS (SELECT 1 FROM pg_class c WHERE c.oid = 'public.orders_operator_view'::regclass"
+  echo "               AND coalesce(array_to_string(c.reloptions, ','), '') LIKE '%security_invoker=true%') THEN"
+  echo "    RAISE EXCEPTION 'desfazer abortado deixou a primeira visao mudada: falta BEGIN/COMMIT no arquivo';"
+  echo "  END IF;"
+  echo "  RAISE NOTICE 'OK: desfazer recusado volta atras inteiro';"
+  echo "END \$\$;"
+  echo "ALTER VIEW public.orders_operator_view SET (security_invoker = true);"
+  echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = true);"
+} | run_sql
 
 echo "OK — harness completo"

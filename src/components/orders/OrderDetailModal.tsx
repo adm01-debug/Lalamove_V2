@@ -18,7 +18,7 @@ import { OrderActions } from './orderDetail/OrderActions';
 // forwardRef aqui evita warnings quando este modal está dentro de animações/layout
 export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps>(
   function OrderDetailModal({ order, open, onOpenChange }, ref) {
-    const { stopsData, stopsError, refetchStops, stopsFetching, trackingMapData } =
+    const { stopsData, stopsError, refetchStops, stopsFetching, proofsData, trackingMapData } =
       useOrderDetailData(order, open);
 
     // Etapa 187: saiu o `if (!order) return null`. Ao voltar do navegador o id sai
@@ -45,11 +45,12 @@ export const OrderDetailModal = forwardRef<HTMLDivElement, OrderDetailModalProps
                 <OrderFactsCard order={order} />
                 <DeliveryCodesSection
                   stopsData={stopsData}
+                  proofsData={proofsData}
                   stopsError={stopsError}
                   stopsFetching={stopsFetching}
                   refetchStops={refetchStops}
                 />
-                <DeliveryProofsSection stopsData={stopsData} />
+                <DeliveryProofsSection stopsData={stopsData} proofsData={proofsData} />
                 <TrackingSection order={order} />
                 <CommunicationSection order={order} />
                 <OrderActions order={order} onOpenChange={onOpenChange} />
