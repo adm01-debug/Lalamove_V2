@@ -31,7 +31,7 @@
 -- ultimo com os quatro papeis (admin, manager, operator, viewer). Depois da 009000, as
 -- colunas abertas aqui continuam sendo as que a tela de paradas le.
 --
--- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270101050100_stops_sem_select_de_tabela.sql
+-- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql
 
 -- ---------------------------------------------------------------------------
 -- 1. lalamove_stops: sai o SELECT de tabela, entram as colunas que nao sao de pessoa

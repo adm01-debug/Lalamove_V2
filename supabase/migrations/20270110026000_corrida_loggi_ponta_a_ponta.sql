@@ -1,4 +1,4 @@
--- 20270101050000_corrida_loggi_ponta_a_ponta.sql
+-- 20270110026000_corrida_loggi_ponta_a_ponta.sql
 --
 -- E284: a corrida pedida no Loggi executa no Lalamove e volta sozinha.
 --
@@ -288,6 +288,115 @@ revoke all on function public.eventos_tratador_do_sistema(uuid) from public, ano
 grant execute on function public.eventos_tratador_do_sistema(uuid) to service_role;
 
 -- -----------------------------------------------------------------------------
+-- 5a. Processador da inbox: falha do tratador deixa rastro.
+--     O tratador do sistema devolve `{"falha": "<motivo>"}` quando a entrada e
+--     invalida (ex.: corrida.solicitada sem coleta e entrega) e nao relanca, porque
+--     o `raise` no mesmo bloco desfaz o que tinha sido gravado no erro. O
+--     processador da 0230 so reconhece excecao: com o retorno normal carimbava
+--     `processado_em` e o aviso sumia (nem evento_inbox_erros, nem ultimo_erro).
+--     Aqui a mesma mensagem que a excecao gravaria e gravada fora do bloco que
+--     falhou: evento_inbox_erros (upsert, tentativas+1), o evento fica sem
+--     processado_em e a corrida do Loggi recebe `ultimo_erro` (criando a linha,
+--     se ainda nao existir, para aparecer em promo_corridas_a_vincular).
+--     Rodar de novo da o mesmo resultado: e a mesma funcao da 0230 com o ramo de
+--     `falha`; o resto (sem_tratador, sucesso, kit) e igual.
+-- -----------------------------------------------------------------------------
+create or replace function public.evento_inbox_processar(p_evento_id uuid, p_processar text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  i         public.evento_inbox%rowtype;
+  v_fn      text := coalesce(
+                 nullif(btrim(coalesce(p_processar, '')), ''),
+                 case when to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is not null
+                      then 'public.eventos_tratador_do_sistema'
+                      else 'public.tarefas_processar_evento' end);
+  v_ret     jsonb;
+  v_falha   text;
+  v_id      text;
+begin
+  select * into i from public.evento_inbox where evento_id = p_evento_id;
+  if not found or i.processado_em is not null then
+    return null;
+  end if;
+  if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento'
+                                  then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
+    return null;
+  end if;
+  begin
+    if v_fn = 'public.tarefas_processar_evento' then
+      v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jsonb));
+    else
+      execute format('select to_jsonb(%s($1))', v_fn) into v_ret using p_evento_id;
+    end if;
+  exception when others then
+    insert into public.evento_inbox_erros (evento_id, tipo, erro)
+    values (i.evento_id, i.tipo, left(SQLERRM, 2000))
+    on conflict (evento_id) do update
+      set erro = excluded.erro,
+          tentativas = public.evento_inbox_erros.tentativas + 1,
+          ultimo_em = now(),
+          resolvido_em = null;
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
+    return null;
+  end;
+  -- Falha devolvida pelo tratador (sem excecao): mesmo rastro da excecao, sem
+  -- carimbar processado_em. `falha` vazio ou null conta como sucesso.
+  v_falha := case when jsonb_typeof(v_ret) = 'object'
+                   and nullif(btrim(coalesce(v_ret->>'falha', '')), '') is not null
+              then left(v_ret->>'falha', 2000) end;
+  if v_falha is not null then
+    insert into public.evento_inbox_erros (evento_id, tipo, erro)
+    values (i.evento_id, i.tipo, v_falha)
+    on conflict (evento_id) do update
+      set erro = excluded.erro,
+          tentativas = public.evento_inbox_erros.tentativas + 1,
+          ultimo_em = now(),
+          resolvido_em = null;
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
+    if i.tipo = 'corrida.solicitada' and to_regclass('public.promo_corrida_do_loggi') is not null then
+      v_id := nullif(btrim(coalesce(i.ids->>'loggi_corrida_id', '')), '');
+      if v_id is null then
+        v_falha := left('corrida_sem_id: corrida.solicitada sem loggi_corrida_id', 2000);
+      else
+        insert into public.promo_corrida_do_loggi (
+          loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
+          tipo, pedida_pelo_evento, criada_por, ultimo_erro
+        ) values (
+          v_id,
+          nullif(btrim(coalesce(i.ids->>'loggi_coleta_id', '')), ''),
+          nullif(btrim(coalesce(i.ids->>'loggi_entrega_id', '')), ''),
+          nullif(btrim(coalesce(i.ids->>'champions_pedido_id', '')), ''),
+          nullif(btrim(coalesce(i.dados->>'tipo', '')), ''),
+          i.evento_id, 'evento', v_falha
+        )
+        on conflict (loggi_corrida_id) do update
+          set ultimo_erro   = excluded.ultimo_erro,
+              atualizada_em = now();
+      end if;
+    end if;
+    return v_ret;
+  end if;
+  update public.evento_inbox_erros set resolvido_em = now()
+   where evento_id = p_evento_id and resolvido_em is null;
+  if jsonb_typeof(v_ret) = 'object' and v_ret->>'sem_tratador' = 'true' then
+    update public.evento_inbox set motivo = 'sem_tratador'
+     where evento_id = p_evento_id and motivo is distinct from 'sem_tratador';
+    return v_ret;
+  end if;
+  update public.evento_inbox set processado_em = now(), motivo = null where evento_id = p_evento_id;
+  return v_ret;
+end;
+$$;
+revoke all on function public.evento_inbox_processar(uuid, text) from public, anon, authenticated;
+grant execute on function public.evento_inbox_processar(uuid, text) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- 6. O que chegou e nao casou: o operador ve aqui em vez de o aviso sumir.
 -- -----------------------------------------------------------------------------
 -- security_invoker=false: a tabela nao da SELECT a authenticated, entao a visao
@@ -420,9 +529,10 @@ begin
      or to_regprocedure('public.promo_corrida_do_loggi_motorista(uuid)') is null
      or to_regclass('public.promo_corridas_a_vincular') is null
      or to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is null
+     or to_regprocedure('public.evento_inbox_processar(uuid, text)') is null
      or (to_regclass('cron.job') is not null
          and not exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min')) then
-    raise exception 'E284: peca faltando depois da migration 20270101050000';
+    raise exception 'E284: peca faltando depois da migration 20270110026000';
   end if;
   -- A visao le a tabela como dona: tem de ser security_invoker=false e a tabela
   -- base nao pode ter volta de SELECT para authenticated (mural 6143/6151).
@@ -438,6 +548,12 @@ begin
   end if;
   if not has_table_privilege('authenticated', 'public.promo_corridas_a_vincular', 'SELECT') then
     raise exception 'E284: authenticated precisa ler a visao promo_corridas_a_vincular';
+  end if;
+  -- Falha do tratador devolvida em `falha` (sem excecao) tem de deixar rastro: o
+  -- processador carrega o ramo que grava evento_inbox_erros e ultimo_erro.
+  if to_regclass('public.evento_inbox_erros') is not null
+     and position('->>''falha''' in pg_get_functiondef('public.evento_inbox_processar(uuid, text)'::regprocedure)) = 0 then
+    raise exception 'E284: evento_inbox_processar sem o registro de falha do tratador';
   end if;
   raise notice 'E284: recebimento da corrida do Loggi e despachante de minuto em minuto prontos';
 end
