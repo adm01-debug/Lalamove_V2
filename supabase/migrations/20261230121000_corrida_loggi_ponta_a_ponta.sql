@@ -94,11 +94,17 @@ begin
   if v_paradas is null or jsonb_typeof(v_paradas) <> 'array' or jsonb_array_length(v_paradas) < 2 then
     raise exception 'corrida_sem_paradas: corrida % precisa de coleta e entrega', v_id using errcode = '22023';
   end if;
+  -- Valor ilegivel ('150,00', 'abc') era descartado sem aviso e a corrida ficava sem teto.
   begin
     v_max := nullif(p_dados ->> 'valor_maximo', '')::numeric;
   exception when others then
-    v_max := null;
+    raise exception 'corrida_valor_ilegivel: corrida % recebeu valor_maximo %', v_id, p_dados ->> 'valor_maximo'
+      using errcode = '22023';
   end;
+  -- 'NaN' passa pela conversao; negativo, zero e NaN sao teto invalido.
+  if v_max is not null and not (v_max > 0 and v_max <> 'NaN'::numeric) then
+    raise exception 'corrida_valor_invalido: corrida % recebeu valor_maximo %', v_id, v_max using errcode = '22023';
+  end if;
 
   insert into public.promo_corrida_do_loggi (
     loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
@@ -148,6 +154,8 @@ set search_path = ''
 as $fn$
 declare
   v_id text := nullif(btrim(coalesce(p_loggi_corrida_id, '')), '');
+  v_atual uuid;
+  v_outra text;
 begin
   if v_id is null or p_lalamove_order_id is null then
     raise exception 'vinculo_incompleto' using errcode = '22023';
@@ -156,6 +164,13 @@ begin
               where c.lalamove_order_id = p_lalamove_order_id and c.loggi_corrida_id <> v_id) then
     raise exception 'corrida_ja_vinculada: pedido % ja atende outra corrida', p_lalamove_order_id using errcode = '23505';
   end if;
+  -- Segundo pedido para a mesma corrida: responder 'vinculada' deixava o pedido
+  -- novo solto (risco de duas corridas pagas). Recusa com o pedido que ja esta la.
+  select c.lalamove_order_id into v_atual
+    from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
+  if v_atual is not null and v_atual <> p_lalamove_order_id then
+    raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
+  end if;
   insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
   values (v_id, p_lalamove_order_id, 'corrida')
   on conflict (loggi_corrida_id) do update
@@ -163,6 +178,12 @@ begin
         atualizada_em = now(),
         ultimo_erro = null;
   return 'vinculada';
+exception when unique_violation then
+  -- Disparo simultaneo com outro pedido: devolve qual pedido ficou, em vez de um erro generico.
+  select c.loggi_corrida_id into v_outra
+    from public.promo_corrida_do_loggi c where c.lalamove_order_id = p_lalamove_order_id;
+  raise exception 'corrida_ja_vinculada: corrida % ja tem pedido (pedido % disputado)', v_id, p_lalamove_order_id
+    using errcode = '23505';
 end;
 $fn$;
 
@@ -237,10 +258,25 @@ begin
       return jsonb_build_object('resultado',
         public.promo_corrida_do_loggi_receber(i.ids, i.dados, i.evento_id));
     exception when others then
+      -- O `raise` desfaz tudo o que foi escrito no mesmo bloco, inclusive o motivo gravado.
+      -- O dado invalido fica registrado em transacao propria, que sobrevive ao raise, e o
+      -- erro do tratador vai para evento_inbox_erros como o de qualquer outro tipo.
       v_erro := SQLERRM;
-      update public.promo_corrida_do_loggi
-         set ultimo_erro = left(v_erro, 500), atualizada_em = now()
-       where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
+      insert into public.evento_inbox_erros (evento_id, tipo, erro)
+      values (i.evento_id, i.tipo, left(v_erro, 2000))
+      on conflict (evento_id) do update
+        set erro = excluded.erro,
+            tentativas = public.evento_inbox_erros.tentativas + 1,
+            ultimo_em = now(),
+            resolvido_em = null;
+      begin
+        insert into public.promo_corrida_do_loggi (loggi_corrida_id, criada_por, ultimo_erro)
+        values (nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), ''), 'evento', left(v_erro, 500))
+        on conflict (loggi_corrida_id) do update
+          set ultimo_erro = left(v_erro, 500), atualizada_em = now();
+      exception when others then
+        null;                                  -- corrida sem id: so o evento_inbox_erros registra
+      end;
       raise;
     end;
   end if;
