@@ -56,6 +56,9 @@ export type lalamove_pedido_t = {
   lalamove_orders: {
         Row: {
           actual_delivery: string | null
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
           approach_eta_min: number | null
           approach_radius_m: number | null
           auto_notify_supplier: boolean | null
@@ -129,6 +132,9 @@ export type lalamove_pedido_t = {
         }
         Insert: {
           actual_delivery?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           approach_eta_min?: number | null
           approach_radius_m?: number | null
           auto_notify_supplier?: boolean | null
@@ -202,6 +208,9 @@ export type lalamove_pedido_t = {
         }
         Update: {
           actual_delivery?: string | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           approach_eta_min?: number | null
           approach_radius_m?: number | null
           auto_notify_supplier?: boolean | null
