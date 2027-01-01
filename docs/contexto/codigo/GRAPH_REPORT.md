@@ -1,17 +1,17 @@
 # Graph Report - Lalamove_V2  (2027-01-01)
 
 ## Corpus Check
-- 2405 files · ~2,240,055 words
+- 2407 files · ~2,241,081 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 27 file(s) not represented in the graph (top: .csv 9, .toml 5, (none) 5)
 
 ## Summary
-- 16920 nodes · 37567 edges · 1173 communities (724 shown, 449 thin omitted)
+- 16922 nodes · 37567 edges · 1175 communities (724 shown, 451 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2587 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bb603e09`
+- Built from commit: `a51ac2a3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -944,7 +944,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1173 total, 449 thin omitted)
+## Communities (1175 total, 451 thin omitted)
 
 ### Community 0 - "cn"
 Cohesion: 0.02
@@ -3844,8 +3844,8 @@ Nodes (3): public.drivers, public.lalamove_orders, public.tracking_events
 
 ## Knowledge Gaps
 - **5740 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+5735 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7715 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **449 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 7717 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **451 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -3853,9 +3853,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `vitest` connect `vitest` to `cn`, `card.tsx`, `react`, `useLalamoveUapi.ts`, `MobileBottomNav.tsx`, `AppLayout.tsx`, `react-router-dom`, `@tanstack/react-query`, `ref_node_fs`, `Sidebar.tsx`, `IPWhitelistPage.tsx`, `ContactsPage.tsx`, `PermissionsPage.tsx`, `DriversPage.tsx`, `useTheme.ts`, `useMapMarkers.ts`, `IncidentsPage.tsx`, `useRealtimeSubscriptions.ts`, `framer-motion`, `planejado_nao_iniciado (378)`, `types/index.ts`, `navigationTelemetry.ts`, `summarizeChannelHealth`, `useNewOrderForm.ts`, `GoogleMapsCanvas.tsx`, `package.json`, `lalamove.ts`, `driverFiltersUrl.ts`, `parcial (179)`, `Bloco 4 — Performance e bundle (86–110)`, `OrderTrackingMap.tsx`, `useContractVersionUsageMonthly.ts`, `motion.ts`, `supabase/types.ts`, `activeDeliveries.ts`, `useAchievementsSystem.tsx`, `useLalamove.ts`, `AddressAutocomplete`, `Onda 6 — Performance`, `utils/logger.ts`, `useAdvancedReports.ts`, `Order`, `LiveMap.tsx`, `ref_node_child_process`, `MapHUD`, `alertRuleChannel.ts`, `OrderDetailModal.tsx`, `useOrderSubmission.ts`, `Onda 5 — Robustez: erros, estados, concorrência`, `RecipientSection.tsx`, `useDeliveryMetrics.ts`, `errorMonitoring.ts`, `useReportData.ts`, `useDriverEvaluations.ts`, `Bloco 6 — Fluxos complexos: wizard, rascunho e guarda de saída (117–144)`, `usePrefetch.ts`, `useServiceWorker.ts`, `useMessagingMetrics.ts`, `UrgencyIndicator.tsx`, `useOrderStopProofs.test.ts`, `onTimeRate`, `useNavV2.test.tsx`, `useActiveAlerts.ts`, `useDrivers.ts`, `useCommandPaletteSearch.ts`, `useDriverEvaluation.ts`, `useAlertConfigurations.ts`, `RolesPage.tsx`, `floating-action-button.tsx`, `shortcuts.ts`, `CommunicationSection.tsx`, `Decisões desta rodada`, `Revisão 2026-12-13 — "sem consumidor" não é obsolescência`, `useNotificationHistory.ts`, `MapaFalso`, `useGeo.test.ts`, `lalamove-api.ts`, `NewOrderFormView.tsx`, `useGeo.contract.test.ts`, `contraste-alto.test.ts`, `usePredictiveAnalysis.ts`, `lalamoveOrderEdit.ts`, `lalamoveCanonical.test.ts`, `masks.ts`, `useCachedStats.ts`, `aggregateGeoLatency`, `useGeoAdmin.rotate.test.ts`, `useSLOMetrics.ts`, `lib/phone.ts`, `useJobQueue.ts`, `header-actions-contexto.ts`, `AlcanceDaNavegacao.tsx`, `lalamoveReasons.ts`, `BatchActionsToolbar.resumo.test.tsx`, `useAnalyticsData.ts`, `Auditoria B — Edge Functions × código (05/12/2026)`, `i18n/index.ts`, `HeatmapPage.vazio.test.tsx`, `rascunhoPedido.ts`, `csvImport.ts`, `useTestNotification.ts`, `useMapSettings.ts`, `useMessagingOrderVariables.ts`, `ExperimentosDeNavegacao.tsx`, `GeoHeatmap.tsx`, `fetchPerformance.ts`, `useRateLimiting.ts`, `uapiSnapshot.ts`, `RouteSkeleton.tsx`, `useMapMarkers.test.ts`, `useContractVersionUsage.ts`, `resolveRedirectFrom`, `60 — `useMapbox.ts` → `useGeo.ts``, `Estado real do projeto — inventário gerado`, `MapaDeCalorDosCliques.tsx`, `OrderDetailHeader.tsx`, `undo-toast.tsx`, `WebhookConfigPanel.test.tsx`, `useLalamoveQuota.ts`, `orderSearch.ts`, `driverStats.ts`, `useGoogleMapsLoader.ts`, `useErrorLogs.ts`, `useRegionResolver.ts`, `useLalamoveConfigured`, `useMetrics.ts`, `main.tsx`, `AddressAutocomplete.test.tsx`, `money.ts`, `useOrderMessages.ts`?**
   _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **Why does `react` connect `react` to `cn`, `vitest`, `card.tsx`, `icones-lucide.tsx`, `useLalamoveUapi.ts`, `MobileBottomNav.tsx`, `AppLayout.tsx`, `react-router-dom`, `App.tsx`, `@tanstack/react-query`, `Sidebar.tsx`, `IPWhitelistPage.tsx`, `ContactsPage.tsx`, `PermissionsPage.tsx`, `DriversPage.tsx`, `useTheme.ts`, `useMapMarkers.ts`, `IncidentsPage.tsx`, `useRealtimeSubscriptions.ts`, `framer-motion`, `planejado_nao_iniciado (378)`, `types/index.ts`, `navigationTelemetry.ts`, `useNewOrderForm.ts`, `GoogleMapsCanvas.tsx`, `package.json`, `OrderTrackingMap.tsx`, `useAchievementsSystem.tsx`, `AddressAutocomplete`, `utils/logger.ts`, `useAdvancedReports.ts`, `Order`, `LiveMap.tsx`, `OrderDetailModal.tsx`, `useOrderSubmission.ts`, `RecipientSection.tsx`, `useGeoAdmin.ts`, `useDeliveryMetrics.ts`, `useOfflineStorage.ts`, `errorMonitoring.ts`, `useReportData.ts`, `usePrefetch.ts`, `useServiceWorker.ts`, `UrgencyIndicator.tsx`, `useOrderStopProofs.test.ts`, `useNavV2.test.tsx`, `useActiveAlerts.ts`, `useCommandPaletteSearch.ts`, `useDriverEvaluation.ts`, `RolesPage.tsx`, `micro-interactions.tsx`, `floating-action-button.tsx`, `motion.tsx`, `useGeo.test.ts`, `NewOrderFormView.tsx`, `useGeo.contract.test.ts`, `usePredictiveAnalysis.ts`, `useSoundSettings.ts`, `webVitals.ts`, `useCachedStats.ts`, `useGeoAdmin.rotate.test.ts`, `useJobQueue.ts`, `header-actions-contexto.ts`, `AlcanceDaNavegacao.tsx`, `BatchActionsToolbar.resumo.test.tsx`, `useAnalyticsData.ts`, `rascunhoPedido.ts`, `useMapSettings.ts`, `ExperimentosDeNavegacao.tsx`, `GeoHeatmap.tsx`, `useRateLimiting.ts`, `60 — `useMapbox.ts` → `useGeo.ts``, `MapaDeCalorDosCliques.tsx`, `undo-toast.tsx`, `useLalamoveQuota.ts`, `QuotedStep.tsx`, `useGoogleMapsLoader.ts`, `useErrorLogs.ts`, `useRegionResolver.ts`, `useLalamoveConfigured`, `main.tsx`, `PasswordStrengthIndicator.tsx`, `AddressAutocomplete.test.tsx`, `useOrderMessages.ts`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Why does `cn()` connect `cn` to `exportToExcel`, `card.tsx`, `react`, `useLalamoveUapi.ts`, `MobileBottomNav.tsx`, `AppLayout.tsx`, `undo-toast.tsx`, `react-router-dom`, `App.tsx`, `UrgencyIndicator.tsx`, `4. Componentes, hooks, libs e estado — **revisado**`, `Sidebar.tsx`, `IPWhitelistPage.tsx`, `ContactsPage.tsx`, `PermissionsPage.tsx`, `DriversPage.tsx`, `useCommandPaletteSearch.ts`, `Bloco 1 — Botão "Voltar" global (21–40)`, `IncidentsPage.tsx`, `useRealtimeSubscriptions.ts`, `framer-motion`, `micro-interactions.tsx`, `types/index.ts`, `RolesPage.tsx`, `floating-action-button.tsx`, `motion.tsx`, `useIncidents.ts`, `lalamove.ts`, `useDriverIncidents`, `Revisão 2026-12-13 — "sem consumidor" não é obsolescência`, `layout-guard.mjs`, `useWebhookEvents.ts`, `PasswordStrengthIndicator.tsx`, `AddressAutocomplete`, `NewOrderFormView.tsx`, `GeoHeatmap.tsx`, `usePredictiveAnalysis.ts`, `RecipientSection.tsx`, `AdminTelemetriaPage`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `Adicionado` and `layout-guard.mjs`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**
