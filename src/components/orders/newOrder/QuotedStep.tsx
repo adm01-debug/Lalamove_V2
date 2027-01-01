@@ -17,6 +17,8 @@ interface QuotedStepProps {
     | 'recipientPhone'
   >;
   error: string | null;
+  /** E407: corrida pendente de aprovacao da Coordenacao de Logistica. */
+  aguardoAprovacao?: string | null;
   priceChange: PriceChange | null;
   onBack: () => void;
   onConfirm: () => void;
@@ -31,6 +33,7 @@ interface QuotedStepProps {
 export function QuotedStep({
   quotation,
   form,
+  aguardoAprovacao,
   error,
   priceChange,
   onBack,
@@ -107,6 +110,13 @@ export function QuotedStep({
         <div className="flex items-center gap-2 p-3 rounded-lg bg-warning/10 border border-warning/30 text-warning text-sm">
           <AlertTriangle aria-hidden="true" className="w-4 h-4 shrink-0" />
           O preço mudou na revalidação: de {priceChange.from} para {priceChange.to}. Confirme novamente para prosseguir com o novo valor.
+        </div>
+      )}
+
+      {aguardoAprovacao && (
+        <div role="status" className="flex items-center gap-2 p-3 rounded-lg bg-warning/10 border border-warning/30 text-warning text-sm">
+          <Clock aria-hidden="true" className="w-4 h-4 shrink-0" />
+          {aguardoAprovacao} Nenhuma chamada foi feita à Lalamove: a Coordenação de Logística precisa aprovar esta corrida em Aprovações de corrida.
         </div>
       )}
 
