@@ -65,8 +65,23 @@ CREATE OR REPLACE FUNCTION public.mascarar_telefones(p_texto text)
 RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE SET search_path = '' AS $$
   SELECT regexp_replace(
            p_texto,
-           '(?<![[:alnum:]-])(?:(?:\+?55[\s.-]?)?\(?[1-9]\d\)?[\s.-]?)?(9\d{4}|[2-9]\d{3})[\s.-]?(\d{4})(?![[:alnum:]-])',
+           '(?<![[:alnum:]-])(?:(?:\+?55[\s.-]{0,3})?\(?(?:0(?:\d{2})?)?[1-9]\d\)?[\s.-]{0,3})?(9[\s.-]?\d{4}|[2-9]\d{3})[\s.-]{0,3}(\d{4})(?![[:alnum:]-])',
            '***RESTRITO***', 'g');
+$$;
+-- Conferencia obrigatoria: se algum formato conhecido escapar da mascara, a migration para aqui.
+DO $$
+DECLARE
+  v_casos text[] := ARRAY['011987654321','01511987654321','01133334444','+55 011987654321','(11) 98765 - 4321','11 9-8765-4321','11987654321','98765-4321','3333-4444'];
+  v_t text;
+  v_r text;
+BEGIN
+  FOREACH v_t IN ARRAY v_casos LOOP
+    v_r := public.mascarar_telefones(v_t);
+    IF v_r IS DISTINCT FROM '***RESTRITO***' THEN
+      RAISE EXCEPTION 'mascarar_telefones nao mascarou o formato % (saiu %)', v_t, v_r;
+    END IF;
+  END LOOP;
+END
 $$;
 REVOKE ALL ON FUNCTION public.mascarar_telefones(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.mascarar_telefones(text) TO authenticated, service_role;
