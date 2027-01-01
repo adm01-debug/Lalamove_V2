@@ -33,11 +33,19 @@ export interface CorridaStatusEnvelope {
   status: string;
   status_anterior: string | null;
   motorista_id: string | null;
+  /**
+   * E284: primeiro nome do motorista e placa — e o que a portaria do destino
+   * precisa para liberar a entrada quando ele sai para a coleta. So vai quando
+   * a corrida foi pedida pelo Loggi (`loggi_corrida_id` preenchido) e ha
+   * motorista; corrida comum nao carrega dado de pessoa no barramento.
+   */
+  motorista_primeiro_nome?: string | null;
+  veiculo_placa?: string | null;
   motivo: string | null;
   /**
-   * Pedido do pedido que originou a corrida. Null ate existir campo de vinculo em
-   * `lalamove_orders`; sem ele o Loggi casa pelo `corrida_id`, que e o id que a
-   * malha leva em `ids`.
+   * `loggi_corrida_id` de quem pediu a corrida. Null quando a corrida nasceu
+   * na tela: sem ele o Loggi casa pelo `corrida_id`, que e o id que a malha
+   * leva em `ids`.
    */
   pedido_origem_id: string | null;
   atualizado_em: string;
@@ -92,12 +100,14 @@ export async function publicarCorridaStatus(
       motorista_id: env.motorista_id,
       motivo: env.motivo,
       pedido_origem_id: env.pedido_origem_id,
+      ...(env.motorista_primeiro_nome ? { motorista_primeiro_nome: env.motorista_primeiro_nome } : {}),
+      ...(env.veiculo_placa ? { veiculo_placa: env.veiculo_placa } : {}),
       atualizado_em: env.atualizado_em,
     },
     p_ids: {
       lalamove_corrida_id: env.corrida_id,
       ...(env.lalamove_id ? { lalamove_order_id: env.lalamove_id } : {}),
-      ...(env.pedido_origem_id ? { pedido_id: env.pedido_origem_id } : {}),
+      ...(env.pedido_origem_id ? { loggi_corrida_id: env.pedido_origem_id } : {}),
     },
     p_chave_unica: chaveCorridaStatus(env.corrida_id, env.status),
     p_versao: 1,

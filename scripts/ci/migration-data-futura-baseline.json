@@ -281,6 +281,7 @@
   "20261229000000_alerta_canal_zapp_substitui_bitrix.sql",
   "20261230120000_network_access_blocked_ips.sql",
   "20261230130000_rate_limit_logs_sem_insert_usuario.sql",
+  "20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
   "20261231100000_zapp_grupos_colaboradores.sql",
   "20261231110000_email_has_account.sql",
   "20261231120000_geo_status_live_vocabulary.sql",
@@ -290,6 +291,7 @@
   "20261231160000_login_lockout_so_service_role.sql",
   "20261231170000_bitrix24_sync_claim_devolve_pending.sql",
   "20261231180000_edge_secrets_resend.sql",
+  "20261231123000_escrita_sensivel_exige_mfa.sql",
   "20261231190000_recupera_migrations_orfas.sql",
   "20261231200000_escalonamento_inclui_canal_zapp.sql",
   "20261231220000_cron_jobs_so_service_role.sql",
@@ -327,5 +329,11 @@
   "20270110009000_visoes_de_paradas_e_mensagens.sql",
   "20270110009500_telefone_digitado_fica_no_pedido.sql",
   "20270110010000",
-  "20270110017000_visoes_e_telefone_por_papel.sql"
+  "20270110017000_visoes_e_telefone_por_papel.sql",
+  "20270110021000_telefone_por_papel_demais_leituras.sql",
+  "20270110023000_telefones_e_visoes_de_operador.sql",
+  "20270110024000_alerta_enviado_sem_telefone_cru.sql",
+  "20270110025000_observacoes_das_visoes_mascaradas.sql",
+  "20270110026000_corrida_loggi_ponta_a_ponta.sql",
+  "20270110026100_stops_sem_select_de_tabela.sql"
 ]

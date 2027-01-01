@@ -154,6 +154,62 @@ export type views_t = {
         }
         Relationships: []
   },
+  alerts_sent_operator_view: {
+        Row: {
+          alert_id: string
+          channel: string
+          created_at: string
+          delivered_at: string | null
+          error_message: string | null
+          id: string
+          metadata: Json | null
+          recipient: string
+          retry_count: number | null
+          sent_at: string | null
+          status: string
+        }
+        Relationships: []
+  },
+  alert_configurations_operator_view: {
+        Row: {
+          alert_type: Database["public"]["Enums"]["alert_type"]
+          channel: string
+          conditions: Json | null
+          config: Json | null
+          created_at: string
+          created_by: string | null
+          dedup_window_seconds: number
+          email_addresses: string[] | null
+          escalation_after_seconds: number
+          escalation_email_addresses: string[] | null
+          escalation_enabled: boolean
+          escalation_slack_channels: string[] | null
+          escalation_whatsapp_numbers: string[] | null
+          fallback_channel: string | null
+          fallback_recipients: string[] | null
+          id: string
+          is_enabled: boolean | null
+          message_template: string | null
+          min_interval_seconds: number | null
+          n8n_webhook_url: string | null
+          name: string | null
+          notify_email: boolean | null
+          notify_n8n_webhook: boolean | null
+          notify_slack: boolean | null
+          notify_sms: boolean | null
+          notify_whatsapp: boolean | null
+          notify_zapp_group: boolean
+          notify_zapp_message: boolean
+          recipients: string[] | null
+          slack_channels: string[] | null
+          sms_numbers: string[] | null
+          updated_at: string
+          whatsapp_numbers: string[] | null
+          zapp_group_jids: string[]
+          zapp_recipients: string[] | null
+        }
+        Relationships: []
+  },
   lalamove_stops_operator_view: {
         Row: {
           address: string | null
