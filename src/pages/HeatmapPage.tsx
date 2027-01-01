@@ -51,7 +51,8 @@ export function HeatmapPage() {
       (pontos ?? []).map((p) => ({
         lat: p.latitude,
         lng: p.longitude,
-        cost: p.weight,
+        // O calor pesa pela quantidade no local; de 10 em diante ja e o maximo.
+        cost: Math.min(p.weight, 10),
         delay: 0,
       })),
     [],
@@ -118,7 +119,9 @@ export function HeatmapPage() {
 
   return (
     <motion.div
-      className="h-full flex flex-col gap-4 p-4 md:p-6 bg-gradient-to-br from-background via-background to-primary/5"
+      // `h-full` nao resolve aqui (o conteudo do AppLayout nao tem altura fixa) e o
+      // quadro do mapa ficava com 2 px.
+      className="h-[calc(100vh-6rem)] min-h-[640px] flex flex-col gap-4 p-4 md:p-6 bg-gradient-to-br from-background via-background to-primary/5"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
@@ -188,17 +191,12 @@ export function HeatmapPage() {
 
       {/* Map */}
       <motion.div
+        ref={mapWrapper}
         className="flex-1 relative rounded-2xl overflow-hidden border border-border/50 shadow-2xl shadow-primary/5"
         initial={{ opacity: 0, scale: 0.98 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, type: 'spring', stiffness: 300, damping: 24 }}
       >
-        <div
-          className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 via-transparent to-pink-500/20 pointer-events-none z-10"
-          style={{ padding: '1px' }}
-        >
-          <div className="w-full h-full rounded-2xl bg-background" />
-        </div>
         <motion.div
           className="absolute top-4 left-4 z-20 flex flex-col gap-3 max-w-xs"
           variants={panelVariants}
@@ -261,14 +259,17 @@ export function HeatmapPage() {
             />
           </div>
         )}
-        <div ref={mapWrapper} className="absolute inset-0">
+        <div className="absolute inset-0">
           <GeoHeatmap
             key={chaveMapa}
             points={comoPontoDeCalor(data?.deliveryPoints)}
             pickupPoints={comoPontoDeCalor(data?.pickupPoints)}
             series={series}
+            metric="cost"
+            height="100%"
+            showClusters={false}
             showLegend={false}
-            className="h-full rounded-2xl"
+            className="rounded-2xl"
           />
         </div>
       </motion.div>

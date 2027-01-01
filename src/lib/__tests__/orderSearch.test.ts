@@ -8,13 +8,18 @@ describe('escapeFilterValue', () => {
     expect(escapeFilterValue('a,b')).toBe('"%a,b%"');
     expect(escapeFilterValue('(x)')).toBe('"%(x)%"');
     expect(escapeFilterValue('a.b')).toBe('"%a.b%"');
-    expect(escapeFilterValue('100%')).toBe('"%100%%"');
+    expect(escapeFilterValue('100%')).toBe('"%100\\\\%%"');
     expect(escapeFilterValue('a*b')).toBe('"%a*b%"');
   });
 
   it('escapa o que fecha a aspa ou o escape', () => {
     expect(escapeFilterValue('a"b')).toBe('"%a\\"b%"');
-    expect(escapeFilterValue('a\\b')).toBe('"%a\\\\b%"');
+    expect(escapeFilterValue('a\\b')).toBe('"%a\\\\\\\\b%"');
+  });
+
+  // Conferido num PostgREST 13 real: "a_b" deixa de trazer "axb".
+  it('trata % e _ digitados como texto, nao como curinga', () => {
+    expect(escapeFilterValue('a_b')).toBe('"%a\\\\_b%"');
   });
 
   it('mantem texto comum intacto', () => {

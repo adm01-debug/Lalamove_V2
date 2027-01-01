@@ -13,6 +13,7 @@ vi.mock('@/lib/activeDeliveries', () => ({
   carregarActiveDeliveries: carregar,
   assinarActiveDeliveries: () => () => {},
   resetActiveDeliveriesCache: () => {},
+  definirRealtimeDoMapa: () => {},
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({

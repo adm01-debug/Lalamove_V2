@@ -6,6 +6,7 @@ import { averageDeliveryMinutes, deliveryDurationMinutes, type DeliveryTimes } f
 import { onTimeRate } from '@/lib/onTimeRate';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { acumularContagemDiaria } from './contagemDiaria';
 
 export interface DeliveryStats {
   totalDeliveries: number;
@@ -135,6 +136,7 @@ export function useReportData(period: string) {
         const date = format(subDays(new Date(), i), 'yyyy-MM-dd');
         dailyMap.set(date, { date: format(subDays(new Date(), i), 'dd/MM', { locale: ptBR }), deliveries: 0, completed: 0, cancelled: 0, avgTime: 0 });
       }
+      acumularContagemDiaria(orders ?? [], dailyMap);
       // Etapa 251: avgTime saia sempre 0 no CSV/JSON. A duracao e acumulada aqui,
       // no mesmo laco, com a mesma regra (deliveryDurationMinutes descarta horario
       // invertido e outlier) e dividida so pelos dias com entrega mensuravel.

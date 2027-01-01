@@ -7,9 +7,9 @@ import { escapeFilterValue } from './orderSearch';
  * e `\` como escape. Sem escapar, um termo de usuário como `a,b)c` quebra a
  * consulta (HTTP 400) ou injeta uma condição arbitrária.
  *
- * O valor NÃO é mutilado: os caracteres com significado recebem `\`, então
- * `Silva, Maria` continua sendo "Silva, Maria" e encontra o cliente — apagar
- * os caracteres faria a busca devolver resultado errado em vez de erro.
+ * O valor NÃO é mutilado: vai entre aspas duplas, então `Silva, Maria` continua
+ * sendo "Silva, Maria" e encontra o cliente — apagar os caracteres faria a busca
+ * devolver resultado errado em vez de erro.
  *
  * Etapa 247: esta era uma segunda implementacao do mesmo escape (removia os
  * caracteres); agora delega para o helper unico de `orderSearch`, que a busca

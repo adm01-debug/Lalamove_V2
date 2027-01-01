@@ -31,6 +31,7 @@ import {
   REDE_SEGURANCA_MS,
   assinarActiveDeliveries,
   carregarActiveDeliveries,
+  definirRealtimeDoMapa,
   resetActiveDeliveriesCache,
 } from '@/lib/activeDeliveries';
 import { useTrackingData } from '@/components/map/hooks/useTrackingData';
@@ -317,6 +318,34 @@ describe('fallback de polling quando o canal cai (etapa 84)', () => {
 
       sair();
     } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('flag realtime_map_updates desligada fecha o canal e recarrega a cada 10 s', async () => {
+    vi.useFakeTimers();
+    removeChannelMock.mockClear();
+    try {
+      const sair = await assinarECarregar();
+
+      definirRealtimeDoMapa(false);
+      expect(removeChannelMock).toHaveBeenCalledTimes(1);
+      // O CLOSED do canal que acabou de sair nao pode mudar a cadencia.
+      notificarStatus('CLOSED');
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(fromMock).toHaveBeenCalledTimes(1);
+
+      definirRealtimeDoMapa(true);
+      expect(canalFalso.subscribe).toHaveBeenCalledTimes(2);
+      fromMock.mockClear();
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(fromMock).not.toHaveBeenCalled();
+
+      sair();
+      await vi.advanceTimersByTimeAsync(REDE_SEGURANCA_MS);
+      expect(fromMock).not.toHaveBeenCalled();
+    } finally {
+      definirRealtimeDoMapa(true);
       vi.useRealTimers();
     }
   });

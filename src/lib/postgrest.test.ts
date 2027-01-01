@@ -8,7 +8,7 @@ describe('escape de filtro PostgREST (etapa 183 / QA-247)', () => {
 
   it('escapa a aspa e a barra invertida, que fecham o valor', () => {
     expect(escapeIlike('a"b')).toBe('"%a\\"b%"');
-    expect(escapeIlike('a\\b')).toBe('"%a\\\\b%"');
+    expect(escapeIlike('a\\b')).toBe('"%a\\\\\\\\b%"');
   });
 
   it('nao mutila o termo: o valor continua reconhecivel na busca', () => {

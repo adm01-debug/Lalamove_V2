@@ -55,6 +55,8 @@ const LIST_SELECT = `
 `;
 
 type Listener = (linhas: ActiveDelivery[]) => void;
+/** Avisa que a carga (inicial, por evento ou pela rede de seguranca) falhou. */
+type ErrorListener = () => void;
 
 /** Payload cru de `postgres_changes` em `active_tracking` (etapa 82). */
 export type ActiveTrackingEventPayload = {
@@ -68,6 +70,7 @@ export type EventListener = (payload: ActiveTrackingEventPayload) => void;
 
 const inscritos = new Set<Listener>();
 const ouvintesEvento = new Set<EventListener>();
+const ouvintesErro = new Set<ErrorListener>();
 let cache: ActiveDelivery[] = [];
 let emVoo: Promise<ActiveDelivery[] | null> | null = null;
 let canal: ReturnType<typeof supabase.channel> | null = null;
@@ -101,6 +104,13 @@ export const REDE_SEGURANCA_MS = 30_000;
  */
 export const REDE_SEGURANCA_CAIDA_MS = 15_000;
 
+/** Recarga quando o Realtime esta desligado pela flag `realtime_map_updates`. */
+const RECARGA_SEM_REALTIME_MS = 10_000;
+
+let realtimeLigado = true;
+/** Descarta o status tardio de um canal que ja foi fechado. */
+let geracaoDoCanal = 0;
+
 /** Intervalo em vigor — evita recriar o `setInterval` quando o status repete. */
 let intervaloRede = REDE_SEGURANCA_MS;
 
@@ -116,6 +126,7 @@ export async function carregarActiveDeliveries(): Promise<ActiveDelivery[] | nul
     emVoo = null;
     if (error) {
       logger.error('Error fetching tracking data:', error);
+      ouvintesErro.forEach((fn) => fn());
       return null;
     }
     cache = (data ?? []) as ActiveDelivery[];
@@ -190,6 +201,44 @@ function aoMudarStatus(status: string) {
   if (!caiu && estavaCaido) void carregarActiveDeliveries();
 }
 
+function abrirCanal() {
+  const geracao = ++geracaoDoCanal;
+  canal = supabase
+    .channel(uniqueTopic('live-map-tracking'))
+    .on(
+      'postgres_changes',
+      { event: '*', schema: 'public', table: 'active_tracking' },
+      aoReceberEvento,
+    )
+    .subscribe((status) => {
+      if (geracao === geracaoDoCanal) aoMudarStatus(status);
+    });
+}
+
+function fecharCanal() {
+  geracaoDoCanal++;
+  if (canal) supabase.removeChannel(canal);
+  canal = null;
+}
+
+/**
+ * Chave `realtime_map_updates`: desligada, fecha o canal e recarrega a cada 10 s;
+ * religada, reabre o canal. Vale para a pagina e para os mapas, que dividem a fonte.
+ */
+export function definirRealtimeDoMapa(ligado: boolean) {
+  if (ligado === realtimeLigado) return;
+  realtimeLigado = ligado;
+  if (inscritos.size === 0) return;
+  desligarRedeDeSeguranca();
+  if (ligado) {
+    abrirCanal();
+    ligarRedeDeSeguranca(REDE_SEGURANCA_MS);
+  } else {
+    fecharCanal();
+    ligarRedeDeSeguranca(RECARGA_SEM_REALTIME_MS);
+  }
+}
+
 /**
  * Assina a lista (cache + realtime). Devolve a funcao de cancelamento.
  *
@@ -197,30 +246,28 @@ function aoMudarStatus(status: string) {
  * cada consumidor abria o seu proprio canal em `active_tracking`; agora a tabela
  * tem um canal por sessao, com a rajada de pings agrupada em `JANELA_EVENTOS_MS`.
  */
-export function assinarActiveDeliveries(ouvinte: Listener, aoEvento?: EventListener): () => void {
+export function assinarActiveDeliveries(
+  ouvinte: Listener,
+  aoEvento?: EventListener,
+  aoErro?: ErrorListener,
+): () => void {
   inscritos.add(ouvinte);
   if (aoEvento) ouvintesEvento.add(aoEvento);
+  if (aoErro) ouvintesErro.add(aoErro);
   if (cache.length > 0) ouvinte(cache);
 
   if (inscritos.size === 1) {
     void carregarActiveDeliveries();
-    canal = supabase
-      .channel(uniqueTopic('live-map-tracking'))
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'active_tracking' },
-        aoReceberEvento,
-      )
-      .subscribe(aoMudarStatus);
-    ligarRedeDeSeguranca(REDE_SEGURANCA_MS);
+    if (realtimeLigado) abrirCanal();
+    ligarRedeDeSeguranca(realtimeLigado ? REDE_SEGURANCA_MS : RECARGA_SEM_REALTIME_MS);
   }
 
   return () => {
     inscritos.delete(ouvinte);
     if (aoEvento) ouvintesEvento.delete(aoEvento);
-    if (inscritos.size === 0 && canal) {
-      supabase.removeChannel(canal);
-      canal = null;
+    if (aoErro) ouvintesErro.delete(aoErro);
+    if (inscritos.size === 0) {
+      fecharCanal();
       if (debounce !== null) {
         clearTimeout(debounce);
         debounce = null;
