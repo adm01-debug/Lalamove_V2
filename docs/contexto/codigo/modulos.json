@@ -1270,8 +1270,8 @@
   {
    "modulo": "components/map",
    "arquivos": 38,
-   "testes": 20,
-   "linhas": 6299,
+   "testes": 21,
+   "linhas": 6204,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1386,8 +1386,6 @@
    ],
    "pacotes_externos": [
     "framer-motion",
-    "jspdf",
-    "jspdf-autotable",
     "mapbox-gl",
     "react-i18next",
     "react-router-dom",
@@ -1902,7 +1900,7 @@
    "modulo": "components/webhooks",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 430,
+   "linhas": 427,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3616,7 +3614,7 @@
    "modulo": "pages",
    "arquivos": 54,
    "testes": 6,
-   "linhas": 17852,
+   "linhas": 17862,
    "itens_menu": [
     "Alertas",
     "Aprovações",

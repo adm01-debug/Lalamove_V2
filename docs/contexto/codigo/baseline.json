@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
+  "commit": "0cd42bd1d97c5315a0ec18d317c3fb2de38a2162",
   "branch": "main",
-  "data_commit": "2027-01-01T13:51:39-03:00",
+  "data_commit": "2027-01-01T17:05:25-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0cd42bd",
+    "data": "2027-01-01",
+    "assunto": "fix(e167): exportacoes de relatorios e de webhook saem sem dado de pessoa (#1925)"
+   },
    {
     "sha": "2ffbdc6",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "7f30b4d",
     "data": "2026-12-29",
     "assunto": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)"
-   },
-   {
-    "sha": "40c73c4",
-    "data": "2026-12-29",
-    "assunto": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)"
    }
   ],
-  "arquivos_mudados_7d": 399,
+  "arquivos_mudados_7d": 404,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 186
+    "mudancas": 183
    },
    {
     "pasta": "src/components/orders",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/map",
-    "mudancas": 88
+    "mudancas": 85
    },
    {
     "pasta": "supabase/functions/lalamove-api",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 98
+    "mudancas": 97
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2513,
-  "arquivos_codigo": 1689,
-  "linhas_codigo": 245565,
+  "arquivos_total": 2516,
+  "arquivos_codigo": 1692,
+  "linhas_codigo": 245599,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,9 +328,9 @@
   "tabelas": 108,
   "migrations": 388,
   "cron_jobs": 40,
-  "testes": 720,
+  "testes": 722,
   "workflows": 13,
-  "scripts": 151,
+  "scripts": 152,
   "docs_md": 195
  },
  "por_pasta": {
@@ -499,8 +499,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 100,
-   "linhas": 16626
+   "arquivos": 102,
+   "linhas": 16702
   },
   "scripts/contratos": {
    "arquivos": 2,
@@ -563,8 +563,8 @@
    "linhas": 768
   },
   "src/components": {
-   "arquivos": 407,
-   "linhas": 51140
+   "arquivos": 408,
+   "linhas": 51088
   },
   "src/contracts": {
    "arquivos": 3,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 190,
-   "linhas": 33844
+   "linhas": 33854
   },
   "src/routes": {
    "arquivos": 8,
@@ -735,7 +735,7 @@
  ],
  "qualidade": {
   "any": 166,
-  "console_log": 482,
+  "console_log": 483,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 10,

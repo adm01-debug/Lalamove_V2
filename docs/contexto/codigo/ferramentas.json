@@ -3,10 +3,10 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1521)",
+   "TypeScript (1522)",
    "SQL (466)",
    "Markdown (195)",
-   "JavaScript (170)",
+   "JavaScript (172)",
    "JSON (60)",
    "YAML (20)",
    "Shell (11)",
@@ -382,6 +382,7 @@
    ],
    "scripts_usados": [
     "scripts/ci/check-e2e-credenciais.mjs",
+    "scripts/ci/confere-banco-de-teste.mjs",
     "scripts/ci/redigir-relatorio.mjs"
    ],
    "npm_scripts": [],

@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 720,
+ "total": 722,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 189,
-  "guard (node --test)": 58,
-  "unit (vitest)": 396
+  "guard (node --test)": 59,
+  "unit (vitest)": 397
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 305
+   "arquivos": 306
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -37,7 +37,7 @@
   },
   {
    "padrao": "guards em scripts/",
-   "arquivos": 74
+   "arquivos": 75
   },
   {
    "padrao": "e2e/",
@@ -629,6 +629,13 @@
     "scripts/ci/commit-msg-lint.mjs"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/confere-banco-de-teste.unit.mjs",
+   "tipo": "guard (node --test)",
+   "linhas": 45,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/contrato-zapp.unit.mjs",
@@ -1686,6 +1693,17 @@
     "src/i18n/index.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 46,
+   "testa": [
+    "src/components/map/MapHistoryPanel.tsx",
+    "src/hooks/useTrackingHistory.ts",
+    "src/i18n/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/map/__tests__/mapHudAlertaCritico.test.ts",
@@ -6540,7 +6558,7 @@
   "src/components/map/GoogleMapsCanvas.tsx": 1,
   "src/components/map/LiveMap.tsx": 2,
   "src/components/map/MapHUD.tsx": 1,
-  "src/components/map/MapHistoryPanel.tsx": 1,
+  "src/components/map/MapHistoryPanel.tsx": 2,
   "src/components/map/MapSearchPanel.tsx": 1,
   "src/components/map/MapSettingsPanel.tsx": 1,
   "src/components/map/OrderTrackingMap.tsx": 1,
@@ -6713,11 +6731,11 @@
   "src/hooks/useSidebarCounts.ts": 1,
   "src/hooks/useSincroniaEntreAbas.ts": 1,
   "src/hooks/useTestNotification.ts": 1,
-  "src/hooks/useTrackingHistory.ts": 1,
+  "src/hooks/useTrackingHistory.ts": 2,
   "src/hooks/useTransicaoDeRota.ts": 2,
   "src/hooks/useVoltarComAtalho.ts": 1,
   "src/hooks/useWebhookEvents.ts": 1,
-  "src/i18n/index.ts": 2,
+  "src/i18n/index.ts": 3,
   "src/integrations/supabase/client.ts": 21,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/activeDeliveries.ts": 3,

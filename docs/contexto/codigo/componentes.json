@@ -1518,7 +1518,7 @@
     "MapHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 323,
+   "linhas": 228,
    "dominio": "components/map",
    "hooks_locais": [],
    "tabelas": [],
@@ -3487,7 +3487,7 @@
     "WebhookSecurityPanel"
    ],
    "export_default": null,
-   "linhas": 212,
+   "linhas": 209,
    "dominio": "components/webhooks",
    "hooks_locais": [
     "useWebhookSecurityMetrics"
@@ -3936,7 +3936,7 @@
     "AdvancedReportsPage"
    ],
    "export_default": "AdvancedReportsPage",
-   "linhas": 319,
+   "linhas": 315,
    "dominio": "pages",
    "hooks_locais": [
     "useAdvancedReports",
@@ -4087,7 +4087,7 @@
     "AnalyticsDashboardPage"
    ],
    "export_default": "AnalyticsDashboardPage",
-   "linhas": 484,
+   "linhas": 490,
    "dominio": "pages",
    "hooks_locais": [
     "useAnalyticsData"
@@ -5539,7 +5539,7 @@
     "ReportsPage"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 312,
    "dominio": "pages",
    "hooks_locais": [
     "useReportData"

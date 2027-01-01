@@ -3800,7 +3800,7 @@
     "src/components/map/MapHistoryPanel.tsx",
     "src/components/map/liveMap/useLiveMapView.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTransicaoDeRota.ts",

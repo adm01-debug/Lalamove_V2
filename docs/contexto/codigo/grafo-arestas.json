@@ -951,7 +951,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useTrackingHistory.ts",
-   "src/lib/format.ts",
    "src/lib/icones-lucide.tsx"
   ],
   "src/components/map/MapLegend.tsx": [

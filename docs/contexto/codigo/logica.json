@@ -40,7 +40,7 @@
     "components/ui",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -1050,7 +1050,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 21,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/admin",
     "components/dashboard",

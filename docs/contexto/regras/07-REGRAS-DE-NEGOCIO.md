@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ffbdc6d94` · branch `main` · 2027-01-01 16:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cd42bd1d9` · branch `main` · 2027-01-01 20:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3029,7 +3029,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4765 testes em 591 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4768 testes em 592 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3333,7 +3333,7 @@ _nenhum item encontrado_
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/passkey-login/limite.test.ts` | 6 | pedirDesafio: devolve o desafio gerado quando o banco grava · pedirDesafio: 429 quando o banco devolve null (limite estourado) · pedirDesafio: 500 quando a RPC da erro, sem expor a mensagem do banco · pedirDesafio: x-forwarded-for usa o cliente, nao o proxy … |
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
-| … +291 linhas — lista completa em `context.json` | | |
+| … +292 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3614,7 +3614,6 @@ _nenhum item encontrado_
 | Preferencia local opcional: modo privado/cota cheia nao pode quebrar o menu. | `src/components/layout/preferencias-menu.ts` |
 | nivel e categoria vazia depois do filtro saem da lista. Mesma regra que o Sidebar | `src/components/layout/sidebar-config.ts` |
 | 22c55e">No prazo</span>'; | `src/components/map/GeoHeatmap.tsx` |
-| Estatísticas: considera apenas leituras de velocidade válidas (não-nulas), | `src/components/map/MapHistoryPanel.tsx` |
 | Etapa 188: quem decide o provedor é a mesma regra das outras telas | `src/components/map/OrderTrackingMap.tsx` |
 | * Maximo de pontos de trilha por pedido: `tracking_events` cresce sem limite. */ | `src/components/map/googleLayers.ts` |
 | * `expected_route` chega como `jsonb` do banco. Delega a validacao para | `src/components/map/googleLayers.ts` |
@@ -3780,6 +3779,7 @@ _nenhum item encontrado_
 | As conhecidas que falharam na validacao ficam de fora (nao voltam no laco). | `src/lib/userPreferences.ts` |
 | * Regra: toda mutacao que pode ser negada por politica pede `.select('id')` e | `src/lib/writeGuard.ts` |
 | * O telefone passa pela validação que já existe no projeto | `src/lib/zappWeb.ts` |
+| o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas. | `src/pages/AdvancedReportsPage.tsx` |
 | Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=), | `src/pages/AlertsPage.tsx` |
 | Regra desligada: o modal e estado da UI aberto em reacao a URL (?motorista=), | `src/pages/DriversPage.tsx` |
 | * Sem permissao de exclusao (RLS so deixa admin apagar) a prop nao vem e o botao some. */ | `src/pages/ErrorMonitoringPage.tsx` |

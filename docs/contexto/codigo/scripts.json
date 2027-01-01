@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 151,
+ "total": 152,
  "nota": "scripts soltos na raiz de scripts/ são legado de sessões antigas (alguns com segredo commitado) — ver AGENTS.md; automação nova vai em scripts/<nome>/ com README.",
  "scripts": [
   {
@@ -498,6 +498,23 @@
    "npm_scripts": [],
    "workflows": [
     "ci.yml"
+   ],
+   "solto_na_raiz_de_scripts": false,
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/confere-banco-de-teste.mjs",
+   "pasta": "scripts/ci",
+   "descricao": "E212: confere, antes dos testes, se o banco que eles usam e o de producao. Imprime so IGUAL ou DIFERENTE; a ref nunca vai para o log.",
+   "linhas": 31,
+   "env": [
+    "GITHUB_STEP_SUMMARY",
+    "SUPABASE_PROJECT_REF",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "e2e-autenticado.yml"
    ],
    "solto_na_raiz_de_scripts": false,
    "orfao": false

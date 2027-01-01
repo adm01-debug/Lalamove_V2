@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
+  "sha": "0cd42bd1d97c5315a0ec18d317c3fb2de38a2162",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 16:52 UTC",
-  "files_total": 2481,
-  "code_files": 2157,
-  "code_lines": 300018
+  "generated_at": "2027-01-01 20:05 UTC",
+  "files_total": 2484,
+  "code_files": 2160,
+  "code_lines": 300052
  },
  "version": "1.3.2",
- "facts_hash": "1929323cd364f442",
+ "facts_hash": "787c7c38f1e1a749",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -239,9 +239,9 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 986,
-   ".tsx": 534,
+   ".tsx": 535,
    ".sql": 466,
-   ".mjs": 161,
+   ".mjs": 163,
    ".js": 8,
    ".py": 8,
    ".cjs": 1
@@ -29835,7 +29835,7 @@
      "add_job",
      "upsert_runtime_error"
     ],
-    "deps_count": 87
+    "deps_count": 86
    },
    {
     "path": "",
@@ -31944,7 +31944,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 408,
+  "components_count": 409,
   "hooks": [
    {
     "name": "useOrders",
@@ -33409,8 +33409,8 @@
   },
   {
    "module": "scripts",
-   "files": 216,
-   "lines": 41715,
+   "files": 218,
+   "lines": 41791,
    "tables": [
     "...",
     "a",
@@ -33603,14 +33603,14 @@
     "scripts/ci/check-workflow-pins.unit.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/commit-msg-lint.unit.mjs",
+    "scripts/ci/confere-banco-de-teste.mjs",
+    "scripts/ci/confere-banco-de-teste.unit.mjs",
     "scripts/ci/contrato-zapp.mjs",
     "scripts/ci/contrato-zapp.unit.mjs",
     "scripts/ci/deploy-edges.unit.mjs",
     "scripts/ci/edge-error-envelope-ratchet.mjs",
     "scripts/ci/edge-error-envelope-ratchet.unit.mjs",
-    "scripts/ci/edges-afetadas.mjs",
-    "scripts/ci/edges-afetadas.unit.mjs",
-    "scripts/ci/edges-health-check.mjs"
+    "scripts/ci/edges-afetadas.mjs"
    ]
   },
   {
@@ -33684,8 +33684,8 @@
   },
   {
    "module": "src/components",
-   "files": 407,
-   "lines": 51140,
+   "files": 408,
+   "lines": 51088,
    "tables": [
     "active_tracking",
     "alerts",
@@ -34383,7 +34383,7 @@
   {
    "module": "src/pages",
    "files": 190,
-   "lines": 33844,
+   "lines": 33854,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -37145,6 +37145,7 @@
    "GITHUB_STEP_SUMMARY": [
     "scripts/ci/actions-kpi.mjs",
     "scripts/ci/bump-toolchain.mjs",
+    "scripts/ci/confere-banco-de-teste.mjs",
     "scripts/ci/fila-merge.mjs"
    ],
    "GITHUB_TOKEN": [
@@ -37384,6 +37385,7 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_PROJECT_REF": [
+    "scripts/ci/confere-banco-de-teste.mjs",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/supabase_snapshot/snapshot.py",
     "supabase/functions/geo-admin/index.ts",
@@ -37594,6 +37596,7 @@
     "e2e/global-setup.ts",
     "playwright.config.ts",
     "scripts/ai-context/gerar.unit.mjs",
+    "scripts/ci/confere-banco-de-teste.mjs",
     "src/components/webhooks/WebhookConfigPanel.tsx",
     "src/integrations/supabase/client.ts",
     "src/lib/lalamoveWebhookUrl.ts",
@@ -42722,10 +42725,6 @@
     "text": "22c55e\">No prazo</span>';"
    },
    {
-    "file": "src/components/map/MapHistoryPanel.tsx",
-    "text": "Estatísticas: considera apenas leituras de velocidade válidas (não-nulas),"
-   },
-   {
     "file": "src/components/map/OrderTrackingMap.tsx",
     "text": "Etapa 188: quem decide o provedor é a mesma regra das outras telas"
    },
@@ -43384,6 +43383,10 @@
    {
     "file": "src/lib/zappWeb.ts",
     "text": "* O telefone passa pela validação que já existe no projeto"
+   },
+   {
+    "file": "src/pages/AdvancedReportsPage.tsx",
+    "text": "o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas."
    },
    {
     "file": "src/pages/AlertsPage.tsx",
@@ -60037,6 +60040,18 @@
    {
     "file": "src/components/map/__tests__/mapA11yNames.test.tsx",
     "name": "as chaves usadas existem e são diferentes nos três locales"
+   },
+   {
+    "file": "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+    "name": "etapa 167 — historico do mapa sem exportacao"
+   },
+   {
+    "file": "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+    "name": "nao oferece CSV nem PDF do trajeto"
+   },
+   {
+    "file": "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+    "name": "continua mostrando o trajeto quando ha ponto"
    },
    {
     "file": "src/components/map/__tests__/mapHudAlertaCritico.test.ts",
@@ -101922,6 +101937,31 @@
    "path": "scripts/ci/commit-msg-lint.unit.mjs",
    "lines": 141
   },
+  "scripts/ci/confere-banco-de-teste.mjs": {
+   "path": "scripts/ci/confere-banco-de-teste.mjs",
+   "lines": 31,
+   "env": [
+    "GITHUB_STEP_SUMMARY",
+    "SUPABASE_PROJECT_REF",
+    "VITE_SUPABASE_URL"
+   ],
+   "doc": "E212: confere, antes dos testes, se o banco que eles usam e o de producao. Imprime so IGUAL ou DIFERENTE; a ref nunca vai para o log. Uso: node scripts/ci/confere-banco-de-teste.mjs <e2e|ci> [--url=<url>] [--producao=<ref>]"
+  },
+  "scripts/ci/confere-banco-de-teste.unit.mjs": {
+   "path": "scripts/ci/confere-banco-de-teste.unit.mjs",
+   "lines": 45,
+   "params": [
+    {
+     "name": "PROD",
+     "value": "'aaaaprodrefaaaaaprod'"
+    },
+    {
+     "name": "TESTE",
+     "value": "'zzzztestrefzzzztest'"
+    }
+   ],
+   "doc": "E212: a guarda so sai com 0 quando o banco do teste e diferente do de producao."
+  },
   "scripts/ci/contrato-zapp.mjs": {
    "path": "scripts/ci/contrato-zapp.mjs",
    "lines": 223,
@@ -107963,12 +108003,9 @@
   },
   "src/components/map/MapHistoryPanel.tsx": {
    "path": "src/components/map/MapHistoryPanel.tsx",
-   "lines": 323,
+   "lines": 228,
    "exports": [
     "function MapHistoryPanel"
-   ],
-   "rule_comments": [
-    "Estatísticas: considera apenas leituras de velocidade válidas (não-nulas),"
    ]
   },
   "src/components/map/MapLegend.tsx": {
@@ -108526,6 +108563,16 @@
     "MapHUD: sem motorista selecionado não renderiza nada (guard preservado)",
     "MapSearchPanel: com busca ativa os dois controles têm nome traduzido",
     "as chaves usadas existem e são diferentes nos três locales"
+   ]
+  },
+  "src/components/map/__tests__/mapHistorySemDownload.test.tsx": {
+   "path": "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "etapa 167 — historico do mapa sem exportacao",
+    "nao oferece CSV nem PDF do trajeto",
+    "continua mostrando o trajeto quando ha ponto"
    ]
   },
   "src/components/map/__tests__/mapHudAlertaCritico.test.ts": {
@@ -111977,7 +112024,7 @@
   },
   "src/components/webhooks/WebhookSecurityPanel.tsx": {
    "path": "src/components/webhooks/WebhookSecurityPanel.tsx",
-   "lines": 212,
+   "lines": 209,
    "exports": [
     "function WebhookSecurityPanel"
    ],
@@ -111992,8 +112039,6 @@
      "error_message",
      "event_type",
      "id",
-     "lalamove_order_id",
-     "raw_payload",
      "received_at"
     ]
    },
@@ -123275,7 +123320,7 @@
   },
   "src/pages/AdvancedReportsPage.tsx": {
    "path": "src/pages/AdvancedReportsPage.tsx",
-   "lines": 319,
+   "lines": 315,
    "exports": [
     "function AdvancedReportsPage"
    ],
@@ -123290,6 +123335,9 @@
      "value": "all",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas."
    ]
   },
   "src/pages/AlertConfigurationsPage.tsx": {
@@ -123329,7 +123377,7 @@
   },
   "src/pages/AnalyticsDashboardPage.tsx": {
    "path": "src/pages/AnalyticsDashboardPage.tsx",
-   "lines": 484,
+   "lines": 490,
    "exports": [
     "function AnalyticsDashboardPage"
    ]
@@ -124095,7 +124143,7 @@
   },
   "src/pages/ReportsPage.tsx": {
    "path": "src/pages/ReportsPage.tsx",
-   "lines": 304,
+   "lines": 312,
    "exports": [
     "function ReportsPage"
    ],
@@ -142599,10 +142647,27 @@
   }
  },
  "git": {
-  "sha": "2ffbdc6d948d78ca682f76bea9c66fee7bfb678c",
+  "sha": "0cd42bd1d97c5315a0ec18d317c3fb2de38a2162",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0cd42bd",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e167): exportacoes de relatorios e de webhook saem sem dado de pessoa (#1925)",
+    "files": [
+     ".github/workflows/e2e-autenticado.yml",
+     "scripts/ci/confere-banco-de-teste.mjs",
+     "scripts/ci/confere-banco-de-teste.unit.mjs",
+     "src/components/map/MapHistoryPanel.tsx",
+     "src/components/map/__tests__/mapHistorySemDownload.test.tsx",
+     "src/components/webhooks/WebhookSecurityPanel.tsx",
+     "src/pages/AdvancedReportsPage.tsx",
+     "src/pages/AnalyticsDashboardPage.tsx",
+     "src/pages/ReportsPage.tsx"
+    ]
+   },
    {
     "sha": "2ffbdc6",
     "date": "2027-01-01",
@@ -143016,34 +143081,6 @@
      "scripts/ci/check-migration-reversao.unit.mjs",
      "scripts/ci/migration-reversao-baseline.json"
     ]
-   },
-   {
-    "sha": "e99970f",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)",
-    "files": [
-     "inventario/estado/rotas.json",
-     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
-     "src/components/CommandPaletteEnhanced.tsx",
-     "src/components/map/MapHUD.tsx",
-     "src/hooks/__tests__/usePedidoPorId.test.tsx",
-     "src/hooks/__tests__/useRecentOrders.export.test.ts",
-     "src/hooks/healthChecks.ts",
-     "src/hooks/useCommandPaletteSearch.ts",
-     "src/hooks/useGeoSearch.test.tsx",
-     "src/hooks/useGeoSearch.ts",
-     "src/hooks/useMessagingOrderVariables.ts",
-     "src/hooks/useMetrics.ts",
-     "src/lib/__tests__/telefoneRestrito.test.ts",
-     "src/lib/activeDeliveries.ts",
-     "src/lib/telefoneRestrito.ts",
-     "src/pages/drivers/useDriversPageController.tsx",
-     "src/services/__tests__/orders.telefone.test.ts",
-     "src/services/drivers.ts",
-     "src/services/orders.ts",
-     "src/services/reportData.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -143052,16 +143089,20 @@
     9
    ],
    [
-    "inventario/estado/rotas.json",
-    7
+    "supabase/tests/run.sh",
+    6
    ],
    [
-    "supabase/tests/run.sh",
+    "inventario/estado/rotas.json",
     6
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
     6
+   ],
+   [
+    ".github/workflows/e2e-autenticado.yml",
+    3
    ],
    [
     ".github/workflows/apply-migrations.yml",
@@ -143078,10 +143119,6 @@
    [
     ".github/workflows/restore-drill.yml",
     3
-   ],
-   [
-    "src/pages/drivers/useDriversPageController.tsx",
-    2
    ],
    [
     "supabase/tests/corrida_loggi.test.sql",
@@ -143116,15 +143153,15 @@
     2
    ],
    [
-    "src/hooks/useMessagingOrderVariables.ts",
-    2
-   ],
-   [
     ".github/workflows/avisa-falha.yml",
     2
    ],
    [
     ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    ".github/workflows/contexto.yml",
     2
    ]
   ]
