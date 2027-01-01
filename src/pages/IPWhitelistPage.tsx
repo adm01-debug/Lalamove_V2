@@ -175,7 +175,7 @@ export default function IPWhitelistPage() {
               <div className="p-2 rounded-xl bg-success/10 border border-success/20"><Shield aria-hidden="true" className="h-6 w-6 text-success" /></div>
               IP Whitelist
             </h2>
-            <p className="text-muted-foreground mt-1">Gerencie a lista de IPs de operação (ainda não aplicada no acesso)</p>
+            <p className="text-muted-foreground mt-1">Gerencie a lista de IPs de operação (aplicada ao criar e ao avaliar entregas)</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => refetch()}><RefreshCw aria-hidden="true" className="h-4 w-4 mr-2" />Atualizar</Button>

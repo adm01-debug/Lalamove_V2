@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { qk } from '@/lib/queryKeys';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 
 // WebAuthn utilities
 function bufferToBase64URL(buffer: ArrayBuffer): string {
@@ -275,13 +276,15 @@ export function useWebAuthn() {
   // Remove a passkey
   const removeMutation = useMutation({
     mutationFn: async (passkeyId: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('user_passkeys')
         .delete()
         .eq('id', passkeyId)
-        .eq('user_id', user!.id);
+        .eq('user_id', user!.id)
+        .select('id');
 
       if (error) throw error;
+      exigirLinhasGravadas(data, 'remover esta passkey');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
@@ -295,13 +298,15 @@ export function useWebAuthn() {
   // Rename a passkey
   const renameMutation = useMutation({
     mutationFn: async ({ passkeyId, name }: { passkeyId: string; name: string }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('user_passkeys')
         .update({ friendly_name: name })
         .eq('id', passkeyId)
-        .eq('user_id', user!.id);
+        .eq('user_id', user!.id)
+        .select('id');
 
       if (error) throw error;
+      exigirLinhasGravadas(data, 'renomear esta passkey');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.passkeys.all() });
