@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c7a036458248f53356ea67f92ae74e4621c10876",
+  "sha": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 22:56 UTC",
-  "files_total": 2487,
-  "code_files": 2163,
-  "code_lines": 300251
+  "generated_at": "2027-01-01 23:12 UTC",
+  "files_total": 2490,
+  "code_files": 2166,
+  "code_lines": 300446
  },
  "version": "1.3.2",
- "facts_hash": "c496ccdbcd1566e7",
+ "facts_hash": "ac0b32219787d92a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 987,
    ".tsx": 535,
-   ".sql": 468,
+   ".sql": 471,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -20282,6 +20282,7 @@
    "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
+   "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -20303,6 +20304,7 @@
    "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
+   "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20315,6 +20317,7 @@
    "supabase/tests/agregados_de_entrega.test.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+   "supabase/tests/cadastros_externos_e_mascara.test.sql",
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
    "supabase/tests/fixtures/geo_trigger_schema.sql",
@@ -26609,6 +26612,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -28309,6 +28328,22 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
    },
    {
     "kind": "revoke",
@@ -34955,8 +34990,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 389,
-   "lines": 31871,
+   "files": 390,
+   "lines": 31959,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35064,8 +35099,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 16,
-   "lines": 1086,
+   "files": 17,
+   "lines": 1124,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35087,13 +35122,14 @@
     "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
     "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
     "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
-    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
+    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
+    "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 29,
-   "lines": 7528,
+   "files": 30,
+   "lines": 7597,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35112,6 +35148,7 @@
     "supabase/tests/agregados_de_entrega.test.sql",
     "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
     "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+    "supabase/tests/cadastros_externos_e_mascara.test.sql",
     "supabase/tests/corrida_loggi.setup.sql",
     "supabase/tests/corrida_loggi.test.sql",
     "supabase/tests/geo_functions.test.sql",
@@ -89122,6 +89159,7 @@
    "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
+   "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -89130,6 +89168,7 @@
    "supabase/rollbacks/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
    "supabase/rollbacks/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
    "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/04_rls_negativa.sql",
@@ -89137,6 +89176,7 @@
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/agregados_de_entrega.setup.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+   "supabase/tests/cadastros_externos_e_mascara.test.sql",
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
    "supabase/tests/papel_e_segundo_fator.setup.sql",
@@ -95513,6 +95553,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -97213,6 +97269,22 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
    },
    {
     "kind": "revoke",
@@ -142388,6 +142460,11 @@
    "lines": 205,
    "uses_service_role": true
   },
+  "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql": {
+   "path": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+   "lines": 88,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -142495,6 +142572,11 @@
   "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql": {
    "path": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
    "lines": 68
+  },
+  "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql": {
+   "path": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
+   "lines": 38,
+   "uses_service_role": true
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -142612,6 +142694,12 @@
     "archived_at > now() - interval '1 minute' AS data_do_arquivamento,"
    ]
   },
+  "supabase/tests/cadastros_externos_e_mascara.test.sql": {
+   "path": "supabase/tests/cadastros_externos_e_mascara.test.sql",
+   "lines": 69,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/corrida_loggi.setup.sql": {
    "path": "supabase/tests/corrida_loggi.setup.sql",
    "lines": 350,
@@ -142719,10 +142807,22 @@
   }
  },
  "git": {
-  "sha": "c7a036458248f53356ea67f92ae74e4621c10876",
+  "sha": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "d7027e6",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(db): cadastros externos e mascara nova - o que a 1866 tem e a main ainda nao (#1905)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+     "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
+     "supabase/tests/cadastros_externos_e_mascara.test.sql"
+    ]
+   },
    {
     "sha": "c7a0364",
     "date": "2027-01-01",
@@ -143148,16 +143248,6 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "f6e1b6d",
-    "date": "2026-12-28",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): estado real do repo e do banco [auto] (#1854)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json"
-    ]
    }
   ],
   "hot_files": [
@@ -143167,7 +143257,7 @@
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
-    7
+    8
    ],
    [
     "supabase/tests/run.sh",

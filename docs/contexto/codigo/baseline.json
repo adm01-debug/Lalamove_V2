@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c7a036458248f53356ea67f92ae74e4621c10876",
+  "commit": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
   "branch": "main",
-  "data_commit": "2027-01-01T19:56:20-03:00",
+  "data_commit": "2027-01-01T23:11:51Z",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "d7027e6",
+    "data": "2027-01-01",
+    "assunto": "fix(db): cadastros externos e mascara nova - o que a 1866 tem e a main ainda nao (#1905)"
+   },
    {
     "sha": "c7a0364",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "027d013",
     "data": "2026-12-30",
     "assunto": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)"
-   },
-   {
-    "sha": "9daadbc",
-    "data": "2026-12-30",
-    "assunto": "feat(db): visões de paradas e de mensagens para as telas (#1842)"
    }
   ],
-  "arquivos_mudados_7d": 409,
+  "arquivos_mudados_7d": 412,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 139
+    "mudancas": 135
    },
    {
     "pasta": "src/components/layout",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 113
+    "mudancas": 112
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 95
+    "mudancas": 94
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -218,15 +218,15 @@
     "mudancas": 20
    },
    {
+    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
+    "mudancas": 13
+   },
+   {
     "arquivo": "supabase/tests/run.sh",
     "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
     "mudancas": 12
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2519,
+  "arquivos_total": 2522,
   "arquivos_codigo": 1693,
   "linhas_codigo": 245749,
   "rotas": 56,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 108,
-  "migrations": 389,
+  "migrations": 390,
   "cron_jobs": 40,
-  "testes": 723,
+  "testes": 724,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
