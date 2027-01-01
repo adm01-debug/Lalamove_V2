@@ -48,8 +48,7 @@ const LEDGER_SELECT = `
   template_key,
   body_preview,
   direction,
-  created_at,
-  alert:alerts(id, title, type, severity, message)
+  created_at
 `;
 
 /** Linha crua de `notification_messages` (ledger do motor de mensageria). */
@@ -70,8 +69,14 @@ export interface NotificationLedgerRow {
   body_preview: string | null;
   direction: string | null;
   created_at: string;
-  alert: NotificationSent['alert'] | null;
+  /** Preenchido por `buscarAlertas`; a visao nao traz a linha de `alerts` embutida. */
+  alert?: NotificationSent['alert'] | null;
 }
+
+/** O que a visao devolve do alerta vinculado, para `NotificationSent.alert`. */
+type AlertaVinculado = NonNullable<NotificationSent['alert']>;
+
+const CAMPOS_DO_ALERTA = 'id, title, type, severity, message';
 
 /**
  * Etapa 138 do plano de mensageria: a timeline passa a ler o ledger
@@ -103,9 +108,30 @@ export function mapLedgerRow(row: NotificationLedgerRow): NotificationSent {
   };
 }
 
+/**
+ * O alerta vinculado vem em consulta separada: a visao (mesma coluna `alert_id`, sem a
+ * chave estrangeira da tabela) nao devolve a relacao embutida, e um `alert:alerts(...)`
+ * aqui faria o PostgREST recusar a consulta inteira.
+ */
+async function buscarAlertas(linhas: NotificationLedgerRow[]): Promise<void> {
+  const ids = Array.from(new Set(linhas.map((l) => l.alert_id).filter((id): id is string => !!id)));
+  if (ids.length === 0) return;
+
+  const { data, error } = await supabase.from('alerts').select(CAMPOS_DO_ALERTA).in('id', ids);
+
+  if (error) throw error;
+
+  const porId = new Map(
+    ((data ?? []) as unknown as { id: string }[]).map((a) => [a.id, a as AlertaVinculado])
+  );
+  for (const linha of linhas) {
+    linha.alert = (linha.alert_id && porId.get(linha.alert_id)) || null;
+  }
+}
+
 async function fetchLedger(filters: NotificationFilters): Promise<NotificationSent[]> {
   let query = supabase
-    .from('notification_messages')
+    .from('notification_messages_operator_view')
     .select(LEDGER_SELECT)
     .order('created_at', { ascending: false })
     .limit(HISTORY_LIMIT);
@@ -129,7 +155,9 @@ async function fetchLedger(filters: NotificationFilters): Promise<NotificationSe
   const { data, error } = await query;
 
   if (error) throw error;
-  return ((data ?? []) as unknown as NotificationLedgerRow[]).map(mapLedgerRow);
+  const linhas = (data ?? []) as unknown as NotificationLedgerRow[];
+  await buscarAlertas(linhas);
+  return linhas.map(mapLedgerRow);
 }
 
 async function fetchLegacy(filters: NotificationFilters): Promise<NotificationSent[]> {
@@ -214,7 +242,7 @@ export function summarizeNotificationStatus(rows: { status: string | null }[]) {
 
 async function fetchNotificationStats() {
   const [ledger, legacy] = await Promise.all([
-    supabase.from('notification_messages').select('channel, status').limit(5000),
+    supabase.from('notification_messages_operator_view').select('channel, status').limit(5000),
     supabase.from('alerts_sent_operator_view').select('channel, status'),
   ]);
 
