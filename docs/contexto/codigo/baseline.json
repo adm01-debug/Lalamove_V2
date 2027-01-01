@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0cd42bd1d97c5315a0ec18d317c3fb2de38a2162",
+  "commit": "5de511f0119882ca6c571c08800c0d889ef5a717",
   "branch": "main",
-  "data_commit": "2027-01-01T17:05:25-03:00",
+  "data_commit": "2027-01-01T17:05:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "5de511f",
+    "data": "2027-01-01",
+    "assunto": "fix(e166): aviso de segundo fator nas telas quando o banco recusa (#1927)"
+   },
    {
     "sha": "0cd42bd",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "05e7ae6",
     "data": "2026-12-30",
     "assunto": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)"
-   },
-   {
-    "sha": "7f30b4d",
-    "data": "2026-12-29",
-    "assunto": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)"
    }
   ],
-  "arquivos_mudados_7d": 404,
+  "arquivos_mudados_7d": 408,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 183
+    "mudancas": 182
    },
    {
     "pasta": "src/components/orders",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 115
+    "mudancas": 114
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "src/components/map",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 97
+    "mudancas": 96
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2516,
   "arquivos_codigo": 1692,
-  "linhas_codigo": 245599,
+  "linhas_codigo": 245653,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 239,
-   "linhas": 31311
+   "linhas": 31335
   },
   "src/i18n": {
    "arquivos": 2,
@@ -584,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 146,
-   "linhas": 11492
+   "linhas": 11522
   },
   "src/main.tsx": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0cd42bd1d9` · branch `main` · 2027-01-01 20:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5de511f011` · branch `main` · 2027-01-01 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3029,7 +3029,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4768 testes em 592 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4771 testes em 592 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3166,6 +3166,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSearchParamsState.test.tsx` | 10 | useSearchParamsState (item 659) · le o valor da URL quando ele e valido · cai no padrao quando a URL nao traz o parametro · cai no padrao quando o valor da URL nao esta na lista de validos … |
 | `src/hooks/__tests__/useSidebarCounts.test.ts` | 10 | badgeCount (M-066) · devolve a contagem real quando a consulta deu certo · zero real continua sendo zero, nao vira  · falha na consulta nao vira zero: o badge some … |
 | `src/lib/roleAssignment.test.ts` | 10 | roleAssignment · aceita UUID canonico e recusa texto livre · explica cada motivo de recusa em PT-BR · normaliza o que foi colado … |
+| `src/lib/writeGuard.test.ts` | 10 | exigirLinhasGravadas · passa quando a mutacao devolveu ao menos uma linha · lanca SemPermissaoError quando a RLS negou (0 linhas) · trata data nulo como negacao, nao como sucesso … |
 | `src/lib/__tests__/lalamoveSpecialRequests.parity.test.ts` | 10 | matriz de special requests: tela x edge · cobre exatamente as serviceTypes do catálogo · é idêntica, código por código, em todos os veículos · não contém os códigos inventados da matriz antiga da edge … |
 | `src/lib/__tests__/previewHosts.test.ts` | 10 | isPreviewHost · reconhece localhost e 127.0.0.1 · reconhece host exato de preview sem distinguir maiuscula · reconhece sufixo de preview … |
 | `src/pages/MessagingSettingsPage.test.tsx` | 10 | MessagingSettingsPage (etapas 141-151 do plano de mensageria) · mostra carregamento enquanto a configuracao nao chegou · erro de leitura mostra o motivo e o botao de tentar novamente · config salva lista os bloqueios que impedem o envio real … |
@@ -3186,6 +3187,7 @@ _nenhum item encontrado_
 | `src/hooks/useLalamoveUapi.test.ts` | 9 | extractOrderPage · lê data.order_base_info com valor, data e endereços reais · usa order_datetime_hts quando falta order_time e ignora item sem uuid · devolve o cursor opaco last_id, não o uuid do último item … |
 | `src/hooks/__tests__/healthChecks.probesCache.test.ts` | 9 | FE-093 - sonda de API externa com memoria · duas rodadas dentro de 5 min gastam uma unica chamada · passados 5 min a sonda e refeita · resultado ruim vale so 1 min, para a recuperacao aparecer no ciclo seguinte … |
 | `src/hooks/__tests__/useActiveAlerts.test.ts` | 9 | useActiveAlerts · deve buscar alertas ativos corretamente · deve mapear null order_id/driver_id para undefined · deve lidar com is_read null defaulting para false … |
+| `src/hooks/__tests__/useApprovalActions.test.tsx` | 9 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · sem segundo fator a tela avisa que falta o 2FA em vez de  · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado … |
 | `src/hooks/__tests__/useErrorLogs.test.ts` | 9 | etapa 250 — saneamento do termo de busca · virgula nao cria uma condicao extra · parenteses de mensagem de erro nao fecham o grupo · mantem termo comum intacto … |
 | `src/hooks/__tests__/useGeo.contract.test.ts` | 9 | etapa 33 — hooks do contrato do geo-gateway · useGeocode devolve GeoAddress[] cru com o lugar tipado · useGeocode 404 vira lista vazia e não dispara abaixo de 3 caracteres · useRoute envia origin/destination/waypoints como objetos … |
 | `src/hooks/__tests__/useGeo.test.ts` | 9 | useGeo · geocode converte GeoAddress[] em features no formato v5 (picker e autocomplete) · geocode 404 vira lista vazia (estado vazio da UI, não erro) · directions monta origin/destination/waypoints e preserva perfil explícito … |
@@ -3220,14 +3222,12 @@ _nenhum item encontrado_
 | `src/hooks/useLalamoveStatus.test.ts` | 8 | buildLalamoveStatus · marca os dois canais conectados e usa o e-mail como usuário · não inventa usuário quando a UAPI não manda e-mail · canal rejeitado aparece desconectado … |
 | `src/hooks/useMetrics.test.ts` | 8 | autoApprovalRate (M-099) · nao fica negativa quando a fila tem mais linhas que motoristas · conta motorista distinto, nao linha da fila · fila vazia = 100% de auto-aprovacao … |
 | `src/hooks/__tests__/healthChecks.ociosidade.test.ts` | 8 | checkRealtime · canal aberto mas caído não conta como saudável · nenhum canal inscrito fica degradado · checkCache … |
-| `src/hooks/__tests__/useApprovalActions.test.tsx` | 8 | etapa 094: decisao da fila de aprovacao · aprovar so afeta a solicitacao ainda pendente · segunda decisao nao sobrescreve: fila ja decidida vira erro tratado · etapa 189: whitelist e blacklist sao reversiveis … |
 | `src/hooks/__tests__/useDashboardStats.test.ts` | 8 | useDashboardStats · deve retornar stats padrão quando supabase retorna zeros · entregas ativas contam todo pedido com motorista · deve calcular onTimeRate corretamente com dados de entrega … |
 | `src/hooks/__tests__/usePredictiveAnalysis.test.ts` | 8 | fetchAnalysisData - motorista parado e desvio (etapa 125) · tolerancia alta no pedido nao marca motorista como parado · delay alto com tolerancia folgada tambem nao marca parado · alerta DRIVER_STOPPED aberto vira motorista parado, com os minutos do alerta … |
 | `src/hooks/__tests__/useSLAMetrics.test.ts` | 8 | useSLAMetrics · etapa 248: conta motoristas distintos, nao linhas de rastreamento · consome a agregacao do banco em vez de baixar as linhas · devolve onTimeRate null quando nenhuma entrega e mensuravel … |
 | `src/lib/deliveryDuration.test.ts` | 8 | deliveryDurationMinutes · mede do horario agendado ate a entrega · devolve null quando falta um dos horarios · descarta horario invertido em vez de transformar em atraso (Math.abs) … |
 | `src/lib/indicadorDeRisco.test.ts` | 8 | A-FE-10: nivel de risco qualitativo · marca BAIXO antes do limiar medio · sobe para ALTO quando passa do limiar alto · limiar medio e inclusivo … |
 | `src/lib/onTimeRate.test.ts` | 8 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis · onTimeRate … |
-| `src/lib/writeGuard.test.ts` | 8 | exigirLinhasGravadas · passa quando a mutacao devolveu ao menos uma linha · lanca SemPermissaoError quando a RLS negou (0 linhas) · trata data nulo como negacao, nao como sucesso … |
 | `src/lib/__tests__/authRedirect.test.ts` | 8 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
 | `src/lib/__tests__/previaSoLeitura.test.ts` | 8 | trava da previa (E212) · previa + banco de producao = somente leitura · producao (dominio sem hash) grava normalmente · host de previa com hash e de escopo (maiusculo tambem) trava … |
 | `src/lib/__tests__/rascunhoPedido.test.ts` | 8 | rascunho do novo pedido · grava e devolve o mesmo formulario e as coordenadas · descarta rascunho mais velho que o TTL · descarta rascunho de versao anterior do shape … |
@@ -3778,6 +3778,7 @@ _nenhum item encontrado_
 | Se houver apenas uma palavra, retorna as 2 primeiras letras. | `src/lib/user-display.ts` |
 | As conhecidas que falharam na validacao ficam de fora (nao voltam no laco). | `src/lib/userPreferences.ts` |
 | * Regra: toda mutacao que pode ser negada por politica pede `.select('id')` e | `src/lib/writeGuard.ts` |
+| policy) — sem esta traducao a tela dizia "sem permissao" e o gestor nao | `src/lib/writeGuard.ts` |
 | * O telefone passa pela validação que já existe no projeto | `src/lib/zappWeb.ts` |
 | o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas. | `src/pages/AdvancedReportsPage.tsx` |
 | Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=), | `src/pages/AlertsPage.tsx` |
@@ -3876,5 +3877,4 @@ _nenhum item encontrado_
 | de prazo curto nao anula o cancelamento do chamador nem vice-versa. | `supabase/functions/_shared/httpTimeout.ts` |
 | `ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` / | `supabase/functions/_shared/lalamove-rate-limits.ts` |
 | 20261228120000) e devolve 403 com motivo quando a requisicao nao pode seguir. | `supabase/functions/_shared/networkGuard.ts` |
-| um Promise literal — por isso o tipo e minimo e o `await` normaliza. | `supabase/functions/_shared/networkGuard.ts` |
-| … +321 linhas — lista completa em `context.json` | |
+| … +322 linhas — lista completa em `context.json` | |

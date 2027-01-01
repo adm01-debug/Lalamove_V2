@@ -2739,12 +2739,14 @@
    "arquivo": "src/lib/writeGuard.ts",
    "camada": "lib",
    "exports": [
+    "AVISO_SEGUNDO_FATOR",
     "SemPermissaoError",
+    "ehFaltaDeSegundoFator",
     "exigirLinhasGravadas",
     "mensagemDeErroGravacao"
    ],
    "export_default": null,
-   "linhas": 30,
+   "linhas": 47,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2753,7 +2755,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "hooks",
     "services"
@@ -3438,7 +3440,7 @@
     "services",
     "utils"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

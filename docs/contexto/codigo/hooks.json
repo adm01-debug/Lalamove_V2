@@ -1095,7 +1095,7 @@
    "hooks_exportados": [
     "useApprovalActions"
    ],
-   "linhas": 177,
+   "linhas": 186,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(e166): aviso de segundo fator nas telas quando o banco recusa (#1927)",
    "fix(e167): exportacoes de relatorios e de webhook saem sem dado de pessoa (#1925)",
    "feat(e166): segundo fator nas decisoes de motorista e teste por papel (#1926)",
    "fix: previa da Vercel abre em somente leitura quando o banco e producao (E212) (#1887)",
-   "fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)",
-   "fix(e167): retira o apagar de parada (lalamove_stops) (#1923)"
+   "fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2662,11 +2662,12 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalActions.test.tsx",
    "tipo": "unit (vitest)",
-   "linhas": 156,
+   "linhas": 171,
    "testa": [
-    "src/hooks/useApprovalActions.ts"
+    "src/hooks/useApprovalActions.ts",
+    "src/utils/logger.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useAuth.cache.test.tsx",
@@ -4045,11 +4046,11 @@
   {
    "arquivo": "src/lib/writeGuard.test.ts",
    "tipo": "unit (vitest)",
-   "linhas": 40,
+   "linhas": 53,
    "testa": [
     "src/lib/writeGuard.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/pages/__tests__/abaNaUrl.test.ts",
@@ -6871,7 +6872,7 @@
   "src/types/index.ts": 16,
   "src/types/lalamove.ts": 6,
   "src/utils/circuitBreaker.ts": 1,
-  "src/utils/logger.ts": 1,
+  "src/utils/logger.ts": 2,
   "src/utils/timeUtils.ts": 1,
   "src/utils/webVitals.ts": 1,
   "supabase/functions/_shared/alert-rule.ts": 1,

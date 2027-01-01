@@ -2035,6 +2035,7 @@
   "src/hooks/useApprovalActions.ts": [
    "src/hooks/useGlobalUndo.tsx",
    "src/lib/queryKeys.ts",
+   "src/lib/writeGuard.ts",
    "src/services/drivers.ts",
    "src/types/index.ts",
    "src/utils/logger.ts"
