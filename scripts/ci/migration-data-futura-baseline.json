@@ -336,5 +336,6 @@
   "20270110024000_alerta_enviado_sem_telefone_cru.sql",
   "20270110025000_observacoes_das_visoes_mascaradas.sql",
   "20270110026000_corrida_loggi_ponta_a_ponta.sql",
-  "20270110026100_stops_sem_select_de_tabela.sql"
+  "20270110026100_stops_sem_select_de_tabela.sql",
+  "20270110160000_cadastros_externos_e_mascara_nova.sql"
 ]
