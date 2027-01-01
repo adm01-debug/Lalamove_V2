@@ -55,10 +55,32 @@ export interface CorpoPedido {
   metadata?: Record<string, string>;
 }
 
+/**
+ * E021/OBS-N-01: o formulario mandava o objeto `metadata` inteiro para a
+ * Lalamove — contato do fornecedor, nome e telefone de quem entrega na coleta,
+ * componentes de endereco e regras internas de alerta. Nada disso e usado pela
+ * Lalamove: e dado pessoal saindo sem necessidade. So o identificador interno
+ * do pedido atravessa; o resto fica gravado nas colunas locais.
+ */
+export const CAMPOS_METADATA_PERMITIDOS = ['internalOrderId'] as const;
+
+function metadataPermitido(
+  metadata: Record<string, string> | undefined,
+): Record<string, string> | undefined {
+  if (!metadata) return undefined;
+  const filtrado: Record<string, string> = {};
+  for (const chave of CAMPOS_METADATA_PERMITIDOS) {
+    const valor = metadata[chave];
+    if (typeof valor === 'string' && valor.length > 0) filtrado[chave] = valor;
+  }
+  return Object.keys(filtrado).length > 0 ? filtrado : undefined;
+}
+
 /** Corpo do `POST /v3/orders` — campos opcionais so entram quando informados. */
 export function montarCorpoDePedido(
   request: CorpoPedido,
 ): { data: CorpoPedido } {
+  const metadata = metadataPermitido(request.metadata);
   return {
     data: {
       quotationId: request.quotationId,
@@ -66,7 +88,7 @@ export function montarCorpoDePedido(
       recipients: request.recipients,
       ...(request.isPODEnabled !== undefined &&
         { isPODEnabled: request.isPODEnabled }),
-      ...(request.metadata && { metadata: request.metadata }),
+      ...(metadata && { metadata }),
     },
   };
 }
