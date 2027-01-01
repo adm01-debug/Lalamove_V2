@@ -280,11 +280,9 @@ CREATE POLICY "Admins can update permissions" ON public.permissions FOR UPDATE T
 USING (public.has_role(auth.uid(), 'admin'))
 WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
 CREATE POLICY "Admins can insert permissions" ON public.permissions FOR INSERT TO authenticated
-USING (public.has_role(auth.uid(), 'admin'))
 WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
 CREATE POLICY "Admins can delete permissions" ON public.permissions FOR DELETE TO authenticated
-USING (public.has_role(auth.uid(), 'admin'))
-WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
+USING (public.has_role(auth.uid(), 'admin'));
 CREATE POLICY "Authorized roles can view permissions" ON public.permissions FOR SELECT TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
