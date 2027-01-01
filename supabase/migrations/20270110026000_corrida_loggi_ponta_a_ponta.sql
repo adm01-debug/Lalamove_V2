@@ -367,23 +367,31 @@ begin
     update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     if i.tipo = 'corrida.solicitada' and to_regclass('public.promo_corrida_do_loggi') is not null then
       v_id := nullif(btrim(coalesce(i.ids->>'loggi_corrida_id', '')), '');
-      if v_id is null then
-        v_falha := left('corrida_sem_id: corrida.solicitada sem loggi_corrida_id', 2000);
+      -- So cria/atualiza a corrida quando o dado cabe nas CHECKs da tabela: tipo fora
+      -- da lista fica null e id com mais de 200 caracteres nao entra. O erro ja esta
+      -- em evento_inbox_erros; nada aqui pode desfazer esse registro.
+      if v_id is null or length(v_id) > 200 then
+        null;
       else
-        insert into public.promo_corrida_do_loggi (
-          loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
-          tipo, pedida_pelo_evento, criada_por, ultimo_erro
-        ) values (
-          v_id,
-          nullif(btrim(coalesce(i.ids->>'loggi_coleta_id', '')), ''),
-          nullif(btrim(coalesce(i.ids->>'loggi_entrega_id', '')), ''),
-          nullif(btrim(coalesce(i.ids->>'champions_pedido_id', '')), ''),
-          nullif(btrim(coalesce(i.dados->>'tipo', '')), ''),
-          i.evento_id, 'evento', v_falha
-        )
-        on conflict (loggi_corrida_id) do update
-          set ultimo_erro   = excluded.ultimo_erro,
-              atualizada_em = now();
+        begin
+          insert into public.promo_corrida_do_loggi (
+            loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
+            tipo, pedida_pelo_evento, criada_por, ultimo_erro
+          ) values (
+            v_id,
+            nullif(btrim(coalesce(i.ids->>'loggi_coleta_id', '')), ''),
+            nullif(btrim(coalesce(i.ids->>'loggi_entrega_id', '')), ''),
+            nullif(btrim(coalesce(i.ids->>'champions_pedido_id', '')), ''),
+            case when btrim(coalesce(i.dados->>'tipo', '')) in ('coleta','entrega','devolucao','transferencia')
+                 then btrim(i.dados->>'tipo') end,
+            i.evento_id, 'evento', v_falha
+          )
+          on conflict (loggi_corrida_id) do update
+            set ultimo_erro   = excluded.ultimo_erro,
+                atualizada_em = now();
+        exception when others then
+          raise warning 'corrida do Loggi sem ultimo_erro: %', SQLERRM;
+        end;
       end if;
     end if;
     return v_ret;

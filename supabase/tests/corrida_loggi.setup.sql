@@ -267,6 +267,7 @@ GRANT ALL ON public.evento_destinos, public.outbox, public.outbox_entregas, publ
 CREATE OR REPLACE FUNCTION public.evento_inbox_processar(p_evento_id uuid, p_processar text DEFAULT NULL) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $fn$
 BEGIN
+  RAISE NOTICE 'debug: processar chamado';
   RETURN NULL;
 END;
 $fn$;
