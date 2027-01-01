@@ -190,7 +190,8 @@ export function ReportsPage() {
                     periodo: `${period} dias`,
                     resumo: stats,
                     diario: dailyStats,
-                    motoristas: driverPerformance,
+                    // E167 — o nome do motorista fica na tela; sai do arquivo.
+                    motoristas: driverPerformance.map(({ name: _nome, ...resto }) => resto),
                     veiculos: vehicleDistribution,
                     status: statusDistribution,
                   },
@@ -222,7 +223,7 @@ export function ReportsPage() {
                         content: driverPerformance
                           .map(
                             (d, i) =>
-                              `${i + 1}. ${d.name} - ${d.completedDeliveries} entregas, ⭐${d.rating}, ${d.onTimeRate}% pontual, ${d.incidents} incidentes`,
+                              `${i + 1}. Motorista ${d.id} - ${d.completedDeliveries} entregas, ⭐${d.rating}, ${d.onTimeRate}% pontual, ${d.incidents} incidentes`,
                           )
                           .join('\n'),
                       },

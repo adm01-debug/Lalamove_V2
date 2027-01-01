@@ -67,6 +67,9 @@ export default function AnalyticsDashboardPage() {
 
   const handleExport = async (fmt: 'csv' | 'excel' | 'json' | 'pdf') => {
     if (!data) return;
+    // E167 — o export leva metricas por motorista sem o nome: posicao identifica
+    // a linha na tela, e o arquivo nao sai com dado de pessoa.
+    const rankingSemNome = data.driverRanking.map(({ name: _nome, ...resto }) => resto);
     const rows = data.chartData.map((d) => ({
       Data: d.date,
       Pedidos: d.pedidos,
@@ -95,7 +98,6 @@ export default function AnalyticsDashboardPage() {
             name: 'Top Motoristas',
             rows: data.driverRanking.map((d, i) => ({
               Posição: i + 1,
-              Motorista: d.name,
               Entregas: d.entregas,
               Avaliação: d.rating,
               'Sucesso (%)': d.taxa,
@@ -107,7 +109,7 @@ export default function AnalyticsDashboardPage() {
       toast.success('Excel exportado!');
     } else if (fmt === 'json') {
       exportToJSON(
-        { period: `${period} dias`, totals: data.totals, daily: rows, drivers: data.driverRanking },
+        { period: `${period} dias`, totals: data.totals, daily: rows, drivers: rankingSemNome },
         `analytics_${period}d`,
       );
       toast.success('JSON exportado!');
@@ -131,7 +133,7 @@ export default function AnalyticsDashboardPage() {
               content: data.driverRanking
                 .map(
                   (d, i) =>
-                    `${i + 1}. ${d.name} - ${d.entregas} entregas, ⭐${d.rating}, ${d.taxa}% sucesso`,
+                    `${i + 1}. ${d.entregas} entregas, ⭐${d.rating}, ${d.taxa}% sucesso`,
                 )
                 .join('\n'),
             },

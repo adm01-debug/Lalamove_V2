@@ -97,8 +97,6 @@ export default function AdvancedReportsPage() {
       Pedido: r.internal_order_id || r.lalamove_id || r.id,
       Status: STATUS_LABELS[r.status] || r.status,
       Veiculo: VEHICLE_LABELS[r.vehicle_type || ''] || r.vehicle_type || '',
-      Cliente: r.customer_name || '',
-      Motorista: r.driver?.name || '',
       Departamento: r.department || '',
       'Centro de Custo': r.cost_center || '',
       'Custo': r.total_cost ?? '',
@@ -107,7 +105,6 @@ export default function AdvancedReportsPage() {
       'Duracao (min)': r.duration_minutes ?? '',
       'Atraso (min)': r.delay_minutes ?? '',
       Urgente: r.is_urgent ? 'Sim' : 'Não',
-      Entrega: r.delivery_address || '',
       Data: formatDateTime(r.created_at),
     }));
 
@@ -116,8 +113,6 @@ export default function AdvancedReportsPage() {
       Pedido: r.internal_order_id || r.lalamove_id || r.id,
       Status: STATUS_LABELS[r.status] || r.status,
       Veiculo: VEHICLE_LABELS[r.vehicle_type || ''] || r.vehicle_type || '',
-      Cliente: r.customer_name || '',
-      Motorista: r.driver?.name || '',
       Departamento: r.department || '',
       'Centro de Custo': r.cost_center || '',
       'Custo': r.total_cost ?? '',
@@ -126,9 +121,10 @@ export default function AdvancedReportsPage() {
       'Duracao (min)': r.duration_minutes ?? '',
       'Atraso (min)': r.delay_minutes ?? '',
       Urgente: r.is_urgent ? 'Sim' : 'Não',
-      Entrega: r.delivery_address || '',
       Data: formatDateTime(r.created_at),
     }));
+  // E167 — cliente, motorista e endereco de entrega ficam fora da planilha:
+  // o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas.
 
   const handleExportCSV = () => {
     exportToCSV(buildDetailRows(), `relatorio_avancado_${filters.period}d`);
