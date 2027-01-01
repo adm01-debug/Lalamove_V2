@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f44e3a453cf1bc902b96ffce76857260f7a5cb4b",
+  "commit": "a87ec0798afc3ca7ff75a1ee9ec51ff98cc546a1",
   "branch": "main",
-  "data_commit": "2027-01-01T08:41:49-03:00",
+  "data_commit": "2027-01-01T08:49:48-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a87ec07",
+    "data": "2027-01-01",
+    "assunto": "fix(e167): retira o apagar de parada (lalamove_stops) (#1923)"
+   },
    {
     "sha": "f44e3a4",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "b039022",
     "data": "2026-12-28",
     "assunto": "fix(ci): branch do ledger nasce da main atual, nao do commit do run (#1850)"
-   },
-   {
-    "sha": "c70ad56",
-    "data": "2026-12-28",
-    "assunto": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
    }
   ],
-  "arquivos_mudados_7d": 446,
+  "arquivos_mudados_7d": 386,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -226,6 +226,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/tests/run.sh",
+    "mudancas": 12
+   },
+   {
     "arquivo": "performance-budget.json",
     "mudancas": 11
    },
@@ -238,19 +242,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/tests/run.sh",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/agentes/mapa-repo.md",
     "mudancas": 10
    },
    {
     "arquivo": "docs/ci/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/layout/Sidebar.tsx",
     "mudancas": 10
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2499,
+  "arquivos_total": 2503,
   "arquivos_codigo": 1685,
   "linhas_codigo": 245289,
   "rotas": 56,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 108,
-  "migrations": 385,
+  "migrations": 386,
   "cron_jobs": 40,
-  "testes": 714,
+  "testes": 716,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195

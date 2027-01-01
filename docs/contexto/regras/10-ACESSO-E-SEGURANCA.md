@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f44e3a453c` · branch `main` · 2027-01-01 11:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a87ec0798a` · branch `main` · 2027-01-01 11:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -43,7 +43,7 @@
 | `driver_evaluations` | enabled | public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'viewer'::app_role) | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `driver_incidents` | enabled | authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true |
 | `driver_locations` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)<br>authenticated: has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_location | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') |
-| `drivers` | enabled | authenticated: has_role(auth.uid(), 'operator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>service_role: true<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(),  | service_role: true | service_role: true | service_role: true |
+| `drivers` | enabled | authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>service_role: true<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), <br>authenticated: true | service_role: true<br>authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2() | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | service_role: true |
 | `edge_secrets` | enabled | — | — | — | — |
 | `email_verifications` | enabled | public: auth.uid() = user_id | authenticated: auth.uid() = user_id | authenticated: auth.uid() = user_id OR public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `evento_destinos` | enabled | — | — | — | — |
@@ -72,13 +72,13 @@
 | `job_queue_processing_log` | enabled | — | — | — | — |
 | `lalamove_cotacao_ref` | enabled | authenticated: public.has_role(auth.uid(), 'viewer') | — | — | — |
 | `lalamove_order_replacements` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'manager'::app_role) OR public.has_role(auth.ui | — | — | authenticated: public.has_role(auth.uid(), 'admin'::app_role) |
-| `lalamove_orders` | enabled | service_role: true<br>authenticated: current_setting('teste.papel', true) = 'operador'<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')<br>authenticated: has_role(auth.uid(), 'operator')<br>authenticated: has_role(auth.uid(), 'viewer') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | service_role: true | service_role: true |
+| `lalamove_orders` | enabled | service_role: true<br>authenticated: current_setting('teste.papel', true) = 'operador'<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')<br>authenticated: has_role(auth.uid(), 'viewer')<br>authenticated: true | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | service_role: true |
 | `lalamove_priority_fee_history` | enabled | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | — | — |
 | `lalamove_quotations` | enabled | authenticated: created_by = (SELECT auth.uid()) OR public.has_role((SELECT auth.uid()), 'admin') OR public.has_role((SELECT auth.uid()), 'ma | — | — | — |
 | `lalamove_rate_limits` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | — | — |
 | `lalamove_status_history` | enabled | authenticated: public.has_role(auth.uid(), 'viewer'::app_role)<br>public: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true |
 | `lalamove_stop_proofs` | enabled | authenticated: has_role(auth.uid(),'admin') OR has_role(auth.uid(),'manager')<br>authenticated: has_role(auth.uid(),'operator') | authenticated: has_role(auth.uid(),'admin') OR has_role(auth.uid(),'manager') OR has_role(auth.uid(),'operator') | authenticated: has_role(auth.uid(),'admin') OR has_role(auth.uid(),'manager') | authenticated: has_role(auth.uid(),'admin') |
-| `lalamove_stops` | enabled | authenticated: has_role(auth.uid(), 'operator'::app_role)<br>service_role: true<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(),  | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')<br>service_role: true | service_role: true | service_role: true |
+| `lalamove_stops` | enabled | service_role: true<br>authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), <br>authenticated: true | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') | service_role: true<br>authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2() | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2() |
 | `lalamove_uapi_sessions` | forced | — | — | — | — |
 | `lalamove_uapi_snapshot` | enabled | service_role: true<br>authenticated: true | service_role: true | service_role: true | service_role: true |
 | `lalamove_uapi_statement_item` | enabled | — | — | — | — |
@@ -149,7 +149,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 292 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 293 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -301,7 +301,7 @@
 - `supabase/migrations/20260715184538_b9d1dde2-5dfd-41f8-87f9-e4017f5a2acf.sql`
 - `supabase/migrations/20260723122332_c21c9304-eed8-478e-a96e-274111e49528.sql`
 - `supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql`
-- … +142 (lista completa em `context.json`)
+- … +143 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -626,7 +626,6 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna |
 |---|---|
-| `drivers` | `archived_at` |
 | `risk_rules` | `is_active` |
 | `user_roles` | `is_active` |
 | `ip_whitelist` | `is_active` |
@@ -651,7 +650,6 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Colunas |
 |---|---|
 | `saved_filters` | `created_at`, `updated_at` |
-| `drivers` | `created_at`, `updated_at` |
 | `lalamove_orders` | `updated_at` |
 | `driver_incidents` | `created_at` |
 | `driver_approval_queue` | `created_at` |
@@ -745,7 +743,6 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna |
 |---|---|
-| `drivers` | `phone` |
 | `driver_locations` | `latitude` |
 | `driver_locations` | `longitude` |
 | `audit_log` | `ip_address` |

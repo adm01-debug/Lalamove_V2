@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f44e3a453cf1bc902b96ffce76857260f7a5cb4b",
+  "sha": "a87ec0798afc3ca7ff75a1ee9ec51ff98cc546a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 11:42 UTC",
-  "files_total": 2467,
-  "code_files": 2143,
-  "code_lines": 298199
+  "generated_at": "2027-01-01 11:50 UTC",
+  "files_total": 2471,
+  "code_files": 2147,
+  "code_lines": 298517
  },
  "version": "1.3.2",
- "facts_hash": "80dc1ae714841ff6",
+ "facts_hash": "5beeaa436bf55bf1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 983,
    ".tsx": 533,
-   ".sql": 456,
+   ".sql": 460,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -344,91 +344,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "lalamove_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/stops_sem_delete.setup.sql"
      },
      {
       "name": "name",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/stops_sem_delete.setup.sql"
      },
      {
-      "name": "phone",
+      "name": "lalamove_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "vehicle_plate",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "vehicle_type",
-      "type": "public.vehicle_type",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "status",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "archived_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "archived_by",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
-     },
-     {
-      "name": "archive_reason",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/corrida_loggi.setup.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "src": "supabase/tests/stops_sem_delete.setup.sql",
     "comment": "Cadastro de motoristas com metricas de performance e score de risco.",
     "origin": "migration"
    },
@@ -10185,16 +10122,6 @@
     "src": "supabase/migrations/20260306004027_9fa1aae0-a2e4-4d6a-8d96-aea7e837a85a.sql"
    },
    {
-    "name": "Operators can view drivers limited",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Admins managers can view all locations",
     "table": "driver_locations",
     "cmd": "SELECT",
@@ -10213,16 +10140,6 @@
     "using": "has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )",
     "check": "",
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Operators can view stops limited",
-    "table": "lalamove_stops",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010157_2749db05-0155-4f69-8d62-ce8978871315.sql"
    },
    {
     "name": "Admins managers can view error logs",
@@ -11715,16 +11632,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Operators can insert orders",
-    "table": "lalamove_orders",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Operators can insert status history",
     "table": "lalamove_status_history",
     "cmd": "INSERT",
@@ -11752,16 +11659,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Operators can insert stops",
-    "table": "lalamove_stops",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -12085,16 +11982,6 @@
     "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
-    "name": "Operators can view orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator')",
-    "check": "",
-    "src": "supabase/tests/corrida_loggi.setup.sql"
-   },
-   {
     "name": "Viewers can view orders",
     "table": "lalamove_orders",
     "cmd": "SELECT",
@@ -12143,6 +12030,106 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Operators can insert orders",
+    "table": "lalamove_orders",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can update orders",
+    "table": "lalamove_orders",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can insert drivers",
+    "table": "drivers",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can update drivers",
+    "table": "drivers",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view drivers limited",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can insert stops",
+    "table": "lalamove_stops",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can update stops",
+    "table": "lalamove_stops",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Admins can delete stops",
+    "table": "lalamove_stops",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view stops limited",
+    "table": "lalamove_stops",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
    },
    {
     "name": "equipe le snapshot uapi",
@@ -20261,6 +20248,7 @@
    "supabase/migrations/20261231220000_cron_jobs_so_service_role.sql",
    "supabase/migrations/20261231230000_alert_configs_select_fechado.sql",
    "supabase/migrations/20270101000000_retry_job_manager_e_enfileirar.sql",
+   "supabase/migrations/20270101120000_stops_sem_delete.sql",
    "supabase/migrations/20270103000000_performance_por_periodo.sql",
    "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
    "supabase/migrations/20270104000100_etapa_do_pedido_grava_prazo.sql",
@@ -20305,6 +20293,7 @@
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
    "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
+   "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
    "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
@@ -20333,6 +20322,8 @@
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/stops_sem_delete.setup.sql",
+   "supabase/tests/stops_sem_delete.test.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
@@ -34620,8 +34611,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 385,
-   "lines": 31380,
+   "files": 386,
+   "lines": 31434,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34729,8 +34720,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 12,
-   "lines": 711,
+   "files": 13,
+   "lines": 744,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34739,6 +34730,7 @@
    "file_list": [
     "supabase/rollbacks/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
     "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
+    "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
@@ -34753,8 +34745,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 25,
-   "lines": 6807,
+   "files": 27,
+   "lines": 7038,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34778,6 +34770,8 @@
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
+    "supabase/tests/stops_sem_delete.setup.sql",
+    "supabase/tests/stops_sem_delete.test.sql",
     "supabase/tests/telefone_digitado.setup.sql",
     "supabase/tests/telefone_digitado.test.sql",
     "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
@@ -37868,7 +37862,15 @@
    },
    {
     "table": "drivers",
+    "column": "created_at"
+   },
+   {
+    "table": "drivers",
     "column": "failure_rate"
+   },
+   {
+    "table": "drivers",
+    "column": "phone"
    },
    {
     "table": "drivers",
@@ -37892,11 +37894,23 @@
    },
    {
     "table": "drivers",
+    "column": "status"
+   },
+   {
+    "table": "drivers",
     "column": "success_rate"
    },
    {
     "table": "drivers",
     "column": "total_deliveries"
+   },
+   {
+    "table": "drivers",
+    "column": "vehicle_plate"
+   },
+   {
+    "table": "drivers",
+    "column": "vehicle_type"
    },
    {
     "table": "drivers",
@@ -44672,17 +44686,7 @@
    {
     "table": "drivers",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "drivers",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "drivers",
-    "column": "updated_at",
-    "rule": "default now()"
+    "rule": "PK"
    },
    {
     "table": "lalamove_orders",
@@ -77510,16 +77514,6 @@
     "src": "supabase/migrations/20260306004027_9fa1aae0-a2e4-4d6a-8d96-aea7e837a85a.sql"
    },
    {
-    "name": "Operators can view drivers limited",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Admins managers can view all locations",
     "table": "driver_locations",
     "cmd": "SELECT",
@@ -77538,16 +77532,6 @@
     "using": "has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )",
     "check": "",
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Operators can view stops limited",
-    "table": "lalamove_stops",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010157_2749db05-0155-4f69-8d62-ce8978871315.sql"
    },
    {
     "name": "Admins managers can view error logs",
@@ -79040,16 +79024,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Operators can insert orders",
-    "table": "lalamove_orders",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "Operators can insert status history",
     "table": "lalamove_status_history",
     "cmd": "INSERT",
@@ -79077,16 +79051,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Operators can insert stops",
-    "table": "lalamove_stops",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
@@ -79410,16 +79374,6 @@
     "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
-    "name": "Operators can view orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator')",
-    "check": "",
-    "src": "supabase/tests/corrida_loggi.setup.sql"
-   },
-   {
     "name": "Viewers can view orders",
     "table": "lalamove_orders",
     "cmd": "SELECT",
@@ -79468,6 +79422,106 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Operators can insert orders",
+    "table": "lalamove_orders",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can update orders",
+    "table": "lalamove_orders",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can insert drivers",
+    "table": "drivers",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can update drivers",
+    "table": "drivers",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view drivers limited",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can insert stops",
+    "table": "lalamove_stops",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Managers can update stops",
+    "table": "lalamove_stops",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Admins can delete stops",
+    "table": "lalamove_stops",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
+   },
+   {
+    "name": "Operators can view stops limited",
+    "table": "lalamove_stops",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/stops_sem_delete.setup.sql"
    },
    {
     "name": "equipe le snapshot uapi",
@@ -85140,14 +85194,6 @@
   "state_machines": {
    "columns": [
     {
-     "table": "drivers",
-     "column": "status",
-     "enum": "",
-     "allowed": [],
-     "default": "",
-     "type": "text"
-    },
-    {
      "table": "lalamove_orders",
      "column": "status",
      "enum": "order_status",
@@ -86969,16 +87015,18 @@
    "drivers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'operator'::app_role)",
      "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
      "service_role: true",
-     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), "
+     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), ",
+     "authenticated: true"
     ],
     "INSERT": [
-     "service_role: true"
+     "service_role: true",
+     "authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()"
     ],
     "UPDATE": [
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
     ],
     "DELETE": [
      "service_role: true"
@@ -87256,15 +87304,16 @@
      "service_role: true",
      "authenticated: current_setting('teste.papel', true) = 'operador'",
      "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')",
-     "authenticated: has_role(auth.uid(), 'operator')",
-     "authenticated: has_role(auth.uid(), 'viewer')"
+     "authenticated: has_role(auth.uid(), 'viewer')",
+     "authenticated: true"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
     ],
     "UPDATE": [
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
     ],
     "DELETE": [
      "service_role: true"
@@ -87340,19 +87389,21 @@
    "lalamove_stops": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'operator'::app_role)",
      "service_role: true",
-     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), "
+     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), ",
+     "authenticated: true"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
     ],
     "UPDATE": [
-     "service_role: true"
+     "service_role: true",
+     "authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()"
     ],
     "DELETE": [
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ]
    },
    "lalamove_uapi_sessions": {
@@ -88507,6 +88558,7 @@
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
    "supabase/tests/retry_job.test.sql",
+   "supabase/tests/stops_sem_delete.setup.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
@@ -96751,10 +96803,6 @@
   "tenant_cov": 0.02,
   "soft_delete": [
    [
-    "drivers",
-    "archived_at"
-   ],
-   [
     "risk_rules",
     "is_active"
    ],
@@ -96832,10 +96880,7 @@
     "created_at",
     "updated_at"
    ],
-   "drivers": [
-    "created_at",
-    "updated_at"
-   ],
+   "drivers": [],
    "lalamove_orders": [
     "updated_at"
    ],
@@ -97172,10 +97217,6 @@
    "http_post_log": []
   },
   "pii": [
-   [
-    "drivers",
-    "phone"
-   ],
    [
     "driver_locations",
     "latitude"
@@ -97638,7 +97679,17 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `failure_rate` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `phone` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -97668,12 +97719,27 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `status` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `success_rate` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `total_deliveries` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `vehicle_plate` usada no código não existe no schema de `drivers`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `vehicle_type` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -98466,7 +98532,6 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
-   "`drivers.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -140977,6 +141042,10 @@
    "lines": 107,
    "uses_service_role": true
   },
+  "supabase/migrations/20270101120000_stops_sem_delete.sql": {
+   "path": "supabase/migrations/20270101120000_stops_sem_delete.sql",
+   "lines": 54
+  },
   "supabase/migrations/20270103000000_performance_por_periodo.sql": {
    "path": "supabase/migrations/20270103000000_performance_por_periodo.sql",
    "lines": 106,
@@ -141234,6 +141303,10 @@
    "path": "supabase/rollbacks/20261231123000_escrita_sensivel_exige_mfa.sql",
    "lines": 22
   },
+  "supabase/rollbacks/20270101120000_stops_sem_delete.sql": {
+   "path": "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
+   "lines": 33
+  },
   "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql": {
    "path": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
    "lines": 5
@@ -141424,6 +141497,17 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/stops_sem_delete.setup.sql": {
+   "path": "supabase/tests/stops_sem_delete.setup.sql",
+   "lines": 87,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/stops_sem_delete.test.sql": {
+   "path": "supabase/tests/stops_sem_delete.test.sql",
+   "lines": 144,
+   "is_test": true
+  },
   "supabase/tests/telefone_digitado.setup.sql": {
    "path": "supabase/tests/telefone_digitado.setup.sql",
    "lines": 29,
@@ -141475,10 +141559,24 @@
   }
  },
  "git": {
-  "sha": "f44e3a453cf1bc902b96ffce76857260f7a5cb4b",
+  "sha": "a87ec0798afc3ca7ff75a1ee9ec51ff98cc546a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a87ec07",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e167): retira o apagar de parada (lalamove_stops) (#1923)",
+    "files": [
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270101120000_stops_sem_delete.sql",
+     "supabase/rollbacks/20270101120000_stops_sem_delete.sql",
+     "supabase/tests/run.sh",
+     "supabase/tests/stops_sem_delete.setup.sql",
+     "supabase/tests/stops_sem_delete.test.sql"
+    ]
+   },
    {
     "sha": "f44e3a4",
     "date": "2027-01-01",
@@ -141889,15 +141987,6 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "cf00207",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)",
-    "files": [
-     "supabase/migrations-ledger.txt"
-    ]
    }
   ],
   "hot_files": [
@@ -141910,12 +141999,12 @@
     6
    ],
    [
-    "inventario/estado/rotas.json",
+    "supabase/tests/run.sh",
     5
    ],
    [
-    "supabase/tests/run.sh",
-    4
+    "inventario/estado/rotas.json",
+    5
    ],
    [
     "graphify-out/GRAPH_REPORT.md",

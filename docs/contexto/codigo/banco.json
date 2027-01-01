@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 385,
+ "migrations": 386,
  "seeds": [],
  "avisos": [
   "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -3994,12 +3994,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can delete drivers",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins managers can view all drivers",
      "comando": "select",
      "para": "authenticated",
@@ -6974,12 +6968,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Managers can delete orders",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Operators can insert orders",
      "comando": "insert",
      "para": "authenticated",
@@ -7962,12 +7950,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Admins can delete stops",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "Admins managers can view all stops",
      "comando": "select",
