@@ -177,13 +177,19 @@ begin
     on conflict (loggi_corrida_id) do update
       set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
           atualizada_em = now(),
-          ultimo_erro = null;
+          ultimo_erro = null
+      returning public.promo_corrida_do_loggi.lalamove_order_id into v_atual;
   exception when unique_violation then
     -- Disparo simultaneo: o outro pedido chegou primeiro. Devolve o erro de recusa.
     select c.lalamove_order_id into v_atual
       from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
     raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
   end;
+  -- Disparo simultaneo na mesma corrida: o outro pedido gravou primeiro e o
+  -- `do update` manteve o dele. Quem chegou depois recebe a recusa, nao 'vinculada'.
+  if v_atual is distinct from p_lalamove_order_id then
+    raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
+  end if;
   return 'vinculada';
 end;
 $fn$;
