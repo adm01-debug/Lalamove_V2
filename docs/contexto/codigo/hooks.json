@@ -971,10 +971,11 @@
     "useDeleteAlertConfiguration",
     "useUpdateAlertConfiguration"
    ],
-   "linhas": 232,
+   "linhas": 234,
    "dominio": "hooks",
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [],
    "edges": [],
@@ -1023,10 +1024,11 @@
    "hooks_exportados": [
     "useAlertSettings"
    ],
-   "linhas": 190,
+   "linhas": 192,
    "dominio": "hooks",
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [],
    "edges": [],
@@ -2797,7 +2799,7 @@
    "linhas": 304,
    "dominio": "hooks",
    "tabelas": [
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "notification_messages",
     "order_geo_events"
    ],

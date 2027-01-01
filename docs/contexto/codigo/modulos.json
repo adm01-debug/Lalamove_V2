@@ -1091,8 +1091,9 @@
    "tabelas": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",
@@ -2298,7 +2299,7 @@
    "modulo": "hooks",
    "arquivos": 132,
    "testes": 14,
-   "linhas": 19360,
+   "linhas": 19364,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2913,8 +2914,9 @@
    "tabelas": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",
@@ -3067,8 +3069,9 @@
     "tabelas": [
      "active_tracking",
      "alert_configurations",
+     "alert_configurations_operator_view",
      "alerts",
-     "alerts_sent",
+     "alerts_sent_operator_view",
      "auth_logs",
      "blocked_ips",
      "cache_refresh_log",
@@ -3406,7 +3409,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 22,
    "testes": 0,
-   "linhas": 6616,
+   "linhas": 6672,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3999,8 +4002,9 @@
    "tabelas": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",
@@ -4295,7 +4299,8 @@
     "test-notification"
    ],
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [],
    "buckets": [],
@@ -5157,7 +5162,7 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "notification_messages",
     "order_geo_events"
    ],
@@ -5480,7 +5485,8 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [
     "upsert_runtime_error"
@@ -5830,8 +5836,9 @@
    "tabelas": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",

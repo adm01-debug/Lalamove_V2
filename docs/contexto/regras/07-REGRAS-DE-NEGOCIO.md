@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6b2c64502` · branch `main` · 2027-01-01 00:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb603e092d` · branch `main` · 2027-01-01 01:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -83,7 +83,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `drivers` | Operators can view drivers limited | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role)` |  |
 | `lalamove_orders` | Admins managers can view all orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `lalamove_orders` | Operators can view orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role)` |  |
-| `alert_configurations` | Admins managers can view alert configs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `driver_locations` | Admins managers can view all locations | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `driver_locations` | Operators can view active delivery locations only | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )` |  |
 | `lalamove_stops` | Admins managers can view all stops | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
@@ -110,7 +109,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_status_history` | Viewers can view status history | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `risk_rules` | Viewers can view risk rules | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `driver_incidents` | Viewers can view incidents | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
-| `alert_configurations` | Viewers can view alert configs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `query_telemetry` | Admins can manage telemetry | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `query_telemetry` | Managers can view telemetry | SELECT | authenticated | permissive | `has_role(auth.uid(), 'manager'::app_role)` |  |
 | `feature_flags` | Feature flags can only be managed by admins | ALL | public | permissive | `EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role = 'admin' AND ur.is_active = true )` |  |
@@ -126,7 +124,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contract_version_usage` | admins read contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `contract_version_usage_monthly` | Admins can view monthly contract usage | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `bitrix24_sync` | Authorized roles can view sync data | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
-| `webhook_events` | Authorized roles can view webhook events | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'viewer')` |  |
 | `user_passkeys` | Users can insert own passkeys | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
 | `user_passkeys` | Users can update own passkeys | UPDATE | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `user_passkeys` | Users can delete own passkeys | DELETE | authenticated | permissive | `auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')` |  |
@@ -153,7 +150,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `bitrix24_spa_sync` | Admin manager view spa sync | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'manager'::app_role)` |  |
 | `job_queue` | Service role full access | ALL | service_role | permissive | `true` | `true` |
 | `job_queue` | Admins view jobs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
-| `order_geo_events` | order_geo_events_read | SELECT | public | permissive | `auth.role() = 'authenticated'` |  |
 | `geo_usage` | geo_usage_read_manager | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_permission(auth.uid(), 'maps.usage.read')` |  |
 | `notification_optouts` | admin gerencia opt-outs | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` | `public.has_role(auth.uid(), 'admin'::public.app_role)` |
 | `notification_optouts` | service role escreve opt-outs | ALL | service_role | permissive | `true` | `true` |
@@ -169,7 +165,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notification_routes` | service role gerencia rotas de notificacao | ALL | service_role | permissive | `true` | `true` |
 | `messaging_usage` | equipe le uso de mensageria | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `messaging_usage` | service role escreve uso de mensageria | ALL | service_role | permissive | `true` | `true` |
-| `lalamove_uapi_snapshot` | equipe le snapshot uapi | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `lalamove_uapi_snapshot` | service role escreve snapshot uapi | ALL | service_role | permissive | `true` | `true` |
 | `audit_log` | audit_log_select | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
 | `job_queue` | Managers and admins view jobs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)` |  |
@@ -194,9 +189,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `geo_blocks` | Admins can manage geo blocks | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
 | `geo_blocks` | Managers can view geo blocks | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'manager'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can update reset requests | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |
-| `alert_configurations` | Managers can insert alert configs | INSERT | authenticated | permissive |  | `(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()` |
-| `alert_configurations` | Managers can update alert configs | UPDATE | authenticated | permissive | `(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()` | `(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()` |
-| `alert_configurations` | Admins can delete alert configs | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can view reset requests | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
@@ -290,6 +282,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `lalamove_orders` | ve_quem_tem_papel | SELECT | authenticated | permissive | `current_setting('teste.papel', true) = 'operador'` |  |
+| `lalamove_uapi_snapshot` | equipe le snapshot uapi | SELECT | authenticated | permissive | `true` |  |
+| `alert_configurations` | Managers can insert alert configs | INSERT | authenticated | permissive |  | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()` |
+| `alert_configurations` | Admins managers can view alert configs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
+| `alert_configurations` | Managers can update alert configs | UPDATE | authenticated | permissive | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()` |  |
+| `alert_configurations` | Admins can delete alert configs | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `webhook_events` | Authorized roles can view webhook events | SELECT | authenticated | permissive | `true` |  |
+| `order_geo_events` | order_geo_events_read | SELECT | authenticated | permissive | `true` |  |
+| `alert_configurations` | Viewers can view alert configs | SELECT | authenticated | permissive | `true` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -375,10 +375,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alert_configurations` | `is_enabled` | default true |
 | `alert_configurations` | `(tabela)` | UNIQUE (alert_type, channel) |
 | `webhook_events` | `id` | PK; default gen_random_uuid() |
-| `webhook_events` | `event_type` | obrigatório |
-| `webhook_events` | `raw_payload` | obrigatório |
-| `webhook_events` | `processed` | default FALSE |
-| `webhook_events` | `received_at` | default NOW() |
 | `risk_rules` | `id` | PK; default gen_random_uuid() |
 | `risk_rules` | `name` | obrigatório |
 | `risk_rules` | `condition` | obrigatório |
@@ -595,7 +591,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `security_test_logs` | `role_tested` | obrigatório |
 | `security_test_logs` | `operation` | obrigatório |
 | `security_test_logs` | `success` | obrigatório |
-| … +563 linhas — lista completa em `context.json` | | |
+| `security_test_logs` | `created_at` | default now() |
+| `tracking_events` | `id` | default gen_random_uuid() |
+| `tracking_events` | `order_id` | FK → lalamove_orders.id ON DELETE CASCADE |
+| `tracking_events` | `driver_id` | FK → drivers.id ON DELETE CASCADE |
+| … +547 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1587,9 +1587,9 @@ _nenhum item encontrado_
 | `delivery_hourly_stats_cache` | `SELECT DATE_TRUNC('hour', lo.created_at) as hour, COUNT(*) as total_orders, COUNT(*) FILTER (WHERE lo.status = 'COMPLETED') as delivered_count, COUNT(*) FILTER (WHERE lo.status = 'CANCELLED') as cancelled_count, COUNT(*) FILTER (WHERE lo.status = 'REJECTED') as failed_count, COALESCE(AVG(lo.delay_mi …` |
 | `risk_level_distribution_cache` | `SELECT risk_level, COUNT(*) as driver_count, ROUND(COUNT(*)::NUMERIC / SUM(COUNT(*)) OVER () * 100, 2) as percentage, COALESCE(AVG(risk_score), 0) as avg_risk_score, MIN(risk_score) as min_risk_score, MAX(risk_score) as max_risk_score, NOW() as cached_at FROM drivers WHERE status != 'BLOCKED' GROUP …` |
 | `cache_status` | `SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_ …` |
-| `orders_operator_view` | `SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, e …` |
-| `drivers_safe_view` | `SELECT id, name, vehicle_type, status, rating, risk_score, risk_level, total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, success_rate, failure_rate, avg_delay_minutes, lalamove_id, vehicle_plate, photo_url, blacklisted, blacklist_reason, whitelisted, notes, last_active …` |
-| `orders_safe_view` | `SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, e …` |
+| `orders_operator_view` | `SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meter …` |
+| `drivers_safe_view` | `SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_r …` |
+| `orders_safe_view` | `SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')` |
 | `geo_usage_month` | `SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku` |
 | `vw_cadastros_externos` | `SELECT e.id, e.nome AS name, e.nome_fantasia AS trading_name, e.razao_social, e.cnpj, e.website, e.ramo_atividade, e.status, array_remove(ARRAY[ CASE WHEN e.is_customer THEN 'customer' END, CASE WHEN e.is_supplier THEN 'supplier' END, CASE WHEN e.is_carrier THEN 'carrier' END ], NULL) AS papeis, c.n …` |
 | `vw_colaboradores` | `SELECT c.id, c.nome, c.nome_social, COALESCE(c.nome_social, c.nome) AS nome_exibicao, c.email, c.telefone, c.celular, c.cargo, c.departamento, c.cbo, c.data_admissao, c.data_demissao, c.status, c.foto_url, c.sincronizado_em FROM public.ext_colaboradores c` |
@@ -1598,8 +1598,9 @@ _nenhum item encontrado_
 | `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
 | `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
-| `lalamove_stops_operator_view` | `SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, CASE WHEN s.contact_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone ELSE '***RESTRITO***'::text END AS contact_ …` |
+| `lalamove_stops_operator_view` | `SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s` |
 | `notification_messages_operator_view` | `SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text …` |
+| `alerts_sent_operator_view` | `SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN h …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `tarefa_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem` |
 
@@ -3394,6 +3395,13 @@ _nenhum item encontrado_
 | `notify_zapp_message` | `src/integrations/supabase/types/alerts.tables.ts` |
 | `notify_delivery_contact` | `src/integrations/supabase/types/geo.tables.ts` |
 | `notify_delivery_contact` | `src/integrations/supabase/types/lalamove_pedido.tables.ts` |
+| `notify_email` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_n8n_webhook` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_slack` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_sms` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_whatsapp` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_zapp_group` | `src/integrations/supabase/types/views.tables.ts` |
+| `notify_zapp_message` | `src/integrations/supabase/types/views.tables.ts` |
 | `invoke(` | `src/lib/geo-gateway.ts` |
 | `invoke(` | `src/lib/lalamove-api.ts` |
 | `notify_email` | `src/pages/AlertConfigurationsPage.tsx` |
@@ -3637,6 +3645,7 @@ _nenhum item encontrado_
 | outra aba salvou primeiro e este update nao pode sobrescrever. */ | `src/hooks/useAlertConfigurations.ts` |
 | O liga/desliga e os minutos vivem na linha do canal da regra | `src/hooks/useAlertSettings.ts` |
 | Falha de leitura nao pode virar INSERT as cegas: com a chave unica | `src/hooks/useAlertSettings.ts` |
+| retorno de coluna liberada; o erro nao pode passar em silencio. | `src/hooks/useAlertSettings.ts` |
 | que expira, é revogada ou é encerrada em outra aba não passa pelo botão | `src/hooks/useAuth.tsx` |
 | dispara de hora em hora com o mesmo id e não pode zerar o cache. | `src/hooks/useAuth.tsx` |
 | security_invoker + RLS admin em cache_refresh_log: sem permissão o join | `src/hooks/useCacheViews.ts` |
@@ -3845,5 +3854,4 @@ _nenhum item encontrado_
 | um Promise literal — por isso o tipo e minimo e o `await` normaliza. | `supabase/functions/_shared/networkGuard.ts` |
 | ia de aviso de motorista que nunca sai a negocio do CRM que volta para | `supabase/functions/_shared/order-status-vocabulary.ts` |
 | o chamador deve ignorar o evento em vez de assumir um estado (o antigo | `supabase/functions/_shared/orderStatus.ts` |
-| Mesmo limite do CHECK do banco: id curto é digitação faltando dígito, id | `supabase/functions/_shared/phone.ts` |
-| … +318 linhas — lista completa em `context.json` | |
+| … +319 linhas — lista completa em `context.json` | |

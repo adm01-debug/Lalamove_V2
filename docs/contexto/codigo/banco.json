@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 377,
+ "migrations": 381,
  "seeds": [],
  "avisos": [
-  "28 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "37 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -127,6 +127,7 @@
  },
  "views": [
   "IF",
+  "alerts_sent_operator_view",
   "cache_status",
   "cron_job_run_history",
   "driver_stats_cache",
@@ -265,6 +266,7 @@
   "mark_job_failed",
   "mark_job_processing",
   "mascarar_telefones",
+  "mascarar_telefones_json",
   "mcp_introspect",
   "messaging_month_cost_cents",
   "monitor_queue_health",
@@ -1498,12 +1500,6 @@
      "comando": "all",
      "para": "service_role",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Viewers can view alert configs",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -1969,7 +1965,7 @@
     "alert_id->alerts"
    ],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "send-notification"
    ],
@@ -8161,7 +8157,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "equipe le snapshot uapi",
+     "nome": "gerencia le snapshot uapi",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -9919,7 +9915,7 @@
     {
      "nome": "order_geo_events_read",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -12810,7 +12806,9 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "alert_configurations_operator_view"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "acknowledge_alert",

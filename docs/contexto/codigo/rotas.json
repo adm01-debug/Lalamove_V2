@@ -342,7 +342,8 @@
     "useUpdateAlertConfiguration"
    ],
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [],
    "edges": [
@@ -2022,7 +2023,7 @@
     "useSearchParamsState"
    ],
    "tabelas": [
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "notification_messages",
     "order_geo_events"
    ],
@@ -2974,7 +2975,8 @@
     "useSoundSettings"
    ],
    "tabelas": [
-    "alert_configurations"
+    "alert_configurations",
+    "alert_configurations_operator_view"
    ],
    "rpcs": [
     "upsert_runtime_error"
@@ -4330,8 +4332,9 @@
    "tabelas": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",

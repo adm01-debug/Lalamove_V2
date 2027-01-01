@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6b2c64502cd4f01ffea78b8de168544003269dc",
+  "sha": "bb603e092d029c26a4ce324da5e171d013939279",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 00:53 UTC",
-  "files_total": 2444,
-  "code_files": 2120,
-  "code_lines": 294134
+  "generated_at": "2027-01-01 01:19 UTC",
+  "files_total": 2454,
+  "code_files": 2130,
+  "code_lines": 295549
  },
  "version": "1.3.2",
- "facts_hash": "d8411843f0926d2b",
+ "facts_hash": "bd64fef39fc667bf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 982,
    ".tsx": 533,
-   ".sql": 434,
+   ".sql": 444,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -555,6 +555,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/tests/telefone_digitado.setup.sql"
+     },
+     {
+      "name": "remarks",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
     "constraints": [],
@@ -1056,70 +1063,14 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "event_type",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "lalamove_order_id",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "raw_payload",
-      "type": "JSONB NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "processed",
-      "type": "BOOLEAN DEFAULT FALSE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "processed_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "error_message",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "received_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT NOW()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql"
-     },
-     {
-      "name": "idempotency_key",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723172904_f9756817-8a17-405c-98a6-c5f8b344caa2.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251224181603_0ace1e1d-c3a8-4569-b3ec-02bdee6d54c9.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "comment": "Log completo de todos webhooks recebidos do Lalamove.",
     "origin": "migration"
    },
@@ -3964,59 +3915,21 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
-     },
-     {
-      "name": "order_id",
-      "type": "UUID NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
-     },
-     {
-      "name": "previous_lalamove_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
-     },
-     {
-      "name": "new_lalamove_id",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
-     },
-     {
-      "name": "reason",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      },
      {
       "name": "raw_payload",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
-    "constraints": [
-     "CONSTRAINT lalamove_order_replacements_pair_unique UNIQUE (previous_lalamove_id, new_lalamove_id)",
-     "CONSTRAINT lalamove_order_replacements_distinct_ids CHECK (previous_lalamove_id <> new_lalamove_id)"
-    ],
-    "src": "supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql",
+    "constraints": [],
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "comment": "Registro de pedidos de reposicao/reescolha na Lalamove.",
     "origin": "migration"
    },
@@ -5487,57 +5400,29 @@
    "lalamove_uapi_snapshot": {
     "columns": [
      {
-      "name": "resource",
-      "type": "text PRIMARY KEY",
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      },
      {
       "name": "payload",
-      "type": "jsonb NOT NULL",
+      "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
-     },
-     {
-      "name": "city_id",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
-     },
-     {
-      "name": "collected_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      },
      {
       "name": "expires_at",
-      "type": "timestamptz NOT NULL DEFAULT now() + interval '6 hours'",
+      "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
-     },
-     {
-      "name": "collected_by",
-      "type": "text NOT NULL DEFAULT 'browser-collector'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261126140000_uapi_snapshot.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "comment": "Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010).",
     "origin": "migration"
    },
@@ -10197,16 +10082,6 @@
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
    },
    {
-    "name": "Admins managers can view alert configs",
-    "table": "alert_configurations",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Admins managers can view all locations",
     "table": "driver_locations",
     "cmd": "SELECT",
@@ -10467,16 +10342,6 @@
     "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
    },
    {
-    "name": "Viewers can view alert configs",
-    "table": "alert_configurations",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'viewer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
-   },
-   {
     "name": "Admins can manage telemetry",
     "table": "query_telemetry",
     "cmd": "ALL",
@@ -10623,16 +10488,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202552_eefcef28-e4b3-4b5b-8f96-2dff69046404.sql"
-   },
-   {
-    "name": "Authorized roles can view webhook events",
-    "table": "webhook_events",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'viewer')",
     "check": "",
     "src": "supabase/migrations/20260712202552_eefcef28-e4b3-4b5b-8f96-2dff69046404.sql"
    },
@@ -10897,16 +10752,6 @@
     "src": "supabase/migrations/20261122120200_job_queue_system.sql"
    },
    {
-    "name": "order_geo_events_read",
-    "table": "order_geo_events",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'authenticated'",
-    "check": "",
-    "src": "supabase/migrations/20261122130100_geo_foundation.sql"
-   },
-   {
     "name": "geo_usage_read_manager",
     "table": "geo_usage",
     "cmd": "SELECT",
@@ -11055,16 +10900,6 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-   },
-   {
-    "name": "equipe le snapshot uapi",
-    "table": "lalamove_uapi_snapshot",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
    },
    {
     "name": "service role escreve snapshot uapi",
@@ -11304,36 +11139,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Managers can insert alert configs",
-    "table": "alert_configurations",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Managers can update alert configs",
-    "table": "alert_configurations",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "check": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Admins can delete alert configs",
-    "table": "alert_configurations",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-    "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
    },
    {
@@ -12265,6 +12070,86 @@
     "using": "current_setting('teste.papel', true) = 'operador'",
     "check": "",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "name": "equipe le snapshot uapi",
+    "table": "lalamove_uapi_snapshot",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Managers can insert alert configs",
+    "table": "alert_configurations",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Admins managers can view alert configs",
+    "table": "alert_configurations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Managers can update alert configs",
+    "table": "alert_configurations",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Admins can delete alert configs",
+    "table": "alert_configurations",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view webhook events",
+    "table": "webhook_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "order_geo_events_read",
+    "table": "order_geo_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Viewers can view alert configs",
+    "table": "alert_configurations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    }
   ],
   "triggers": [
@@ -13098,15 +12983,17 @@
     "tables": []
    },
    "has_role": {
-    "args": "p_user uuid, p_role public.app_role",
+    "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT current_setting('teste.papel', true) = p_role::text",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id)",
     "raises": [],
-    "tables": []
+    "tables": [
+     "user_roles"
+    ]
    },
    "has_permission": {
     "args": "_user_id uuid, _permission_name text",
@@ -14106,10 +13993,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT current_setting('teste.aal', true) = 'aal2'",
+    "body": "SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false)",
     "raises": [],
     "tables": []
    },
@@ -15305,6 +15192,20 @@
      "telefone_digitado_nao_se_apaga"
     ],
     "tables": []
+   },
+   "mascarar_telefones_json": {
+    "args": "p_valor jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE mascarado text; BEGIN IF jsonb_typeof(p_valor) = 'object' THEN RETURN (SELECT COALESCE(jsonb_object_agg(e.chave, CASE WHEN e.chave ~* '(phone|telefone|celular|whats)' AND jsonb_typeof(e.valor) IN ('string', 'number') THEN to_jsonb('***RESTRITO***'::text) ELSE public.mascarar_telefones_json(e.valor) END), '{}'::jsonb) FROM jsonb_each(p_valor) e(chave, valor)); END IF; IF jsonb_typeof(p_valor) = 'array' THEN RETURN (SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb) FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n)); END IF; IF jsonb_typeof(p_valor) = 'string' THEN RETURN to_jsonb(public.mascarar_telefones(p_valor #>> '{}')); END …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "jsonb_each"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -16646,14 +16547,25 @@
      "regras_tarefa"
     ]
    },
+   "mascarar_telefones": {
+    "args": "p_texto text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT regexp_replace(coalesce(p_texto, ''), '(\\d{2})\\d{4,5}(\\d{4})', '\\1*****\\2', 'g')",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT nullif(current_setting('teste.uid', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -16723,6 +16635,17 @@
     "tables": [
      "f"
     ]
+   },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "raises": [],
+    "tables": []
    },
    "http_post": {
     "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
@@ -19801,16 +19724,16 @@
     "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
-    "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
-    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id, NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude, NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) …",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "drivers_safe_view": {
-    "body": "SELECT id, name, vehicle_type, status, rating, risk_score, risk_level, total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, success_rate, failure_rate, avg_delay_minutes, lalamove_id, vehicle_plate, photo_url, blacklisted, blacklist_reason, whitelisted, notes, last_active_at, last_delivery_at, last_evaluated_at, first_seen_at, external_rating, external_success_rate, external_total_deliveries, risk_reasons, created_at, updated_at, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN phone ELSE '***RESTRITO***'::text EN …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, '***RESTRITO***'::text AS phone FROM public.drivers d WHERE public.has_role( …",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitude, delivery_latit …",
-    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+    "body": "SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -19845,12 +19768,16 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "lalamove_stops_operator_view": {
-    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, CASE WHEN s.contact_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone ELSE '***RESTRITO***'::text END AS contact_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.remarks ELSE public.mascarar_telefones(s.remarks) END AS remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_componen …",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+    "body": "SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "notification_messages_operator_view": {
     "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
     "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   "alerts_sent_operator_view": {
+    "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -20243,6 +20170,10 @@
    "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql",
+   "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+   "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
+   "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -20252,6 +20183,10 @@
    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+   "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
+   "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
+   "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20268,6 +20203,8 @@
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
+   "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+   "supabase/tests/telefone_e_visoes_de_operador.test.sql",
    "supabase/tests/telefone_por_papel_visoes.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql",
@@ -26259,6 +26196,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_sent_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alerts_sent_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -27777,36 +27770,84 @@
     "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
    },
    {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "entregar_webhook_status_job",
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones_json",
     "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alert_configurations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "alert_configurations_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
    {
     "kind": "grant",
     "privs": "execute",
-    "object": "registrar_alerta_status_job",
+    "object": "mascarar_telefones",
     "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "drivers_safe_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "entregar_webhook_status_job",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "privs": "select",
+    "object": "drivers_safe_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "registrar_alerta_status_job",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "revoke",
@@ -27879,6 +27920,30 @@
     "objkind": "tables",
     "roles": "service_role",
     "src": "supabase/tests/telefone_digitado.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "alert_configurations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alerts_sent",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "order_geo_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    {
     "kind": "revoke",
@@ -28669,7 +28734,8 @@
     "file": "src/pages/AlertConfigurationsPage.tsx",
     "component": "AlertConfigurationsPage",
     "tables_transitive": [
-     "alert_configurations"
+     "alert_configurations",
+     "alert_configurations_operator_view"
     ],
     "invokes_transitive": [
      "test-notification"
@@ -29177,7 +29243,7 @@
     "file": "src/pages/NotificationHistoryPage.canais.test.tsx",
     "component": "NotificationHistoryPage.canais.test",
     "tables_transitive": [
-     "alerts_sent",
+     "alerts_sent_operator_view",
      "notification_messages",
      "order_geo_events"
     ],
@@ -29190,7 +29256,7 @@
     "file": "src/pages/NotificationHistoryPage.geo.test.tsx",
     "component": "NotificationHistoryPage.geo.test",
     "tables_transitive": [
-     "alerts_sent",
+     "alerts_sent_operator_view",
      "notification_messages",
      "order_geo_events"
     ],
@@ -29203,7 +29269,7 @@
     "file": "src/pages/NotificationHistoryPage.tsx",
     "component": "NotificationHistoryPage",
     "tables_transitive": [
-     "alerts_sent",
+     "alerts_sent_operator_view",
      "notification_messages",
      "order_geo_events"
     ],
@@ -29431,7 +29497,8 @@
     "file": "src/pages/SettingsPage.tsx",
     "component": "SettingsPage",
     "tables_transitive": [
-     "alert_configurations"
+     "alert_configurations",
+     "alert_configurations_operator_view"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -32525,7 +32592,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 3943,
+   "lines": 3959,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -33101,12 +33168,13 @@
   {
    "module": "src/hooks",
    "files": 239,
-   "lines": 31307,
+   "lines": 31311,
    "tables": [
     "active_tracking",
     "alert_configurations",
+    "alert_configurations_operator_view",
     "alerts",
-    "alerts_sent",
+    "alerts_sent_operator_view",
     "auth_logs",
     "blocked_ips",
     "cache_refresh_log",
@@ -33344,7 +33412,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6655,
+   "lines": 6711,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -34143,8 +34211,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 377,
-   "lines": 29624,
+   "files": 381,
+   "lines": 30295,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34252,8 +34320,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 4,
-   "lines": 80,
+   "files": 8,
+   "lines": 397,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34263,13 +34331,17 @@
     "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql",
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
-    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+    "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
+    "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
+    "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+    "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 19,
-   "lines": 5286,
+   "files": 21,
+   "lines": 5637,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34291,6 +34363,8 @@
     "supabase/tests/retry_job.test.sql",
     "supabase/tests/telefone_digitado.setup.sql",
     "supabase/tests/telefone_digitado.test.sql",
+    "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "supabase/tests/telefone_e_visoes_de_operador.test.sql",
     "supabase/tests/telefone_por_papel_visoes.test.sql",
     "supabase/tests/transicao_status_pedido.test.sql",
     "supabase/tests/webhook_status_job.test.sql",
@@ -34338,16 +34412,6 @@
     ]
    },
    "alert_configurations": {
-    "select": [
-     "src/hooks/useAlertConfigurations.ts",
-     "src/hooks/useAlertSettings.ts",
-     "supabase/functions/_shared/despacho-alerta.ts",
-     "supabase/functions/check-driver-alerts/index.ts",
-     "supabase/functions/job-worker/index.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/test-notification/resolveDestino.ts",
-     "supabase/functions/test-notification/webhook.ts"
-    ],
     "update": [
      "src/hooks/useAlertConfigurations.ts",
      "src/hooks/useAlertSettings.ts"
@@ -34356,8 +34420,23 @@
      "src/hooks/useAlertConfigurations.ts",
      "src/hooks/useAlertSettings.ts"
     ],
+    "select": [
+     "src/hooks/useAlertConfigurations.ts",
+     "supabase/functions/_shared/despacho-alerta.ts",
+     "supabase/functions/check-driver-alerts/index.ts",
+     "supabase/functions/job-worker/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/functions/test-notification/resolveDestino.ts",
+     "supabase/functions/test-notification/webhook.ts"
+    ],
     "delete": [
      "src/hooks/useAlertConfigurations.ts"
+    ]
+   },
+   "alert_configurations_operator_view": {
+    "select": [
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts"
     ]
    },
    "alerts": {
@@ -34411,11 +34490,15 @@
    },
    "alerts_sent": {
     "select": [
-     "src/hooks/useNotificationHistory.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "insert": [
      "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   "alerts_sent_operator_view": {
+    "select": [
+     "src/hooks/useNotificationHistory.ts"
     ]
    },
    "audit_log": {
@@ -35393,6 +35476,14 @@
    "alert_configurations": [
     "alert_type",
     "channel",
+    "config",
+    "id",
+    "is_enabled",
+    "n8n_webhook_url"
+   ],
+   "alert_configurations_operator_view": [
+    "alert_type",
+    "channel",
     "conditions",
     "config",
     "created_at",
@@ -35437,9 +35528,11 @@
     "type"
    ],
    "alerts_sent": [
-    "channel",
     "recipient",
-    "sent_at",
+    "sent_at"
+   ],
+   "alerts_sent_operator_view": [
+    "channel",
     "status"
    ],
    "auth_logs": [
@@ -37225,7 +37318,6 @@
     "active_tracking",
     "driver_locations",
     "tracking_events",
-    "lalamove_order_replacements",
     "lalamove_priority_fee_history",
     "order_geo_events"
    ],
@@ -37261,6 +37353,7 @@
   "tables_only_in_code": [
    "...",
    "a",
+   "alert_configurations_operator_view",
    "fantasma",
    "ignorada",
    "information_schema.tables",
@@ -37528,104 +37621,36 @@
     "column": "tracking_ended_at"
    },
    {
-    "table": "alert_configurations",
-    "column": "conditions"
+    "table": "webhook_events",
+    "column": "error_message"
+   },
+   {
+    "table": "webhook_events",
+    "column": "event_type"
+   },
+   {
+    "table": "webhook_events",
+    "column": "idempotency_key"
+   },
+   {
+    "table": "webhook_events",
+    "column": "lalamove_order_id"
+   },
+   {
+    "table": "webhook_events",
+    "column": "processed"
+   },
+   {
+    "table": "webhook_events",
+    "column": "raw_payload"
+   },
+   {
+    "table": "webhook_events",
+    "column": "received_at"
    },
    {
     "table": "alert_configurations",
     "column": "config"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "created_at"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "created_by"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "email_addresses"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "escalation_after_seconds"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "escalation_email_addresses"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "escalation_slack_channels"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "escalation_whatsapp_numbers"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "fallback_channel"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "message_template"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "min_interval_seconds"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "name"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_n8n_webhook"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_slack"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_sms"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_whatsapp"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "notify_zapp_message"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "recipients"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "slack_channels"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "sms_numbers"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "updated_at"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "whatsapp_numbers"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "zapp_group_jids"
-   },
-   {
-    "table": "alert_configurations",
-    "column": "zapp_recipients"
    },
    {
     "table": "driver_approval_queue",
@@ -37761,15 +37786,23 @@
    },
    {
     "table": "lalamove_stops",
-    "column": "remarks"
-   },
-   {
-    "table": "lalamove_stops",
     "column": "stop_id"
    },
    {
     "table": "driver_locations",
     "column": "driver_id"
+   },
+   {
+    "table": "lalamove_uapi_snapshot",
+    "column": "collected_at"
+   },
+   {
+    "table": "lalamove_uapi_snapshot",
+    "column": "resource"
+   },
+   {
+    "table": "lalamove_uapi_snapshot",
+    "column": "updated_at"
    }
   ]
  },
@@ -42040,6 +42073,10 @@
     "text": "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
    },
    {
+    "file": "src/hooks/useAlertSettings.ts",
+    "text": "retorno de coluna liberada; o erro nao pode passar em silencio."
+   },
+   {
     "file": "src/hooks/useAuth.tsx",
     "text": "que expira, é revogada ou é encerrada em outra aba não passa pelo botão"
    },
@@ -44550,26 +44587,6 @@
     "rule": "PK; default gen_random_uuid()"
    },
    {
-    "table": "webhook_events",
-    "column": "event_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "webhook_events",
-    "column": "raw_payload",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "webhook_events",
-    "column": "processed",
-    "rule": "default FALSE"
-   },
-   {
-    "table": "webhook_events",
-    "column": "received_at",
-    "rule": "default NOW()"
-   },
-   {
     "table": "risk_rules",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -45955,41 +45972,6 @@
     "rule": "PK; default gen_random_uuid()"
    },
    {
-    "table": "lalamove_order_replacements",
-    "column": "order_id",
-    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE CASCADE"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "previous_lalamove_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "new_lalamove_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "raw_payload",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT lalamove_order_replacements_pair_unique UNIQUE (previous_lalamove_id, new_lalamove_id)"
-   },
-   {
-    "table": "lalamove_order_replacements",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT lalamove_order_replacements_distinct_ids CHECK (previous_lalamove_id <> new_lalamove_id)"
-   },
-   {
     "table": "lalamove_rate_limits",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -46766,33 +46748,8 @@
    },
    {
     "table": "lalamove_uapi_snapshot",
-    "column": "resource",
-    "rule": "PK"
-   },
-   {
-    "table": "lalamove_uapi_snapshot",
-    "column": "payload",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "lalamove_uapi_snapshot",
-    "column": "collected_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "lalamove_uapi_snapshot",
-    "column": "expires_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "lalamove_uapi_snapshot",
-    "column": "collected_by",
-    "rule": "default 'browser-collector'"
-   },
-   {
-    "table": "lalamove_uapi_snapshot",
-    "column": "updated_at",
-    "rule": "default now()"
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
    },
    {
     "table": "lalamove_uapi_statement_item",
@@ -75774,6 +75731,34 @@
     "call": "notify_delivery_contact"
    },
    {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_email"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_n8n_webhook"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_slack"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_sms"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_whatsapp"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_zapp_group"
+   },
+   {
+    "file": "src/integrations/supabase/types/views.tables.ts",
+    "call": "notify_zapp_message"
+   },
+   {
     "file": "src/lib/geo-gateway.ts",
     "call": "invoke("
    },
@@ -77084,16 +77069,6 @@
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
    },
    {
-    "name": "Admins managers can view alert configs",
-    "table": "alert_configurations",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Admins managers can view all locations",
     "table": "driver_locations",
     "cmd": "SELECT",
@@ -77354,16 +77329,6 @@
     "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
    },
    {
-    "name": "Viewers can view alert configs",
-    "table": "alert_configurations",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'viewer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
-   },
-   {
     "name": "Admins can manage telemetry",
     "table": "query_telemetry",
     "cmd": "ALL",
@@ -77510,16 +77475,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
-    "check": "",
-    "src": "supabase/migrations/20260712202552_eefcef28-e4b3-4b5b-8f96-2dff69046404.sql"
-   },
-   {
-    "name": "Authorized roles can view webhook events",
-    "table": "webhook_events",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'viewer')",
     "check": "",
     "src": "supabase/migrations/20260712202552_eefcef28-e4b3-4b5b-8f96-2dff69046404.sql"
    },
@@ -77784,16 +77739,6 @@
     "src": "supabase/migrations/20261122120200_job_queue_system.sql"
    },
    {
-    "name": "order_geo_events_read",
-    "table": "order_geo_events",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.role() = 'authenticated'",
-    "check": "",
-    "src": "supabase/migrations/20261122130100_geo_foundation.sql"
-   },
-   {
     "name": "geo_usage_read_manager",
     "table": "geo_usage",
     "cmd": "SELECT",
@@ -77942,16 +77887,6 @@
     "using": "true",
     "check": "true",
     "src": "supabase/migrations/20261126120000_messaging_foundation.sql"
-   },
-   {
-    "name": "equipe le snapshot uapi",
-    "table": "lalamove_uapi_snapshot",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261126140000_uapi_snapshot.sql"
    },
    {
     "name": "service role escreve snapshot uapi",
@@ -78191,36 +78126,6 @@
     "mode": "permissive",
     "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
     "check": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Managers can insert alert configs",
-    "table": "alert_configurations",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Managers can update alert configs",
-    "table": "alert_configurations",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "check": "(public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public.current_aal2()",
-    "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
-   },
-   {
-    "name": "Admins can delete alert configs",
-    "table": "alert_configurations",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-    "check": "",
     "src": "supabase/migrations/20270109090000_mfa_exigido_nas_tabelas_de_seguranca.sql"
    },
    {
@@ -79152,6 +79057,86 @@
     "using": "current_setting('teste.papel', true) = 'operador'",
     "check": "",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "name": "equipe le snapshot uapi",
+    "table": "lalamove_uapi_snapshot",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Managers can insert alert configs",
+    "table": "alert_configurations",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Admins managers can view alert configs",
+    "table": "alert_configurations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Managers can update alert configs",
+    "table": "alert_configurations",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Admins can delete alert configs",
+    "table": "alert_configurations",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Authorized roles can view webhook events",
+    "table": "webhook_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "order_geo_events_read",
+    "table": "order_geo_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "name": "Viewers can view alert configs",
+    "table": "alert_configurations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    }
   ],
   "db_triggers": [
@@ -79985,15 +79970,17 @@
     "tables": []
    },
    "has_role": {
-    "args": "p_user uuid, p_role public.app_role",
+    "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT current_setting('teste.papel', true) = p_role::text",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id)",
     "raises": [],
-    "tables": []
+    "tables": [
+     "user_roles"
+    ]
    },
    "has_permission": {
     "args": "_user_id uuid, _permission_name text",
@@ -80993,10 +80980,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT current_setting('teste.aal', true) = 'aal2'",
+    "body": "SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false)",
     "raises": [],
     "tables": []
    },
@@ -82192,6 +82179,20 @@
      "telefone_digitado_nao_se_apaga"
     ],
     "tables": []
+   },
+   "mascarar_telefones_json": {
+    "args": "p_valor jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE mascarado text; BEGIN IF jsonb_typeof(p_valor) = 'object' THEN RETURN (SELECT COALESCE(jsonb_object_agg(e.chave, CASE WHEN e.chave ~* '(phone|telefone|celular|whats)' AND jsonb_typeof(e.valor) IN ('string', 'number') THEN to_jsonb('***RESTRITO***'::text) ELSE public.mascarar_telefones_json(e.valor) END), '{}'::jsonb) FROM jsonb_each(p_valor) e(chave, valor)); END IF; IF jsonb_typeof(p_valor) = 'array' THEN RETURN (SELECT COALESCE(jsonb_agg(public.mascarar_telefones_json(e.valor) ORDER BY e.n), '[]'::jsonb) FROM jsonb_array_elements(p_valor) WITH ORDINALITY e(valor, n)); END IF; IF jsonb_typeof(p_valor) = 'string' THEN RETURN to_jsonb(public.mascarar_telefones(p_valor #>> '{}')); END …",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements",
+     "jsonb_each"
+    ]
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -83533,14 +83534,25 @@
      "regras_tarefa"
     ]
    },
+   "mascarar_telefones": {
+    "args": "p_texto text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT regexp_replace(coalesce(p_texto, ''), '(\\d{2})\\d{4,5}(\\d{4})', '\\1*****\\2', 'g')",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT nullif(current_setting('teste.uid', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -83610,6 +83622,17 @@
     "tables": [
      "f"
     ]
+   },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "raises": [],
+    "tables": []
    },
    "http_post": {
     "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
@@ -84266,16 +84289,16 @@
     "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
-    "body": "SELECT id, lalamove_id, status, pickup_address, delivery_address, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, customer_name, vehicle_type, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, is_urgent, outcome, delay_minutes, duration_minutes, distance_meters, tags, department, cost_center, internal_status, internal_order_id, share_link, internal_notes, custom_rating, quotation_id, pickup_latitude, pickup_longitude, delivery_latitude, deliv …",
-    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id, NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude, NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) …",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "drivers_safe_view": {
-    "body": "SELECT id, name, vehicle_type, status, rating, risk_score, risk_level, total_deliveries, completed_deliveries, failed_deliveries, cancelled_deliveries, success_rate, failure_rate, avg_delay_minutes, lalamove_id, vehicle_plate, photo_url, blacklisted, blacklist_reason, whitelisted, notes, last_active_at, last_delivery_at, last_evaluated_at, first_seen_at, external_rating, external_success_rate, external_total_deliveries, risk_reasons, created_at, updated_at, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN phone ELSE '***RESTRITO***'::text EN …",
-    "src": "supabase/migrations/20260315204037_141bd3c8-a60f-4d99-9e9b-8dfb511cb1ac.sql"
+    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, '***RESTRITO***'::text AS phone FROM public.drivers d WHERE public.has_role( …",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT id, lalamove_id, status, vehicle_type, customer_name, CASE WHEN (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) THEN customer_phone ELSE '***RESTRITO***'::text END AS customer_phone, pickup_address, delivery_address, total_cost, currency, scheduled_at, estimated_delivery, actual_delivery, driver_id, share_link, tags, metadata, internal_notes, internal_order_id, internal_status, department, cost_center, quotation_id, is_urgent, outcome, delay_minutes, custom_rating, distance_meters, duration_minutes, pickup_latitude, pickup_longitude, delivery_latit …",
-    "src": "supabase/migrations/20261221150000_descomissiona_bitrix24.sql"
+    "body": "SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -84310,12 +84333,16 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "lalamove_stops_operator_view": {
-    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, CASE WHEN s.contact_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.contact_phone ELSE '***RESTRITO***'::text END AS contact_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.remarks ELSE public.mascarar_telefones(s.remarks) END AS remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_componen …",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+    "body": "SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    "notification_messages_operator_view": {
     "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
     "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+   },
+   "alerts_sent_operator_view": {
+    "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
@@ -86101,6 +86128,7 @@
    "can_run_db_diagnostics",
    "has_permission",
    "has_role",
+   "role",
    "tarefas_meu_colaborador_id",
    "tarefas_pode",
    "tarefas_pode_na_tarefa",
@@ -86170,17 +86198,17 @@
    "alert_configurations": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-     "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+     "authenticated: true"
     ],
     "INSERT": [
-     "authenticated: (public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public"
+     "authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()"
     ],
     "UPDATE": [
-     "authenticated: (public.has_role(auth.uid(), 'admin'::public.app_role) or public.has_role(auth.uid(), 'manager'::public.app_role)) and public"
+     "authenticated: (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
    },
    "alert_dedup": {
@@ -86829,8 +86857,8 @@
    "lalamove_uapi_snapshot": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: true"
     ],
     "INSERT": [
      "service_role: true"
@@ -87066,7 +87094,7 @@
    "order_geo_events": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.role() = 'authenticated'"
+     "authenticated: true"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -87604,7 +87632,7 @@
    "webhook_events": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'viewer')"
+     "authenticated: true"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')"
@@ -87934,11 +87962,15 @@
    "supabase/migrations/20270110005000_driver_stats_cache_versao_correta.sql",
    "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
    "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
+   "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+   "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
+   "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/04_rls_negativa.sql",
@@ -87948,6 +87980,7 @@
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
+   "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
    "supabase/tests/telefone_por_papel_visoes.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql"
@@ -88031,6 +88064,7 @@
    "get_user_permissions",
    "get_user_roles",
    "has_permission",
+   "has_role",
    "hourly_metrics_manager",
    "increment_contract_usage",
    "invalidate_old_tokens",
@@ -94024,6 +94058,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones_json",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_sent_operator_view",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alerts_sent_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -95542,36 +95632,84 @@
     "src": "supabase/rollbacks/20270110008000_permissoes_visoes_de_operador.sql"
    },
    {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "entregar_webhook_status_job",
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones_json",
     "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alert_configurations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "alert_configurations_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
    {
     "kind": "grant",
     "privs": "execute",
-    "object": "registrar_alerta_status_job",
+    "object": "mascarar_telefones",
     "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "drivers_safe_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "entregar_webhook_status_job",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "privs": "select",
+    "object": "drivers_safe_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "grant",
-    "privs": "execute",
-    "object": "registrar_alerta_status_job",
-    "objkind": "function",
-    "roles": "service_role",
-    "src": "supabase/tests/01_functions.sql"
+    "privs": "select",
+    "object": "orders_operator_view",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
    },
    {
     "kind": "revoke",
@@ -95644,6 +95782,30 @@
     "objkind": "tables",
     "roles": "service_role",
     "src": "supabase/tests/telefone_digitado.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete",
+    "object": "alert_configurations",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "alerts_sent",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "order_geo_events",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    {
     "kind": "revoke",
@@ -96077,9 +96239,7 @@
     "created_at",
     "updated_at"
    ],
-   "lalamove_order_replacements": [
-    "created_at"
-   ],
+   "lalamove_order_replacements": [],
    "lalamove_rate_limits": [
     "created_at"
    ],
@@ -96142,9 +96302,7 @@
    "messaging_usage": [
     "updated_at"
    ],
-   "lalamove_uapi_snapshot": [
-    "updated_at"
-   ],
+   "lalamove_uapi_snapshot": [],
    "lalamove_uapi_statement_item": [],
    "ext_empresas": [],
    "ext_contatos": [],
@@ -96972,127 +97130,42 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `conditions` usada no código não existe no schema de `alert_configurations`",
+    "msg": "coluna `error_message` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `event_type` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `idempotency_key` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `lalamove_order_id` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `processed` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `raw_payload` usada no código não existe no schema de `webhook_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `received_at` usada no código não existe no schema de `webhook_events`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `config` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `created_at` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `created_by` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `email_addresses` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `escalation_after_seconds` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `escalation_email_addresses` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `escalation_slack_channels` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `escalation_whatsapp_numbers` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `fallback_channel` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `message_template` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `name` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_slack` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_sms` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_whatsapp` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notify_zapp_message` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `recipients` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `slack_channels` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `sms_numbers` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `updated_at` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `zapp_recipients` usada no código não existe no schema de `alert_configurations`",
     "where": []
    },
    {
@@ -97262,17 +97335,27 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `remarks` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `stop_id` usada no código não existe no schema de `lalamove_stops`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `driver_id` usada no código não existe no schema de `driver_locations`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `collected_at` usada no código não existe no schema de `lalamove_uapi_snapshot`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `resource` usada no código não existe no schema de `lalamove_uapi_snapshot`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_at` usada no código não existe no schema de `lalamove_uapi_snapshot`",
     "where": []
    },
    {
@@ -97287,6 +97370,14 @@
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `alert_configurations_operator_view` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts"
     ]
    },
    {
@@ -98256,7 +98347,7 @@
   },
   "e2e/helpers/fluxo.ts": {
    "path": "e2e/helpers/fluxo.ts",
-   "lines": 223,
+   "lines": 239,
    "exports": [
     "type LinhasFixture",
     "type PapelSintetico",
@@ -111014,7 +111105,7 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 232,
+   "lines": 234,
    "exports": [
     "class AlertConfigConflictError",
     "interface AlertConfiguration",
@@ -111025,7 +111116,7 @@
    ],
    "tables": [
     {
-     "table": "alert_configurations",
+     "table": "alert_configurations_operator_view",
      "op": "select"
     },
     {
@@ -111042,7 +111133,7 @@
     }
    ],
    "table_cols": {
-    "alert_configurations": [
+    "alert_configurations_operator_view": [
      "alert_type",
      "channel",
      "conditions",
@@ -111072,6 +111163,9 @@
      "updated_at",
      "zapp_group_jids",
      "zapp_recipients"
+    ],
+    "alert_configurations": [
+     "id"
     ]
    },
    "errors": [
@@ -111138,7 +111232,7 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 190,
+   "lines": 192,
    "exports": [
     "interface AlertSettings",
     "function normalizeStoppedPair",
@@ -111147,11 +111241,11 @@
    ],
    "tables": [
     {
-     "table": "alert_configurations",
+     "table": "alert_configurations_operator_view",
      "op": "select"
     },
     {
-     "table": "alert_configurations",
+     "table": "alert_configurations_operator_view",
      "op": "select"
     },
     {
@@ -111164,7 +111258,7 @@
     }
    ],
    "table_cols": {
-    "alert_configurations": [
+    "alert_configurations_operator_view": [
      "alert_type",
      "channel",
      "conditions",
@@ -111198,7 +111292,8 @@
    ],
    "rule_comments": [
     "O liga/desliga e os minutos vivem na linha do canal da regra",
-    "Falha de leitura nao pode virar INSERT as cegas: com a chave unica"
+    "Falha de leitura nao pode virar INSERT as cegas: com a chave unica",
+    "retorno de coluna liberada; o erro nao pode passar em silencio."
    ],
    "hooks": [
     "useAlertSettings"
@@ -114493,7 +114588,7 @@
      "op": "select"
     },
     {
-     "table": "alerts_sent",
+     "table": "alerts_sent_operator_view",
      "op": "select"
     },
     {
@@ -114501,7 +114596,7 @@
      "op": "select"
     },
     {
-     "table": "alerts_sent",
+     "table": "alerts_sent_operator_view",
      "op": "select"
     },
     {
@@ -114514,7 +114609,7 @@
      "channel",
      "status"
     ],
-    "alerts_sent": [
+    "alerts_sent_operator_view": [
      "channel",
      "status"
     ],
@@ -118477,9 +118572,18 @@
   },
   "src/integrations/supabase/types/views.tables.ts": {
    "path": "src/integrations/supabase/types/views.tables.ts",
-   "lines": 535,
+   "lines": 591,
    "exports": [
     "type views_t"
+   ],
+   "side_effects": [
+    "notify_email",
+    "notify_n8n_webhook",
+    "notify_slack",
+    "notify_sms",
+    "notify_whatsapp",
+    "notify_zapp_group",
+    "notify_zapp_message"
    ]
   },
   "src/lib/activeDeliveries.ts": {
@@ -140274,6 +140378,25 @@
    "path": "supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql",
    "lines": 188
   },
+  "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql": {
+   "path": "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+   "lines": 121,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql": {
+   "path": "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
+   "lines": 215,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql": {
+   "path": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "lines": 123,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql": {
+   "path": "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
+   "lines": 212
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -140329,7 +140452,24 @@
   },
   "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql": {
    "path": "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
-   "lines": 56
+   "lines": 61
+  },
+  "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql": {
+   "path": "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
+   "lines": 47
+  },
+  "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql": {
+   "path": "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
+   "lines": 57
+  },
+  "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql": {
+   "path": "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "lines": 52,
+   "uses_service_role": true
+  },
+  "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql": {
+   "path": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
+   "lines": 156
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -140342,7 +140482,7 @@
   },
   "supabase/tests/01_functions.sql": {
    "path": "supabase/tests/01_functions.sql",
-   "lines": 1182,
+   "lines": 1029,
    "is_test": true,
    "role_checks": [
     "admin"
@@ -140401,7 +140541,7 @@
   },
   "supabase/tests/05_policies_rls.sql": {
    "path": "supabase/tests/05_policies_rls.sql",
-   "lines": 1142,
+   "lines": 1218,
    "is_test": true,
    "uses_service_role": true
   },
@@ -140460,6 +140600,17 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/telefone_e_visoes_de_operador.setup.sql": {
+   "path": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+   "lines": 159,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/telefone_e_visoes_de_operador.test.sql": {
+   "path": "supabase/tests/telefone_e_visoes_de_operador.test.sql",
+   "lines": 269,
+   "is_test": true
+  },
   "supabase/tests/telefone_por_papel_visoes.test.sql": {
    "path": "supabase/tests/telefone_por_papel_visoes.test.sql",
    "lines": 229,
@@ -140488,10 +140639,40 @@
   }
  },
  "git": {
-  "sha": "c6b2c64502cd4f01ffea78b8de168544003269dc",
+  "sha": "bb603e092d029c26a4ce324da5e171d013939279",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "bb603e0",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)",
+    "files": [
+     "e2e/helpers/fluxo.ts",
+     "inventario/estado/rotas.json",
+     "scripts/ci/migration-data-futura-baseline.json",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts",
+     "src/hooks/useNotificationHistory.ts",
+     "src/integrations/supabase/types/views.tables.ts",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
+     "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
+     "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+     "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
+     "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+     "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
+     "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
+     "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+     "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
+     "supabase/tests/01_functions.sql",
+     "supabase/tests/05_policies_rls.sql",
+     "supabase/tests/run.sh",
+     "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+     "supabase/tests/telefone_e_visoes_de_operador.test.sql"
+    ]
+   },
    {
     "sha": "c6b2c64",
     "date": "2026-12-31",
@@ -140888,24 +141069,23 @@
      "scripts/db/replay-stubs.sql",
      "scripts/db/replay.sh"
     ]
-   },
-   {
-    "sha": "cfad6b3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): o job \"E2E por papel\" roda so o RBAC (#1834)",
-    "files": [
-     ".github/workflows/e2e-autenticado.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
-    4
+    5
    ],
    [
     "inventario/estado/rotas.json",
+    4
+   ],
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
+    4
+   ],
+   [
+    "supabase/tests/run.sh",
     3
    ],
    [
@@ -140921,10 +141101,6 @@
     3
    ],
    [
-    ".github/workflows/e2e-autenticado.yml",
-    3
-   ],
-   [
     ".github/workflows/migrations-pendentes.yml",
     3
    ],
@@ -140937,8 +141113,16 @@
     3
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
-    3
+    "e2e/helpers/fluxo.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types/views.tables.ts",
+    2
+   ],
+   [
+    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
+    2
    ],
    [
     "src/hooks/useMessagingOrderVariables.ts",
@@ -140957,27 +141141,15 @@
     2
    ],
    [
+    ".github/workflows/e2e-autenticado.yml",
+    2
+   ],
+   [
     ".github/workflows/graphify-diario.yml",
     2
    ],
    [
     ".github/workflows/inventario-estado-semanal.yml",
-    2
-   ],
-   [
-    ".github/workflows/kpi-actions.yml",
-    2
-   ],
-   [
-    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
-    2
-   ],
-   [
-    "supabase/tests/run.sh",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
     2
    ]
   ]

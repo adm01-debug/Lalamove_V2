@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6b2c64502` · branch `main` · 2027-01-01 00:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bb603e092d` · branch `main` · 2027-01-01 01:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -61,16 +61,16 @@
 | `job_queue` | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. | 11 colunas | migration |
 | `job_queue_processing_log` | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). | 8 colunas | migration |
 | `lalamove_cotacao_ref` | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. | 7 colunas | migration |
-| `lalamove_order_replacements` | Registro de pedidos de reposicao/reescolha na Lalamove. | 7 colunas | migration |
+| `lalamove_order_replacements` | Registro de pedidos de reposicao/reescolha na Lalamove. | 2 colunas | migration |
 | `lalamove_orders` | Pedidos Lalamove com campos customizados e status em tempo real. | 5 colunas | migration |
 | `lalamove_priority_fee_history` | Historico de taxas de prioridade aplicadas aos pedidos Lalamove. | 9 colunas | migration |
 | `lalamove_quotations` | Item 557 (AI-2.2): cotacao persistida com validade e stops. Nasce ao chamar a acao `quotation` e vence em `expires_at` (5 min na Lalamove). | 16 colunas | migration |
 | `lalamove_rate_limits` | Controle de rate limit das chamadas a API Lalamove. | 12 colunas | migration |
 | `lalamove_status_history` | Historico de mudancas de status de cada pedido Lalamove. | 6 colunas | migration |
 | `lalamove_stop_proofs` | Comprovantes (foto/assinatura) das paradas dos pedidos Lalamove. | 14 colunas | migration |
-| `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 5 colunas | migration |
+| `lalamove_stops` | Paradas/stops dos pedidos Lalamove com endereco e horarios. | 6 colunas | migration |
 | `lalamove_uapi_sessions` | Sessoes da Unified API da Lalamove (token e expiracao). | 15 colunas | migration |
-| `lalamove_uapi_snapshot` | Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010). | 7 colunas | migration |
+| `lalamove_uapi_snapshot` | Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010). | 3 colunas | migration |
 | `lalamove_uapi_statement_item` | Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge. | 6 colunas | migration |
 | `lalamove_uapi_write_queue` | B-EDGE-04: pedidos de escrita da UAPI que o gateway recusa ao servidor. Drenados por scripts/uapi-collector dentro da pagina autenticada. | 11 colunas | migration |
 | `lalamove_webhook_config` | URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro). | 9 colunas | migration |
@@ -133,7 +133,7 @@
 | `vault.decrypted_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `web_vitals` | Web Vitals enviados pelo navegador em producao (edge web-vitals). Leitura: manager/admin. | 10 colunas | migration |
 | `webauthn_challenges` | Challenges WebAuthn para fluxo de autenticacao sem senha. | 7 colunas | migration |
-| `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 9 colunas | migration |
+| `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 1 colunas | migration |
 | `order_status` (enum) | PENDING, MATCHED, ON_GOING, PICKED_UP, COMPLETED, CANCELLED, REJECTED, EXPIRED |  | banco |
 | `vehicle_type` (enum) | MOTORCYCLE, CAR, VAN, TRUCK |  | banco |
 | `driver_status` (enum) | APPROVED, PENDING_APPROVAL, BLOCKED, WHITELIST, BLACKLIST |  | banco |
@@ -399,31 +399,14 @@ _nenhum item encontrado_
 | coluna | coluna `route_provider` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `speed` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `tracking_ended_at` usada no código não existe no schema de `active_tracking` |  |
-| coluna | coluna `conditions` usada no código não existe no schema de `alert_configurations` |  |
+| coluna | coluna `error_message` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `event_type` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `idempotency_key` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `lalamove_order_id` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `processed` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `raw_payload` usada no código não existe no schema de `webhook_events` |  |
+| coluna | coluna `received_at` usada no código não existe no schema de `webhook_events` |  |
 | coluna | coluna `config` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `created_at` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `created_by` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `email_addresses` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `escalation_after_seconds` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `escalation_email_addresses` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `escalation_slack_channels` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `escalation_whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `fallback_channel` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `message_template` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `min_interval_seconds` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `name` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_n8n_webhook` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_slack` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_sms` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_whatsapp` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `notify_zapp_message` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `recipients` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `slack_channels` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `sms_numbers` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `updated_at` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `whatsapp_numbers` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `zapp_group_jids` usada no código não existe no schema de `alert_configurations` |  |
-| coluna | coluna `zapp_recipients` usada no código não existe no schema de `alert_configurations` |  |
 | coluna | coluna `driver_name` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `requested_at` usada no código não existe no schema de `driver_approval_queue` |  |
 | coluna | coluna `reviewed_at` usada no código não existe no schema de `driver_approval_queue` |  |
@@ -457,11 +440,14 @@ _nenhum item encontrado_
 | coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `pod_status` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `remarks` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `stop_id` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
+| coluna | coluna `collected_at` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
+| coluna | coluna `resource` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
 | tabela | tabela `...` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
+| tabela | tabela `alert_configurations_operator_view` usada no código não existe nas migrations/types do repo | `src/hooks/useAlertConfigurations.ts`<br>`src/hooks/useAlertSettings.ts` |
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `ignorada` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `information_schema.tables` usada no código não existe nas migrations/types do repo | `scripts/legacy/list-tables.ts` |

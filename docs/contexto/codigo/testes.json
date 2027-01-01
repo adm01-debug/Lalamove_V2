@@ -14,7 +14,7 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 707,
+ "total": 709,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
@@ -166,7 +166,7 @@
   {
    "arquivo": "e2e/helpers/fluxo.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 223,
+   "linhas": 239,
    "testa": [],
    "casos": 1
   },
@@ -6382,6 +6382,8 @@
   "supabase/tests/retry_job.test.sql",
   "supabase/tests/telefone_digitado.setup.sql",
   "supabase/tests/telefone_digitado.test.sql",
+  "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+  "supabase/tests/telefone_e_visoes_de_operador.test.sql",
   "supabase/tests/telefone_por_papel_visoes.test.sql",
   "supabase/tests/transicao_status_pedido.test.sql",
   "supabase/tests/webhook_status_job.test.sql"

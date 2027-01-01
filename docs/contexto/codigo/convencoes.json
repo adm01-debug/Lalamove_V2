@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)",
    "fix(pedidos): paradas, codigos de entrega e edicao voltam a abrir (#1906)",
    "feat(privacidade): telefone protegido na borda lalamove-api e idempotencia sem numero cru (#1908)",
    "ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)",
-   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)",
-   "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)"
+   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

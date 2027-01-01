@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c6b2c64502cd4f01ffea78b8de168544003269dc",
+  "commit": "bb603e092d029c26a4ce324da5e171d013939279",
   "branch": "main",
-  "data_commit": "2026-12-31T21:52:47-03:00",
+  "data_commit": "2026-12-31T22:19:12-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb603e0",
+    "data": "2026-12-31",
+    "assunto": "fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)"
+   },
    {
     "sha": "c6b2c64",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "cf00207",
     "data": "2026-12-27",
     "assunto": "chore(ci): ledger de producao registra as 3 migrations ja aplicadas (#1847)"
-   },
-   {
-    "sha": "97e298f",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)"
    }
   ],
-  "arquivos_mudados_7d": 483,
+  "arquivos_mudados_7d": 492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "src/components/dashboard",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package-lock.json",
@@ -218,11 +218,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "supabase/functions/lalamove-api/index.ts",
-    "mudancas": 13
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "supabase/functions/lalamove-api/index.ts",
     "mudancas": 12
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/tests/run.sh",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/CRON_JOBS.md",
     "mudancas": 8
    },
@@ -271,6 +275,10 @@
    },
    {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
     "mudancas": 8
    },
    {
@@ -286,15 +294,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/tests/run.sh",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2476,
+  "arquivos_total": 2486,
   "arquivos_codigo": 1684,
-  "linhas_codigo": 245132,
+  "linhas_codigo": 245208,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 107,
-  "migrations": 377,
+  "migrations": 381,
   "cron_jobs": 39,
-  "testes": 707,
+  "testes": 709,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195
@@ -392,7 +392,7 @@
   },
   "e2e/helpers": {
    "arquivos": 7,
-   "linhas": 491
+   "linhas": 507
   },
   "e2e/livemap-route.e2e.ts": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 239,
-   "linhas": 31307
+   "linhas": 31311
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,7 +580,7 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6655
+   "linhas": 6711
   },
   "src/lib": {
    "arquivos": 143,
@@ -709,6 +709,10 @@
    "linhas": 621
   },
   {
+   "arquivo": "src/integrations/supabase/types/views.tables.ts",
+   "linhas": 591
+  },
+  {
    "arquivo": "src/routes/route-config.ts",
    "linhas": 584
   },
@@ -722,10 +726,6 @@
   },
   {
    "arquivo": "scripts/seed-database.ts",
-   "linhas": 535
-  },
-  {
-   "arquivo": "src/integrations/supabase/types/views.tables.ts",
    "linhas": 535
   },
   {
@@ -843,7 +843,9 @@
    "zapp-callback"
   ],
   "tabelas_sem_rls": [],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "alert_configurations_operator_view"
+  ],
   "tabelas_com_drift_migration_vs_types": [],
   "rpcs_sem_definicao": [
    "add_job",
