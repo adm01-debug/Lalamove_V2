@@ -1,4 +1,4 @@
--- 20270110019000_corrida_loggi_ponta_a_ponta.sql
+-- 20270101050000_corrida_loggi_ponta_a_ponta.sql
 --
 -- E284: a corrida pedida no Loggi executa no Lalamove e volta sozinha.
 --
@@ -442,7 +442,7 @@ begin
      or to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is null
      or (to_regclass('cron.job') is not null
          and not exists (select 1 from cron.job where jobname = 'promo-eventos-despachante-1min')) then
-    raise exception 'E284: peca faltando depois da migration 20270110019000';
+    raise exception 'E284: peca faltando depois da migration 20270101050000';
   end if;
   -- A visao le a tabela como dona: tem de ser security_invoker=false e a tabela
   -- base nao pode ter volta de SELECT para authenticated (mural 6143/6151).

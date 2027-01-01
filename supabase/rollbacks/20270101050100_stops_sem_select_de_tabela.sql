@@ -1,4 +1,4 @@
--- Reversao de 20261230122000_stops_sem_select_de_tabela.sql
+-- Reversao de 20270101050100_stops_sem_select_de_tabela.sql
 -- Volta ao estado de antes da migration: a leitura continua por coluna e a escrita fica como esta
 -- em producao (esta migration nao mexe em escrita; o desfazer tambem nao).
 -- leitura por coluna das colunas abertas - `contact_phone` fica SEM leitura para

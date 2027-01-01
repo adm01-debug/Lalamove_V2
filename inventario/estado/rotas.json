@@ -1764,7 +1764,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 63,
+      "arquivos_lidos": 60,
       "hooks": [
         {
           "nome": "useAuth",

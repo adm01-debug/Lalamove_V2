@@ -25,11 +25,13 @@
 -- e-mail, PIX ou salario fica legivel pela tabela depois daqui; o que sobra sao endereco,
 -- coordenada, horario e POD, que a tela de paradas precisa sem passar por dado de pessoa.
 --
--- Dependencia: esta migration nasce ANTES da 20270110017000 (visoes_e_telefone_por_papel),
--- que recria lalamove_stops_operator_view com o mesmo WHERE por papel. Depois da 009000, as
+-- Dependencia: esta migration nasce DEPOIS da 20270110017000 (visoes_e_telefone_por_papel),
+-- que recria lalamove_stops_operator_view com o mesmo WHERE por papel e reescreve
+-- orders_safe_view so para admin e gerente; aqui a orders_safe_view e reescrita por
+-- ultimo com os quatro papeis (admin, manager, operator, viewer). Depois da 009000, as
 -- colunas abertas aqui continuam sendo as que a tela de paradas le.
 --
--- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20261230122000_stops_sem_select_de_tabela.sql
+-- Rodar de novo da o mesmo resultado. Reversao: supabase/rollbacks/20270101050100_stops_sem_select_de_tabela.sql
 
 -- ---------------------------------------------------------------------------
 -- 1. lalamove_stops: sai o SELECT de tabela, entram as colunas que nao sao de pessoa

@@ -1,4 +1,4 @@
--- Desfazer de 20261230121000_corrida_loggi_ponta_a_ponta.sql (E284).
+-- Desfazer de 20270101050000_corrida_loggi_ponta_a_ponta.sql (E284).
 -- Ordem: primeiro a visao promo_corridas_a_vincular (ela le as colunas novas e o
 -- conferente para em "cannot drop columns from view"), depois as funcoes, depois
 -- as colunas da tabela e por fim a tabela e o cron.
