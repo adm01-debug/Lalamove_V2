@@ -128,6 +128,7 @@ END $t$;
 -- =============================================================================
 -- C2: despachante de minuto em minuto
 -- =============================================================================
+\echo 'C2INICIO'
 DO $t$
 DECLARE
   v_r bigint;
@@ -176,9 +177,11 @@ BEGIN
   DELETE FROM public.outbox_entregas; DELETE FROM public.outbox;
   RAISE NOTICE 'ok: C2 despachante (sem destino, sem segredo, segredo curto, sem entrega, sem chave, vencida, recente, travada, entregue)';
 END $t$;
+\echo 'C2FIM'
 -- =============================================================================
 -- C3: leitura fechada e visoes por papel (026100)
 -- =============================================================================
+\echo 'C3INICIO'
 DO $t$
 DECLARE
   v_uuid uuid;
@@ -298,10 +301,12 @@ BEGIN
 
   RAISE NOTICE 'ok: C3 stops sem SELECT de tabela, visoes mascaradas por papel, sem papel 0 linhas, anon recusado';
 END $t$;
+\echo 'C3FIM'
 
 -- =============================================================================
 -- C4: processador da inbox deixa rastro; reprocessar com dado corrigido resolve
 -- =============================================================================
+\echo 'C4INICIO'
 DO $t$
 DECLARE
   v_ev uuid := gen_random_uuid();
@@ -366,10 +371,12 @@ BEGIN
   END IF;
   RAISE NOTICE 'ok: C4 processador registra falha, reprocessar incrementa e resolve, tipo sem tratador';
 END $t$;
+\echo 'C4FIM'
 
 -- =============================================================================
 -- C6: valor_maximo e tipo
 -- =============================================================================
+\echo 'C6INICIO'
 DO $t$
 DECLARE
   v_caso text;
@@ -432,6 +439,7 @@ BEGIN
   END IF;
   RAISE NOTICE 'ok: C6 valor ilegivel/invalido recusado, vazio aceito, numerico gravado, tipo invalido recusado';
 END $t$;
+\echo 'C6FIM'
 
 -- =============================================================================
 -- Grants das funcoes e da tabela; a view de corridas a vincular por papel.
@@ -508,3 +516,63 @@ BEGIN
   END IF;
   RAISE NOTICE 'ok: grants (so service_role executa), fila fechada, visao de corridas a vincular por papel';
 END $t$;
+-- =============================================================================
+-- C7: tipo invalido e id longo nao derrubam o processador (registro de erro fica)
+-- =============================================================================
+\echo 'C7INICIO'
+DO $t$
+DECLARE
+  v_ev uuid;
+  v_id text;
+  v_erro text;
+  v_proc timestamptz;
+  v_ret jsonb;
+  v_corridas bigint;
+  v_longo text := repeat('x', 201);
+BEGIN
+  SET LOCAL client_min_messages = warning;
+  -- Tipo fora da lista: o tratador devolve falha; o processador grava o erro e
+  -- nao pode ser derrubado pelo CHECK de tipo da tabela.
+  v_ev := gen_random_uuid();
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ids, dados)
+  VALUES (v_ev, 'corrida.solicitada', 'loggi', '{"loggi_corrida_id":"T1"}', '{"tipo":"moto","paradas":[{},{}]}');
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS DISTINCT FROM 'corrida_tipo_invalido: moto' THEN
+    RAISE EXCEPTION 'FALHOU: tipo moto gravou erro %', v_erro;
+  END IF;
+  SELECT processado_em INTO v_proc FROM public.evento_inbox WHERE evento_id = v_ev;
+  IF v_proc IS NOT NULL THEN RAISE EXCEPTION 'FALHOU: tipo moto ficou processado'; END IF;
+  IF (SELECT tipo FROM public.promo_corrida_do_loggi WHERE loggi_corrida_id = 'T1') IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU: tipo moto entrou na tabela de corridas';
+  END IF;
+  -- Reprocessar tipo invalido: sem excecao, tentativas sobe.
+  IF NOT public.eventos_reprocessar_entrada(v_ev) THEN RAISE EXCEPTION 'FALHOU: reprocessar T1 devolveu false'; END IF;
+  IF (SELECT tentativas FROM public.evento_inbox_erros WHERE evento_id = v_ev) <> 2 THEN
+    RAISE EXCEPTION 'FALHOU: tipo moto reprocessado nao incrementou tentativas';
+  END IF;
+  IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = v_ev) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU: tipo moto reprocessado ficou processado';
+  END IF;
+
+  -- Id com mais de 200 caracteres: nao cria corrida, o erro fica registrado.
+  v_ev := gen_random_uuid();
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ids, dados)
+  VALUES (v_ev, 'corrida.solicitada', 'loggi', jsonb_build_object('loggi_corrida_id', v_longo), '{"paradas":[{},{}]}');
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS NULL OR position('promo_corrida_do_loggi_chave' in v_erro) = 0 THEN
+    RAISE EXCEPTION 'FALHOU: id longo gravou erro %', v_erro;
+  END IF;
+  SELECT processado_em INTO v_proc FROM public.evento_inbox WHERE evento_id = v_ev;
+  IF v_proc IS NOT NULL THEN RAISE EXCEPTION 'FALHOU: id longo ficou processado'; END IF;
+  IF EXISTS (SELECT 1 FROM public.promo_corrida_do_loggi WHERE length(loggi_corrida_id) > 200) THEN
+    RAISE EXCEPTION 'FALHOU: id longo entrou na tabela de corridas';
+  END IF;
+  -- Chama a funcao direto para garantir que nao lanca excecao.
+  UPDATE public.evento_inbox SET processado_em = NULL WHERE evento_id = v_ev;
+  v_ret := public.evento_inbox_processar(v_ev, NULL);
+  IF v_ret IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id longo devolveu null'; END IF;
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id longo perdeu o erro'; END IF;
+  RAISE NOTICE 'ok: C7 tipo invalido e id longo registram falha sem derrubar o processador';
+END $t$;
+\echo 'C7FIM'
