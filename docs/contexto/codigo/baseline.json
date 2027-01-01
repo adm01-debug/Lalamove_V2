@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "9723dfb2254911756d257bb2917a76c352d14f55",
+  "commit": "f44e3a453cf1bc902b96ffce76857260f7a5cb4b",
   "branch": "main",
-  "data_commit": "2027-01-01T08:11:40Z",
+  "data_commit": "2027-01-01T08:41:49-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "f44e3a4",
+    "data": "2027-01-01",
+    "assunto": "test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)"
+   },
    {
     "sha": "9723dfb",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "c70ad56",
     "data": "2026-12-28",
     "assunto": "chore(ci): guard que cobra reversao documentada em migration destrutiva (#1857)"
-   },
-   {
-    "sha": "e99970f",
-    "data": "2026-12-28",
-    "assunto": "fix(telas): pedidos, motoristas, mapa e relatórios voltam a abrir (#1830)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 121
+    "mudancas": 120
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "supabase/functions/send-notification",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 103
+    "mudancas": 102
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -270,10 +270,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/OrdersPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/CRON_JOBS.md",
     "mudancas": 8
    },
@@ -291,6 +287,10 @@
    },
    {
     "arquivo": "src/components/layout/MobileBottomNav.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/OrdersPage.tsx",
     "mudancas": 8
    },
    {

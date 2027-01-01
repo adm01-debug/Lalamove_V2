@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)",
    "feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)",
    "chore: atualiza o grafo do Graphify [auto] (#1920)",
    "fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)",
-   "fix: escrita sensível exige papel e segundo fator (E166) (#1884)",
-   "fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)"
+   "fix: escrita sensível exige papel e segundo fator (E166) (#1884)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

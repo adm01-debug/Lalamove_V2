@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `9723dfb2254911756d257bb2917a76c352d14f55` (2027-01-01T08:11:40Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `f44e3a453cf1bc902b96ffce76857260f7a5cb4b` (2027-01-01T08:41:49-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -328,12 +328,12 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16991 nós · 37633 arestas · 1163 comunidades · grafo do commit `9723dfb2`
+- 16991 nós · 37633 arestas · 1163 comunidades · grafo do commit `f44e3a45`
 - comunidades maiores: vitest (241), icones-lucide.tsx (198), react (187), card.tsx (185), contract.ts (175), 4. Componentes, hooks, libs e estado — **revisado** (172), useMessaging.ts (157), cn (156), lucide-react (152), types/index.ts (149), schemas.ts (136), job-worker/index.ts (135)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (103)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (102)
 - supabase/migrations-ledger.txt (29)
 - inventario/estado/rotas.json (27)
 - package-lock.json (23)
@@ -444,6 +444,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-01 `f44e3a4` test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)
 - 2027-01-01 `9723dfb` feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)
 - 2027-01-01 `cd29bfa` chore: atualiza o grafo do Graphify [auto] (#1920)
 - 2027-01-01 `421cf57` fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)
@@ -458,7 +459,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-30 `a04d331` fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)
 - 2026-12-30 `4977e48` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
 - 2026-12-30 `f127748` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
-- 2026-12-30 `0dff10e` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
