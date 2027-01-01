@@ -1229,10 +1229,10 @@ CREATE POLICY "Managers can update drivers" ON public.drivers
     AND current_aal2()
   );
 
--- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:131
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:143
 DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
 
--- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:132
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:144
 DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
 CREATE POLICY "Operators can update orders" ON public.lalamove_orders
   FOR UPDATE TO authenticated

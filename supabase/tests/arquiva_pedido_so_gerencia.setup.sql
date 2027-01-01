@@ -1,8 +1,10 @@
 -- Minimo que a 20261230140000 usa, em banco proprio (ver run.sh). Colunas e tipos como em producao.
+-- Se o '\c' cair no banco errado (vazio), o DROP abaixo e os CREATE falham com 'ja existe'.
 \set ON_ERROR_STOP on
 DROP DATABASE IF EXISTS lalamove_arquiva;
 CREATE DATABASE lalamove_arquiva;
 \c lalamove_arquiva
+DROP DATABASE IF EXISTS lalamove_arquiva_portao;
 DO $$ BEGIN CREATE ROLE anon NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
