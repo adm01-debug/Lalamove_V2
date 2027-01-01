@@ -157,11 +157,6 @@ CREATE POLICY "Operators can update orders" ON public.lalamove_orders
 
 -- Conferencia final: nenhuma tabela com dado de pessoa pode ter DELETE por papel,
 -- e o arquivamento tem que existir.
--- "Por papel" quer dizer: nenhuma policy de DELETE. A de ALL da service_role nao conta;
--- ela continua existindo e nao da DELETE a papel nenhum. Quando a 20261231123000 recria a
--- policy de admin, o DROP desta migration ja rodou antes dela e nao a alcanca; por isso a
--- conferencia le so o tipo 'd' -- de ALL e recriacao da 20261231123000, que a
--- 20270101120000 derruba em seguida. Aqui so as duas desta migration sao conferidas.
 DO $conf$ BEGIN
   IF EXISTS (
     SELECT 1 FROM pg_policy
