@@ -3,7 +3,8 @@
 -- a sessao de teste. Espera, por caso: RECUSA (42501 ou 0 linha alterada) ou PASSA (linha
 -- alterada). O teste imprime uma linha por caso e falha se qualquer um sair diferente.
 \if :{?RUN_TX}
-  \ir papel_e_segundo_fator.tx_ini.sql
+BEGIN;
+\set E166_TX on
 \endif
 \set QUIET on
 \set ON_ERROR_STOP off
@@ -144,8 +145,6 @@ SELECT 'orders_total_cost=' || (SELECT total_cost::text FROM public.lalamove_ord
     || ' fila=' || (SELECT string_agg(status::text, ',' ORDER BY status) FROM public.driver_approval_queue)
     || ' permissions=' || (SELECT allowed::text FROM public.permissions WHERE id = '00000000-0000-0000-0000-0000000000b1')
     || ' mensageria=' || (SELECT auto_notify_supplier::text FROM public.messaging_settings WHERE id = '00000000-0000-0000-0000-0000000000c1');
-\if :{?RUN_TX}
-  \ir papel_e_segundo_fator.tx_fim.sql
-\else
-  ROLLBACK;
+\if :{?E166_TX}
+ROLLBACK;
 \endif
