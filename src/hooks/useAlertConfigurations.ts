@@ -97,6 +97,9 @@ async function updateAlertConfiguration(
 
   if (error) throw error;
   if (esperadoUpdatedAt && (!data || data.length === 0)) throw new AlertConfigConflictError();
+  // Sem `updated_at` esperado nao havia conferencia: zero linha (policy barrada)
+  // passava como sucesso. O guard levanta SemPermissaoError com a explicacao.
+  if (!esperadoUpdatedAt) exigirLinhasGravadas(data, 'salvar esta configuracao de alerta');
 }
 
 async function createAlertConfiguration(

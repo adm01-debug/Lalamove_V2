@@ -10,10 +10,18 @@ import { resolve } from 'node:path';
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), 'utf8');
 
 describe('telas de IP/geobloqueio nao prometem protecao inexistente', () => {
-  it('GeoBlockingPage avisa que a lista ainda nao e aplicada', () => {
+  it('GeoBlockingPage diz o alcance real (criar e avaliar entregas)', () => {
     const src = read('src/pages/GeoBlockingPage.tsx');
-    expect(src).toContain('Lista ainda não é aplicada no acesso');
-    expect(src).toContain('nenhum');
+    expect(src).toContain('Esta lista vale em parte do sistema');
+    expect(src).toContain('criar e ao avaliar entregas');
+  });
+
+  it('GeoBlockingPage nao afirma mais que nenhum ponto consulta a lista', () => {
+    // E007/E426: lalamove-api e evaluate-driver consultam networkGuard, entao o
+    // aviso antigo ("nenhum ponto do sistema consulta") passou a ser falso.
+    const src = read('src/pages/GeoBlockingPage.tsx');
+    expect(src).not.toContain('Lista ainda não é aplicada no acesso');
+    expect(src).not.toContain('hoje nenhum');
   });
 
   it('GeoBlockingPage nao afirma bloqueio automatico global', () => {
@@ -26,7 +34,7 @@ describe('telas de IP/geobloqueio nao prometem protecao inexistente', () => {
   it('IPWhitelistPage nao afirma que os IPs listados tem acesso permitido', () => {
     const src = read('src/pages/IPWhitelistPage.tsx');
     expect(src).not.toContain('IPs listados aqui têm acesso permitido ao sistema');
-    expect(src).toContain('ainda não aplicada no acesso');
+    expect(src).toContain('aplicada ao criar e ao avaliar entregas');
   });
 
   it('as telas continuam cadastrando (a lista nao foi removida)', () => {
