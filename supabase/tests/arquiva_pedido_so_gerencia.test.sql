@@ -40,6 +40,27 @@ INSERT INTO public.lalamove_orders (id, lalamove_status, archived_at, archive_re
 \echo 'operador_insere_normal'
 INSERT INTO public.lalamove_orders (id, lalamove_status) VALUES ('00000000-0000-0000-0000-000000000004', 'ASSIGNED_DRIVER');
 
+-- 4b. Gerente com o pedido ja arquivado troca motivo e autor: nada do registro muda.
+SET teste.papel = manager;
+\echo 'gerente_arquiva_segundo'
+UPDATE public.lalamove_orders
+   SET archived_at = now(), archived_by = '00000000-0000-0000-0000-00000000aaaa', archive_reason = 'pedido duplicado'
+ WHERE id = '00000000-0000-0000-0000-000000000002';
+SELECT archived_at IS NOT NULL AS arquivado_por_sessao_sem_uid FROM public.lalamove_orders WHERE id = '00000000-0000-0000-0000-000000000002';
+SET teste.papel = manager;
+\echo 'gerente_troca_registro_do_arquivado'
+UPDATE public.lalamove_orders SET archive_reason = 'outro motivo' WHERE id = '00000000-0000-0000-0000-000000000002';
+UPDATE public.lalamove_orders SET archived_at = '2000-01-01' WHERE id = '00000000-0000-0000-0000-000000000002';
+SET teste.papel = admin;
+\echo 'admin_troca_autor_e_data_do_registro'
+UPDATE public.lalamove_orders
+   SET archived_by = '00000000-0000-0000-0000-00000000bbbb', archived_at = '2000-01-01', archive_reason = NULL
+ WHERE id = '00000000-0000-0000-0000-000000000002';
+SELECT archived_by = '00000000-0000-0000-0000-00000000aaaa' AS autor_do_arquivamento,
+       archived_at > now() - interval '1 minute' AS data_do_arquivamento,
+       archive_reason = 'pedido duplicado' AS motivo_intacto
+  FROM public.lalamove_orders WHERE id = '00000000-0000-0000-0000-000000000002';
+
 -- 5. A sessao de gerencia pode desarquivar.
 SET teste.papel = manager;
 \echo 'gerente_desarquiva'
