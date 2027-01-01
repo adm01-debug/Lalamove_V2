@@ -13,14 +13,14 @@
 --      `sem_tratador`.
 --
 -- O que esta migration faz:
---   * `promo_corrida_do_loggi` — o unico recebimento esperado por corrida. O id
+--   * `promo_corrida_do_loggi` â€” o unico recebimento esperado por corrida. O id
 --     do pedido Lalamove grava em coluna propria com UNIQUE, entao o mesmo
 --     `loggi_corrida_id` so casa uma vez (disparo simultaneo do Loggi nao cria
 --     duas corridas) e duas corridas do Loggi nunca disputam o mesmo pedido.
---   * `promo_corrida_do_loggi_motorista` — o motorista saiu para a coleta:
+--   * `promo_corrida_do_loggi_motorista` â€” o motorista saiu para a coleta:
 --     entrega o primeiro nome e a placa ao Loggi no `corrida.status`
 --     (ASSIGNING_DRIVER), que e o que a portaria precisa para liberar a entrada.
---   * `promo_corridas_a_vincular` — o que chegou e nao casou (sem pedido, dado
+--   * `promo_corridas_a_vincular` â€” o que chegou e nao casou (sem pedido, dado
 --     invalido), para o operador ver em vez de o aviso sumir.
 --   * os DESTINOS do Lalamove no `evento_destinos` (Loggi e Champions assinam
 --     `corrida.status`), para o aviso sair de verdade.
@@ -366,11 +366,13 @@ begin
           resolvido_em = null;
     update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     if i.tipo = 'corrida.solicitada' and to_regclass('public.promo_corrida_do_loggi') is not null then
-      v_id := nullif(btrim(coalesce(i.ids->>'loggi_corrida_id', '')), '');
+      v_id := nullif(coalesce(i.ids->>'loggi_corrida_id', ''), '');
       -- So cria/atualiza a corrida quando o dado cabe nas CHECKs da tabela: tipo fora
-      -- da lista fica null e id com mais de 200 caracteres nao entra. O erro ja esta
-      -- em evento_inbox_erros; nada aqui pode desfazer esse registro.
-      if v_id is null or length(v_id) > 200 then
+      -- da lista fica null, id nulo ou com mais de 200 caracteres ou com espaco nas
+      -- pontas nao entra. O erro ja esta em evento_inbox_erros; nada aqui pode
+      -- desfazer esse registro. Id com espaco nas pontas nao e encurtado: a
+      -- corrida fica com o id exatamente como veio.
+      if v_id is null or length(v_id) > 200 or v_id <> btrim(v_id) then
         null;
       else
         begin
@@ -462,7 +464,7 @@ comment on table public.evento_destinos is
 --    poder de dono, entao traz `set search_path = ''` e cada nome vai
 --    qualificado (public., vault., net., pg_catalog.): sem isso um objeto no
 --    caminho de busca do chamador poderia trocar a funcao chamada.
---    Sem o segredo no Vault a funcao nao chama nada e avisa — nunca entrega com
+--    Sem o segredo no Vault a funcao nao chama nada e avisa â€” nunca entrega com
 --    autenticacao duvidosa.
 -- -----------------------------------------------------------------------------
 create or replace function public.eventos_invoke_despachante()

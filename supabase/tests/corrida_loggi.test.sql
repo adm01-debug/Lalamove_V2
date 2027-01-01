@@ -573,6 +573,39 @@ BEGIN
   IF v_ret IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id longo devolveu null'; END IF;
   SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
   IF v_erro IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id longo perdeu o erro'; END IF;
-  RAISE NOTICE 'ok: C7 tipo invalido e id longo registram falha sem derrubar o processador';
+
+  -- Id com espaco nas pontas: a tabela exige o id exatamente como veio. O
+  -- processador nao pode ser derrubado e a falha do tratador fica registrada.
+  v_ev := gen_random_uuid();
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ids, dados)
+  VALUES (v_ev, 'corrida.solicitada', 'loggi', '{"loggi_corrida_id":" T2 "}', '{"paradas":[{},{}]}');
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS DISTINCT FROM 'corrida_sem_paradas: corrida  T2  precisa de coleta e entrega' THEN
+    RAISE EXCEPTION 'FALHOU: id com espaco gravou erro %', v_erro;
+  END IF;
+  IF (SELECT processado_em FROM public.evento_inbox WHERE evento_id = v_ev) IS NOT NULL THEN
+    RAISE EXCEPTION 'FALHOU: id com espaco ficou processado';
+  END IF;
+  IF EXISTS (SELECT 1 FROM public.promo_corrida_do_loggi WHERE loggi_corrida_id <> btrim(loggi_corrida_id)) THEN
+    RAISE EXCEPTION 'FALHOU: id com espaco entrou na tabela de corridas';
+  END IF;
+  v_ret := public.evento_inbox_processar(v_ev, NULL);
+  IF v_ret IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id com espaco devolveu null'; END IF;
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS NULL THEN RAISE EXCEPTION 'FALHOU: processar id com espaco perdeu o erro'; END IF;
+
+  -- Corrida ja gravada e evento com dado invalido: a atualizacao do ultimo_erro
+  -- (ON CONFLICT sobre linha que ja existe) nao pode derrubar o processador.
+  v_ev := gen_random_uuid();
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ids, dados)
+  VALUES (v_ev, 'corrida.solicitada', 'loggi', '{"loggi_corrida_id":"C1"}', '{"tipo":"moto","paradas":[{},{}]}');
+  UPDATE public.evento_inbox SET processado_em = NULL WHERE evento_id = v_ev;
+  v_ret := public.evento_inbox_processar(v_ev, NULL);
+  IF v_ret IS NULL THEN RAISE EXCEPTION 'FALHOU: processar corrida existente devolveu null'; END IF;
+  SELECT erro INTO v_erro FROM public.evento_inbox_erros WHERE evento_id = v_ev;
+  IF v_erro IS DISTINCT FROM 'corrida_tipo_invalido: moto' THEN
+    RAISE EXCEPTION 'FALHOU: corrida existente gravou erro %', v_erro;
+  END IF;
+  RAISE NOTICE 'ok: C7 tipo invalido, id longo, id com espaco e corrida existente registram falha sem derrubar o processador';
 END $t$;
 \echo 'C7FIM'
