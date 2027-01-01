@@ -1187,6 +1187,88 @@ CREATE POLICY "Admins can delete role permissions" ON public.role_permissions
   FOR DELETE TO authenticated
   USING (public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2());
 
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:33
+DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:34
+DROP POLICY IF EXISTS "Admins can delete drivers"   ON public.drivers;
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:37
+DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:38
+DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
+CREATE POLICY "Operators can update orders" ON public.lalamove_orders
+  FOR UPDATE TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR public.has_role(auth.uid(), 'manager'::public.app_role)
+    OR public.has_role(auth.uid(), 'operator'::public.app_role)
+  )
+  WITH CHECK (
+    (public.has_role(auth.uid(), 'admin'::public.app_role)
+     OR public.has_role(auth.uid(), 'manager'::public.app_role)
+     OR public.has_role(auth.uid(), 'operator'::public.app_role))
+    AND current_aal2()
+  );
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:52
+DROP POLICY IF EXISTS "Managers can update drivers" ON public.drivers;
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:53
+DROP POLICY IF EXISTS "Managers can update drivers" ON public.drivers;
+CREATE POLICY "Managers can update drivers" ON public.drivers
+  FOR UPDATE TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR public.has_role(auth.uid(), 'manager'::public.app_role)
+  )
+  WITH CHECK (
+    (public.has_role(auth.uid(), 'admin'::public.app_role)
+     OR public.has_role(auth.uid(), 'manager'::public.app_role))
+    AND current_aal2()
+  );
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:131
+DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
+
+-- 20261230140000_pedido_arquiva_em_vez_de_apagar.sql:132
+DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
+CREATE POLICY "Operators can update orders" ON public.lalamove_orders
+  FOR UPDATE TO authenticated
+  USING (
+    public.has_role(auth.uid(), 'admin'::public.app_role)
+    OR public.has_role(auth.uid(), 'manager'::public.app_role)
+    OR public.has_role(auth.uid(), 'operator'::public.app_role)
+  )
+  WITH CHECK (
+    (public.has_role(auth.uid(), 'admin'::public.app_role)
+     OR public.has_role(auth.uid(), 'manager'::public.app_role)
+     OR public.has_role(auth.uid(), 'operator'::public.app_role))
+    AND current_aal2()
+  );
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:30
+drop policy if exists "Operators can update orders" on public.lalamove_orders;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:45
+drop policy if exists "Managers can delete orders" on public.lalamove_orders;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:55
+drop policy if exists "Managers can insert drivers" on public.drivers;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:64
+drop policy if exists "Managers can update drivers" on public.drivers;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:77
+drop policy if exists "Admins can delete drivers" on public.drivers;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:85
+drop policy if exists "Managers can update stops" on public.lalamove_stops;
+
+-- 20261231123000_escrita_sensivel_exige_mfa.sql:98
+drop policy if exists "Admins can delete stops" on public.lalamove_stops;
+
 -- 20270110003000_mfa_em_permissions_e_mensageria.sql:31
 DROP POLICY IF EXISTS "Admins can insert permissions" ON public.permissions;
 
