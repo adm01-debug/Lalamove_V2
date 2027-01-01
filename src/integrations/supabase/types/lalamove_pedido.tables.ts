@@ -58,6 +58,9 @@ export type lalamove_pedido_t = {
           actual_delivery: string | null
           approach_eta_min: number | null
           approach_radius_m: number | null
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
           auto_notify_supplier: boolean | null
           cancellation_notes: string | null
           cancellation_reason: string | null
@@ -131,6 +134,9 @@ export type lalamove_pedido_t = {
           actual_delivery?: string | null
           approach_eta_min?: number | null
           approach_radius_m?: number | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           auto_notify_supplier?: boolean | null
           cancellation_notes?: string | null
           cancellation_reason?: string | null
@@ -204,6 +210,9 @@ export type lalamove_pedido_t = {
           actual_delivery?: string | null
           approach_eta_min?: number | null
           approach_radius_m?: number | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           auto_notify_supplier?: boolean | null
           cancellation_notes?: string | null
           cancellation_reason?: string | null
@@ -507,6 +516,62 @@ export type lalamove_pedido_t = {
             foreignKeyName: "pedido_telefones_digitados_order_id_fkey"
             columns: ["order_id"]
             isOneToOne: false
+            referencedRelation: "lalamove_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+  },
+  promo_corrida_do_loggi: {
+        Row: {
+          atualizada_em: string
+          champions_pedido_id: string | null
+          criada_em: string
+          criada_por: string
+          lalamove_order_id: string | null
+          loggi_coleta_id: string | null
+          loggi_corrida_id: string
+          loggi_entrega_id: string | null
+          pedida_em: string
+          pedida_pelo_evento: string | null
+          tipo: string | null
+          ultimo_erro: string | null
+          valor_maximo: number | null
+        }
+        Insert: {
+          atualizada_em?: string
+          champions_pedido_id?: string | null
+          criada_em?: string
+          criada_por?: string
+          lalamove_order_id?: string | null
+          loggi_coleta_id?: string | null
+          loggi_corrida_id: string
+          loggi_entrega_id?: string | null
+          pedida_em?: string
+          pedida_pelo_evento?: string | null
+          tipo?: string | null
+          ultimo_erro?: string | null
+          valor_maximo?: number | null
+        }
+        Update: {
+          atualizada_em?: string
+          champions_pedido_id?: string | null
+          criada_em?: string
+          criada_por?: string
+          lalamove_order_id?: string | null
+          loggi_coleta_id?: string | null
+          loggi_corrida_id?: string
+          loggi_entrega_id?: string | null
+          pedida_em?: string
+          pedida_pelo_evento?: string | null
+          tipo?: string | null
+          ultimo_erro?: string | null
+          valor_maximo?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promo_corrida_do_loggi_lalamove_order_id_fkey"
+            columns: ["lalamove_order_id"]
+            isOneToOne: true
             referencedRelation: "lalamove_orders"
             referencedColumns: ["id"]
           },
