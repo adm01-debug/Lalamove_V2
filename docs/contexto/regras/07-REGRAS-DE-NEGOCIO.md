@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0231c21e0f` · branch `main` · 2027-01-01 11:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19a6a2513d` · branch `main` · 2027-01-01 12:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3023,7 +3023,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4751 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4765 testes em 591 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3223,6 +3223,7 @@ _nenhum item encontrado_
 | `src/lib/onTimeRate.test.ts` | 8 | computeOnTimeRate · devolve null sem entrega concluida ou sem hora real · calcula sobre as entregas mensuraveis · onTimeRate … |
 | `src/lib/writeGuard.test.ts` | 8 | exigirLinhasGravadas · passa quando a mutacao devolveu ao menos uma linha · lanca SemPermissaoError quando a RLS negou (0 linhas) · trata data nulo como negacao, nao como sucesso … |
 | `src/lib/__tests__/authRedirect.test.ts` | 8 | authRedirect - volta para a tela pedida depois do login (etapa 286) · devolve o pathname guardado pelo AppLayout · sem estado nenhum, cai no painel · pathname vazio ou que nao comeca com barra nao vira destino … |
+| `src/lib/__tests__/previaSoLeitura.test.ts` | 8 | trava da previa (E212) · previa + banco de producao = somente leitura · producao (dominio sem hash) grava normalmente · host de previa com hash e de escopo (maiusculo tambem) trava … |
 | `src/lib/__tests__/rascunhoPedido.test.ts` | 8 | rascunho do novo pedido · grava e devolve o mesmo formulario e as coordenadas · descarta rascunho mais velho que o TTL · descarta rascunho de versao anterior do shape … |
 | `src/pages/__tests__/OrdersPage.estados.test.tsx` | 8 | OrdersPage — estados de carga (etapa 184) · mostra o esqueleto enquanto carrega · mostra  · mostra o estado vazio quando nao ha pedido … |
 | `supabase/functions/_shared/contract.integration.test.ts` | 8 | [I/O] todo contrato do registro tem caso missing e wrongType validos · [I/O][${c.fn}] campo ausente → 422 formato único · [I/O][${c.fn}] tipo incorreto → 422 no campo ${c.wrongTypeField} · [I/O][${c.fn}] compat: v1 e v2 rejeitam o inválido identicamente … |
@@ -3305,6 +3306,7 @@ _nenhum item encontrado_
 | `src/lib/userPreferences.test.ts` | 6 | preferencias do usuario no servidor (etapa 154) · descarta modo de tema invalido vindo do banco · mantem idioma suportado e ignora idioma desconhecido · preserva chave desconhecida, para outra tela nao perder o ajuste … |
 | `src/lib/__tests__/filterValidSpecialRequests.test.ts` | 6 | filterValidSpecialRequests · remove special request restrito a outra cidade quando o serviço continua válido na nova praça · mantém o special request quando a cidade nova ainda está na lista de restrição · mantém special requests sem restrição de cidade … |
 | `src/lib/__tests__/icones-lucide.test.tsx` | 6 | icones do lucide-react - decorativos por padrao (item 218) · icone sem rotulo sai como aria-hidden · icone com aria-label continua exposto ao leitor de tela · icone com role proprio nao e escondido … |
+| `src/lib/__tests__/travaPreviaCliente.test.ts` | 6 | cliente Supabase na previa · recusa insert, update, upsert, delete e rpc com PREVIA_SO_LEITURA · deixa a leitura passar · em producao nao existe trava: insert nao e recusado de imediato … |
 | `src/pages/__tests__/ApprovalsPage.atalhoFoco.test.tsx` | 6 | ApprovalsPage — atalho destrutivo so com foco na fila (WCAG 2.1.4) · tecla  · tecla  · tecla  … |
 | `src/pages/drivers/__tests__/driverStats.test.ts` | 6 | buildDriverStats (item 732) · conta cada status sem somar BLACKLIST em aprovados · conta como recente apenas quem foi cadastrado nos ultimos 30 dias · nao inventa recente quando a data e invalida e lida com lista vazia … |
 | `src/routes/__tests__/inventario-rotas.test.ts` | 6 | ux-020 — inventario de rotas x consumidores · o parser encontra as rotas reais (nao pode passar em vazio) · tem linha na config de rotas · tem titulo de cabecalho proprio e breadcrumb que termina nela … |
@@ -3325,9 +3327,7 @@ _nenhum item encontrado_
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/passkey-login/limite.test.ts` | 6 | pedirDesafio: devolve o desafio gerado quando o banco grava · pedirDesafio: 429 quando o banco devolve null (limite estourado) · pedirDesafio: 500 quando a RPC da erro, sem expor a mensagem do banco · pedirDesafio: x-forwarded-for usa o cliente, nao o proxy … |
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
-| `supabase/functions/password-reset-request/rules.test.ts` | 6 | normalizeEmail: caixa, espacos e formato · normalizeEmail aceita acento e mais na parte local · createLimiter bloqueia depois do teto e libera na janela seguinte · createLimiter: chave separada por e-mail nao interfere no IP … |
-| `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
-| … +289 linhas — lista completa em `context.json` | | |
+| … +291 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3759,6 +3759,7 @@ _nenhum item encontrado_
 | Extrai apenas dígitos, preservando o + inicial se existir. | `src/lib/phone.ts` |
 | Celular: primeiro dígito do assinante é 9. Fixo: 2 a 5 (regra da Anatel). | `src/lib/phone.ts` |
 | Não altera o valor armazenado — apenas o texto visível ao usuário. | `src/lib/phone.ts` |
+| * true quando a escrita deve ser recusada. */ | `src/lib/previaSoLeitura.ts` |
 | * UX-121: o logout nao pode deixar dado de terceiro para o proximo login. | `src/lib/rascunhoPedido.ts` |
 | * Todas as camadas (roteamento, sidebar, gates de permissão) leem daqui para não | `src/lib/roles.ts` |
 | * `true` se `role` atende (ou supera) o nível de `required`. */ | `src/lib/roles.ts` |
@@ -3870,5 +3871,4 @@ _nenhum item encontrado_
 | `ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` / | `supabase/functions/_shared/lalamove-rate-limits.ts` |
 | 20261228120000) e devolve 403 com motivo quando a requisicao nao pode seguir. | `supabase/functions/_shared/networkGuard.ts` |
 | um Promise literal — por isso o tipo e minimo e o `await` normaliza. | `supabase/functions/_shared/networkGuard.ts` |
-| ia de aviso de motorista que nunca sai a negocio do CRM que volta para | `supabase/functions/_shared/order-status-vocabulary.ts` |
-| … +320 linhas — lista completa em `context.json` | |
+| … +321 linhas — lista completa em `context.json` | |

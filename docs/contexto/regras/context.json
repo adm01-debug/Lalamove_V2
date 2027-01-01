@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0231c21e0fda8f80c43f4f8777bf4d79a8a5bf84",
+  "sha": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 11:51 UTC",
-  "files_total": 2471,
-  "code_files": 2147,
-  "code_lines": 298495
+  "generated_at": "2027-01-01 12:59 UTC",
+  "files_total": 2475,
+  "code_files": 2151,
+  "code_lines": 298798
  },
  "version": "1.3.2",
- "facts_hash": "c3152ac28eb3bc91",
+ "facts_hash": "52c68f50cb7e334e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,8 +238,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 983,
-   ".tsx": 533,
+   ".ts": 986,
+   ".tsx": 534,
    ".sql": 460,
    ".mjs": 161,
    ".js": 8,
@@ -29108,7 +29108,7 @@
      "navegacao_wizard_funil",
      "upsert_runtime_error"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -29127,7 +29127,7 @@
      "get_performance_por_periodo",
      "upsert_runtime_error"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -29141,7 +29141,7 @@
      "test-notification"
     ],
     "rpc_transitive": [],
-    "deps_count": 52
+    "deps_count": 54
    },
    {
     "path": "",
@@ -29156,7 +29156,7 @@
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 88
+    "deps_count": 90
    },
    {
     "path": "",
@@ -29170,7 +29170,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -29187,7 +29187,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -29206,7 +29206,7 @@
      "record_failed_login_v2",
      "upsert_runtime_error"
     ],
-    "deps_count": 38
+    "deps_count": 40
    },
    {
     "path": "",
@@ -29228,7 +29228,7 @@
      "refresh_cache_view",
      "upsert_runtime_error"
     ],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -29239,7 +29239,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 48
+    "deps_count": 50
    },
    {
     "path": "",
@@ -29264,7 +29264,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 81
+    "deps_count": 83
    },
    {
     "path": "",
@@ -29279,7 +29279,7 @@
      "get_entregas_por_motorista",
      "get_metricas_de_entrega"
     ],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -29304,7 +29304,7 @@
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 96
+    "deps_count": 98
    },
    {
     "path": "",
@@ -29321,7 +29321,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -29337,7 +29337,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "",
@@ -29348,7 +29348,7 @@
      "external-companies"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -29357,7 +29357,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 28
    },
    {
     "path": "",
@@ -29368,7 +29368,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -29386,7 +29386,7 @@
      "get_mapa_de_calor_de_entregas",
      "upsert_runtime_error"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "",
@@ -29403,7 +29403,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -29423,7 +29423,7 @@
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 62
+    "deps_count": 64
    },
    {
     "path": "",
@@ -29437,7 +29437,7 @@
      "enfileirar_job",
      "retry_job"
     ],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -29456,7 +29456,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "",
@@ -29467,7 +29467,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 30
    },
    {
     "path": "",
@@ -29480,7 +29480,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 47
    },
    {
     "path": "",
@@ -29502,7 +29502,7 @@
      "add_job",
      "upsert_runtime_error"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -29515,7 +29515,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "",
@@ -29526,7 +29526,7 @@
      "mfa-session-log"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -29566,7 +29566,7 @@
      "geo_budget_status",
      "get_user_permissions"
     ],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -29614,7 +29614,7 @@
     "rpc_transitive": [
      "messaging_month_cost_cents"
     ],
-    "deps_count": 51
+    "deps_count": 52
    },
    {
     "path": "",
@@ -29636,7 +29636,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 42
+    "deps_count": 44
    },
    {
     "path": "",
@@ -29649,7 +29649,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -29662,7 +29662,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -29675,7 +29675,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 41
+    "deps_count": 43
    },
    {
     "path": "",
@@ -29692,7 +29692,7 @@
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 68
+    "deps_count": 70
    },
    {
     "path": "",
@@ -29703,7 +29703,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 38
    },
    {
     "path": "",
@@ -29715,7 +29715,7 @@
      "upsert_runtime_error",
      "web_vitals_resumo"
     ],
-    "deps_count": 15
+    "deps_count": 16
    },
    {
     "path": "",
@@ -29731,7 +29731,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 47
+    "deps_count": 49
    },
    {
     "path": "",
@@ -29749,7 +29749,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 44
+    "deps_count": 46
    },
    {
     "path": "",
@@ -29767,7 +29767,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 48
+    "deps_count": 50
    },
    {
     "path": "",
@@ -29782,7 +29782,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 22
+    "deps_count": 23
    },
    {
     "path": "",
@@ -29791,7 +29791,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "",
@@ -29802,7 +29802,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 34
    },
    {
     "path": "",
@@ -29813,7 +29813,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -29832,7 +29832,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 51
+    "deps_count": 53
    },
    {
     "path": "",
@@ -29848,7 +29848,7 @@
      "get_sla_metrics",
      "upsert_runtime_error"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -29861,7 +29861,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 35
    },
    {
     "path": "",
@@ -29890,7 +29890,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 48
+    "deps_count": 50
    },
    {
     "path": "",
@@ -29904,7 +29904,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 46
+    "deps_count": 48
    },
    {
     "path": "",
@@ -29927,7 +29927,7 @@
      "get_http_cron_health",
      "upsert_runtime_error"
     ],
-    "deps_count": 35
+    "deps_count": 37
    },
    {
     "path": "",
@@ -29942,7 +29942,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 45
+    "deps_count": 47
    },
    {
     "path": "",
@@ -29983,7 +29983,7 @@
     "rpc_transitive": [
      "get_user_permissions"
     ],
-    "deps_count": 46
+    "deps_count": 48
    },
    {
     "path": "",
@@ -30016,7 +30016,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "*",
@@ -30027,7 +30027,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 27
+    "deps_count": 28
    }
   ],
   "edge_functions": [
@@ -31611,7 +31611,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 407,
+  "components_count": 408,
   "hooks": [
    {
     "name": "useOrders",
@@ -32930,7 +32930,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 630,
+   "lines": 635,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -33283,7 +33283,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 365,
+   "lines": 372,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -33351,8 +33351,8 @@
   },
   {
    "module": "src/components",
-   "files": 406,
-   "lines": 51117,
+   "files": 407,
+   "lines": 51140,
    "tables": [
     "active_tracking",
     "alerts",
@@ -33812,7 +33812,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6711,
+   "lines": 6772,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -33849,7 +33849,9 @@
     "@lovable.dev/cloud-auth-js",
     "@supabase/supabase-js"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/lib"
+   ],
    "file_list": [
     "src/integrations/lovable/index.ts",
     "src/integrations/supabase/client.ts",
@@ -33878,10 +33880,11 @@
   },
   {
    "module": "src/lib",
-   "files": 143,
-   "lines": 11285,
+   "files": 146,
+   "lines": 11492,
    "tables": [
-    "active_tracking"
+    "active_tracking",
+    "lalamove_orders"
    ],
    "exports": [
     "activeDeliveries.ts: ActiveDelivery, ActiveTrackingEventPayload, EventListener, JANELA_EVENTOS_MS, REDE_SEGURANCA_MS, REDE_SEGURANCA_CAIDA_MS",
@@ -34031,6 +34034,7 @@
     "src/lib/phone.ts",
     "src/lib/postgrest.test.ts",
     "src/lib/postgrest.ts",
+    "src/lib/previaSoLeitura.ts",
     "src/lib/previewHosts.ts",
     "src/lib/queryKeys.ts",
     "src/lib/rascunhoPedido.ts",
@@ -34040,8 +34044,7 @@
     "src/lib/riskLevel.ts",
     "src/lib/roleAssignment.test.ts",
     "src/lib/roleAssignment.ts",
-    "src/lib/roles.ts",
-    "src/lib/rpcAusente.ts"
+    "src/lib/roles.ts"
    ]
   },
   {
@@ -35273,6 +35276,7 @@
     "insert": [
      "scripts/ai-context/gerar.unit.mjs",
      "scripts/seed-database.ts",
+     "src/lib/__tests__/travaPreviaCliente.test.ts",
      "supabase/functions/lalamove-api/index.ts",
      "supabase/functions/lalamove-uapi/index.ts",
      "supabase/functions/lalamove-webhook/index.ts"
@@ -35292,6 +35296,7 @@
      "src/hooks/useGeoSearch.ts",
      "src/hooks/useMessagingOrderVariables.ts",
      "src/hooks/usePredictiveAnalysis.ts",
+     "src/lib/__tests__/travaPreviaCliente.test.ts",
      "src/services/orders.ts",
      "src/services/reportData.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
@@ -35314,6 +35319,7 @@
     "ref": [
      "scripts/ci/check-camadas.unit.mjs",
      "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
+     "src/lib/__tests__/travaPreviaCliente.test.ts",
      "supabase/functions/job-worker/index.ts"
     ],
     "update": [
@@ -37043,7 +37049,8 @@
    "SUPABASE_PROJECT_REF": [
     "scripts/inventario/gerar-banco.mjs",
     "scripts/supabase_snapshot/snapshot.py",
-    "supabase/functions/geo-admin/index.ts"
+    "supabase/functions/geo-admin/index.ts",
+    "vite.config.ts"
    ],
    "SUPABASE_SECRET_KEYS": [
     "supabase/functions/_shared/auth.test.ts",
@@ -37242,6 +37249,10 @@
     "supabase/functions/external-db-bridge/index.test.ts",
     "vitest.config.ts"
    ],
+   "VITE_SUPABASE_REF_PRODUCAO__RAW": [
+    "src/lib/previaSoLeitura.ts",
+    "vite.config.ts"
+   ],
    "VITE_SUPABASE_URL": [
     "e2e/global-setup.ts",
     "playwright.config.ts",
@@ -37249,6 +37260,7 @@
     "src/components/webhooks/WebhookConfigPanel.tsx",
     "src/integrations/supabase/client.ts",
     "src/lib/lalamoveWebhookUrl.ts",
+    "src/lib/previaSoLeitura.ts",
     "src/main.tsx",
     "supabase/functions/_shared/contract.integration.test.ts",
     "supabase/functions/external-db-bridge/index.test.ts",
@@ -37263,6 +37275,7 @@
   },
   "rpc": {
    "acknowledge_alert": [
+    "src/lib/__tests__/travaPreviaCliente.test.ts",
     "src/services/alerts.ts"
    ],
    "add_job": [
@@ -37624,6 +37637,9 @@
    ]
   },
   "storage": {
+   "avatares": [
+    "src/lib/__tests__/travaPreviaCliente.test.ts"
+   ],
    "b": [
     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
    ],
@@ -37702,6 +37718,10 @@
    {
     "file": "scripts/regras_negocio/generate.py",
     "count": 2
+   },
+   {
+    "file": "src/integrations/supabase/client.ts",
+    "count": 1
    },
    {
     "file": "supabase/functions/external-companies/index.ts",
@@ -42907,6 +42927,10 @@
    {
     "file": "src/lib/phone.ts",
     "text": "Não altera o valor armazenado — apenas o texto visível ao usuário."
+   },
+   {
+    "file": "src/lib/previaSoLeitura.ts",
+    "text": "* true quando a escrita deve ser recusada. */"
    },
    {
     "file": "src/lib/rascunhoPedido.ts",
@@ -66992,6 +67016,38 @@
     "name": "termo com estrutura de filtro fica dentro do valor"
    },
    {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "trava da previa (E212)"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "previa + banco de producao = somente leitura"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "producao (dominio sem hash) grava normalmente"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "host de previa com hash e de escopo (maiusculo tambem) trava"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "dominio proprio, alias de producao da Vercel e localhost nao travam"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "previa apontando para OUTRO banco nao e bloqueada"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "build sem o ref de producao nao bloqueia (nao adivinha)"
+   },
+   {
+    "file": "src/lib/__tests__/previaSoLeitura.test.ts",
+    "name": "host de editor (lovable) segue a mesma regra"
+   },
+   {
     "file": "src/lib/__tests__/previewHosts.test.ts",
     "name": "isPreviewHost"
    },
@@ -67278,6 +67334,30 @@
    {
     "file": "src/lib/__tests__/telefoneRestrito.test.ts",
     "name": "procura no telefone so quando o termo tem numero"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "cliente Supabase na previa"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "recusa insert, update, upsert, delete e rpc com PREVIA_SO_LEITURA"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "deixa a leitura passar"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "em producao nao existe trava: insert nao e recusado de imediato"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "storage na previa"
+   },
+   {
+    "file": "src/lib/__tests__/travaPreviaCliente.test.ts",
+    "name": "recusa upload, remove, copy e move no bucket"
    },
    {
     "file": "src/lib/__tests__/uapiErrors.test.ts",
@@ -98465,6 +98545,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/integrations/supabase/client.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/external-companies/index.ts"
@@ -98617,12 +98704,14 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 130,
+   "lines": 135,
    "exports": [
     "default defineConfig"
    ],
    "env": [
-    "VERCEL_GIT_COMMIT_SHA"
+    "SUPABASE_PROJECT_REF",
+    "VERCEL_GIT_COMMIT_SHA",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW"
    ]
   },
   "vitest.config.ts": {
@@ -104252,7 +104341,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 302,
+   "lines": 304,
    "exports": [
     "default App"
    ],
@@ -104310,7 +104399,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 13,
+   "lines": 18,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/__tests__/App.motionConfig.test.tsx": {
@@ -109623,6 +109712,13 @@
    "lines": 186,
    "exports": [
     "function WebVitalsProducao"
+   ]
+  },
+  "src/components/pwa/AvisoPreviaSoLeitura.tsx": {
+   "path": "src/components/pwa/AvisoPreviaSoLeitura.tsx",
+   "lines": 23,
+   "exports": [
+    "function AvisoPreviaSoLeitura"
    ]
   },
   "src/components/pwa/OfflineIndicator.tsx": {
@@ -119185,10 +119281,11 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 18,
+   "lines": 79,
    "exports": [
     "const supabase"
    ],
+   "dyn_from": 1,
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -120825,6 +120922,23 @@
     "function buildOrIlike"
    ]
   },
+  "src/lib/previaSoLeitura.ts": {
+   "path": "src/lib/previaSoLeitura.ts",
+   "lines": 64,
+   "exports": [
+    "const PREVIA_SO_LEITURA",
+    "function avisoPreviaSoLeitura",
+    "function escritaBloqueada"
+   ],
+   "env": [
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
+    "VITE_SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "* true quando a escrita deve ser recusada. */"
+   ],
+   "doc": "E212: na Vercel, `SUPABASE_PROJECT_REF` e um valor unico para producao, previa e desenvolvimento. Toda previa aponta para o banco de producao, entao uma escrita feita enquanto se testava uma tela mudava pedido de cliente de verdade. A trava e no codigo, sem tocar nas variaveis da Vercel: se a pagina …"
+  },
   "src/lib/previewHosts.ts": {
    "path": "src/lib/previewHosts.ts",
    "lines": 31,
@@ -122019,6 +122133,31 @@
     "termo com estrutura de filtro fica dentro do valor"
    ]
   },
+  "src/lib/__tests__/previaSoLeitura.test.ts": {
+   "path": "src/lib/__tests__/previaSoLeitura.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "params": [
+    {
+     "name": "REF",
+     "value": "'iecgydonctmabiijadsf'"
+    },
+    {
+     "name": "HOST_PREVIA",
+     "value": "'projeto-a1b2c3-team.vercel.app'"
+    }
+   ],
+   "tests": [
+    "trava da previa (E212)",
+    "previa + banco de producao = somente leitura",
+    "producao (dominio sem hash) grava normalmente",
+    "host de previa com hash e de escopo (maiusculo tambem) trava",
+    "dominio proprio, alias de producao da Vercel e localhost nao travam",
+    "previa apontando para OUTRO banco nao e bloqueada",
+    "build sem o ref de producao nao bloqueia (nao adivinha)",
+    "host de editor (lovable) segue a mesma regra"
+   ]
+  },
   "src/lib/__tests__/previewHosts.test.ts": {
    "path": "src/lib/__tests__/previewHosts.test.ts",
    "lines": 77,
@@ -122185,6 +122324,49 @@
    "tests": [
     "colunasDaBuscaDeMotorista",
     "procura no telefone so quando o termo tem numero"
+   ]
+  },
+  "src/lib/__tests__/travaPreviaCliente.test.ts": {
+   "path": "src/lib/__tests__/travaPreviaCliente.test.ts",
+   "lines": 70,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "lalamove_orders",
+     "op": "ref"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "select"
+    },
+    {
+     "table": "lalamove_orders",
+     "op": "insert"
+    }
+   ],
+   "rpc": [
+    "acknowledge_alert"
+   ],
+   "storage": [
+    "avatares"
+   ],
+   "errors": [
+    ").error?.code).toBe("
+   ],
+   "params": [
+    {
+     "name": "REF",
+     "value": "'iecgydonctmabiijadsf'"
+    }
+   ],
+   "doc": "E212: o que a tela ve. Numa previa da Vercel apontando para o banco de producao, gravar tem de ser recusado no cliente — e ler tem de continuar funcionando.",
+   "tests": [
+    "cliente Supabase na previa",
+    "recusa insert, update, upsert, delete e rpc com PREVIA_SO_LEITURA",
+    "deixa a leitura passar",
+    "em producao nao existe trava: insert nao e recusado de imediato",
+    "storage na previa",
+    "recusa upload, remove, copy e move no bucket"
    ]
   },
   "src/lib/__tests__/uapiErrors.test.ts": {
@@ -141564,10 +141746,28 @@
   }
  },
  "git": {
-  "sha": "0231c21e0fda8f80c43f4f8777bf4d79a8a5bf84",
+  "sha": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "19a6a25",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: previa da Vercel abre em somente leitura quando o banco e producao (E212) (#1887)",
+    "files": [
+     ".env.example",
+     "inventario/estado/rotas.json",
+     "src/App.tsx",
+     "src/components/pwa/AvisoPreviaSoLeitura.tsx",
+     "src/integrations/supabase/client.ts",
+     "src/lib/__tests__/previaSoLeitura.test.ts",
+     "src/lib/__tests__/travaPreviaCliente.test.ts",
+     "src/lib/previaSoLeitura.ts",
+     "src/vite-env.d.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "0231c21",
     "date": "2027-01-01",
@@ -141985,16 +142185,6 @@
      "e2e/confirmacoes-destrivas.e2e.ts",
      "e2e/helpers/fluxo.ts"
     ]
-   },
-   {
-    "sha": "e40f95c",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "chore(lint): passa a lintar as edge functions no eslint e no ratchet (#1839)",
-    "files": [
-     "eslint.config.js",
-     "scripts/ci/eslint-baseline.json"
-    ]
    }
   ],
   "hot_files": [
@@ -142004,7 +142194,7 @@
    ],
    [
     "inventario/estado/rotas.json",
-    6
+    7
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",

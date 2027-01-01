@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0231c21e0fda8f80c43f4f8777bf4d79a8a5bf84",
+  "commit": "19a6a2513d2988768eea27642ccd12b7d8d2ac6d",
   "branch": "main",
-  "data_commit": "2027-01-01T08:49:54-03:00",
+  "data_commit": "2027-01-01T09:59:14-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "19a6a25",
+    "data": "2027-01-01",
+    "assunto": "fix: previa da Vercel abre em somente leitura quando o banco e producao (E212) (#1887)"
+   },
    {
     "sha": "0231c21",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "623d550",
     "data": "2026-12-29",
     "assunto": "chore: atualiza o grafo do Graphify [auto] (#1865)"
-   },
-   {
-    "sha": "f6e1b6d",
-    "data": "2026-12-28",
-    "assunto": "chore(inventario): estado real do repo e do banco [auto] (#1854)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 398,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -172,16 +172,16 @@
     "mudancas": 55
    },
    {
-    "pasta": "supabase/functions/lalamove-webhook",
+    "pasta": "src/integrations/supabase",
     "mudancas": 48
    },
    {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 47
+    "pasta": "src/lib/__tests__",
+    "mudancas": 48
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 46
+    "pasta": "supabase/functions/lalamove-webhook",
+    "mudancas": 48
    },
    {
     "pasta": "supabase/functions/geo-gateway",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "supabase/functions/send-notification",
-    "mudancas": 33
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 100
+    "mudancas": 99
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
@@ -254,10 +254,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 9
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2503,
-  "arquivos_codigo": 1685,
-  "linhas_codigo": 245267,
+  "arquivos_total": 2507,
+  "arquivos_codigo": 1689,
+  "linhas_codigo": 245565,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
   "itens_menu": 50,
   "modulos": 56,
-  "componentes": 348,
+  "componentes": 349,
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 108,
   "migrations": 386,
   "cron_jobs": 40,
-  "testes": 716,
+  "testes": 718,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195
@@ -556,15 +556,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 302
+   "linhas": 304
   },
   "src/__tests__": {
    "arquivos": 12,
    "linhas": 768
   },
   "src/components": {
-   "arquivos": 406,
-   "linhas": 51117
+   "arquivos": 407,
+   "linhas": 51140
   },
   "src/contracts": {
    "arquivos": 3,
@@ -580,11 +580,11 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6711
+   "linhas": 6772
   },
   "src/lib": {
-   "arquivos": 143,
-   "linhas": 11285
+   "arquivos": 146,
+   "linhas": 11492
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -624,7 +624,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 130
+   "linhas": 135
   },
   "vitest.config.ts": {
    "arquivos": 1,

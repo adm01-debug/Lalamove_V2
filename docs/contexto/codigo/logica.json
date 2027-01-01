@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 120,
+ "total": 121,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 76,
+  "lib": 77,
   "services": 11,
   "types": 4,
   "utils": 5
@@ -75,7 +75,7 @@
     "supabase"
    ],
    "export_default": null,
-   "linhas": 18,
+   "linhas": 79,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1955,6 +1955,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/previaSoLeitura.ts",
+   "camada": "lib",
+   "exports": [
+    "PREVIA_SO_LEITURA",
+    "avisoPreviaSoLeitura",
+    "escritaBloqueada"
+   ],
+   "export_default": null,
+   "linhas": 64,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/pwa",
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/previewHosts.ts",
    "camada": "lib",
    "exports": [
@@ -1973,11 +2002,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "hooks"
+    "hooks",
+    "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

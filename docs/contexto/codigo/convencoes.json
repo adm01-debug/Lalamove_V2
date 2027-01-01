@@ -6,7 +6,7 @@
    "src/pages (52)"
   ],
   "componentes": [
-   "src/components (213)",
+   "src/components (214)",
    "src/pages (127)",
    "src/hooks (6)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (4)"
   ],
   "servicos_logica": [
-   "src/lib (76)",
+   "src/lib (77)",
    "src/integrations (23)",
    "src/services (11)"
   ],
   "testes": [
-   "co-localizado (__tests__) (303)",
+   "co-localizado (__tests__) (305)",
    "supabase/functions/<edge> (192)",
    "co-localizado (*.test) (79)"
   ],
@@ -51,13 +51,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (80%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (78%)",
+  "servicos": "camelCase (79%)",
   "edge_functions": "kebab-case (97%)",
   "tabelas": "snake_case (94%)"
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (348)"
+  ".tsx (349)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix: previa da Vercel abre em somente leitura quando o banco e producao (E212) (#1887)",
    "fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)",
    "fix(e167): retira o apagar de parada (lalamove_stops) (#1923)",
    "test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)",
-   "feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)",
-   "chore: atualiza o grafo do Graphify [auto] (#1920)"
+   "feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

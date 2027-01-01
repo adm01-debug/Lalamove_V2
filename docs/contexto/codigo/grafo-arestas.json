@@ -82,6 +82,7 @@
    "src/components/auth/ProtectedRoute.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/layout/RouteProgressBar.tsx",
+   "src/components/pwa/AvisoPreviaSoLeitura.tsx",
    "src/components/pwa/OfflineIndicator.tsx",
    "src/components/ui/contextual-hints.tsx",
    "src/components/ui/keyboard-shortcuts-help.tsx",
@@ -1561,6 +1562,10 @@
    "src/lib/utils.ts",
    "src/utils/webVitals.ts"
   ],
+  "src/components/pwa/AvisoPreviaSoLeitura.tsx": [
+   "src/lib/icones-lucide.tsx",
+   "src/lib/previaSoLeitura.ts"
+  ],
   "src/components/pwa/OfflineIndicator.tsx": [
    "src/components/ui/button.tsx",
    "src/hooks/useServiceWorker.ts",
@@ -2505,7 +2510,8 @@
   ],
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/previewAuthStorage.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/previaSoLeitura.ts"
   ],
   "src/integrations/supabase/types.ts": [
    "src/integrations/supabase/types/acesso.tables.ts",
@@ -2641,6 +2647,9 @@
   ],
   "src/lib/postgrest.ts": [
    "src/lib/orderSearch.ts"
+  ],
+  "src/lib/previaSoLeitura.ts": [
+   "src/lib/previewHosts.ts"
   ],
   "src/lib/shortcuts.ts": [
    "src/lib/roles.ts"

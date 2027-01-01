@@ -50,6 +50,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -124,6 +125,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -193,6 +195,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -300,6 +303,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -351,6 +355,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -465,6 +470,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -570,6 +576,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -621,6 +628,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -723,6 +731,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -1195,6 +1204,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -1335,6 +1345,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -1409,6 +1420,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -1566,6 +1578,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -1650,6 +1663,7 @@
     "DEV",
     "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -1672,13 +1686,13 @@
   },
   {
    "modulo": "components/pwa",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 210,
+   "linhas": 233,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useOfflineSettings",
     "useServiceWorker"
@@ -1695,10 +1709,13 @@
     "DEV",
     "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -1769,6 +1786,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -1915,6 +1933,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3020,6 +3039,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -3262,6 +3282,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3309,6 +3330,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3347,6 +3369,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3388,6 +3411,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3411,7 +3435,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 22,
    "testes": 0,
-   "linhas": 6672,
+   "linhas": 6733,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3425,6 +3449,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3447,16 +3472,18 @@
     "services",
     "types"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "lib"
+   ],
    "pacotes_externos": [
     "@supabase/supabase-js"
    ]
   },
   {
    "modulo": "lib",
-   "arquivos": 77,
+   "arquivos": 78,
    "testes": 29,
-   "linhas": 6230,
+   "linhas": 6294,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3498,6 +3525,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -3538,6 +3566,7 @@
     "hooks",
     "hooks/advancedReports",
     "hooks/mapbox",
+    "integrations/supabase",
     "pages",
     "pages/advancedReports",
     "pages/alert-configurations",
@@ -4108,6 +4137,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -4253,6 +4283,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4309,6 +4340,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4407,6 +4439,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4515,6 +4548,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -4599,6 +4633,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4688,6 +4723,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4790,6 +4826,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4838,6 +4875,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4904,6 +4942,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -4968,6 +5007,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5046,6 +5086,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5121,6 +5162,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5173,6 +5215,7 @@
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5264,6 +5307,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5312,6 +5356,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5393,6 +5438,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5446,6 +5492,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5498,6 +5545,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -5942,6 +5990,7 @@
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [
@@ -6040,6 +6089,7 @@
    "env": [
     "DEV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
@@ -6161,6 +6211,7 @@
     "DEV",
     "PROD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_REF_PRODUCAO__RAW",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],

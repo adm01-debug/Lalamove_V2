@@ -927,6 +927,11 @@
  ],
  "buckets": [
   {
+   "nome": "avatares",
+   "criado_em_sql": false,
+   "usado_em": 1
+  },
+  {
    "nome": "b",
    "criado_em_sql": false,
    "usado_em": 1

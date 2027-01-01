@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 996,
- "arestas": 3592,
+ "nos": 998,
+ "arestas": 3597,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
-   "importado_por": 296
+   "importado_por": 297
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -220,7 +220,7 @@
   {
    "modulo": "lib",
    "depende_de": 6,
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "modulo": "pages",
@@ -269,7 +269,7 @@
   },
   {
    "modulo": "integrations/supabase",
-   "depende_de": 0,
+   "depende_de": 1,
    "importado_por": 11
   },
   {

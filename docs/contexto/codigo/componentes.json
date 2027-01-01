@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 348,
+ "total": 349,
  "orfaos": 0,
  "nomes_duplicados": {
   "Command": [
@@ -52,7 +52,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 302,
+   "linhas": 304,
    "dominio": null,
    "hooks_locais": [
     "useNavigationHistory",
@@ -2280,6 +2280,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pwa/AvisoPreviaSoLeitura.tsx",
+   "exports": [
+    "AvisoPreviaSoLeitura"
+   ],
+   "export_default": null,
+   "linhas": 23,
+   "dominio": "components/pwa",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/pwa/OfflineIndicator.tsx",
    "exports": [
     "ConnectionQuality",
@@ -3797,7 +3811,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 289,
+   "usado_por": 290,
    "orfao": false
   },
   {
