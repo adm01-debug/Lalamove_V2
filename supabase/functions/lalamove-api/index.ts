@@ -1688,6 +1688,84 @@ serve(async (req) => {
           }
         }
 
+        let linhaAprovacao: string | null = null;
+        // E407 (DD-13): ate o teto e dentro da Grande SP, a corrida sai sem
+        // aprovacao. Acima do teto ou fora da regiao, ela NAO pode ser criada
+        // aqui: fica pendente ate a Coordenacao de Logistica (manager, 2o fator)
+        // aprovar. A trava mora antes do createOrder — nada e chamado na
+        // Lalamove enquanto o valor estiver acima do teto.
+        //
+        // O valor e o da cotacao que a Lalamove devolveu (fonte da verdade do
+        // preco), nunca o que o navegador informou. A regiao e decidida pela
+        // coordenada das paradas: a da cotacao quando existe, senao a que a
+        // tela capturou no autocomplete (metadata). Sem coordenada nao ha como
+        // afirmar que e Grande SP — a corrida fica pendente.
+        {
+          const precoCotado = Number(cotacaoDados?.priceBreakdown && (cotacaoDados.priceBreakdown as Record<string, string>).total);
+          if (!cotacaoDados || !Number.isFinite(precoCotado) || precoCotado <= 0) {
+            return jsonResponse({
+              error: 'Nao foi possivel confirmar o valor da corrida antes de cria-la. Cote novamente.',
+              code: 'COTACAO_INVALIDA_PARA_TETO',
+            }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          }
+
+          const { data: decisao, error: erroTeto } = await supabase.rpc('corrida_avaliar_teto', {
+            p_valor: precoCotado,
+            p_idempotencia: effectiveQuotationId ?? (cotacaoDados.quotationId as string | undefined) ?? null,
+            p_quotation_id: effectiveQuotationId ?? null,
+            p_stops: (cotacaoDados.stops as unknown[]) ?? [],
+            p_stops_metadata: {
+              pickup: ((body as Record<string, unknown>).metadata as Record<string, unknown> | undefined)?.pickupAddressComponents ?? null,
+              delivery: ((body as Record<string, unknown>).metadata as Record<string, unknown> | undefined)?.deliveryAddressComponents ?? null,
+            },
+          });
+          const linha = Array.isArray(decisao) ? (decisao[0] as Record<string, unknown> | undefined) : (decisao as Record<string, unknown> | null);
+          if (erroTeto || !linha || typeof linha.status !== 'string') {
+            logger.error('[lalamove-api] Trava do teto da corrida indisponivel', { erro: erroTeto?.message ?? null });
+            return jsonResponse({
+              error: 'Nao foi possivel aplicar a regra do teto da corrida agora. Tente novamente em instantes.',
+              code: 'TETO_INDISPONIVEL',
+            }, 503, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          }
+
+          if (linha.status === 'pendente' || linha.status === 'recusada') {
+            return jsonResponse({
+              error: linha.motivo_descricao ?? 'Corrida aguardando aprovacao da Coordenacao de Logistica.',
+              code: 'CORRIDA_AGUARDANDO_APROVACAO',
+              aprovacaoId: linha.aprovacao_id ?? null,
+              status: linha.status,
+              motivo: linha.motivo ?? null,
+              valor: linha.valor ?? precoCotado,
+              teto: linha.teto ?? null,
+            }, 202, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+          }
+          // A corrida aprovada so pode nascer UMA vez: consome a aprovacao no banco
+          // (atualiza onde status='aprovada') antes de chamar a Lalamove. Duas chamadas
+          // simultaneas do mesmo pedido: so uma consome; a outra recebe 409 e nao cobra.
+          if ((linha.status === 'aprovada' || linha.status === 'consumida') && linha.aprovacao_id) {
+            const { data: consumo, error: erroConsumo } = await supabase.rpc('corrida_consumir_aprovacao_para_criar', {
+              p_aprovacao_id: linha.aprovacao_id,
+              p_valor: precoCotado,
+            });
+            const r = Array.isArray(consumo) ? (consumo[0] as Record<string, unknown> | undefined) : (consumo as Record<string, unknown> | null);
+            if (erroConsumo || !r) {
+              logger.error('[lalamove-api] Falha ao consumir aprovacao da corrida', { erro: erroConsumo?.message ?? null });
+              return jsonResponse({
+                error: 'Nao foi possivel confirmar a aprovacao da corrida agora. Tente novamente.',
+                code: 'TETO_INDISPONIVEL',
+              }, 503, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+            }
+            if (r.resultado !== 'ok') {
+              return jsonResponse({
+                error: 'Esta corrida ja foi aprovada e criada em outra chamada.',
+                code: 'APROVACAO_JA_CONSUMIDA',
+              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
+            }
+            linhaAprovacao = String(linha.aprovacao_id);
+          }
+        }
+
+
         result = await createOrder({ ...(body as unknown as OrderRequest), quotationId: effectiveQuotationId });
         if (result.data && !result.error) {
           const orderData = (result.data as Record<string, unknown>).data as Record<string, unknown>;
@@ -1748,6 +1826,16 @@ serve(async (req) => {
               ? (body as Record<string, unknown>).scheduleAt as string
               : null,
           }).select('id').single();
+          // E407: corrida que passou por aprovacao fica ligada a pendencia que a liberou.
+          if (insertedOrder?.id && (linhaAprovacao as string | null)) {
+            const { error: vinculoError } = await supabase
+              .from('corrida_aprovacoes')
+              .update({ order_id: insertedOrder.id as string })
+              .eq('id', linhaAprovacao as string);
+            if (vinculoError) {
+              logger.warn('[lalamove-api] Aprovacao da corrida nao vinculada ao pedido:', vinculoError.message);
+            }
+          }
 
           // Item 557: a cotacao que virou pedido nao pode continuar valida —
           // consumida, ela deixa de aparecer como "cotacao aberta" e passa a

@@ -79,6 +79,7 @@ export function useOrderSubmission({
   const [step, setStep] = useState<Step>('form');
   const [quotation, setQuotation] = useState<QuotationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [aguardoAprovacao, setAguardoAprovacao] = useState<string | null>(null);
   const [priceChange, setPriceChange] = useState<PriceChange | null>(null);
   // Guarda de idempotência contra duplo clique em "Confirmar Pedido".
   const submittingRef = useRef(false);
@@ -149,6 +150,7 @@ export function useOrderSubmission({
     setStep('form');
     setQuotation(null);
     setError(null);
+    setAguardoAprovacao(null);
     setPriceChange(null);
     resetForm();
   };
@@ -193,6 +195,19 @@ export function useOrderSubmission({
     });
   };
 
+  // E407 (DD-13): a corrida ficou pendente de aprovacao da Coordenacao de Logistica
+  // (acima do teto ou fora da Grande SP). Nada foi chamado na Lalamove.
+  const aguardarAprovacao = (body: Record<string, unknown>) => {
+    const motivo = typeof body.error === 'string' && body.error
+      ? body.error
+      : 'Corrida aguardando aprovação da Coordenação de Logística.';
+    setAguardoAprovacao(motivo);
+    setStep('quoted');
+    toast.warning('Corrida aguardando aprovação', {
+      description: motivo,
+    });
+  };
+
   // Step 2: Create order from quotation
   const handleCreateOrder = async () => {
     if (!quotation) return;
@@ -201,6 +216,7 @@ export function useOrderSubmission({
     submittingRef.current = true;
     setStep('creating');
     setError(null);
+    setAguardoAprovacao(null);
 
     try {
       // Etapa 10 — revalidação automática da cotação antes de criar o pedido.
@@ -316,6 +332,13 @@ export function useOrderSubmission({
           aplicarPrecoRecotado(info.raw ?? {});
           return;
         }
+        // E407 (DD-13): acima do teto ou fora da Grande SP a corrida NAO e criada
+        // na Lalamove — ela fica pendente ate a Coordenacao de Logistica aprovar.
+        // Nada foi cobrado e o contador de chamadas a Lalamove continua zero.
+        if (info?.code === 'CORRIDA_AGUARDANDO_APROVACAO') {
+          aguardarAprovacao(info.raw ?? {});
+          return;
+        }
         if (info?.code === 'QUOTATION_EXPIRED') {
           toast.error('A cotação venceu', {
             description: 'Cote novamente para seguir com o pedido.',
@@ -337,6 +360,11 @@ export function useOrderSubmission({
         return;
       }
 
+      // E407: mesmo pedido acima do teto, retornado como 200 com code.
+      if (response?.code === 'CORRIDA_AGUARDANDO_APROVACAO') {
+        aguardarAprovacao(response);
+        return;
+      }
       if (response.error) {
         throw new Error(response.error);
       }
@@ -396,6 +424,7 @@ export function useOrderSubmission({
     quotation,
     setQuotation,
     error,
+    aguardoAprovacao,
     setError,
     priceChange,
     handleGetQuotation,

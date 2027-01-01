@@ -130,6 +130,7 @@ export function NewOrderDialog({ open, onOpenChange, onSuccess }: NewOrderDialog
             form={c.form}
             error={c.error}
             priceChange={c.priceChange}
+            aguardoAprovacao={c.aguardoAprovacao}
             onBack={() => { c.setStep('form'); c.setQuotation(null); c.setError(null); }}
             onConfirm={c.handleCreateOrder}
             onRequote={() => { c.setQuotation(null); c.setError(null); void c.handleGetQuotation(); }}
