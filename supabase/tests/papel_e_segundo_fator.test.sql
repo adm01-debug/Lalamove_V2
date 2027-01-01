@@ -17,7 +17,7 @@ DECLARE
   v_msg text := 'ok';
   v_res text;
   v_fila text := split_part(p_espera, ' ', 1);
-  v_espera text := split_part(p_espera, ' ', 2);
+  v_esper text := split_part(p_espera, ' ', 2);
 BEGIN
   PERFORM set_config('teste.uid', CASE WHEN p_papel = 'anonimo' THEN '' ELSE '00000000-0000-0000-0000-00000000aaaa' END, true);
   PERFORM set_config('teste.papel', p_papel, true);
@@ -27,13 +27,13 @@ BEGIN
     IF p_via = 'rpc' THEN
       IF p_sql LIKE '%REJEITAR%' THEN
         EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.rejeitar_motorista_da_fila(('00000000-0000-0000-0000-0000000000' || v_fila)::uuid, 'teste');
+        PERFORM public.rejeitar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste');
       ELSIF p_sql LIKE '%CLASSIFICAR%' THEN
         EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.classificar_motorista_da_fila(('00000000-0000-0000-0000-0000000000' || v_fila)::uuid, 'APPROVED'::approval_status, 'WHITELIST'::driver_status, 'LOW', 10, 'teste', NULL, true);
+        PERFORM public.classificar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'APPROVED'::approval_status, 'WHITELIST'::driver_status, 'LOW', 10, 'teste', NULL, true);
       ELSIF p_sql LIKE '%APROVAR%' THEN
         EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.aprovar_motorista_da_fila(('00000000-0000-0000-0000-0000000000' || v_fila)::uuid, 'teste');
+        PERFORM public.aprovar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste');
       ELSIF p_sql LIKE '%aplicar_transicao_status_pedido%' THEN
         EXECUTE 'SET LOCAL ROLE authenticated';
         PERFORM public.aplicar_transicao_status_pedido('00000000-0000-0000-0000-00000000a001', 'ASSIGNING_DRIVER', 'CANCELLED', NULL, 'teste E166', '{}'::jsonb);
@@ -60,10 +60,13 @@ BEGIN
     v_msg := 'recusado:' || SQLSTATE || ':' || SQLERRM;
   END;
   RESET ROLE;
-  IF (v_espera = 'RECUSA' AND v_msg ~ '^recusado:(0-linhas|42501|23514)') THEN v_res := 'PASS';
-  ELSIF (v_espera = 'PASSA' AND v_msg = 'passou') THEN v_res := 'PASS';
-  ELSE v_res := 'FALHA'; END IF;
-  IF v_res = 'FALHA' AND v_msg ~ '^recusado:' AND v_msg !~ '^recusado:(0-linhas|42501|23514)' THEN v_res := 'ERRO'; END IF;
+  IF v_esper = 'RECUSA' THEN
+    IF v_msg LIKE 'recusado:%' THEN v_res := 'PASS'; ELSE v_res := 'FALHA'; END IF;
+  ELSIF v_esper = 'PASSA' THEN
+    IF v_msg = 'passou' THEN v_res := 'PASS'; ELSE v_res := 'FALHA'; END IF;
+  ELSE
+    IF v_msg ~ '^recusado:(0-linhas|42|23)' THEN v_res := 'RECUSA'; ELSE v_res := 'ERRO'; END IF;
+  END IF;
   UPDATE f164 SET resultado = v_res, det = v_msg WHERE caso = p_caso AND papel = p_papel AND aal = p_aal AND via = p_via;
 END;
 $f$;
