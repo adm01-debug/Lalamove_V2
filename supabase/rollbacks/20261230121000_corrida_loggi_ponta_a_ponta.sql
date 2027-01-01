@@ -6,7 +6,6 @@
 -- Rodar duas vezes da o mesmo resultado.
 \set ON_ERROR_STOP on
 BEGIN;
-
 -- 1. Visao antes das colunas.
 DROP VIEW IF EXISTS public.promo_corridas_a_vincular;
 
@@ -16,7 +15,16 @@ DROP FUNCTION IF EXISTS public.promo_corrida_do_loggi_motorista(uuid);
 DROP FUNCTION IF EXISTS public.promo_corrida_do_loggi_receber(jsonb, jsonb, uuid);
 DROP FUNCTION IF EXISTS public.promo_corrida_do_loggi_vincular(text, uuid);
 
--- 3. Cron do despachante (se existir) e o despachante.
+-- 3. Cron do despachante (o job tambem sai: sem a funcao nova ele chamaria a edge
+--    sem x-cron-secret) e o despachante.
+DO $c$
+BEGIN
+  IF to_regclass('cron.job') IS NOT NULL
+     AND EXISTS (SELECT 1 FROM cron.job WHERE jobname = 'promo-eventos-despachante-1min') THEN
+    PERFORM cron.unschedule('promo-eventos-despachante-1min');
+  END IF;
+END
+$c$;
 DROP FUNCTION IF EXISTS public.eventos_invoke_despachante();
 
 -- 3b. Comentarios e tabela de destino do Lalamove no barramento.

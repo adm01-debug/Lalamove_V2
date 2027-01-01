@@ -104,6 +104,52 @@ BEGIN
 END
 $$;
 
+-- ---------------------------------------------------------------------------
+-- 1b. orders_safe_view: nome novo por completo no mesmo ato do security_invoker.
+--     O `ALTER VIEW ... SET (security_invoker = false)` acima fazia a visao ler a
+--     tabela como a dona, mas a definicao no ar filtra so por administrador e
+--     gerente: operador e leitor, que tem a lista de pedidos, perdiam a tela
+--     (0 linha, era 1 nas visoes novas). Coluna e tipo lidos do catalogo, na
+--     ordem original, para nao depender do texto da definicao antiga.
+-- ---------------------------------------------------------------------------
+DO $visto$
+DECLARE
+  cols text;
+  qtd_primeiro integer;
+  qtd integer;
+  def text;
+BEGIN
+  SELECT count(*) INTO qtd_primeiro FROM pg_attribute
+   WHERE attrelid = 'public.orders_safe_view'::regclass AND attnum > 0 AND NOT attisdropped;
+  SELECT string_agg(
+           CASE WHEN a.attname IN ('customer_phone', 'driver_phone', 'pickup_contact_phone')
+                THEN format('CASE WHEN has_role(auth.uid(), ''admin''::app_role) OR has_role(auth.uid(), ''manager''::app_role) THEN %I ELSE ''***RESTRITO***''::text END AS %I',
+                            a.attname, a.attname)
+                ELSE format('t.%I', a.attname) END,
+           ', ' ORDER BY a.attnum)
+    INTO cols
+    FROM pg_attribute a
+   WHERE a.attrelid = 'public.orders_safe_view'::regclass AND a.attnum > 0 AND NOT a.attisdropped;
+  EXECUTE format(
+    'CREATE OR REPLACE VIEW public.orders_safe_view WITH (security_invoker = false) AS
+       SELECT %s
+         FROM public.lalamove_orders t
+        WHERE has_role(auth.uid(), ''admin''::app_role) OR has_role(auth.uid(), ''manager''::app_role)
+           OR has_role(auth.uid(), ''operator''::app_role) OR has_role(auth.uid(), ''viewer''::app_role)',
+    cols);
+  SELECT count(*) INTO qtd FROM pg_attribute
+   WHERE attrelid = 'public.orders_safe_view'::regclass AND attnum > 0 AND NOT attisdropped;
+  IF qtd <> qtd_primeiro THEN
+    RAISE EXCEPTION 'orders_safe_view: % colunas viraram %', qtd_primeiro, qtd;
+  END IF;
+  SELECT pg_get_viewdef('public.orders_safe_view'::regclass, true) INTO def;
+  IF def NOT LIKE '%viewer%' THEN
+    RAISE EXCEPTION 'orders_safe_view: o WHERE por papel nao foi escrito';
+  END IF;
+  RAISE NOTICE 'orders_safe_view: % colunas, WHERE por papel (admin, manager, operator, viewer)', qtd;
+END
+$visto$;
+
 -- A visao de paradas nasce na 009000 (fora do replay do zero); o comentario so
 -- entra quando ela existe, e a 017000 grava o comentario definitivo depois desta.
 DO $$
@@ -127,6 +173,9 @@ END
 $$;
 
 ALTER VIEW public.orders_safe_view SET (security_invoker = false);
+
+-- A definicao no ar filtra so admin e gerente; operador e leitor tem a lista de pedidos e
+-- precisam das linhas (ver o bloco "1b" abaixo, que reescreve a visao com o WHERE por papel).
 
 COMMENT ON VIEW public.orders_safe_view IS
   'Pedido para as telas sem dado de pessoa inteiro; quem consulta precisa de papel (admin, manager, operator, viewer). Manter security_invoker = false e sem SELECT de tabela.';

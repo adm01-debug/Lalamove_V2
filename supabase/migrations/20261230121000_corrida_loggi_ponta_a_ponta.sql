@@ -94,11 +94,17 @@ begin
   if v_paradas is null or jsonb_typeof(v_paradas) <> 'array' or jsonb_array_length(v_paradas) < 2 then
     raise exception 'corrida_sem_paradas: corrida % precisa de coleta e entrega', v_id using errcode = '22023';
   end if;
+  -- Valor ilegivel ('150,00', 'abc') era descartado sem aviso e a corrida ficava sem teto.
   begin
     v_max := nullif(p_dados ->> 'valor_maximo', '')::numeric;
   exception when others then
-    v_max := null;
+    raise exception 'corrida_valor_ilegivel: corrida % recebeu valor_maximo %', v_id, p_dados ->> 'valor_maximo'
+      using errcode = '22023';
   end;
+  -- 'NaN' passa pela conversao; negativo, zero e NaN sao teto invalido.
+  if v_max is not null and not (v_max > 0 and v_max <> 'NaN'::numeric) then
+    raise exception 'corrida_valor_invalido: corrida % recebeu valor_maximo %', v_id, v_max using errcode = '22023';
+  end if;
 
   insert into public.promo_corrida_do_loggi (
     loggi_corrida_id, loggi_coleta_id, loggi_entrega_id, champions_pedido_id,
@@ -148,6 +154,7 @@ set search_path = ''
 as $fn$
 declare
   v_id text := nullif(btrim(coalesce(p_loggi_corrida_id, '')), '');
+  v_atual uuid;
 begin
   if v_id is null or p_lalamove_order_id is null then
     raise exception 'vinculo_incompleto' using errcode = '22023';
@@ -156,12 +163,27 @@ begin
               where c.lalamove_order_id = p_lalamove_order_id and c.loggi_corrida_id <> v_id) then
     raise exception 'corrida_ja_vinculada: pedido % ja atende outra corrida', p_lalamove_order_id using errcode = '23505';
   end if;
-  insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
-  values (v_id, p_lalamove_order_id, 'corrida')
-  on conflict (loggi_corrida_id) do update
-    set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
-        atualizada_em = now(),
-        ultimo_erro = null;
+  -- Segundo pedido para a mesma corrida: responder 'vinculada' deixava o pedido
+  -- novo solto (risco de duas corridas pagas). Recusa com o pedido que ja esta la.
+  -- (Fora do bloco de excecao: o `exception` no fim absorveria o unique_violation.)
+  select c.lalamove_order_id into v_atual
+    from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
+  if v_atual is not null and v_atual <> p_lalamove_order_id then
+    raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
+  end if;
+  begin
+    insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
+    values (v_id, p_lalamove_order_id, 'corrida')
+    on conflict (loggi_corrida_id) do update
+      set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
+          atualizada_em = now(),
+          ultimo_erro = null;
+  exception when unique_violation then
+    -- Disparo simultaneo: o outro pedido chegou primeiro. Devolve o erro de recusa.
+    select c.lalamove_order_id into v_atual
+      from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
+    raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
+  end;
   return 'vinculada';
 end;
 $fn$;
@@ -237,10 +259,32 @@ begin
       return jsonb_build_object('resultado',
         public.promo_corrida_do_loggi_receber(i.ids, i.dados, i.evento_id));
     exception when others then
+      -- Nao relanca: o `raise` desfaria o evento_inbox_erros e o ultimo_erro gravados aqui.
+      -- O processador (evento_inbox_processar) fecha o evento quando o tratador retorna,
+      -- entao a resposta de falha e `sem_tratador: false` com o erro gravado nas duas tabelas.
       v_erro := SQLERRM;
-      update public.promo_corrida_do_loggi
-         set ultimo_erro = left(v_erro, 500), atualizada_em = now()
-       where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
+      insert into public.evento_inbox_erros (evento_id, tipo, erro)
+      values (i.evento_id, i.tipo, left(v_erro, 2000))
+      on conflict (evento_id) do update
+        set erro = excluded.erro,
+            tentativas = public.evento_inbox_erros.tentativas + 1,
+            ultimo_em = now(),
+            resolvido_em = null;
+      begin
+        -- Subtransacao propria: quando o erro e de validacao de OUTRA corrida ja existente
+        -- (corrida_ja_vinculada, corrida_duplicada), a subtransacao desfaz a gravacao e a
+        -- excecao nao aborta o registro em evento_inbox_erros. Se a falha for na propria
+        -- gravacao, nem o insere nem o assinala. Por isso so quem tem a corrida NA TABELA
+        -- recebe ultimo_erro: criar uma linha fantasma aqui faria a proxima corrida valida
+        -- com o mesmo id ser recusada como duplicada.
+        update public.promo_corrida_do_loggi
+           set ultimo_erro = left(v_erro, 500), atualizada_em = now()
+         where loggi_corrida_id = nullif(btrim(coalesce(i.ids ->> 'loggi_corrida_id', '')), '');
+      exception when others then
+        null;                                  -- so o evento_inbox_erros registra
+      end;
+      -- Pelo kit, erro e excecao: o processador deixa o evento sem processado_em
+      -- (volta por eventos_reprocessar_entrada) e nao marca evento_inbox_erros como resolvido.
       raise;
     end;
   end if;
@@ -381,7 +425,7 @@ begin
     perform cron.unschedule('promo-eventos-despachante-1min');
   end if;
   perform cron.schedule('promo-eventos-despachante-1min', '* * * * *',
-    $job$select public.invoke_edge('eventos-despachante')$job$);
+    $job$select public.eventos_invoke_despachante()$job$);
 end
 $cron$;
 
