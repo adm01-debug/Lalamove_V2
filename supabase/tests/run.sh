@@ -452,4 +452,15 @@ fi
   echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = true);"
 } | run_sql
 
+# corrida do Loggi de ponta a ponta: as duas migrations aplicadas duas vezes (subida e segunda
+# passada) num banco proprio, com barramento de eventos, pg_cron, Vault e pg_net em forma.
+echo "--- corrida_loggi.test.sql"
+{
+  cat "$HERE/corrida_loggi.setup.sql"
+  for m in 20270110026000_corrida_loggi_ponta_a_ponta 20270110026100_stops_sem_select_de_tabela; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/corrida_loggi.test.sql"
+} | run_sql
+
 echo "OK — harness completo"
