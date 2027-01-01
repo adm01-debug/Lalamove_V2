@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bf382ffb53` · branch `main` · 2026-12-31 23:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6b2c64502` · branch `main` · 2027-01-01 00:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -394,15 +394,6 @@ _nenhum item encontrado_
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `lalamove_status_history` |  |
 | coluna | coluna `notes` usada no código não existe no schema de `lalamove_status_history` |  |
-| coluna | coluna `address` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `latitude` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `longitude` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `pod_status` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `remarks` usada no código não existe no schema de `lalamove_stops` |  |
-| coluna | coluna `stop_id` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `eta_updated_at` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `is_stopped` usada no código não existe no schema de `active_tracking` |  |
 | coluna | coluna `route_provider` usada no código não existe no schema de `active_tracking` |  |
@@ -459,6 +450,15 @@ _nenhum item encontrado_
 | coluna | coluna `updated_at` usada no código não existe no schema de `job_queue` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `description` usada no código não existe no schema de `permissions` |  |
+| coluna | coluna `address` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `latitude` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `longitude` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `pod_status` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `remarks` usada no código não existe no schema de `lalamove_stops` |  |
+| coluna | coluna `stop_id` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `driver_id` usada no código não existe no schema de `driver_locations` |  |
 | tabela | tabela `...` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |

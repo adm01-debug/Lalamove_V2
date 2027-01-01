@@ -2120,6 +2120,7 @@
     "useOrderDetailData",
     "useOrderMessages",
     "useOrderStats",
+    "useOrderStopProofs",
     "useOrderSubmission",
     "useOverlayParam",
     "usePedidoPorId",
@@ -2205,6 +2206,7 @@
     "useOrderDetailData",
     "useOrderMessages",
     "useOrderStats",
+    "useOrderStopProofs",
     "useOrderSubmission",
     "useOverlayParam",
     "usePedidoPorId",
@@ -2233,7 +2235,8 @@
     "geo_settings",
     "lalamove_orders",
     "lalamove_status_history",
-    "lalamove_stops",
+    "lalamove_stop_proofs",
+    "lalamove_stops_operator_view",
     "lalamove_uapi_write_queue",
     "map_settings_overrides",
     "notification_messages",
@@ -2279,7 +2282,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 197
+   "arquivos_puxados": 198
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3212,7 +3215,7 @@
    "tabelas": [
     "alerts",
     "lalamove_orders",
-    "lalamove_stops",
+    "lalamove_stops_operator_view",
     "message_templates",
     "messaging_settings",
     "messaging_usage",
@@ -3908,6 +3911,7 @@
     "useOrderDetailData",
     "useOrderMessages",
     "useOrderStats",
+    "useOrderStopProofs",
     "useOrderSubmission",
     "useOrdersRealtime",
     "useOverlayParam",
@@ -4218,6 +4222,7 @@
     "useOrderDetailData",
     "useOrderMessages",
     "useOrderStats",
+    "useOrderStopProofs",
     "useOrderSubmission",
     "useOrdersRealtime",
     "useOverlayParam",
@@ -4351,7 +4356,8 @@
     "lalamove_orders",
     "lalamove_rate_limits",
     "lalamove_status_history",
-    "lalamove_stops",
+    "lalamove_stop_proofs",
+    "lalamove_stops_operator_view",
     "lalamove_uapi_sessions",
     "lalamove_uapi_write_queue",
     "lalamove_webhook_config",
@@ -4473,7 +4479,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 652
+   "arquivos_puxados": 653
   }
  ],
  "menu": [

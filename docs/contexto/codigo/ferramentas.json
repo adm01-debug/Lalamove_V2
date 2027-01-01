@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1513)",
+   "TypeScript (1516)",
    "SQL (434)",
    "Markdown (195)",
    "JavaScript (170)",
@@ -1210,6 +1210,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 2
+   },
+   {
     "host": "lalamo.ve",
     "arquivos": 2
    },
@@ -1315,10 +1319,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 1
    },
    {

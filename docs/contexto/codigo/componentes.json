@@ -1998,7 +1998,7 @@
     "DeliveryCodesSection"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 127,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -2012,7 +2012,7 @@
     "DeliveryProofsSection"
    ],
    "export_default": null,
-   "linhas": 90,
+   "linhas": 93,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -2219,7 +2219,7 @@
     "OrderDetailModal"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 65,
    "dominio": "components/orders",
    "hooks_locais": [
     "useOrderDetailData"

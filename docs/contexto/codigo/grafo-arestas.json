@@ -1547,6 +1547,7 @@
   ],
   "src/components/orders/orderDetail/useOrderDetailData.ts": [
    "src/components/orders/orderDetail/tipos.ts",
+   "src/hooks/useOrderStopProofs.ts",
    "src/integrations/supabase/client.ts",
    "src/types/index.ts"
   ],
@@ -2286,6 +2287,10 @@
    "src/lib/queryKeys.ts",
    "src/lib/realtimeTopic.ts"
   ],
+  "src/hooks/useOrderStopProofs.ts": [
+   "src/components/orders/orderDetail/tipos.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/usePasswordResetActions.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts"
@@ -2607,6 +2612,7 @@
   ],
   "src/lib/lalamoveOrderEdit.ts": [
    "src/lib/format.ts",
+   "src/lib/telefoneRestrito.ts",
    "src/types/lalamove.ts"
   ],
   "src/lib/lalamoveTimeline.ts": [

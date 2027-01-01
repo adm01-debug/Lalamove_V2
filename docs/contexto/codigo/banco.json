@@ -7742,7 +7742,7 @@
     "stop_id->lalamove_stops"
    ],
    "criada_em": "20260723122332_c21c9304-eed8-478e-a96e-274111e49528.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "lalamove-api",
     "lalamove-webhook",
@@ -7957,7 +7957,7 @@
     "order_id->lalamove_orders"
    ],
    "criada_em": "20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "job-worker",
     "lalamove-api",

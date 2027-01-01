@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 158,
+ "total": 159,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -539,7 +539,7 @@
    "dominio": "components/orders",
    "tabelas": [
     "lalamove_status_history",
-    "lalamove_stops"
+    "lalamove_stops_operator_view"
    ],
    "rpcs": [],
    "edges": [
@@ -565,23 +565,24 @@
     "src/components/orders/orderDetail/OrderActions.tsx",
     "src/components/orders/orderDetail/PriorityFeeBox.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/orders/orderDetail/useOrderDetailData.ts",
    "hooks_exportados": [
     "useOrderDetailData"
    ],
-   "linhas": 85,
+   "linhas": 102,
    "dominio": "components/orders",
    "tabelas": [
     "active_tracking",
     "lalamove_orders",
-    "lalamove_stops"
+    "lalamove_stops_operator_view"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useOrderStopProofs",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -589,7 +590,7 @@
    "usado_por_arquivos": [
     "src/components/orders/OrderDetailModal.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/contextual-hints.tsx",
@@ -2541,7 +2542,7 @@
    "dominio": "hooks",
    "tabelas": [
     "lalamove_orders",
-    "lalamove_stops",
+    "lalamove_stops_operator_view",
     "orders_operator_view"
    ],
    "rpcs": [],
@@ -2866,6 +2867,28 @@
     "src/components/orders/orderDetail/aguardandoOperador.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useOrderStopProofs.ts",
+   "hooks_exportados": [
+    "useOrderStopProofs"
+   ],
+   "linhas": 22,
+   "dominio": "hooks",
+   "tabelas": [
+    "lalamove_stop_proofs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/orders/orderDetail/useOrderDetailData.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useOverlayParam.ts",

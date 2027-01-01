@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
+  "sha": "c6b2c64502cd4f01ffea78b8de168544003269dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2026-12-31 23:36 UTC",
-  "files_total": 2441,
-  "code_files": 2117,
-  "code_lines": 293904
+  "generated_at": "2027-01-01 00:53 UTC",
+  "files_total": 2444,
+  "code_files": 2120,
+  "code_lines": 294134
  },
  "version": "1.3.2",
- "facts_hash": "2d619076fbedefc7",
+ "facts_hash": "d8411843f0926d2b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,8 +238,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 980,
-   ".tsx": 532,
+   ".ts": 982,
+   ".tsx": 533,
    ".sql": 434,
    ".mjs": 161,
    ".js": 8,
@@ -29109,7 +29109,7 @@
     "tables_transitive": [
      "alerts",
      "lalamove_orders",
-     "lalamove_stops",
+     "lalamove_stops_operator_view",
      "message_templates",
      "messaging_settings",
      "messaging_usage",
@@ -29133,7 +29133,7 @@
     "tables_transitive": [
      "alerts",
      "lalamove_orders",
-     "lalamove_stops",
+     "lalamove_stops_operator_view",
      "message_templates",
      "messaging_settings",
      "messaging_usage",
@@ -31144,7 +31144,7 @@
     "file": ".github/workflows/restore-drill.yml"
    }
   ],
-  "components_count": 406,
+  "components_count": 407,
   "hooks": [
    {
     "name": "useOrders",
@@ -32087,6 +32087,10 @@
     "file": "src/hooks/useOrderMessages.ts"
    },
    {
+    "name": "useOrderStopProofs",
+    "file": "src/hooks/useOrderStopProofs.ts"
+   },
+   {
     "name": "useOverlayParam",
     "file": "src/hooks/useOverlayParam.ts"
    },
@@ -32880,15 +32884,15 @@
   },
   {
    "module": "src/components",
-   "files": 405,
-   "lines": 50998,
+   "files": 406,
+   "lines": 51132,
    "tables": [
     "active_tracking",
     "alerts",
     "driver_evaluations",
     "lalamove_orders",
     "lalamove_status_history",
-    "lalamove_stops",
+    "lalamove_stops_operator_view",
     "lalamove_webhook_config",
     "order_geo_events",
     "tracking_events",
@@ -33096,8 +33100,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 237,
-   "lines": 31225,
+   "files": 239,
+   "lines": 31307,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -33125,7 +33129,8 @@
     "job_queue",
     "lalamove_orders",
     "lalamove_rate_limits",
-    "lalamove_stops",
+    "lalamove_stop_proofs",
+    "lalamove_stops_operator_view",
     "lalamove_uapi_sessions",
     "lalamove_uapi_write_queue",
     "map_settings_overrides",
@@ -33406,7 +33411,7 @@
   {
    "module": "src/lib",
    "files": 143,
-   "lines": 11271,
+   "lines": 11285,
    "tables": [
     "active_tracking"
    ],
@@ -34871,6 +34876,7 @@
    },
    "lalamove_stop_proofs": {
     "select": [
+     "src/hooks/useOrderStopProofs.ts",
      "supabase/functions/lalamove-api/proofsSync.ts",
      "supabase/functions/lalamove-webhook/index.ts"
     ],
@@ -34886,9 +34892,6 @@
     ],
     "select": [
      "scripts/seed-database.ts",
-     "src/components/orders/orderDetail/useOrderActionsController.ts",
-     "src/components/orders/orderDetail/useOrderDetailData.ts",
-     "src/hooks/useMessagingOrderVariables.ts",
      "supabase/functions/_shared/messaging/auto-notices.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
      "supabase/functions/job-worker/index.ts",
@@ -34905,6 +34908,13 @@
     ],
     "update": [
      "supabase/functions/lalamove-webhook/index.ts"
+    ]
+   },
+   "lalamove_stops_operator_view": {
+    "select": [
+     "src/components/orders/orderDetail/useOrderActionsController.ts",
+     "src/components/orders/orderDetail/useOrderDetailData.ts",
+     "src/hooks/useMessagingOrderVariables.ts"
     ]
    },
    "lalamove_uapi_sessions": {
@@ -35760,9 +35770,13 @@
    "lalamove_stop_proofs": [
     "delivery_code",
     "delivery_code_status",
+    "id",
+    "order_id",
     "pod_delivered_at",
     "pod_image_url",
     "pod_status",
+    "pop_image_url",
+    "pop_picked_up_at",
     "pop_status",
     "stop_id"
    ],
@@ -35774,6 +35788,20 @@
     "id",
     "latitude",
     "longitude",
+    "order_id",
+    "pod_delivered_at",
+    "pod_image_url",
+    "pod_status",
+    "remarks",
+    "stop_id",
+    "stop_index"
+   ],
+   "lalamove_stops_operator_view": [
+    "address",
+    "completed_at",
+    "contact_name",
+    "contact_phone",
+    "id",
     "order_id",
     "pod_delivered_at",
     "pod_image_url",
@@ -37480,42 +37508,6 @@
     "column": "notes"
    },
    {
-    "table": "lalamove_stops",
-    "column": "address"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "completed_at"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "latitude"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "longitude"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_delivered_at"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_image_url"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_status"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "remarks"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "stop_id"
-   },
-   {
     "table": "active_tracking",
     "column": "eta_updated_at"
    },
@@ -37738,6 +37730,42 @@
    {
     "table": "permissions",
     "column": "description"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "address"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "completed_at"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "latitude"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "longitude"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "pod_delivered_at"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "pod_image_url"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "pod_status"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "remarks"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "stop_id"
    },
    {
     "table": "driver_locations",
@@ -60394,6 +60422,26 @@
     "name": "mostra custo, categoria e tags"
    },
    {
+    "file": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+    "name": "paradas do pedido pela visao"
+   },
+   {
+    "file": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+    "name": "abre a janela e a edicao sem uma estragar os dados da outra"
+   },
+   {
+    "file": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+    "name": "telefone escondido, no campo ou na observacao, nunca segue para a Lalamove"
+   },
+   {
+    "file": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+    "name": "falha ao buscar os comprovantes aparece como erro, nao como pedido sem codigo"
+   },
+   {
+    "file": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+    "name": "codigo de entrega e foto aparecem ligando o comprovante a parada"
+   },
+   {
     "file": "src/components/orders/orderDetail/__tests__/useDriverEvaluation.auto.test.ts",
     "name": "item 759 — avaliacao automatica na atribuicao"
    },
@@ -63476,6 +63524,22 @@
    {
     "file": "src/hooks/__tests__/useOrderMessages.test.tsx",
     "name": "sem operador no ledger nao chama a RPC de nomes"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+    "name": "useOrderStopProofs"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+    "name": "busca os comprovantes do pedido aberto"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+    "name": "não busca sem pedido ou com o modal fechado"
+   },
+   {
+    "file": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+    "name": "propaga erros da consulta"
    },
    {
     "file": "src/hooks/__tests__/useOrdersRealtime.test.tsx",
@@ -96883,51 +96947,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `address` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `completed_at` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `latitude` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `longitude` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_status` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `remarks` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `stop_id` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `eta_updated_at` usada no código não existe no schema de `active_tracking`",
     "where": []
    },
@@ -97204,6 +97223,51 @@
    {
     "kind": "coluna",
     "msg": "coluna `description` usada no código não existe no schema de `permissions`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `address` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `completed_at` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `latitude` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `longitude` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `pod_status` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `remarks` usada no código não existe no schema de `lalamove_stops`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `stop_id` usada no código não existe no schema de `lalamove_stops`",
     "where": []
    },
    {
@@ -107597,7 +107661,7 @@
   },
   "src/components/orders/OrderDetailModal.tsx": {
    "path": "src/components/orders/OrderDetailModal.tsx",
-   "lines": 64,
+   "lines": 65,
    "exports": [
     "const OrderDetailModal"
    ]
@@ -108181,7 +108245,7 @@
   },
   "src/components/orders/orderDetail/DeliveryCodesSection.tsx": {
    "path": "src/components/orders/orderDetail/DeliveryCodesSection.tsx",
-   "lines": 124,
+   "lines": 127,
    "exports": [
     "function DeliveryCodesSection"
    ],
@@ -108192,7 +108256,7 @@
   },
   "src/components/orders/orderDetail/DeliveryProofsSection.tsx": {
    "path": "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
-   "lines": 90,
+   "lines": 93,
    "exports": [
     "function DeliveryProofsSection"
    ]
@@ -108449,7 +108513,7 @@
    ],
    "tables": [
     {
-     "table": "lalamove_stops",
+     "table": "lalamove_stops_operator_view",
      "op": "select"
     },
     {
@@ -108458,7 +108522,7 @@
     }
    ],
    "table_cols": {
-    "lalamove_stops": [
+    "lalamove_stops_operator_view": [
      "address",
      "contact_name",
      "contact_phone",
@@ -108495,13 +108559,13 @@
   },
   "src/components/orders/orderDetail/useOrderDetailData.ts": {
    "path": "src/components/orders/orderDetail/useOrderDetailData.ts",
-   "lines": 85,
+   "lines": 102,
    "exports": [
     "function useOrderDetailData"
    ],
    "tables": [
     {
-     "table": "lalamove_stops",
+     "table": "lalamove_stops_operator_view",
      "op": "select"
     },
     {
@@ -108514,8 +108578,14 @@
     }
    ],
    "table_cols": {
-    "lalamove_stops": [
-     "order_id"
+    "lalamove_stops_operator_view": [
+     "address",
+     "id",
+     "order_id",
+     "pod_delivered_at",
+     "pod_image_url",
+     "pod_status",
+     "stop_index"
     ],
     "lalamove_orders": [
      "delivery_latitude",
@@ -108606,6 +108676,18 @@
     "fornecedor com telefone que não serve para WhatsApp avisa o operador",
     "OrderFactsCard",
     "mostra custo, categoria e tags"
+   ]
+  },
+  "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx": {
+   "path": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+   "lines": 110,
+   "is_test": true,
+   "tests": [
+    "paradas do pedido pela visao",
+    "abre a janela e a edicao sem uma estragar os dados da outra",
+    "telefone escondido, no campo ou na observacao, nunca segue para a Lalamove",
+    "falha ao buscar os comprovantes aparece como erro, nao como pedido sem codigo",
+    "codigo de entrega e foto aparecem ligando o comprovante a parada"
    ]
   },
   "src/components/orders/orderDetail/__tests__/useDriverEvaluation.auto.test.ts": {
@@ -114076,7 +114158,7 @@
      "op": "select"
     },
     {
-     "table": "lalamove_stops",
+     "table": "lalamove_stops_operator_view",
      "op": "select"
     }
    ],
@@ -114093,7 +114175,7 @@
      "id",
      "pickup_contact_phone"
     ],
-    "lalamove_stops": [
+    "lalamove_stops_operator_view": [
      "address",
      "completed_at",
      "contact_name",
@@ -114613,6 +114695,37 @@
    ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
+   ]
+  },
+  "src/hooks/useOrderStopProofs.ts": {
+   "path": "src/hooks/useOrderStopProofs.ts",
+   "lines": 22,
+   "exports": [
+    "function useOrderStopProofs"
+   ],
+   "tables": [
+    {
+     "table": "lalamove_stop_proofs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lalamove_stop_proofs": [
+     "delivery_code",
+     "delivery_code_status",
+     "id",
+     "order_id",
+     "pod_delivered_at",
+     "pod_image_url",
+     "pod_status",
+     "pop_image_url",
+     "pop_picked_up_at",
+     "pop_status",
+     "stop_id"
+    ]
+   },
+   "hooks": [
+    "useOrderStopProofs"
    ]
   },
   "src/hooks/useOverlayParam.ts": {
@@ -117411,6 +117524,17 @@
     "sem operador no ledger nao chama a RPC de nomes"
    ]
   },
+  "src/hooks/__tests__/useOrderStopProofs.test.ts": {
+   "path": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "useOrderStopProofs",
+    "busca os comprovantes do pedido aberto",
+    "não busca sem pedido ou com o modal fechado",
+    "propaga erros da consulta"
+   ]
+  },
   "src/hooks/__tests__/useOrdersRealtime.test.tsx": {
    "path": "src/hooks/__tests__/useOrdersRealtime.test.tsx",
    "lines": 114,
@@ -119186,7 +119310,7 @@
   },
   "src/lib/lalamoveOrderEdit.ts": {
    "path": "src/lib/lalamoveOrderEdit.ts",
-   "lines": 336,
+   "lines": 350,
    "exports": [
     "type OrderOperation",
     "interface OperationVerdict",
@@ -140364,10 +140488,30 @@
   }
  },
  "git": {
-  "sha": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
+  "sha": "c6b2c64502cd4f01ffea78b8de168544003269dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c6b2c64",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): paradas, codigos de entrega e edicao voltam a abrir (#1906)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "scripts/ci/exports-sem-uso-baseline.json",
+     "src/components/orders/OrderDetailModal.tsx",
+     "src/components/orders/orderDetail/DeliveryCodesSection.tsx",
+     "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
+     "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+     "src/components/orders/orderDetail/useOrderActionsController.ts",
+     "src/components/orders/orderDetail/useOrderDetailData.ts",
+     "src/hooks/__tests__/useOrderStopProofs.test.ts",
+     "src/hooks/useMessagingOrderVariables.ts",
+     "src/hooks/useOrderStopProofs.ts",
+     "src/lib/lalamoveOrderEdit.ts"
+    ]
+   },
    {
     "sha": "bf382ff",
     "date": "2026-12-31",
@@ -140753,22 +140897,16 @@
     "files": [
      ".github/workflows/e2e-autenticado.yml"
     ]
-   },
-   {
-    "sha": "a104e67",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): guarda local de segredos aceita nome longo que ja esta na main (#1831)",
-    "files": [
-     "scripts/ci/pre-commit-secrets.unit.mjs",
-     "scripts/pre-commit-secrets.sh"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
     4
+   ],
+   [
+    "inventario/estado/rotas.json",
+    3
    ],
    [
     ".github/workflows/apply-migrations.yml",
@@ -140803,6 +140941,10 @@
     3
    ],
    [
+    "src/hooks/useMessagingOrderVariables.ts",
+    2
+   ],
+   [
     ".github/workflows/avisa-falha.yml",
     2
    ],
@@ -140827,10 +140969,6 @@
     2
    ],
    [
-    "inventario/estado/rotas.json",
-    2
-   ],
-   [
     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     2
    ],
@@ -140840,10 +140978,6 @@
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
     2
    ]
   ]

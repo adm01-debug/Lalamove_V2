@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "nos": 995,
- "arestas": 3592,
+ "nos": 996,
+ "arestas": 3596,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 133
+   "importado_por": 134
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/types/index.ts",
-   "importado_por": 64
+   "importado_por": 65
   },
   {
    "arquivo": "src/lib/queryKeys.ts",
@@ -149,6 +149,10 @@
    "importado_por": 16
   },
   {
+   "arquivo": "src/components/orders/orderDetail/tipos.ts",
+   "importado_por": 15
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 15
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "supabase/functions/_shared/order-status-vocabulary.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "supabase/functions/_shared/phone.ts",
    "importado_por": 15
   }
  ],
@@ -214,7 +214,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 13,
+   "depende_de": 14,
    "importado_por": 41
   },
   {
@@ -253,6 +253,11 @@
    "importado_por": 9
   },
   {
+   "modulo": "components/orders",
+   "depende_de": 11,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/layout",
    "depende_de": 6,
    "importado_por": 6
@@ -261,11 +266,6 @@
    "modulo": "components/map",
    "depende_de": 6,
    "importado_por": 6
-  },
-  {
-   "modulo": "components/orders",
-   "depende_de": 11,
-   "importado_por": 1
   },
   {
    "modulo": "integrations/supabase",

@@ -14,18 +14,18 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 705,
+ "total": 707,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
   "edge (deno)": 188,
   "guard (node --test)": 58,
-  "unit (vitest)": 392
+  "unit (vitest)": 394
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 301
+   "arquivos": 303
   },
   {
    "padrao": "supabase/functions/<edge>",
@@ -1991,6 +1991,19 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/orders/orderDetail/__tests__/paradasPelaVisao.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 110,
+   "testa": [
+    "src/components/orders/orderDetail/DeliveryCodesSection.tsx",
+    "src/components/orders/orderDetail/DeliveryProofsSection.tsx",
+    "src/components/orders/orderDetail/useOrderActionsController.ts",
+    "src/components/orders/orderDetail/useOrderDetailData.ts",
+    "src/types/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/orders/orderDetail/__tests__/useDriverEvaluation.auto.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 80,
@@ -2984,6 +2997,15 @@
    "linhas": 114,
    "testa": [
     "src/hooks/useRealtimeSubscriptions.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useOrderStopProofs.test.ts",
+   "tipo": "unit (vitest)",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/useOrderStopProofs.ts"
    ],
    "casos": 3
   },
@@ -6525,6 +6547,8 @@
   "src/components/orders/newOrder/useOrderSubmission.ts": 1,
   "src/components/orders/orderDetail/ChangeDriverBox.tsx": 1,
   "src/components/orders/orderDetail/CommunicationSection.tsx": 1,
+  "src/components/orders/orderDetail/DeliveryCodesSection.tsx": 1,
+  "src/components/orders/orderDetail/DeliveryProofsSection.tsx": 1,
   "src/components/orders/orderDetail/GuardianIntelligenceSection.tsx": 1,
   "src/components/orders/orderDetail/ManualMessageComposer.tsx": 1,
   "src/components/orders/orderDetail/OrderAiAnalysisBox.tsx": 1,
@@ -6536,7 +6560,8 @@
   "src/components/orders/orderDetail/mascararTelefone.ts": 1,
   "src/components/orders/orderDetail/tipos.ts": 1,
   "src/components/orders/orderDetail/useDriverEvaluation.ts": 1,
-  "src/components/orders/orderDetail/useOrderActionsController.ts": 1,
+  "src/components/orders/orderDetail/useOrderActionsController.ts": 2,
+  "src/components/orders/orderDetail/useOrderDetailData.ts": 1,
   "src/components/performance/WebVitalsProducao.tsx": 1,
   "src/components/ui/accessible-card.tsx": 1,
   "src/components/ui/alert-dialog.tsx": 1,
@@ -6630,6 +6655,7 @@
   "src/hooks/useNotificationHistory.ts": 3,
   "src/hooks/useOfflineStorage.ts": 1,
   "src/hooks/useOrderMessages.ts": 2,
+  "src/hooks/useOrderStopProofs.ts": 1,
   "src/hooks/useOverlayParam.ts": 1,
   "src/hooks/usePendingApprovals.ts": 1,
   "src/hooks/usePermissions.ts": 1,
@@ -6789,7 +6815,7 @@
   "src/services/navigationTelemetry.ts": 4,
   "src/services/orders.ts": 1,
   "src/services/reportData.ts": 1,
-  "src/types/index.ts": 15,
+  "src/types/index.ts": 16,
   "src/types/lalamove.ts": 6,
   "src/utils/circuitBreaker.ts": 1,
   "src/utils/logger.ts": 1,
@@ -6988,7 +7014,6 @@
    "src/components/map/liveMap/useLiveMapState.ts",
    "src/components/map/liveMap/useMapLayers.ts",
    "src/components/map/liveMap/useMapSelection.ts",
-   "src/components/orders/orderDetail/useOrderDetailData.ts",
    "src/components/ui/contextual-hints.tsx",
    "src/components/ui/keyboard-shortcuts-help.tsx",
    "src/hooks/advancedReports/usePerformanceAgregada.ts",

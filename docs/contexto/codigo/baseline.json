@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "bf382ffb5315c3c3776693a8b276ff3d7c9272e6",
+  "commit": "c6b2c64502cd4f01ffea78b8de168544003269dc",
   "branch": "main",
-  "data_commit": "2026-12-31T20:36:17-03:00",
+  "data_commit": "2026-12-31T21:52:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c6b2c64",
+    "data": "2026-12-31",
+    "assunto": "fix(pedidos): paradas, codigos de entrega e edicao voltam a abrir (#1906)"
+   },
    {
     "sha": "bf382ff",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "97e298f",
     "data": "2026-12-27",
     "assunto": "fix(ci): baseline do perimetro registra a trava de banco aprovada pelo dono (#1844)"
-   },
-   {
-    "sha": "1519b1c",
-    "data": "2026-12-27",
-    "assunto": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)"
    }
   ],
-  "arquivos_mudados_7d": 474,
+  "arquivos_mudados_7d": 483,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 133
+    "mudancas": 139
    },
    {
     "pasta": "src/components/layout",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 127
+    "mudancas": 126
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "src/components/map",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2473,
-  "arquivos_codigo": 1681,
-  "linhas_codigo": 244902,
+  "arquivos_total": 2476,
+  "arquivos_codigo": 1684,
+  "linhas_codigo": 245132,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
   "itens_menu": 50,
   "modulos": 56,
   "componentes": 348,
-  "hooks": 158,
+  "hooks": 159,
   "edge_functions": 37,
   "tabelas": 107,
   "migrations": 377,
   "cron_jobs": 39,
-  "testes": 705,
+  "testes": 707,
   "workflows": 13,
   "scripts": 151,
   "docs_md": 195
@@ -563,16 +563,16 @@
    "linhas": 768
   },
   "src/components": {
-   "arquivos": 405,
-   "linhas": 50998
+   "arquivos": 406,
+   "linhas": 51132
   },
   "src/contracts": {
    "arquivos": 3,
    "linhas": 1436
   },
   "src/hooks": {
-   "arquivos": 237,
-   "linhas": 31225
+   "arquivos": 239,
+   "linhas": 31307
   },
   "src/i18n": {
    "arquivos": 2,
@@ -584,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 143,
-   "linhas": 11271
+   "linhas": 11285
   },
   "src/main.tsx": {
    "arquivos": 1,
