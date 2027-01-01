@@ -33,9 +33,11 @@ const RAIZ = process.cwd();
 function arquivos(pasta: string, filtro: (nome: string) => boolean): string[] {
   const achados: string[] = [];
   const visitar = (dir: string) => {
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminhos vem de varredura do proprio repo, nao de entrada do usuario
     for (const nome of readdirSync(dir)) {
       if (nome === "node_modules" || nome === ".git" || nome === "dist") continue;
       const caminho = join(dir, nome);
+      // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminhos vem de varredura do proprio repo, nao de entrada do usuario
       if (statSync(caminho).isDirectory()) visitar(caminho);
       else if (filtro(nome)) achados.push(caminho);
     }
@@ -59,6 +61,7 @@ describe("E212: teste nao aponta para o Supabase de producao", () => {
     const culpados: string[] = [];
     const arquivosWorkflow = arquivos(join(RAIZ, ".github", "workflows"), (n) => /\.ya?ml$/.test(n));
     for (const caminho of arquivosWorkflow) {
+      // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminhos vem de varredura do proprio repo, nao de entrada do usuario
       const linhas = readFileSync(caminho, "utf8").split("\n");
       for (const linha of linhas) {
         if (!linha.includes("=")) continue;
@@ -82,6 +85,7 @@ describe("E212: teste nao aponta para o Supabase de producao", () => {
     for (const caminho of pastaTestes) {
       const relativo = caminho.replace(RAIZ, "").replace(/\\/g, "/").replace(/^\//, "");
       if (REF_EM_TESTE_SEM_REDE.includes(relativo)) continue;
+      // eslint-disable-next-line security/detect-non-literal-fs-filename -- caminhos vem de varredura do proprio repo, nao de entrada do usuario
       if (readFileSync(caminho, "utf8").includes(REF_PRODUCAO)) {
         culpados.push(caminho.replace(RAIZ, ""));
       }
