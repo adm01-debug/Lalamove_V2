@@ -4,6 +4,7 @@ import { DriverApproval } from '@/types';
 import { toast } from 'sonner';
 import { showUndoToast } from './useGlobalUndo';
 import { qk } from '@/lib/queryKeys';
+import { AVISO_SEGUNDO_FATOR, ehFaltaDeSegundoFator } from '@/lib/writeGuard';
 import {
   ApprovalAlreadyDecidedError,
   captureRiskState,
@@ -73,6 +74,10 @@ export function useApprovalActions() {
         invalidateAll();
         return;
       }
+      if (ehFaltaDeSegundoFator(error)) {
+        toast.error(AVISO_SEGUNDO_FATOR);
+        return;
+      }
       logger.error('Error approving:', error);
     },
   });
@@ -95,6 +100,10 @@ export function useApprovalActions() {
       if (error instanceof ApprovalAlreadyDecidedError) {
         toast.error('Esta solicitacao ja foi decidida por outro usuario.');
         invalidateAll();
+        return;
+      }
+      if (ehFaltaDeSegundoFator(error)) {
+        toast.error(AVISO_SEGUNDO_FATOR);
         return;
       }
       logger.error('Error rejecting:', error);
