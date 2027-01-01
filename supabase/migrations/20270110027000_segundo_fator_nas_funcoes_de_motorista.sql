@@ -1,4 +1,4 @@
--- E166: Cancelar, editar e configurar exigem papel e 2FA no banco.
+-- E166: decisoes da fila de motorista exigem papel (admin/manager) e segundo fator (2FA).
 --
 -- As policies das tabelas ja exigem papel + segundo fator (current_aal2) em
 -- 20261231123000 e 20270110003000. As tres RPCs de decisao da fila de motorista
@@ -26,7 +26,7 @@ CREATE OR REPLACE FUNCTION public.aprovar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp
+SET search_path = public
 AS $$
 DECLARE
   v_driver_id uuid;
@@ -45,7 +45,7 @@ BEGIN
 
   -- E166: a mesma escrita exige segundo fator (login com 2FA).
   IF NOT public.current_aal2() THEN
-    RAISE EXCEPTION 'aprovacao de motorista exige segundo fator (2FA)'
+    RAISE EXCEPTION 'aprovar de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 
@@ -84,7 +84,7 @@ CREATE OR REPLACE FUNCTION public.rejeitar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp
+SET search_path = public
 AS $$
 DECLARE
   v_driver_id uuid;
@@ -102,7 +102,7 @@ BEGIN
 
   -- E166: a mesma escrita exige segundo fator (login com 2FA).
   IF NOT public.current_aal2() THEN
-    RAISE EXCEPTION 'rejeicao de motorista exige segundo fator (2FA)'
+    RAISE EXCEPTION 'rejeitar de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 
@@ -147,7 +147,7 @@ CREATE OR REPLACE FUNCTION public.classificar_motorista_da_fila(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp
+SET search_path = public
 AS $$
 DECLARE
   v_driver_id uuid;
@@ -165,7 +165,7 @@ BEGIN
 
   -- E166: a mesma escrita exige segundo fator (login com 2FA).
   IF NOT public.current_aal2() THEN
-    RAISE EXCEPTION 'classificacao de motorista exige segundo fator (2FA)'
+    RAISE EXCEPTION 'classificar de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 

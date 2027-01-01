@@ -22,6 +22,9 @@ DECLARE
   v_fila text := split_part(p_espera, ' ', 1);
   v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera);
 BEGIN
+  IF p_papel = 'servidor' THEN
+    RESET ROLE;
+  END IF;
   IF p_papel <> 'servidor' THEN
     DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa';
   END IF;
