@@ -1269,6 +1269,15 @@ drop policy if exists "Managers can update stops" on public.lalamove_stops;
 -- 20261231123000_escrita_sensivel_exige_mfa.sql:98
 drop policy if exists "Admins can delete stops" on public.lalamove_stops;
 
+-- 20270101120000_stops_sem_delete.sql:28
+DROP POLICY IF EXISTS "Admins can delete stops"   ON public.lalamove_stops;
+
+-- 20270101120000_stops_sem_delete.sql:29
+DROP POLICY IF EXISTS "Managers can delete orders" ON public.lalamove_orders;
+
+-- 20270101120000_stops_sem_delete.sql:30
+DROP POLICY IF EXISTS "Admins can delete drivers"  ON public.drivers;
+
 -- 20270110003000_mfa_em_permissions_e_mensageria.sql:31
 DROP POLICY IF EXISTS "Admins can insert permissions" ON public.permissions;
 

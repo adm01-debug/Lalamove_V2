@@ -1,4 +1,4 @@
-﻿export type corrida_t = {
+export type corrida_t = {
   corrida_parametros: {
         Row: {
           atualizado_em: string

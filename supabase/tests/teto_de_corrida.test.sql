@@ -12,6 +12,7 @@ BEGIN;
 
 CREATE TEMP TABLE e407 (ordem serial, caso text, espera text, obtido text, resultado text);
 GRANT ALL ON e407 TO PUBLIC;
+GRANT ALL ON SEQUENCE e407_ordem_seq TO PUBLIC;
 
 CREATE FUNCTION pg_temp.avalia(p_caso text, p_valor numeric, p_idem text, p_stops jsonb, p_meta jsonb, p_espera text) RETURNS void
 LANGUAGE plpgsql AS $f$
@@ -48,6 +49,8 @@ BEGIN
     v_obtido := 'erro ' || SQLSTATE || ': ' || SQLERRM;
     v_res := CASE WHEN p_espera = 'ERRO' THEN 'PASS' ELSE 'FALHA' END;
   END;
+  -- Sem o RESET, o SET LOCAL ROLE do caso anterior vaza para os seguintes e tudo falha.
+  RESET ROLE;
   INSERT INTO e407 (caso, espera, obtido, resultado) VALUES (p_caso, p_espera, coalesce(v_obtido, 'vazio'), v_res);
 END;
 $f$;
@@ -77,7 +80,7 @@ SELECT pg_temp.avalia('05c_sem_cotacao_valor_zero_recusa', 0, 'id-05c',
 SELECT pg_temp.conta('06_pendencia_nao_vira_pedido', '0',
   $$SELECT count(*)::text FROM public.lalamove_orders$$);
 
-NAO TRATADA: \\echo '-- caso 8: idempotencia - repetir o mesmo pedido e mesmo valor nao duplica pendencia'
+\echo '-- caso 8: idempotencia - repetir o mesmo pedido e mesmo valor nao duplica pendencia'
 SELECT pg_temp.avalia('08a_repete_mesma_chave', 150.01, 'id-02',
   '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}}]'::jsonb, '{}'::jsonb, 'pendente/valor/teto=150.00');
 SELECT pg_temp.conta('08b_uma_pendencia_por_chave_valor', '1',
@@ -101,7 +104,7 @@ SELECT pg_temp.conta('10f_recusar_com_2fa_grava_motivo', 'recusada/sem verba', $
 SELECT pg_temp.avalia('10g_recusada_devolve_recusada', 80.00, 'id-03',
   '[{"coordinates":{"lat":"-25.4284","lng":"-49.2733"}}]'::jsonb, '{}'::jsonb, 'recusada/regiao/teto=150.00');
 
-NAO TRATADA: \\echo '-- casos 11 e 12: teto editavel - valor invalido recusa, quem muda fica no historico'
+\echo '-- casos 11 e 12: teto editavel - valor invalido recusa, quem muda fica no historico'
 SELECT pg_temp.conta('11a_teto_negativo_recusado', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT public.corrida_definir_teto(-1, 'teste')::text$$);
 SELECT pg_temp.conta('11b_teto_texto_recusado', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT public.corrida_definir_teto('abc'::numeric, 'teste')::text$$);
 SELECT pg_temp.conta('11c_teto_zero_recusado', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT public.corrida_definir_teto(0, 'teste')::text$$);

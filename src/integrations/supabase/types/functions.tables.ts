@@ -1,4 +1,4 @@
-﻿import type { Database, Json } from "../types";
+import type { Database, Json } from "../types";
 
 export type functions_t = {
       admin_assign_user_role: {

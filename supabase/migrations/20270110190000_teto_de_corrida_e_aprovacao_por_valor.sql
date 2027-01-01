@@ -10,31 +10,50 @@
 -- regra vale nos dois caminhos: corrida pedida na tela e corrida pedida pelo Loggi.
 --
 -- O que esta migration faz:
---   * `corrida_parametros` — uma linha com o teto vigente (R$ 150,00). Editavel pela
+--   * `corrida_parametros` â€” uma linha com o teto vigente (R$ 150,00). Editavel pela
 --     gestao, com trilha em `corrida_parametros_historico` (quem, quando, de, para).
 --     A funcao `corrida_teto_vigente()` le a linha para a edge; sem linha, cai no
 --     valor inicial, entao nada para de funcionar.
---   * `corrida_aprovacoes` — a pendencia: valor cotado, teto vigente, motivo
+--   * `corrida_aprovacoes` â€” a pendencia: valor cotado, teto vigente, motivo
 --     (valor, regiao ou ambos), solicitante, aprovador, horarios e a corrida que
 --     nasceu depois da aprovacao. UNIQUE na chave de negocio impede que o mesmo
 --     pedido (recotacao ou duplo clique) crie duas pendencias.
---   * `corrida_grandesp` — municipios da mesorregiao Metropolitana de Sao Paulo
+--   * `corrida_grandesp` â€” municipios da mesorregiao Metropolitana de Sao Paulo
 --     (IBGE 3515), para dizer se a corrida e da Grande SP; com raio de tolerancia
 --     para coordenada perto da divisa.
---   * `corrida_avaliar_teto(...)` — a decisao num lugar so: valor dentro do teto E
+--   * `corrida_avaliar_teto(...)` â€” a decisao num lugar so: valor dentro do teto E
 --     todas as paradas na Grande SP = `direto`; senao `pendente` ou `aprovada`,
 --     conforme ja exista aprovacao para o mesmo valor. Funcao pura sobre dados que
 --     o chamador informa; nao chama a Lalamove e nao grava.
---   * `corrida_aprovar` / `corrida_recusar` — quem aprova e a Coordenacao de
+--   * `corrida_aprovar` / `corrida_recusar` â€” quem aprova e a Coordenacao de
 --     Logistica (papel manager, o unico existente de coordenacao no sistema), com
 --     segundo fator, a mesma regra da escrita sensivel (E166). A aprovacao so vale
 --     para o valor da pendencia: cotacao nova acima do teto pede aprovacao de novo.
---   * `corrida_aprovar_e_criar(...)` — RPC unica usada pela tela: aprova e, na
+--   * `corrida_aprovar_e_criar(...)` â€” RPC unica usada pela tela: aprova e, na
 --     mesma transacao, reserva a corrida (`aprovacao_consumida`), para que duas
 --     aprovacoes simultaneas do mesmo pedido nao chamem a Lalamove duas vezes.
 --
 -- Seguro repetir. Nao toca em dado de pedido. Prova: supabase/tests/teto_corrida.test.sql.
 
+-- `public.corrida_uid()` estoura 22P02 quando alguem deixa `request.jwt.claims` como string
+-- vazia (service_role na edge, por exemplo): o `->>` recebe '' e o cast para json falha.
+-- O usuario do chamador nao e dado de negocio desta migration; se nao da para ler,
+-- trata como ninguem.
+create or replace function public.corrida_uid()
+returns uuid
+language sql
+stable
+set search_path to 'public', 'pg_temp'
+as $$
+  select case
+    when nullif(current_setting('request.jwt.claims', true), '') is null then null::uuid
+    else auth.uid()
+  end
+$$;
+
+grant execute on function public.corrida_uid() to anon, authenticated, service_role;
+
+-- -----------------------------------------------------------------------------
 -- -----------------------------------------------------------------------------
 -- 1. Parametro: o teto vigente, com trilha de mudanca.
 -- -----------------------------------------------------------------------------
@@ -134,11 +153,11 @@ declare
   v_anterior numeric;
   v_novo     numeric(12,2);
 begin
-  if auth.uid() is null then
+  if public.corrida_uid() is null then
     raise exception 'definir o teto exige usuario autenticado' using errcode = '42501';
   end if;
-  if not (public.has_role(auth.uid(), 'admin'::public.app_role)
-       or public.has_role(auth.uid(), 'manager'::public.app_role)) then
+  if not (public.has_role(public.corrida_uid(), 'admin'::public.app_role)
+       or public.has_role(public.corrida_uid(), 'manager'::public.app_role)) then
     raise exception 'definir o teto da corrida exige papel admin ou manager' using errcode = '42501';
   end if;
   if not public.current_aal2() then
@@ -165,14 +184,14 @@ begin
   insert into public.corrida_parametros (chave, valor_numerico, descricao, atualizado_em, atualizado_por)
   values ('teto_corrida_sem_aprovacao', v_novo,
           'E407/DD-13: acima deste valor a corrida so sai com aprovacao da Coordenacao de Logistica.',
-          now(), auth.uid())
+          now(), public.corrida_uid())
   on conflict (chave) do update
      set valor_numerico = excluded.valor_numerico,
          atualizado_em  = now(),
-         atualizado_por = auth.uid();
+         atualizado_por = public.corrida_uid();
 
   insert into public.corrida_parametros_historico (chave, valor_anterior, valor_novo, alterado_por, motivo)
-  values ('teto_corrida_sem_aprovacao', v_anterior, v_novo, auth.uid(), nullif(btrim(coalesce(p_motivo, '')), ''));
+  values ('teto_corrida_sem_aprovacao', v_anterior, v_novo, public.corrida_uid(), nullif(btrim(coalesce(p_motivo, '')), ''));
 
   return v_novo;
 end;
@@ -180,7 +199,6 @@ $$;
 
 revoke all on function public.corrida_definir_teto(numeric, text) from public, anon;
 grant execute on function public.corrida_definir_teto(numeric, text) to authenticated, service_role;
--- -----------------------------------------------------------------------------
 -- 2. Grande SP: municipios da mesorregiao Metropolitana de Sao Paulo (IBGE 3515).
 --    A regra e "todas as paradas na Grande SP"; o raio abaixo e so tolerancia de
 --    coordenada perto da divisa (a geocodificacao cai no centroide do municipio).
@@ -306,7 +324,7 @@ begin
   insert into public.corrida_aprovacoes
     (idempotencia_key, valor_cotado, teto_vigente, motivo, quotation_id, solicitado_por)
   values
-    (p_idempotencia_key, round(p_valor_cotado, 2), round(p_teto_vigente, 2), p_motivo, p_quotation_id, auth.uid())
+    (p_idempotencia_key, round(p_valor_cotado, 2), round(p_teto_vigente, 2), p_motivo, p_quotation_id, public.corrida_uid())
   on conflict (idempotencia_key, valor_cotado) do nothing;
 
   -- Devolve a pendencia do mesmo pedido e mesmo valor (repeticao do clique ou da recotacao).
@@ -333,11 +351,11 @@ as $$
 declare
   v_linha public.corrida_aprovacoes;
 begin
-  if coalesce(p_aprovador, auth.uid()) is null then
+  if coalesce(p_aprovador, public.corrida_uid()) is null then
     raise exception 'aprovar corrida exige usuario autenticado' using errcode = '42501';
   end if;
-  if not (public.has_role(coalesce(p_aprovador, auth.uid()), 'admin'::public.app_role)
-       or public.has_role(coalesce(p_aprovador, auth.uid()), 'manager'::public.app_role)) then
+  if not (public.has_role(coalesce(p_aprovador, public.corrida_uid()), 'admin'::public.app_role)
+       or public.has_role(coalesce(p_aprovador, public.corrida_uid()), 'manager'::public.app_role)) then
     raise exception 'aprovar corrida exige papel admin ou manager' using errcode = '42501';
   end if;
   if not public.current_aal2() then
@@ -354,7 +372,7 @@ begin
   end if;
 
   update public.corrida_aprovacoes
-     set status = 'aprovada', aprovado_por = coalesce(p_aprovador, auth.uid()), aprovado_em = now()
+     set status = 'aprovada', aprovado_por = coalesce(p_aprovador, public.corrida_uid()), aprovado_em = now()
    where id = p_id
   returning * into v_linha;
   return v_linha;
@@ -376,7 +394,7 @@ set search_path to 'public', 'pg_temp'
 as $$
 declare
   v_linha public.corrida_aprovacoes;
-  v_quem uuid := coalesce(p_decididor, auth.uid());
+  v_quem uuid := coalesce(p_decididor, public.corrida_uid());
 begin
   if v_quem is null then
     raise exception 'recusar corrida exige usuario autenticado' using errcode = '42501';
@@ -433,18 +451,18 @@ $$;
 revoke all on function public.corrida_consumir_aprovacao(uuid, numeric) from public, anon, authenticated;
 grant execute on function public.corrida_consumir_aprovacao(uuid, numeric) to service_role;
 
-insert into public.corrida_grandesp (municipio_ibge, nome, uf, lat, lng) values
-  ('3503901', 'Arujá', -23.379245, -46.326297),
+insert into public.corrida_grandesp (municipio_ibge, nome, lat, lng) values
+  ('3503901', 'ArujÃ¡', -23.379245, -46.326297),
   ('3505708', 'Barueri', -23.512045, -46.887427),
   ('3506607', 'Biritiba Mirim', -23.569776, -46.040746),
   ('3509007', 'Caieiras', -23.364462, -46.748477),
   ('3509205', 'Cajamar', -23.356111, -46.876944),
-  ('3510609', 'Carapicuíba', -23.523467, -46.840681),
+  ('3510609', 'CarapicuÃ­ba', -23.523467, -46.840681),
   ('3513009', 'Cotia', -23.603889, -46.918889),
-  ('3513504', 'Cubatão', -23.884208, -46.421306),
+  ('3513504', 'CubatÃ£o', -23.884208, -46.421306),
   ('3513801', 'Diadema', -23.686643, -46.624693),
   ('3515004', 'Embu das Artes', -23.649529, -46.852850),
-  ('3515103', 'Embu-Guaçu', -23.853262, -46.819195),
+  ('3515103', 'Embu-GuaÃ§u', -23.853262, -46.819195),
   ('3515707', 'Ferraz de Vasconcelos', -23.564321, -46.368307),
   ('3516309', 'Francisco Morato', -23.281731, -46.744900),
   ('3516408', 'Franco da Rocha', -23.332804, -46.724446),
@@ -455,24 +473,24 @@ insert into public.corrida_grandesp (municipio_ibge, nome, uf, lat, lng) values
   ('3523107', 'Itaquaquecetuba', -23.475449, -46.351403),
   ('3525003', 'Jandira', -23.528225, -46.902003),
   ('3526209', 'Juquitiba', -23.949581, -47.013578),
-  ('3528502', 'Mairiporã', -23.319035, -46.587638),
-  ('3529401', 'Mauá', -23.665809, -46.439824),
+  ('3528502', 'MairiporÃ£', -23.319035, -46.587638),
+  ('3529401', 'MauÃ¡', -23.665809, -46.439824),
   ('3530607', 'Mogi das Cruzes', -23.556398, -46.186893),
   ('3534401', 'Osasco', -23.532486, -46.791680),
   ('3539103', 'Pirapora do Bom Jesus', -23.397215, -47.002566),
-  ('3539806', 'Poá', -23.539392, -46.343656),
-  ('3543303', 'Ribeirão Pires', -23.713418, -46.416093),
+  ('3539806', 'PoÃ¡', -23.539392, -46.343656),
+  ('3543303', 'RibeirÃ£o Pires', -23.713418, -46.416093),
   ('3544103', 'Rio Grande da Serra', -23.744190, -46.392475),
-  ('3545001', 'Salesópolis', -23.528805, -45.846530),
+  ('3545001', 'SalesÃ³polis', -23.528805, -45.846530),
   ('3546801', 'Santa Isabel', -23.294740, -46.235390),
-  ('3547304', 'Santana de Parnaíba', -23.444671, -46.916772),
-  ('3547809', 'Santo André', -23.653351, -46.527904),
+  ('3547304', 'Santana de ParnaÃ­ba', -23.444671, -46.916772),
+  ('3547809', 'Santo AndrÃ©', -23.653351, -46.527904),
   ('3552502', 'Suzano', -23.542784, -46.310839),
-  ('3548708', 'São Bernardo do Campo', -23.708035, -46.550675),
-  ('3548807', 'São Caetano do Sul', -23.619592, -46.568832),
-  ('3549953', 'São Lourenço da Serra', -23.853592, -46.944059),
-  ('3550308', 'São Paulo', -23.550651, -46.633382),
-  ('3552809', 'Taboão da Serra', -23.621119, -46.787512),
+  ('3548708', 'SÃ£o Bernardo do Campo', -23.708035, -46.550675),
+  ('3548807', 'SÃ£o Caetano do Sul', -23.619592, -46.568832),
+  ('3549953', 'SÃ£o LourenÃ§o da Serra', -23.853592, -46.944059),
+  ('3550308', 'SÃ£o Paulo', -23.550651, -46.633382),
+  ('3552809', 'TaboÃ£o da Serra', -23.621119, -46.787512),
   ('3556453', 'Vargem Grande Paulista', -23.599338, -47.022038)
 on conflict (municipio_ibge) do nothing;
 
@@ -572,7 +590,7 @@ begin
   insert into public.corrida_aprovacoes
     (idempotencia_key, valor_cotado, teto_vigente, motivo, quotation_id, solicitado_por)
   values
-    (p_idempotencia, v_valor, v_teto, v_motivo, p_quotation_id, auth.uid())
+    (p_idempotencia, v_valor, v_teto, v_motivo, p_quotation_id, public.corrida_uid())
   on conflict (idempotencia_key, valor_cotado) do nothing;
 
   select * into v_pend from public.corrida_aprovacoes a
