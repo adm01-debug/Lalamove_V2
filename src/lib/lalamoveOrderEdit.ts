@@ -9,6 +9,7 @@
  * Fonte: docs/LALAMOVE_MASTER_ANALYSIS.md (Bloco B) + errata de produção.
  */
 
+import { TELEFONE_RESTRITO } from '@/lib/telefoneRestrito';
 import type { LalamoveOrderStatus } from '@/types/lalamove';
 import { formatCurrency } from '@/lib/format';
 
@@ -288,6 +289,19 @@ export function validateEditOrderStops(
       return {
         valid: false,
         error: `Parada ${stop.stopIndex + 1}: informe o nome do contato.`,
+        changedIndexes,
+      };
+    }
+    // A edicao reenvia a lista inteira: a mascara gravaria por cima do numero verdadeiro.
+    const oculto = stop.contactPhone.includes(TELEFONE_RESTRITO)
+      ? 'o telefone'
+      : stop.remarks.includes(TELEFONE_RESTRITO)
+        ? 'o telefone na observação'
+        : null;
+    if (oculto) {
+      return {
+        valid: false,
+        error: `Parada ${stop.stopIndex + 1}: ${oculto} está oculto para o seu perfil. Digite o número ou peça a edição a um gerente.`,
         changedIndexes,
       };
     }

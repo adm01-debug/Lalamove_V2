@@ -2,10 +2,11 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { KeyRound, Copy, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
-import type { Stop } from './tipos';
+import type { Stop, StopProof } from './tipos';
 
 interface DeliveryCodesData {
   stopsData: Stop[] | undefined;
+  proofsData: StopProof[] | undefined;
   stopsError: boolean;
   stopsFetching: boolean;
   refetchStops: () => unknown;
@@ -13,6 +14,7 @@ interface DeliveryCodesData {
 
 export function DeliveryCodesSection({
   stopsData,
+  proofsData,
   stopsError,
   stopsFetching,
   refetchStops,
@@ -44,7 +46,8 @@ export function DeliveryCodesSection({
         const stops = (stopsData ?? []) as Stop[];
         const codes = stops
           .map((s) => {
-            const proof = s.lalamove_stop_proofs?.[0];
+            const proof =
+              s.lalamove_stop_proofs?.[0] ?? proofsData?.find((p) => p.stop_id === s.id);
             return proof?.delivery_code
               ? {
                   stopId: s.id,
