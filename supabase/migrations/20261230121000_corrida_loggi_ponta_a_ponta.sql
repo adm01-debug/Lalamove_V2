@@ -208,11 +208,13 @@ revoke all on function public.promo_corrida_do_loggi_motorista(uuid) from public
 grant execute on function public.promo_corrida_do_loggi_motorista(uuid) to service_role;
 
 -- -----------------------------------------------------------------------------
--- 5. Tratador da inbox. O `eventos_tratador_do_sistema(uuid)` ja existe e e da
---    20270110025000 (`eventos_tratador_dos_alertas`): ela trata os alertas e
---    devolve `{"sem_tratador": true}` para o resto. Esta migration acrescenta
---    `corrida.solicitada` a ela e mantem o nome que o kit procura. Criar outro
---    corpo com o mesmo nome apagaria o tratador dos alertas.
+-- 5. Tratador da inbox. Esta migration cria `eventos_tratador_do_sistema(uuid)`,
+--    que e o nome que o kit procura: trata `corrida.solicitada` e repassa o resto
+--    para `eventos_tratador_dos_alertas(uuid)`, quando ele existir. Nenhuma
+--    migration deste repositorio cria essa funcao (conferido em 10/01/2027: a busca
+--    no historico so acha esta chamada), entao a chamada e dinamica e protegida
+--    por `to_regprocedure`: sem ela, o evento sai como `sem_tratador` e o kit o
+--    recoloca em `eventos_reprocessar_sem_tratador` quando a funcao aparecer.
 -- -----------------------------------------------------------------------------
 create or replace function public.eventos_tratador_do_sistema(p_evento_id uuid)
 returns jsonb
@@ -245,10 +247,12 @@ begin
 
   -- Resto dos tipos: quem responde e o tratador dos alertas (20270110025000).
   -- Sem ele, o evento fica como sem tratador, que e o certo para tipo de outro sistema.
+  -- Chamada dinamica: sem a funcao nao ha erro em tempo de execucao, nem no plano
+  -- do `select` anterior, e o evento fica para o reprocessamento.
   if to_regprocedure('public.eventos_tratador_dos_alertas(uuid)') is null then
     return jsonb_build_object('sem_tratador', true);
   end if;
-  v_ret := public.eventos_tratador_dos_alertas(p_evento_id);
+  execute 'select public.eventos_tratador_dos_alertas($1)' into v_ret using p_evento_id;
   if v_ret is not null and jsonb_typeof(v_ret) = 'object' and coalesce(v_ret ->> 'sem_tratador', '') = 'true' then
     return jsonb_build_object('sem_tratador', true);
   end if;

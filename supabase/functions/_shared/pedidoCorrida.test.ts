@@ -3,6 +3,8 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/testing/asserts.ts";
 import { lerPedidoCorrida } from "../_shared/pedidoCorrida.ts";
 
+const chamadasRpc: Array<{ nome: string; args: Record<string, unknown> }> = [];
+
 function fakeSupabase(opts: {
   pedido?: Record<string, unknown> | null;
   rpcData?: Record<string, unknown> | null;
@@ -16,8 +18,10 @@ function fakeSupabase(opts: {
       const q = { select: () => q, eq: () => q, maybeSingle: () => Promise.resolve({ data: pedido, error: null }) };
       return q;
     },
-    rpc: (_nome: string, _args: Record<string, unknown>) =>
-      Promise.resolve({ data: opts.rpcData ?? null, error: opts.rpcErro ? { message: "nao instalada" } : null }),
+    rpc: (nome: string, args: Record<string, unknown>) => {
+      chamadasRpc.push({ nome, args });
+      return Promise.resolve({ data: opts.rpcData ?? null, error: opts.rpcErro ? { message: "nao instalada" } : null });
+    },
   } as never;
 }
 
@@ -34,6 +38,8 @@ Deno.test("corrida pedida pelo Loggi devolve loggi_corrida_id, primeiro nome e p
     motorista_primeiro_nome: "Carlos",
     veiculo_placa: "ABC1D23",
   });
+  assertEquals(chamadasRpc, [{ nome: "promo_corrida_do_loggi_motorista", args: { p_lalamove_order_id: "c1" } }]);
+  chamadasRpc.length = 0;
 });
 
 Deno.test("corrida nascida na tela: origem e motorista ficam nulos", async () => {

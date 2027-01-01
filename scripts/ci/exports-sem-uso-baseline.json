@@ -180,10 +180,6 @@
     "nome": "PassoDoPedido"
   },
   {
-    "arquivo": "src/components/orders/orderDetail/tipos.ts",
-    "nome": "StopProof"
-  },
-  {
     "arquivo": "src/components/pwa/OfflineIndicator.tsx",
     "nome": "ConnectionQuality"
   },

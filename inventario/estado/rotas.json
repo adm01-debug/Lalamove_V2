@@ -6,7 +6,7 @@
     "rotas_protegidas": 45,
     "rotas_com_mfa": 16,
     "itens_de_menu": 45,
-    "hooks_distintos": 239,
+    "hooks_distintos": 240,
     "problemas": 0
   },
   "rotas": [
@@ -208,7 +208,8 @@
       ],
       "rpcs": [],
       "tabelas": [
-        "alert_configurations"
+        "alert_configurations",
+        "alert_configurations_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -1738,7 +1739,7 @@
       "edges": [],
       "rpcs": [],
       "tabelas": [
-        "alerts_sent",
+        "alerts_sent_operator_view",
         "notification_messages",
         "order_geo_events"
       ],
@@ -1763,7 +1764,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 62,
+      "arquivos_lidos": 63,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1822,6 +1823,10 @@
           "arquivo": "src/hooks/useRecentOrders.ts"
         },
         {
+          "nome": "useOrderStopProofs",
+          "arquivo": "src/hooks/useOrderStopProofs.ts"
+        },
+        {
           "nome": "useOrderSubmission",
           "arquivo": "src/components/orders/newOrder/useOrderSubmission.ts"
         },
@@ -1866,7 +1871,8 @@
         "active_tracking",
         "feature_flags",
         "lalamove_orders",
-        "lalamove_stops",
+        "lalamove_stop_proofs",
+        "lalamove_stops_operator_view",
         "notification_messages",
         "orders_operator_view",
         "permissions",
@@ -2548,7 +2554,8 @@
         "upsert_runtime_error"
       ],
       "tabelas": [
-        "alert_configurations"
+        "alert_configurations",
+        "alert_configurations_operator_view"
       ],
       "imports_quebrados": []
     },
@@ -2852,7 +2859,7 @@
       "tabelas": [
         "alerts",
         "lalamove_orders",
-        "lalamove_stops",
+        "lalamove_stops_operator_view",
         "message_templates",
         "messaging_settings",
         "messaging_usage",
@@ -4295,6 +4302,12 @@
     },
     "useOrderStats": {
       "arquivo": "src/hooks/useRecentOrders.ts",
+      "rotas": [
+        "/orders"
+      ]
+    },
+    "useOrderStopProofs": {
+      "arquivo": "src/hooks/useOrderStopProofs.ts",
       "rotas": [
         "/orders"
       ]

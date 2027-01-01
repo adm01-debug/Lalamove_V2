@@ -152,6 +152,22 @@ async function instalarFixtures(
       body: JSON.stringify(objetoUnico ? corpo[0] : corpo),
     });
   });
+  // Mesma razão para a configuração de alerta: a tela lê de `alert_configurations_operator_view`
+  // depois que a tabela fechou para leitura (20270110023000).
+  await page.route(/\/rest\/v1\/alert_configurations_operator_view(\?|$)/, (rota) => {
+    const corpo = linhas['alert_configurations'] ?? [];
+    const faixa = corpo.length === 0 ? '0-0/0' : `0-${corpo.length - 1}/${corpo.length}`;
+    return rota.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'content-range': faixa,
+        'content-profile': 'public',
+        'access-control-expose-headers': 'content-range, content-profile',
+      },
+      body: JSON.stringify(corpo),
+    });
+  });
   // Item 547: tabela extra pedida pela fixture (ex.: notification_messages,
   // lalamove_status_history) tambem responde o corpo da fixture.
   const tabelas = Array.from(new Set([...TABELAS_VAZIAS, ...Object.keys(linhas)]));
