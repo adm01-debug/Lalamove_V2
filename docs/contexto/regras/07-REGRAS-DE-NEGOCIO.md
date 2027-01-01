@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `421cf574f9` · branch `main` · 2027-01-01 04:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9723dfb225` · branch `main` · 2027-01-01 08:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -79,13 +79,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events_old` | Authorized roles can view tracking events | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role)` |  |
 | `cron_job_logs` | Admins can view cron logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `password_reset_tokens` | Authenticated can insert own reset tokens | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
-| `drivers` | Admins managers can view all drivers | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `drivers` | Operators can view drivers limited | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role)` |  |
-| `lalamove_orders` | Admins managers can view all orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
-| `lalamove_orders` | Operators can view orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role)` |  |
 | `driver_locations` | Admins managers can view all locations | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `driver_locations` | Operators can view active delivery locations only | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )` |  |
-| `lalamove_stops` | Admins managers can view all stops | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `lalamove_stops` | Operators can view stops limited | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator'::app_role)` |  |
 | `runtime_error_logs` | Admins managers can view error logs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `runtime_error_logs` | Admins can update error logs | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
@@ -100,7 +96,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_devices` | Users can manage own devices | ALL | authenticated | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `user_devices` | Users can view own devices | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
 | `new_device_alerts` | Users can view own device alerts | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
-| `lalamove_orders` | Viewers can view orders | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `drivers` | Viewers can view drivers | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `alerts` | Viewers can view alerts | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
 | `driver_evaluations` | Viewers can view driver evaluations | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'viewer'::app_role)` |  |
@@ -263,8 +258,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `tracking_events` | Service role full access tracking events | ALL | service_role | permissive | `true` | `true` |
 | `alerts` | Service role full access alerts | ALL | service_role | permissive | `true` | `true` |
 | `alerts_sent` | Service role full access alerts sent | ALL | service_role | permissive | `true` | `true` |
-| `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
-| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `user_roles` | MFA admins can insert roles | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
 | `user_roles` | MFA admins can update roles | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |
 | `user_roles` | MFA admins can delete roles | DELETE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') and public.current_aal2()` |  |
@@ -275,6 +268,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Admins can update permissions | UPDATE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |
 | `permissions` | Admins can delete permissions | DELETE | authenticated | permissive | `public.has_role((SELECT auth.uid()), 'admin') AND public.current_aal2()` |  |
 | `lalamove_orders` | ve_quem_tem_papel | SELECT | authenticated | permissive | `current_setting('teste.papel', true) = 'operador'` |  |
+| `lalamove_orders` | Admins managers can view all orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')` |  |
+| `lalamove_orders` | Operators can view orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'operator')` |  |
+| `lalamove_orders` | Viewers can view orders | SELECT | authenticated | permissive | `has_role(auth.uid(), 'viewer')` |  |
+| `lalamove_stops` | Admins managers can view all stops | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')` |  |
+| `drivers` | Admins managers can view all drivers | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')` |  |
+| `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin')` |  |
+| `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
 | `lalamove_uapi_snapshot` | equipe le snapshot uapi | SELECT | authenticated | permissive | `true` |  |
 | `alert_configurations` | Managers can insert alert configs | INSERT | authenticated | permissive |  | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')) AND public.current_aal2()` |
 | `alert_configurations` | Admins managers can view alert configs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
@@ -297,7 +297,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
-| `drivers` | `id` | PK |
+| `drivers` | `id` | PK; default gen_random_uuid() |
+| `drivers` | `created_at` | default now() |
+| `drivers` | `updated_at` | default now() |
 | `lalamove_orders` | `id` | PK |
 | `lalamove_orders` | `status` | obrigatório |
 | `lalamove_orders` | `updated_at` | default '2000-01-01' |
@@ -431,6 +433,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_roles` | `user_id` | obrigatório |
 | `user_roles` | `role` | obrigatório |
 | `user_roles` | `is_active` | default true |
+| `user_roles` | `created_at` | default now() |
+| `user_roles` | `updated_at` | default now() |
 | `permissions` | `id` | PK; default gen_random_uuid() |
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
@@ -584,11 +588,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `map_settings_overrides` | `id` | PK; default gen_random_uuid() |
 | `map_settings_overrides` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `map_settings_overrides` | `context_key` | obrigatório |
-| `map_settings_overrides` | `created_at` | default now() |
-| `map_settings_overrides` | `updated_at` | default now() |
-| `map_settings_overrides` | `(tabela)` | UNIQUE(user_id, context_key) |
-| `contract_version_usage` | `id` | PK; default gen_random_uuid() |
-| … +534 linhas — lista completa em `context.json` | | |
+| … +550 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -644,7 +644,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_auditar_decisao_da_fila | AFTER UPDATE OF STATUS | `driver_approval_queue` | `auditar_decisao_da_fila` |  |
 | so_acrescenta | BEFORE UPDATE OR DELETE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
 | so_acrescenta_truncate | BEFORE TRUNCATE | `pedido_telefones_digitados` | `pedido_telefones_digitados_so_acrescenta` |  |
-| trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
 | tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
@@ -654,6 +653,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robo_guardar_versao | AFTER INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_guardar_versao` |  |
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
+| trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | trg_job_queue_webhook_status | AFTER UPDATE OF STATUS | `job_queue` | `entregar_webhook_status_job` | `NEW.status IN ('COMPLETED', 'FAILED') AND OLD.status IS DISTINCT FROM NEW.status` |
 | trg_job_queue_alerta_status | AFTER UPDATE OF STATUS | `job_queue` | `registrar_alerta_status_job` | `NEW.status = 'FAILED' AND OLD.status IS DISTINCT FROM NEW.status` |
 
@@ -708,6 +708,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_assign_user_role` | gestao de papeis exige admin com MFA validada (aal2) | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
 | `admin_assign_user_role` | usuario nao encontrado: informe uuid ou e-mail cadastrado | `supabase/migrations/20270109150000_auditoria_de_acoes_administrativas.sql` |
 | `pedido_telefones_digitados_so_acrescenta` | telefone_digitado_nao_se_apaga | `supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_sem_id: corrida.solicitada sem loggi_corrida_id | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_tipo_invalido: % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_sem_paradas: corrida % precisa de coleta e entrega | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_valor_ilegivel: corrida % recebeu valor_maximo % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_valor_invalido: corrida % recebeu valor_maximo % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_receber` | corrida_duplicada: % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_vincular` | vinculo_incompleto | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: pedido % ja atende outra corrida | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -770,6 +781,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `assert_true` | FALHOU: % | `supabase/tests/02_scenarios.sql` |
 | `conferir_agregados` | % divergiu do fixture: % | `supabase/tests/agregados_de_entrega.test.sql` |
+| `unschedule` | could not find valid entry for job ''%'' | `supabase/tests/corrida_loggi.setup.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -777,6 +789,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
+| `drivers` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_orders` | `status` | `PENDING`, `MATCHED`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
 | `lalamove_orders` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1596,8 +1609,10 @@ _nenhum item encontrado_
 | `lalamove_stops_operator_view` | `SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s` |
 | `notification_messages_operator_view` | `SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text …` |
 | `alerts_sent_operator_view` | `SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN h …` |
+| `promo_corridas_a_vincular` | `select c.loggi_corrida_id, c.tipo, c.valor_maximo, c.pedida_em, c.criada_por, c.ultimo_erro, case when c.lalamove_order_id is null then 'sem_pedido_lalamove' else 'vinculada' end as situacao from public.promo_corrida_do_loggi c where c.lalamove_order_id is null and (public.has_role(auth.uid(), 'admi …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `tarefa_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem` |
+| `vault.decrypted_secrets` | `SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -2565,6 +2580,7 @@ _nenhum item encontrado_
 | `VALUES (NULL, p_challenge, 'authentication', now() + interval '5 minutes', p_ip)` | `supabase/migrations/20270109110000_limite_de_desafio_de_passkey.sql` |
 | `WHERE expires_at < now() - interval '1 hour';` | `supabase/migrations/20270109110000_limite_de_desafio_de_passkey.sql` |
 | `now() + interval '2 hours', now() + interval '2 hours', now(), 'COMPLETED'` | `supabase/migrations/20270109140000_backfill_delay_minutes.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < pg_catalog.now() - interval '5 minutes')` | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -3003,7 +3019,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 
-## K. Testes como especificação (4744 testes em 588 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4750 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3170,6 +3186,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/lalamoveContract.test.ts` | 9 | contrato Lalamove — fixtures reais · parseia a resposta de cotação preservando o TTL de 5 minutos · trata driverId vazio na criação como  · normaliza o status do webhook para o enum canônico … |
 | `src/pages/error-state.test.tsx` | 9 | estado de erro em paginas de dados (item 421) · SystemHealthPage: falha mostra aviso e botao de tentar novamente em vez de tela vazia · SystemHealthPage: enquanto carrega mostra o indicador de carregamento · ContactsPage: falha na listagem mostra aviso e botao de tentar novamente … |
 | `src/pages/__tests__/AlertConfigurationsPage.banner.test.tsx` | 9 | AlertConfigurationsPage — aviso de canal sem destino (QA-155) · o botao Configurar aponta para o cartao do alerta pendente · o cartao pendente abre direto no formulario do canal que falta · nao mostra o aviso quando todos os canais ligados tem destino … |
+| `supabase/functions/_shared/corridaEventos.test.ts` | 9 | sem destino ativo nao chama eventos_publicar (nao polui a fila de falha) · com destino, publica corrida.status@1 com ids e chave de negocio por estado · E284: corrida pedida pelo Loggi leva o loggi_corrida_id nos ids e o motorista so quando ha · E284: corrida nascida na tela nao leva dado de motorista no barramento … |
 | `supabase/functions/_shared/describe.test.ts` | 9 | todos os contratos registrados sao descritiveis · contrato desconhecido devolve null · a versao descontinuada aparece sinalizada com sunset · o JSON Schema do contrato traz os campos obrigatorios do schema real … |
 | `supabase/functions/escalate-alerts/mensagem.test.ts` | 9 | tituloEscalonado: marca o alerta como escalonado · tituloEscalonado: reentrega nao empilha prefixo · tituloEscalonado: titulo vazio nao gera prefixo solto com sobra · corpoEscalonado: prazo em minutos quando arredonda … |
 | `supabase/functions/job-worker/geo-backfill-orders.test.ts` | 9 | grava coordenada de coleta e entrega e marca provedor/precisão · endereço sem número liga requires_address_review · precisão low liga requires_address_review · lado que já tem coordenada não é recotado nem sobrescrito … |
@@ -3242,7 +3259,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/postgrest.test.ts` | 7 | escapeIlike · entrega o valor entre aspas, unico jeito de a virgula sobreviver · escapa a aspa e a barra invertida, que fecham o valor · nao mutila o termo … |
 | `src/pages/__tests__/abaNaUrl.test.ts` | 7 | aba na URL (UX-154) · %s le a aba de ?aba= · %s nao voltou a usar aba fixa · cada pagina declara os valores validos da propria aba … |
 | `src/pages/map-tools/__tests__/GeocodingRouteTabs.test.tsx` | 7 | GeocodingTab · mostra a sugestao escolhida com as coordenadas retornadas pelo provedor · lista os resultados da geocodificacao direta ao clicar em Buscar coordenadas · RouteTab … |
-| `supabase/functions/_shared/corridaEventos.test.ts` | 7 | sem destino ativo nao chama eventos_publicar (nao polui a fila de falha) · com destino, publica corrida.status@1 com ids e chave de negocio por estado · chave muda por estado e e estavel para o mesmo estado · COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio) … |
 | `supabase/functions/_shared/dispatcher.test.ts` | 7 | bearerToken: extrai o token e recusa header sem Bearer · isCronCaller: chave do vault entra sem consultar a Auth API · isCronCaller: apikey sozinho nao autoriza (o cron manda os dois) · isCronCaller: token de anon nega … |
 | `supabase/functions/_shared/lalamove-rate-limits.test.ts` | 7 | etapa 205: le o header com sufixo de endpoint (formato real da Lalamove) · etapa 205: uso de 20 de 100 vira 0.94 em fracao (escala do trigger) · etapa 205: reset em milissegundos e aceito · etapa 205: header sem sufixo continua como fallback … |
 | `supabase/functions/_shared/messaging/colaboradores-dp.test.ts` | 7 | chaveEmail nao confunde grupo @g.us com e-mail · e-mail do colaborador vira telefone do espelho do DP (celular antes do fixo) · e-mail fora do espelho ou sem telefone vira semDestino · telefone direto e grupo @g.us sao aceitos; repetido e invalido sao tratados … |
@@ -3307,7 +3323,7 @@ _nenhum item encontrado_
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
 | `supabase/functions/password-reset-request/rules.test.ts` | 6 | normalizeEmail: caixa, espacos e formato · normalizeEmail aceita acento e mais na parte local · createLimiter bloqueia depois do teto e libera na janela seguinte · createLimiter: chave separada por e-mail nao interfere no IP … |
 | `supabase/functions/send-notification/recipients.test.ts` | 6 | normaliza o formato do trigger e descarta o que não tem canal ou destino · entrada que não é array devolve lista vazia, sem lançar · une pedido + configuração preservando os dois · mesmo destino no pedido e na configuração sai uma vez só … |
-| … +288 linhas — lista completa em `context.json` | | |
+| … +289 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

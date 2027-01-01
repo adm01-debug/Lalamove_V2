@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `421cf574f9` · branch `main` · 2027-01-01 04:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9723dfb225` · branch `main` · 2027-01-01 08:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -28,18 +28,19 @@
 | `contract_version_usage` | Uso de versoes de contrato por periodo. | 8 colunas | migration |
 | `contract_version_usage_monthly` | Agregado mensal de uso de versoes de contrato. | 9 colunas | migration |
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cron_job_logs` | Historico de execucoes dos cron jobs do sistema com duracao e resultado. | 9 colunas | migration |
 | `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 4 colunas | migration |
 | `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
 | `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 9 colunas | migration |
 | `driver_locations` | Historico detalhado de posicoes GPS dos motoristas. | 9 colunas | migration |
-| `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 2 colunas | migration |
+| `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 12 colunas | migration |
 | `edge_secrets` | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. | 4 colunas | migration |
 | `email_verifications` | Tokens de verificacao de email com expiracao. | 7 colunas | migration |
-| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_destinos` | Destinos do barramento. corrida.status e assinado por loggi e champions:  | 8 colunas | migration |
 | `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `ext_cargos` | Espelho de Departamento_Pessoal_V3.cargos. Fonte unica: DP. | 6 colunas | migration |
 | `ext_colaboradores` | Espelho de Departamento_Pessoal_V3.colaboradores. Fonte unica: DP. Sem cpf, salario ou dados bancarios (LGPD). | 15 colunas | migration |
 | `ext_contatos` | Espelho de Singu_V2.contacts. Fonte unica: Singu. | 10 colunas | migration |
@@ -81,6 +82,7 @@
 | `messaging_settings` | Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada. | 10 colunas | migration |
 | `messaging_usage` | Consumo diario de mensageria por canal e provedor (etapa 81). Alimenta o teto mensal (Z5). | 7 colunas | migration |
 | `mfa_sessions` | Sessoes MFA (TOTP) registradas por usuario. | 10 colunas | migration |
+| `net.http_chamadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `new_device_alerts` | Alertas de novo dispositivo detectado no login. | 8 colunas | migration |
 | `notification_messages` | Etapa 73: ledger de mensagens (outbound e inbound) ao motorista e aos contatos. Substitui alerts_sent como fonte de timeline; alerts_sent continua sendo escrito ate a etapa 138 migrar a tela. | 32 colunas | migration |
 | `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 4 colunas | migration |
@@ -129,8 +131,9 @@
 | `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
 | `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
 | `user_preferences` | Preferencias de UI por usuario (tema, idioma, densidade, acessibilidade). Espelho do localStorage. | 4 colunas | migration |
-| `user_roles` | Roles atribuidas a cada usuario (RBAC). | 5 colunas | migration |
+| `user_roles` | Roles atribuidas a cada usuario (RBAC). | 10 colunas | migration |
 | `vault.decrypted_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `vault.secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `web_vitals` | Web Vitals enviados pelo navegador em producao (edge web-vitals). Leitura: manager/admin. | 10 colunas | migration |
 | `webauthn_challenges` | Challenges WebAuthn para fluxo de autenticacao sem senha. | 7 colunas | migration |
 | `webhook_events` | Log completo de todos webhooks recebidos do Lalamove. | 1 colunas | migration |
@@ -354,20 +357,14 @@ _nenhum item encontrado_
 | coluna | coluna `blacklisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `completed_deliveries` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `count` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `created_at` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `failure_rate` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `name` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `phone` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `photo_url` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `preferred_channel` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `rating` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_level` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `risk_score` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `status` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `success_rate` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `total_deliveries` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `vehicle_plate` usada no código não existe no schema de `drivers` |  |
-| coluna | coluna `vehicle_type` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whatsapp_status` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `whitelisted` usada no código não existe no schema de `drivers` |  |
 | coluna | coluna `auto_notify_supplier` usada no código não existe no schema de `lalamove_orders` |  |
@@ -396,11 +393,6 @@ _nenhum item encontrado_
 | coluna | coluna `supplier_contact` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `total_cost` usada no código não existe no schema de `lalamove_orders` |  |
 | coluna | coluna `vehicle_type` usada no código não existe no schema de `lalamove_orders` |  |
-| coluna | coluna `assigned_at` usada no código não existe no schema de `user_roles` |  |
-| coluna | coluna `assigned_by` usada no código não existe no schema de `user_roles` |  |
-| coluna | coluna `created_at` usada no código não existe no schema de `user_roles` |  |
-| coluna | coluna `notes` usada no código não existe no schema de `user_roles` |  |
-| coluna | coluna `updated_at` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
@@ -489,6 +481,7 @@ _nenhum item encontrado_
 | rpc | RPC `funcao` chamada mas não definida nas migrations/types | `scripts/ci/gerar-matriz-edge-tabela.mjs` |
 | rpc | RPC `get_order_stats` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/ci/gerar-matriz-edge-tabela.mjs`<br>`scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `promo_corrida_do_loggi_motorista` chamada mas não definida nas migrations/types | `supabase/functions/_shared/pedidoCorrida.ts` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `rpc_inexistente` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `y` chamada mas não definida nas migrations/types | `scripts/db-audit/supabase-usage-guard.mjs` |
@@ -512,6 +505,7 @@ _nenhum item encontrado_
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
+- `drivers.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -540,7 +534,7 @@ _nenhum item encontrado_
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 37/127 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …
+- 39/130 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

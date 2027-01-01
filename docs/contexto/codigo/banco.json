@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 383,
+ "migrations": 385,
  "seeds": [],
  "avisos": [
-  "37 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "43 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -143,6 +143,7 @@
   "notification_messages_operator_view",
   "orders_operator_view",
   "orders_safe_view",
+  "promo_corridas_a_vincular",
   "vw_cadastros_externos",
   "vw_colaboradores"
  ],
@@ -195,6 +196,7 @@
   "eventos_destino_ativar",
   "eventos_destino_salvar",
   "eventos_finalizar",
+  "eventos_invoke_despachante",
   "eventos_publicar",
   "eventos_receber",
   "eventos_reenfileirar",
@@ -205,6 +207,7 @@
   "eventos_reservar_lote",
   "eventos_rota_testar",
   "eventos_segredo_destino",
+  "eventos_tratador_do_sistema",
   "exigir_papel_de_aprovacao",
   "geo_audit_config",
   "geo_budget_notify_if_needed",
@@ -293,6 +296,9 @@
   "pg_temp",
   "prazo_do_pedido_antes_de_gravar",
   "process_job_queue",
+  "promo_corrida_do_loggi_motorista",
+  "promo_corrida_do_loggi_receber",
+  "promo_corrida_do_loggi_vincular",
   "provision_tracking_partitions",
   "prune_tracking_events_partitions",
   "public",
@@ -852,6 +858,11 @@
    "agenda": "* * * * *",
    "migration": "20251226010001_configure_pg_cron.sql",
    "chama_edge": "escalate-alerts"
+  },
+  {
+   "nome": "promo-eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20270110026000_corrida_loggi_ponta_a_ponta.sql"
   },
   {
    "nome": "provision-tracking-partitions",
@@ -10563,6 +10574,119 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "promo_corrida_do_loggi": {
+   "colunas": {
+    "atualizada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "champions_pedido_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "criada_por": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'evento'",
+     "ref": null
+    },
+    "lalamove_order_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "lalamove_orders"
+    },
+    "loggi_coleta_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "loggi_corrida_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "loggi_entrega_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "pedida_pelo_evento": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_maximo": {
+     "tipo": "numeric(12,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "promo_corrida_do_loggi_order_unico",
+     "colunas": "lalamove_order_id",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "lalamove_order_id->lalamove_orders"
+   ],
+   "criada_em": "20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "public": {
    "colunas": {},
    "rls": false,
@@ -13143,6 +13267,11 @@
   },
   {
    "nome": "navegacao_wizard_funil",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "promo_corrida_do_loggi_motorista",
    "definida": true,
    "usada_em": 1
   },

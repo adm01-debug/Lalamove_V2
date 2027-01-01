@@ -4650,6 +4650,7 @@
    "supabase/functions/_shared/networkGuard.ts",
    "supabase/functions/_shared/order-status-vocabulary.ts",
    "supabase/functions/_shared/orderStatus.ts",
+   "supabase/functions/_shared/pedidoCorrida.ts",
    "supabase/functions/_shared/phone.ts",
    "supabase/functions/_shared/queryTelemetry.ts",
    "supabase/functions/_shared/resilienciaIntegracao.ts",

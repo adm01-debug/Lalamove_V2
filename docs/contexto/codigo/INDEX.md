@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `421cf574f9ff6f391231aacb0eca1091d4aed08d` (2027-01-01T01:39:30-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `9723dfb2254911756d257bb2917a76c352d14f55` (2027-01-01T08:11:40Z).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1516), SQL (450), Markdown (195), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1517), SQL (456), Markdown (195), JavaScript (170), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2492 |
-| arquivos_codigo | 1684 |
-| linhas_codigo | 245150 |
+| arquivos_total | 2499 |
+| arquivos_codigo | 1685 |
+| linhas_codigo | 245289 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -46,10 +46,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | componentes | 348 |
 | hooks | 159 |
 | edge_functions | 37 |
-| tabelas | 107 |
-| migrations | 383 |
-| cron_jobs | 39 |
-| testes | 711 |
+| tabelas | 108 |
+| migrations | 385 |
+| cron_jobs | 40 |
+| testes | 714 |
 | workflows | 13 |
 | scripts | 151 |
 | docs_md | 195 |
@@ -59,7 +59,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - componentes: src/components (213), src/pages (127), src/hooks (6)
 - hooks: src/hooks (126), src/components (27), src/pages (4)
 - servicos_logica: src/lib (76), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (303), supabase/functions/<edge> (191), co-localizado (*.test) (79)
+- testes: co-localizado (__tests__) (303), supabase/functions/<edge> (192), co-localizado (*.test) (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (50), scripts/legacy (21), scripts/db-audit (20)
@@ -216,7 +216,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `dp-sync` — tabelas: ext_cargos, ext_colaboradores, ext_departamentos; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `escalate-alerts` [Notificações/Alertas] (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `evaluate-driver` [Motoristas] (verify_jwt=false) — tabelas: alerts, driver_approval_queue, driver_evaluations, drivers, lalamove_orders, rate_limit_logs, risk_rules; chamada por 3 arquivo(s) do front
-- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
+- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
 - `external-companies` [Dados externos] — tabelas: vw_cadastros_externos; chamada por 1 arquivo(s) do front
 - `external-db-bridge` [Dados externos] — tabelas: query_telemetry; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -277,6 +277,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - `navegacao-alerta-regressao` 0 11 * * 1 (20261219121010_navegacao_alerta_regressao.sql)
 - `notification_messages_scrub_bodies` 25 4 * * * (20261125120000_notification_ledger.sql)
 - `process-job-queue` * * * * * → edge escalate-alerts (20251226010001_configure_pg_cron.sql)
+- `promo-eventos-despachante-1min` * * * * * (20270110026000_corrida_loggi_ponta_a_ponta.sql)
 - `provision-tracking-partitions` 5 0 1 * * (20260711192431_6df39da5-eab7-41bd-8d4e-f6f7ad4e777e.sql)
 - `prune-tracking-partitions` 20 0 2 * * (20260711192632_782b3feb-4233-4a31-85ae-def6a74cec82.sql)
 - `refresh-cache-views` 3 * * * * (20261123110000_cron_refresh_cache_views.sql)
@@ -327,26 +328,26 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 16939 nós · 37563 arestas · 1158 comunidades · grafo do commit `421cf574`
-- comunidades maiores: card.tsx (244), contract.ts (234), cn (227), vitest (220), @tanstack/react-query (202), icones-lucide.tsx (198), react (187), send-notification/index.ts (183), lalamove-api/index.ts (169), DashboardRedesigned.tsx (163), lalamove-webhook/index.ts (155), OrdersPage.tsx (150)
+- 16991 nós · 37633 arestas · 1163 comunidades · grafo do commit `9723dfb2`
+- comunidades maiores: vitest (241), icones-lucide.tsx (198), react (187), card.tsx (185), contract.ts (175), 4. Componentes, hooks, libs e estado — **revisado** (172), useMessaging.ts (157), cn (156), lucide-react (152), types/index.ts (149), schemas.ts (136), job-worker/index.ts (135)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (105)
-- inventario/estado/rotas.json (28)
-- supabase/migrations-ledger.txt (28)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (103)
+- supabase/migrations-ledger.txt (29)
+- inventario/estado/rotas.json (27)
 - package-lock.json (23)
 - package.json (20)
 - .github/workflows/ci.yml (12)
 - supabase/functions/lalamove-api/index.ts (12)
-- docs/ci/MATRIZ_EDGE_TABELA.md (11)
 - performance-budget.json (11)
+- scripts/ci/migration-data-futura-baseline.json (11)
 - src/components/layout/Header.tsx (11)
 - src/components/layout/Sidebar.tsx (11)
+- supabase/tests/run.sh (11)
 - docs/agentes/mapa-repo.md (10)
-- scripts/ci/migration-data-futura-baseline.json (10)
+- docs/ci/MATRIZ_EDGE_TABELA.md (10)
 - supabase/functions/send-notification/index.ts (10)
-- supabase/tests/run.sh (10)
 
 ## Workflows
 - `apply-migrations.yml` — Apply Migrations (manual) (workflow_dispatch)
@@ -443,6 +444,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-01 `9723dfb` feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)
+- 2027-01-01 `cd29bfa` chore: atualiza o grafo do Graphify [auto] (#1920)
 - 2027-01-01 `421cf57` fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)
 - 2027-01-01 `a51ac2a` fix: escrita sensível exige papel e segundo fator (E166) (#1884)
 - 2026-12-31 `bb603e0` fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)
@@ -456,8 +459,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2026-12-30 `4977e48` fix(tipos): os tipos do front voltam a bater com o banco (#1883)
 - 2026-12-30 `f127748` fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)
 - 2026-12-30 `0dff10e` infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)
-- 2026-12-30 `027d013` chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)
-- 2026-12-30 `9daadbc` feat(db): visões de paradas e de mensagens para as telas (#1842)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

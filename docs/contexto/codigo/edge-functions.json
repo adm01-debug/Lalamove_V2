@@ -112,6 +112,7 @@
   "supabase/functions/_shared/order-status-vocabulary.ts",
   "supabase/functions/_shared/orderStatus.test.ts",
   "supabase/functions/_shared/orderStatus.ts",
+  "supabase/functions/_shared/pedidoCorrida.test.ts",
   "supabase/functions/_shared/pedidoCorrida.ts",
   "supabase/functions/_shared/phone.test.ts",
   "supabase/functions/_shared/phone.ts",
@@ -436,7 +437,7 @@
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
+   "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
   },
@@ -810,7 +811,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 15,
-   "linhas": 3546,
+   "linhas": 3550,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -865,6 +866,7 @@
     "notify-driver.ts",
     "order-status-vocabulary.ts",
     "orderStatus.ts",
+    "pedidoCorrida.ts",
     "phone.ts",
     "queryTelemetry.ts",
     "resilienciaIntegracao.ts",
@@ -1048,7 +1050,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-webhook/index.ts",
    "arquivos": 12,
-   "linhas": 2360,
+   "linhas": 2362,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "421cf574f9ff6f391231aacb0eca1091d4aed08d",
+  "sha": "9723dfb2254911756d257bb2917a76c352d14f55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 04:40 UTC",
-  "files_total": 2460,
-  "code_files": 2136,
-  "code_lines": 296119
+  "generated_at": "2027-01-01 08:12 UTC",
+  "files_total": 2467,
+  "code_files": 2143,
+  "code_lines": 298171
  },
  "version": "1.3.2",
- "facts_hash": "951983bb06ead907",
+ "facts_hash": "7ff56dfc917660c4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,9 +238,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 982,
+   ".ts": 983,
    ".tsx": 533,
-   ".sql": 450,
+   ".sql": 456,
    ".mjs": 161,
    ".js": 8,
    ".py": 8,
@@ -344,21 +344,91 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/arquiva_pedido_so_gerencia.setup.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "lalamove_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "phone",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "vehicle_plate",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "vehicle_type",
+      "type": "public.vehicle_type",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "archived_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "archived_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "archive_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "Cadastro de motoristas com metricas de performance e score de risco.",
     "origin": "migration"
    },
@@ -1613,39 +1683,74 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "user_id",
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "role",
       "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
-      "name": "is_active",
-      "type": "boolean NOT NULL DEFAULT true",
+      "name": "assigned_by",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "assigned_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "expires_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "notes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "Roles atribuidas a cada usuario (RBAC).",
     "origin": "migration"
    },
@@ -6290,127 +6395,127 @@
     "columns": [
      {
       "name": "nome",
-      "type": "text primary key",
+      "type": "text PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "url",
-      "type": "text not null check (url ~ '^https?://')",
+      "type": "text NOT NULL CHECK (url ~ '^https?://')",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tipos",
-      "type": "text[] not null default '{}'",
+      "type": "text[] NOT NULL DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "segredo_env",
-      "type": "text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$')",
+      "type": "text NOT NULL CHECK (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$')",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "nome_chave",
-      "type": "text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$')",
+      "type": "text NOT NULL DEFAULT 'ativa'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ativo",
-      "type": "boolean not null default true",
+      "type": "boolean NOT NULL DEFAULT true",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "max_tentativas",
-      "type": "int not null check (max_tentativas between 1 and 20) set default 7",
+      "type": "integer NOT NULL DEFAULT 7",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "criado_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "comment": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "comment": "Destinos do barramento. corrida.status e assinado por loggi e champions: ",
     "origin": "migration"
    },
    "outbox": {
     "columns": [
      {
       "name": "evento_id",
-      "type": "uuid primary key default gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tipo",
-      "type": "text not null check (tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$')",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "versao",
-      "type": "int not null default 1",
+      "type": "integer NOT NULL DEFAULT 1",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "origem",
-      "type": "text not null",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ocorrido_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ids",
-      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object')",
+      "type": "jsonb NOT NULL DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "dados",
-      "type": "jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object')",
+      "type": "jsonb NOT NULL DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "chave_unica",
-      "type": "text not null",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -6418,65 +6523,65 @@
     "columns": [
      {
       "name": "evento_id",
-      "type": "uuid not null references public.outbox(evento_id)",
-      "fk": "outbox.evento_id",
+      "type": "uuid NOT NULL REFERENCES public.outbox(evento_id) ON DELETE CASCADE",
+      "fk": "outbox.evento_id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "destino",
-      "type": "text not null references public.evento_destinos(nome)",
+      "type": "text NOT NULL REFERENCES public.evento_destinos(nome)",
       "fk": "evento_destinos.nome",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "status",
-      "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente','enviando','erro','entregue','morto'))",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tentativas",
-      "type": "int not null default 0",
+      "type": "integer NOT NULL DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "proxima_tentativa_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "reservado_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ultimo_erro",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "entregue_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [
-     "primary key (evento_id, destino)"
+     "PRIMARY KEY (evento_id, destino)"
     ],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -6484,70 +6589,70 @@
     "columns": [
      {
       "name": "evento_id",
-      "type": "uuid primary key",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tipo",
-      "type": "text not null",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "origem",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ocorrido_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ids",
-      "type": "jsonb not null default '{}'::jsonb",
+      "type": "jsonb NOT NULL DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "dados",
-      "type": "jsonb not null default '{}'::jsonb",
+      "type": "jsonb NOT NULL DEFAULT '{}'",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "recebido_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "processado_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "motivo",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -6555,63 +6660,42 @@
     "columns": [
      {
       "name": "id",
-      "type": "bigserial primary key",
+      "type": "bigserial PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "evento_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tipo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "chave_negocio",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
-      "name": "origem",
+      "name": "erro",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "motivo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "criado_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-     },
-     {
-      "name": "versao",
-      "type": "int",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -6712,56 +6796,56 @@
     "columns": [
      {
       "name": "evento_id",
-      "type": "uuid primary key references public.evento_inbox(evento_id) on delete cascade",
-      "fk": "evento_inbox.evento_id on delete cascade",
+      "type": "uuid PRIMARY KEY REFERENCES public.evento_inbox(evento_id) ON DELETE CASCADE",
+      "fk": "evento_inbox.evento_id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tipo",
-      "type": "text not null",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "erro",
-      "type": "text not null",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "tentativas",
-      "type": "int not null default 1",
+      "type": "integer NOT NULL DEFAULT 1",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "primeiro_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "ultimo_em",
-      "type": "timestamptz not null default now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      },
      {
       "name": "resolvido_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+      "src": "supabase/tests/corrida_loggi.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -9165,6 +9249,179 @@
     "comment": "",
     "origin": "migration"
    },
+   "vault.secrets": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "secret",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "net.http_chamadas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "headers",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "body",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "timeout_milliseconds",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "chamado_em",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "cron.job": {
+    "columns": [
+     {
+      "name": "jobid",
+      "type": "bigserial PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "schedule",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "command",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "nodename",
+      "type": "text DEFAULT 'localhost'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "nodeport",
+      "type": "integer DEFAULT 5432",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "database",
+      "type": "text DEFAULT current_database()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "username",
+      "type": "text DEFAULT CURRENT_USER",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "active",
+      "type": "boolean DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     },
+     {
+      "name": "jobname",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/corrida_loggi.setup.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (jobname, username)"
+    ],
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "auth.users": {
     "columns": [
      {
@@ -9928,38 +10185,8 @@
     "src": "supabase/migrations/20260306004027_9fa1aae0-a2e4-4d6a-8d96-aea7e837a85a.sql"
    },
    {
-    "name": "Admins managers can view all drivers",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Operators can view drivers limited",
     "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Admins managers can view all orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Operators can view orders",
-    "table": "lalamove_orders",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
@@ -9986,16 +10213,6 @@
     "using": "has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )",
     "check": "",
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Admins managers can view all stops",
-    "table": "lalamove_stops",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010157_2749db05-0155-4f69-8d62-ce8978871315.sql"
    },
    {
     "name": "Operators can view stops limited",
@@ -10136,16 +10353,6 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20260315204059_bfc8f57e-6c55-426c-9f89-f08a328499d3.sql"
-   },
-   {
-    "name": "Viewers can view orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'viewer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
    },
    {
     "name": "Viewers can view drivers",
@@ -11768,26 +11975,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Service role full access user_roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "MFA admins can insert roles",
     "table": "user_roles",
     "cmd": "INSERT",
@@ -11886,6 +12073,76 @@
     "using": "current_setting('teste.papel', true) = 'operador'",
     "check": "",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Operators can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'operator')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Viewers can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all stops",
+    "table": "lalamove_stops",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all drivers",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id OR has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Service role full access user_roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "name": "equipe le snapshot uapi",
@@ -12420,15 +12677,6 @@
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
-    "name": "trg_evento_inbox_processar",
-    "when": "AFTER INSERT",
-    "table": "evento_inbox",
-    "function": "evento_inbox_ao_receber",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -12508,6 +12756,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "trg_evento_inbox_processar",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_ao_receber",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "name": "trg_job_queue_webhook_status",
@@ -14387,7 +14644,7 @@
     "args": "p_evento_id uuid",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
@@ -14502,27 +14759,21 @@
     ]
    },
    "evento_inbox_processar": {
-    "args": "p_evento_id uuid, p_processar text default null",
+    "args": "p_evento_id uuid, p_processar text DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce( nullif(btrim(coalesce(p_processar, '')), ''), case when to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is not null then 'public.eventos_tratador_do_sistema' else 'public.tarefas_processar_evento' end); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento' then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then update public.evento_inbox set motivo = 'sem_tratador' where evento_id = p_evento_id and motivo is distinct from 'sem_trat …",
+    "body": "BEGIN RETURN NULL; END;",
     "raises": [],
-    "tables": [
-     "evento_inbox",
-     "evento_inbox_erros",
-     "i",
-     "set",
-     "v_ret"
-    ]
+    "tables": []
    },
    "evento_inbox_ao_receber": {
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin begin perform public.evento_inbox_processar(new.evento_id, null); exception when others then null; end; return null; end;",
@@ -16389,10 +16640,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
     "raises": [],
     "tables": []
    },
@@ -16452,17 +16703,6 @@
      "f"
     ]
    },
-   "role": {
-    "args": "",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
-    "raises": [],
-    "tables": []
-   },
    "http_post": {
     "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
     "returns": "bigint",
@@ -16475,6 +16715,46 @@
     "tables": [
      "http_post_log"
     ]
+   },
+   "schedule": {
+    "args": "job_name text, schedule text, command text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO cron.job (jobname, schedule, command) VALUES ($1, $2, $3) ON CONFLICT (jobname, username) DO UPDATE SET schedule = excluded.schedule, command = excluded.command RETURNING jobid",
+    "raises": [],
+    "tables": [
+     "SET",
+     "cron"
+    ]
+   },
+   "unschedule": {
+    "args": "job_name text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN DELETE FROM cron.job WHERE jobname = job_name; IF NOT FOUND THEN RAISE EXCEPTION 'could not find valid entry for job ''%''', job_name; END IF; RETURN true; END",
+    "raises": [
+     "could not find valid entry for job ''%''"
+    ],
+    "tables": [
+     "cron"
+    ]
+   },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "raises": [],
+    "tables": []
    }
   },
   "enums": {
@@ -18910,6 +19190,14 @@
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
+    "name": "promo_corrida_do_loggi_order_unico",
+    "table": "promo_corrida_do_loggi",
+    "columns": "lalamove_order_id",
+    "unique": true,
+    "where": "where lalamove_order_id is not null",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -19603,6 +19891,10 @@
     "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
     "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
+   "promo_corridas_a_vincular": {
+    "body": "select c.loggi_corrida_id, c.tipo, c.valor_maximo, c.pedida_em, c.criada_por, c.ultimo_erro, case when c.lalamove_order_id is null then 'sem_pedido_lalamove' else 'vinculada' end as situacao from public.promo_corrida_do_loggi c where c.lalamove_order_id is null and (public.has_role(auth.uid(), 'admin') or public.has_role(auth.uid(), 'manager') or public.has_role(auth.uid(), 'operator'))",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -19610,6 +19902,10 @@
    "tarefa_inbox_sem_tratador": {
     "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   "vault.decrypted_secrets": {
+    "body": "SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    }
   },
   "sources": [
@@ -20000,6 +20296,8 @@
    "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
    "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
+   "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -20015,6 +20313,8 @@
    "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
    "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
    "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
+   "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20027,6 +20327,8 @@
    "supabase/tests/agregados_de_entrega.test.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+   "supabase/tests/corrida_loggi.setup.sql",
+   "supabase/tests/corrida_loggi.test.sql",
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -20145,6 +20447,7 @@
    "contratos_produzidos": "enabled",
    "edge_secrets": "enabled",
    "pedido_telefones_digitados": "enabled",
+   "promo_corrida_do_loggi": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -26090,6 +26393,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "promo_corrida_do_loggi",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "promo_corrida_do_loggi",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_vincular",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_vincular",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_motorista",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_motorista",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_tratador_do_sistema",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_tratador_do_sistema",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corridas_a_vincular",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "promo_corridas_a_vincular",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_invoke_despachante",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_invoke_despachante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -27689,6 +28120,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "retry_job",
     "objkind": "function",
@@ -27750,6 +28189,54 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vault.decrypted_secrets",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "kind": "grant",
@@ -28069,6 +28556,61 @@
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_sem_id: corrida.solicitada sem loggi_corrida_id",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_tipo_invalido: %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_sem_paradas: corrida % precisa de coleta e entrega",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_valor_ilegivel: corrida % recebeu valor_maximo %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_valor_invalido: corrida % recebeu valor_maximo %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_duplicada: %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "vinculo_incompleto",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: pedido % ja atende outra corrida",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -28377,6 +28919,11 @@
     "function": "conferir_agregados",
     "msg": "% divergiu do fixture: %",
     "src": "supabase/tests/agregados_de_entrega.test.sql"
+   },
+   {
+    "function": "unschedule",
+    "msg": "could not find valid entry for job ''%''",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    }
   ],
   "seed": [],
@@ -28539,6 +29086,8 @@
    "column:webauthn_challenges.created_by_ip": "Item 770: IP que pediu o desafio, usado para limitar a geracao. NULL em linha anterior a migration.",
    "column:driver_approval_queue.order_id": "Pedido que motivou a revisao. NULL quando a revisao veio do proprio motorista (incidente, score), sem pedido associado.",
    "table:pedido_telefones_digitados": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
+   "table:promo_corrida_do_loggi": "E284: uma linha por corrida pedida pelo Loggi. lalamove_order_id UNIQUE = o mesmo pedido nao atende duas corridas.",
+   "table:evento_destinos": "Destinos do barramento. corrida.status e assinado por loggi e champions: ",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -33859,8 +34408,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 386,
-   "lines": 63465,
+   "files": 387,
+   "lines": 63604,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -34036,6 +34585,7 @@
     "supabase/functions/_shared/order-status-vocabulary.ts",
     "supabase/functions/_shared/orderStatus.test.ts",
     "supabase/functions/_shared/orderStatus.ts",
+    "supabase/functions/_shared/pedidoCorrida.test.ts",
     "supabase/functions/_shared/pedidoCorrida.ts",
     "supabase/functions/_shared/phone.test.ts",
     "supabase/functions/_shared/phone.ts",
@@ -34065,14 +34615,13 @@
     "supabase/functions/_shared/channels/sms.test.ts",
     "supabase/functions/_shared/channels/sms.ts",
     "supabase/functions/_shared/channels/whatsapp-test.test.ts",
-    "supabase/functions/_shared/channels/whatsapp-test.ts",
-    "supabase/functions/_shared/channels/zapp.circuito.test.ts"
+    "supabase/functions/_shared/channels/whatsapp-test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 383,
-   "lines": 30601,
+   "files": 385,
+   "lines": 31380,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34180,8 +34729,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 10,
-   "lines": 506,
+   "files": 12,
+   "lines": 711,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34197,13 +34746,15 @@
     "supabase/rollbacks/20270110021000_telefone_por_papel_demais_leituras.sql",
     "supabase/rollbacks/20270110023000_telefones_e_visoes_de_operador.sql",
     "supabase/rollbacks/20270110024000_alerta_enviado_sem_telefone_cru.sql",
-    "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql"
+    "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
+    "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 23,
-   "lines": 5850,
+   "files": 25,
+   "lines": 6779,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -34222,6 +34773,8 @@
     "supabase/tests/agregados_de_entrega.test.sql",
     "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
     "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+    "supabase/tests/corrida_loggi.setup.sql",
+    "supabase/tests/corrida_loggi.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/retry_job.test.sql",
@@ -36926,6 +37479,9 @@
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "promo_corrida_do_loggi_motorista": [
+    "supabase/functions/_shared/pedidoCorrida.ts"
+   ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -37210,6 +37766,9 @@
     "ext_transportadoras",
     "ext_fornecedores"
    ],
+   "outbox": [
+    "outbox_entregas"
+   ],
    "evento_inbox": [
     "evento_inbox_erros"
    ]
@@ -37250,7 +37809,9 @@
    "evento_publicacao_falha",
    "fixture_route_curitiba",
    "geo_usage",
+   "http_chamadas",
    "http_post_log",
+   "job",
    "job_queue_processing_log",
    "lalamove_cotacao_ref",
    "login_attempts",
@@ -37261,6 +37822,7 @@
    "pedido_telefones_digitados",
    "regras_tarefa",
    "saved_filters",
+   "secrets",
    "security_test_logs",
    "system_logs",
    "tarefa_anexos",
@@ -37306,19 +37868,7 @@
    },
    {
     "table": "drivers",
-    "column": "created_at"
-   },
-   {
-    "table": "drivers",
     "column": "failure_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "name"
-   },
-   {
-    "table": "drivers",
-    "column": "phone"
    },
    {
     "table": "drivers",
@@ -37342,23 +37892,11 @@
    },
    {
     "table": "drivers",
-    "column": "status"
-   },
-   {
-    "table": "drivers",
     "column": "success_rate"
    },
    {
     "table": "drivers",
     "column": "total_deliveries"
-   },
-   {
-    "table": "drivers",
-    "column": "vehicle_plate"
-   },
-   {
-    "table": "drivers",
-    "column": "vehicle_type"
    },
    {
     "table": "drivers",
@@ -37471,26 +38009,6 @@
    {
     "table": "lalamove_orders",
     "column": "vehicle_type"
-   },
-   {
-    "table": "user_roles",
-    "column": "assigned_at"
-   },
-   {
-    "table": "user_roles",
-    "column": "assigned_by"
-   },
-   {
-    "table": "user_roles",
-    "column": "created_at"
-   },
-   {
-    "table": "user_roles",
-    "column": "notes"
-   },
-   {
-    "table": "user_roles",
-    "column": "updated_at"
    },
    {
     "table": "alerts",
@@ -44154,7 +44672,17 @@
    {
     "table": "drivers",
     "column": "id",
-    "rule": "PK"
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "drivers",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "drivers",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "lalamove_orders",
@@ -44820,6 +45348,16 @@
     "table": "user_roles",
     "column": "is_active",
     "rule": "default true"
+   },
+   {
+    "table": "user_roles",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "user_roles",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "permissions",
@@ -46959,7 +47497,7 @@
    {
     "table": "evento_destinos",
     "column": "nome_chave",
-    "rule": "default 'ativa'; CHECK nome_chave ~ '^[a-z][a-z0-9_]*$'"
+    "rule": "default 'ativa'"
    },
    {
     "table": "evento_destinos",
@@ -46969,7 +47507,7 @@
    {
     "table": "evento_destinos",
     "column": "max_tentativas",
-    "rule": "default 7; CHECK max_tentativas between 1 and 20"
+    "rule": "default 7"
    },
    {
     "table": "evento_destinos",
@@ -46984,7 +47522,7 @@
    {
     "table": "outbox",
     "column": "tipo",
-    "rule": "obrigatório; CHECK tipo ~ '^[a-z0-9_]+(\\.[a-z0-9_]+)+$'"
+    "rule": "obrigatório"
    },
    {
     "table": "outbox",
@@ -47004,12 +47542,12 @@
    {
     "table": "outbox",
     "column": "ids",
-    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(ids) = 'object'"
+    "rule": "default '{}'"
    },
    {
     "table": "outbox",
     "column": "dados",
-    "rule": "default '{}'::jsonb; CHECK jsonb_typeof(dados) = 'object'"
+    "rule": "default '{}'"
    },
    {
     "table": "outbox",
@@ -47019,7 +47557,7 @@
    {
     "table": "outbox_entregas",
     "column": "evento_id",
-    "rule": "obrigatório; FK → outbox.evento_id"
+    "rule": "obrigatório; FK → outbox.evento_id ON DELETE CASCADE"
    },
    {
     "table": "outbox_entregas",
@@ -47029,7 +47567,7 @@
    {
     "table": "outbox_entregas",
     "column": "status",
-    "rule": "default 'pendente'; CHECK status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')"
+    "rule": "default 'pendente'; CHECK status IN ('pendente','enviando','erro','entregue','morto')"
    },
    {
     "table": "outbox_entregas",
@@ -47044,7 +47582,7 @@
    {
     "table": "outbox_entregas",
     "column": "(tabela)",
-    "rule": "primary key (evento_id, destino)"
+    "rule": "PRIMARY KEY (evento_id, destino)"
    },
    {
     "table": "evento_inbox",
@@ -47059,12 +47597,12 @@
    {
     "table": "evento_inbox",
     "column": "ids",
-    "rule": "default '{}'::jsonb"
+    "rule": "default '{}'"
    },
    {
     "table": "evento_inbox",
     "column": "dados",
-    "rule": "default '{}'::jsonb"
+    "rule": "default '{}'"
    },
    {
     "table": "evento_inbox",
@@ -47075,16 +47613,6 @@
     "table": "evento_publicacao_falha",
     "column": "id",
     "rule": "PK"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "tipo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_publicacao_falha",
-    "column": "motivo",
-    "rule": "obrigatório"
    },
    {
     "table": "evento_publicacao_falha",
@@ -47129,7 +47657,7 @@
    {
     "table": "evento_inbox_erros",
     "column": "evento_id",
-    "rule": "PK; FK → evento_inbox.evento_id on delete cascade"
+    "rule": "PK; FK → evento_inbox.evento_id ON DELETE CASCADE"
    },
    {
     "table": "evento_inbox_erros",
@@ -48260,6 +48788,76 @@
     "table": "fixture_route_curitiba",
     "column": "rota",
     "rule": "obrigatório"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "net.http_chamadas",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "net.http_chamadas",
+    "column": "chamado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "cron.job",
+    "column": "jobid",
+    "rule": "PK"
+   },
+   {
+    "table": "cron.job",
+    "column": "schedule",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron.job",
+    "column": "command",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron.job",
+    "column": "nodename",
+    "rule": "default 'localhost'"
+   },
+   {
+    "table": "cron.job",
+    "column": "nodeport",
+    "rule": "default 5432"
+   },
+   {
+    "table": "cron.job",
+    "column": "database",
+    "rule": "default current_database()"
+   },
+   {
+    "table": "cron.job",
+    "column": "username",
+    "rule": "default CURRENT_USER"
+   },
+   {
+    "table": "cron.job",
+    "column": "active",
+    "rule": "default true"
+   },
+   {
+    "table": "cron.job",
+    "column": "(tabela)",
+    "rule": "UNIQUE (jobname, username)"
    },
    {
     "table": "auth.users",
@@ -55972,6 +56570,10 @@
    {
     "file": "supabase/migrations/20270109140000_backfill_delay_minutes.sql",
     "line": "now() + interval '2 hours', now() + interval '2 hours', now(), 'COMPLETED'"
+   },
+   {
+    "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < pg_catalog.now() - interval '5 minutes')"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -68851,6 +69453,14 @@
    },
    {
     "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "E284: corrida pedida pelo Loggi leva o loggi_corrida_id nos ids e o motorista so quando ha"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
+    "name": "E284: corrida nascida na tela nao leva dado de motorista no barramento"
+   },
+   {
+    "file": "supabase/functions/_shared/corridaEventos.test.ts",
     "name": "chave muda por estado e e estavel para o mesmo estado"
    },
    {
@@ -69312,6 +69922,22 @@
    {
     "file": "supabase/functions/_shared/orderStatus.test.ts",
     "name": "decideTransition: nenhum status do vocabulario e desconhecido como atual"
+   },
+   {
+    "file": "supabase/functions/_shared/pedidoCorrida.test.ts",
+    "name": "corrida pedida pelo Loggi devolve loggi_corrida_id, primeiro nome e placa"
+   },
+   {
+    "file": "supabase/functions/_shared/pedidoCorrida.test.ts",
+    "name": "corrida nascida na tela: origem e motorista ficam nulos"
+   },
+   {
+    "file": "supabase/functions/_shared/pedidoCorrida.test.ts",
+    "name": "RPC ausente (migration ainda nao aplicada) nao derruba o webhook"
+   },
+   {
+    "file": "supabase/functions/_shared/pedidoCorrida.test.ts",
+    "name": "pedido inexistente devolve null"
    },
    {
     "file": "supabase/functions/_shared/phone.test.ts",
@@ -76884,38 +77510,8 @@
     "src": "supabase/migrations/20260306004027_9fa1aae0-a2e4-4d6a-8d96-aea7e837a85a.sql"
    },
    {
-    "name": "Admins managers can view all drivers",
-    "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
     "name": "Operators can view drivers limited",
     "table": "drivers",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'operator'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Admins managers can view all orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Operators can view orders",
-    "table": "lalamove_orders",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
@@ -76942,16 +77538,6 @@
     "using": "has_role(auth.uid(), 'operator'::app_role) AND EXISTS ( SELECT 1 FROM public.active_tracking at WHERE at.id = driver_locations.tracking_id AND at.tracking_status = 'ACTIVE' )",
     "check": "",
     "src": "supabase/migrations/20260306010037_87ad0845-cb3e-48ca-a18d-a40f44d2422e.sql"
-   },
-   {
-    "name": "Admins managers can view all stops",
-    "table": "lalamove_stops",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260306010157_2749db05-0155-4f69-8d62-ce8978871315.sql"
    },
    {
     "name": "Operators can view stops limited",
@@ -77092,16 +77678,6 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20260315204059_bfc8f57e-6c55-426c-9f89-f08a328499d3.sql"
-   },
-   {
-    "name": "Viewers can view orders",
-    "table": "lalamove_orders",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'viewer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20260315222201_0c1d93b1-ea35-4028-9815-d64f854339c9.sql"
    },
    {
     "name": "Viewers can view drivers",
@@ -78724,26 +79300,6 @@
     "src": "supabase/tests/05_policies_rls.sql"
    },
    {
-    "name": "Service role full access user_roles",
-    "table": "user_roles",
-    "cmd": "ALL",
-    "roles": "service_role",
-    "mode": "permissive",
-    "using": "true",
-    "check": "true",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
-    "name": "Users can view own roles",
-    "table": "user_roles",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "",
-    "src": "supabase/tests/05_policies_rls.sql"
-   },
-   {
     "name": "MFA admins can insert roles",
     "table": "user_roles",
     "cmd": "INSERT",
@@ -78842,6 +79398,76 @@
     "using": "current_setting('teste.papel', true) = 'operador'",
     "check": "",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Operators can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'operator')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Viewers can view orders",
+    "table": "lalamove_orders",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all stops",
+    "table": "lalamove_stops",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Admins managers can view all drivers",
+    "table": "drivers",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Users can view own roles",
+    "table": "user_roles",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id OR has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Service role full access user_roles",
+    "table": "user_roles",
+    "cmd": "ALL",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "true",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "name": "equipe le snapshot uapi",
@@ -79376,15 +80002,6 @@
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
-    "name": "trg_evento_inbox_processar",
-    "when": "AFTER INSERT",
-    "table": "evento_inbox",
-    "function": "evento_inbox_ao_receber",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   {
     "name": "tarefas_antes_de_gravar",
     "when": "BEFORE INSERT OR UPDATE",
     "table": "tarefas",
@@ -79464,6 +80081,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   {
+    "name": "trg_evento_inbox_processar",
+    "when": "AFTER INSERT",
+    "table": "evento_inbox",
+    "function": "evento_inbox_ao_receber",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "name": "trg_job_queue_webhook_status",
@@ -81343,7 +81969,7 @@
     "args": "p_evento_id uuid",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if not exists (select 1 from public.evento_inbox i where i.evento_id = p_evento_id) then return false; end if; update public.evento_inbox i set processado_em = null where i.evento_id = p_evento_id and i.processado_em is not null; perform public.evento_inbox_processar(p_evento_id, null); return true; end;",
@@ -81458,27 +82084,21 @@
     ]
    },
    "evento_inbox_processar": {
-    "args": "p_evento_id uuid, p_processar text default null",
+    "args": "p_evento_id uuid, p_processar text DEFAULT NULL",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare i public.evento_inbox%rowtype; v_fn text := coalesce( nullif(btrim(coalesce(p_processar, '')), ''), case when to_regprocedure('public.eventos_tratador_do_sistema(uuid)') is not null then 'public.eventos_tratador_do_sistema' else 'public.tarefas_processar_evento' end); v_ret jsonb; begin select * into i from public.evento_inbox where evento_id = p_evento_id; if not found or i.processado_em is not null then return null; end if; if to_regprocedure(v_fn || case when v_fn = 'public.tarefas_processar_evento' then '(uuid,text,text,jsonb)' else '(uuid)' end) is null then update public.evento_inbox set motivo = 'sem_tratador' where evento_id = p_evento_id and motivo is distinct from 'sem_trat …",
+    "body": "BEGIN RETURN NULL; END;",
     "raises": [],
-    "tables": [
-     "evento_inbox",
-     "evento_inbox_erros",
-     "i",
-     "set",
-     "v_ret"
-    ]
+    "tables": []
    },
    "evento_inbox_ao_receber": {
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin begin perform public.evento_inbox_processar(new.evento_id, null); exception when others then null; end; return null; end;",
@@ -83345,10 +83965,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT COALESCE(NULLIF(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
     "raises": [],
     "tables": []
    },
@@ -83408,17 +84028,6 @@
      "f"
     ]
    },
-   "role": {
-    "args": "",
-    "returns": "text",
-    "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
-    "raises": [],
-    "tables": []
-   },
    "http_post": {
     "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds integer DEFAULT 5000",
     "returns": "bigint",
@@ -83431,6 +84040,46 @@
     "tables": [
      "http_post_log"
     ]
+   },
+   "schedule": {
+    "args": "job_name text, schedule text, command text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "INSERT INTO cron.job (jobname, schedule, command) VALUES ($1, $2, $3) ON CONFLICT (jobname, username) DO UPDATE SET schedule = excluded.schedule, command = excluded.command RETURNING jobid",
+    "raises": [],
+    "tables": [
+     "SET",
+     "cron"
+    ]
+   },
+   "unschedule": {
+    "args": "job_name text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/corrida_loggi.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN DELETE FROM cron.job WHERE jobname = job_name; IF NOT FOUND THEN RAISE EXCEPTION 'could not find valid entry for job ''%''', job_name; END IF; RETURN true; END",
+    "raises": [
+     "could not find valid entry for job ''%''"
+    ],
+    "tables": [
+     "cron"
+    ]
+   },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "raises": [],
+    "tables": []
    }
   },
   "db_enums": {
@@ -83757,6 +84406,61 @@
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
    },
    {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_sem_id: corrida.solicitada sem loggi_corrida_id",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_tipo_invalido: %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_sem_paradas: corrida % precisa de coleta e entrega",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_valor_ilegivel: corrida % recebeu valor_maximo %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_valor_invalido: corrida % recebeu valor_maximo %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_receber",
+    "msg": "corrida_duplicada: %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "vinculo_incompleto",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: pedido % ja atende outra corrida",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "promo_corrida_do_loggi_vincular",
+    "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -84065,6 +84769,11 @@
     "function": "conferir_agregados",
     "msg": "% divergiu do fixture: %",
     "src": "supabase/tests/agregados_de_entrega.test.sql"
+   },
+   {
+    "function": "unschedule",
+    "msg": "could not find valid entry for job ''%''",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    }
   ],
   "db_generated": [],
@@ -84149,6 +84858,10 @@
     "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
     "src": "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql"
    },
+   "promo_corridas_a_vincular": {
+    "body": "select c.loggi_corrida_id, c.tipo, c.valor_maximo, c.pedida_em, c.criada_por, c.ultimo_erro, case when c.lalamove_order_id is null then 'sem_pedido_lalamove' else 'vinculada' end as situacao from public.promo_corrida_do_loggi c where c.lalamove_order_id is null and (public.has_role(auth.uid(), 'admin') or public.has_role(auth.uid(), 'manager') or public.has_role(auth.uid(), 'operator'))",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -84156,6 +84869,10 @@
    "tarefa_inbox_sem_tratador": {
     "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+   },
+   "vault.decrypted_secrets": {
+    "body": "SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    }
   },
   "pagination": [
@@ -84423,6 +85140,14 @@
   "state_machines": {
    "columns": [
     {
+     "table": "drivers",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
      "table": "lalamove_orders",
      "column": "status",
      "enum": "order_status",
@@ -84651,7 +85376,7 @@
       "pendente"
      ],
      "default": "pendente",
-     "type": "text not null default 'pendente' check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto'))"
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente','enviando','erro','entregue','morto'))"
     },
     {
      "table": "acesso_usuario",
@@ -86153,6 +86878,13 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "cron.job": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "cron_job_logs": {
     "rls": "enabled",
     "SELECT": [
@@ -86237,10 +86969,10 @@
    "drivers": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
      "authenticated: has_role(auth.uid(), 'operator'::app_role)",
      "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), "
     ],
     "INSERT": [
      "service_role: true"
@@ -86521,11 +87253,11 @@
    "lalamove_orders": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
-     "authenticated: has_role(auth.uid(), 'operator'::app_role)",
-     "authenticated: public.has_role(auth.uid(), 'viewer'::app_role)",
      "service_role: true",
-     "authenticated: current_setting('teste.papel', true) = 'operador'"
+     "authenticated: current_setting('teste.papel', true) = 'operador'",
+     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager')",
+     "authenticated: has_role(auth.uid(), 'operator')",
+     "authenticated: has_role(auth.uid(), 'viewer')"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
@@ -86608,9 +87340,9 @@
    "lalamove_stops": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)",
      "authenticated: has_role(auth.uid(), 'operator'::app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), "
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
@@ -86796,6 +87528,13 @@
      "authenticated: auth.uid() = user_id OR public.has_role(auth.uid(), 'admin')",
      "authenticated: auth.uid() = user_id"
     ]
+   },
+   "net.http_chamadas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "new_device_alerts": {
     "rls": "enabled",
@@ -87357,23 +88096,30 @@
    "user_roles": {
     "rls": "enabled",
     "SELECT": [
-     "service_role: true",
-     "authenticated: auth.uid() = user_id or public.has_role(auth.uid(), 'admin'::public.app_role)"
+     "authenticated: auth.uid() = user_id OR has_role(auth.uid(), 'admin')",
+     "service_role: true"
     ],
     "INSERT": [
-     "service_role: true",
-     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+     "service_role: true"
     ],
     "UPDATE": [
-     "service_role: true",
-     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+     "service_role: true"
     ],
     "DELETE": [
-     "service_role: true",
-     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin') and public.current_aal2()",
+     "service_role: true"
     ]
    },
    "vault.decrypted_secrets": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "vault.secrets": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -87743,6 +88489,8 @@
    "supabase/migrations/20270110021000_telefone_por_papel_demais_leituras.sql",
    "supabase/migrations/20270110023000_telefones_e_visoes_de_operador.sql",
    "supabase/migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql",
+   "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -87756,6 +88504,8 @@
    "supabase/tests/agenda_job.test.sql",
    "supabase/tests/agregados_de_entrega.setup.sql",
    "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
+   "supabase/tests/corrida_loggi.setup.sql",
+   "supabase/tests/corrida_loggi.test.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
@@ -93901,6 +94651,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "promo_corrida_do_loggi",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "promo_corrida_do_loggi",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_vincular",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_vincular",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corrida_do_loggi_motorista",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_corrida_do_loggi_motorista",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_tratador_do_sistema",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_tratador_do_sistema",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_corridas_a_vincular",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "promo_corridas_a_vincular",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_invoke_despachante",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_invoke_despachante",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -95500,6 +96378,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "select",
+    "object": "lalamove_stops",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "retry_job",
     "objkind": "function",
@@ -95561,6 +96447,54 @@
     "objkind": "table",
     "roles": "authenticated, anon",
     "src": "supabase/tests/agregados_de_entrega.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vault.decrypted_secrets",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/corrida_loggi.setup.sql"
    },
    {
     "kind": "grant",
@@ -95817,6 +96751,10 @@
   "tenant_cov": 0.02,
   "soft_delete": [
    [
+    "drivers",
+    "archived_at"
+   ],
+   [
     "risk_rules",
     "is_active"
    ],
@@ -95883,6 +96821,10 @@
    [
     "tarefa_robos",
     "ativo"
+   ],
+   [
+    "cron.job",
+    "active"
    ]
   ],
   "audit": {
@@ -95890,7 +96832,10 @@
     "created_at",
     "updated_at"
    ],
-   "drivers": [],
+   "drivers": [
+    "created_at",
+    "updated_at"
+   ],
    "lalamove_orders": [
     "updated_at"
    ],
@@ -95933,7 +96878,10 @@
     "created_at",
     "updated_at"
    ],
-   "user_roles": [],
+   "user_roles": [
+    "created_at",
+    "updated_at"
+   ],
    "permissions": [],
    "role_permissions": [],
    "rate_limit_logs": [
@@ -96213,11 +97161,21 @@
     "criado_em"
    ],
    "fixture_route_curitiba": [],
+   "vault.secrets": [
+    "created_at",
+    "updated_at"
+   ],
+   "net.http_chamadas": [],
+   "cron.job": [],
    "auth.users": [],
    "vault.decrypted_secrets": [],
    "http_post_log": []
   },
   "pii": [
+   [
+    "drivers",
+    "phone"
+   ],
    [
     "driver_locations",
     "latitude"
@@ -96680,22 +97638,7 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `created_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `failure_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `name` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `phone` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -96725,27 +97668,12 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `status` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `success_rate` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
     "kind": "coluna",
     "msg": "coluna `total_deliveries` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `vehicle_plate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `vehicle_type` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -96886,31 +97814,6 @@
    {
     "kind": "coluna",
     "msg": "coluna `vehicle_type` usada no código não existe no schema de `lalamove_orders`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `assigned_at` usada no código não existe no schema de `user_roles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `assigned_by` usada no código não existe no schema de `user_roles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `created_at` usada no código não existe no schema de `user_roles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `notes` usada no código não existe no schema de `user_roles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `updated_at` usada no código não existe no schema de `user_roles`",
     "where": []
    },
    {
@@ -97422,6 +98325,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `promo_corrida_do_loggi_motorista` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/pedidoCorrida.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `r1` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/cenarios.mjs"
@@ -97556,6 +98466,7 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
+   "`drivers.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'MATCHED', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -97584,7 +98495,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "37/127 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados` …",
+   "39/130 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -126092,12 +127003,14 @@
   },
   "supabase/functions/_shared/corridaEventos.test.ts": {
    "path": "supabase/functions/_shared/corridaEventos.test.ts",
-   "lines": 112,
+   "lines": 150,
    "is_test": true,
    "doc": "LA-06 / RB-090: a transicao de status da corrida vira evento na malha, sem duplicar estado e sem poluir `evento_publicacao_falha` quando ninguem assina.",
    "tests": [
     "sem destino ativo nao chama eventos_publicar (nao polui a fila de falha)",
     "com destino, publica corrida.status@1 com ids e chave de negocio por estado",
+    "E284: corrida pedida pelo Loggi leva o loggi_corrida_id nos ids e o motorista so quando ha",
+    "E284: corrida nascida na tela nao leva dado de motorista no barramento",
     "chave muda por estado e e estavel para o mesmo estado",
     "COMPLETED publica tambem PICKED_UP (o Loggi nao recebe o evento do meio)",
     "transicao para CANCELLED publica um evento so",
@@ -126107,7 +127020,7 @@
   },
   "supabase/functions/_shared/corridaEventos.ts": {
    "path": "supabase/functions/_shared/corridaEventos.ts",
-   "lines": 137,
+   "lines": 147,
    "exports": [
     "const TIPOS_PUBLICADOS",
     "interface CorridaStatusEnvelope",
@@ -126874,9 +127787,21 @@
    ],
    "doc": "Guarda de transicao de status de pedido (etapa 060 / C-016). `lalamove_orders.status` e o enum `order_status` (vocabulario interno); a Lalamove fala a variante dela (`ASSIGNING_DRIVER`, `CANCELED`, ...). Este modulo traduz as duas coisas e decide se um evento pode mudar o pedido. Espelha `ORDER_STAT …"
   },
+  "supabase/functions/_shared/pedidoCorrida.test.ts": {
+   "path": "supabase/functions/_shared/pedidoCorrida.test.ts",
+   "lines": 60,
+   "is_test": true,
+   "doc": "E284: a corrida pedida pelo Loggi volta ao Loggi com o mesmo loggi_corrida_id e o motorista que vai buscar — sem telefone e sem quebrar quando falta peca.",
+   "tests": [
+    "corrida pedida pelo Loggi devolve loggi_corrida_id, primeiro nome e placa",
+    "corrida nascida na tela: origem e motorista ficam nulos",
+    "RPC ausente (migration ainda nao aplicada) nao derruba o webhook",
+    "pedido inexistente devolve null"
+   ]
+  },
   "supabase/functions/_shared/pedidoCorrida.ts": {
    "path": "supabase/functions/_shared/pedidoCorrida.ts",
-   "lines": 39,
+   "lines": 64,
    "exports": [
     "interface PedidoCorrida",
     "function lerPedidoCorrida"
@@ -126894,6 +127819,9 @@
      "lalamove_id"
     ]
    },
+   "rpc": [
+    "promo_corrida_do_loggi_motorista"
+   ],
    "doc": "Leitura do pedido na forma que o barramento precisa (LA-06). `applyOrderStatusUpdate` so carrega `status` do pedido; publicar `corrida.status` exige tambem `lalamove_id` (o id que o Loggi conhece) e o motorista. Este modulo faz a leitura e devolve null quando o pedido sumiu — o mesmo caso que ja faz …"
   },
   "supabase/functions/_shared/phone.test.ts": {
@@ -133396,7 +134324,7 @@
   },
   "supabase/functions/lalamove-api/index.ts": {
    "path": "supabase/functions/lalamove-api/index.ts",
-   "lines": 2475,
+   "lines": 2479,
    "exports": [
     "function fetchComTimeout",
     "const CHANGE_DRIVER_REASONS"
@@ -135377,7 +136305,7 @@
   },
   "supabase/functions/lalamove-webhook/orderStatusUpdate.ts": {
    "path": "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
-   "lines": 212,
+   "lines": 214,
    "exports": [
     "type OrderStatusUpdaterDeps",
     "function applyOrderStatusUpdate"
@@ -140244,6 +141172,19 @@
    "path": "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "lines": 212
   },
+  "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql": {
+   "path": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "lines": 574,
+   "temporal": [
+    "or (e.status = 'enviando' and e.reservado_em < pg_catalog.now() - interval '5 minutes')"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql": {
+   "path": "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
+   "lines": 205,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -140325,6 +141266,14 @@
   "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql": {
    "path": "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
    "lines": 156
+  },
+  "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql": {
+   "path": "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+   "lines": 137
+  },
+  "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql": {
+   "path": "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
+   "lines": 68
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -140442,6 +141391,23 @@
     "archived_at > now() - interval '1 minute' AS data_do_arquivamento,"
    ]
   },
+  "supabase/tests/corrida_loggi.setup.sql": {
+   "path": "supabase/tests/corrida_loggi.setup.sql",
+   "lines": 350,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/corrida_loggi.test.sql": {
+   "path": "supabase/tests/corrida_loggi.test.sql",
+   "lines": 579,
+   "is_test": true,
+   "temporal": [
+    "INSERT INTO public.outbox_entregas (evento_id, destino, status, proxima_tentativa_em) VALUES (v_ev, 'loggi', 'pendente', now() - interval '1 minute');",
+    "UPDATE public.outbox_entregas SET reservado_em = now() - interval '10 minutes' WHERE evento_id = v_ev;",
+    "UPDATE public.outbox_entregas SET status = 'erro', proxima_tentativa_em = now() + interval '10 minutes' WHERE evento_id = v_ev;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/geo_functions.test.sql": {
    "path": "supabase/tests/geo_functions.test.sql",
    "lines": 55,
@@ -140509,10 +141475,43 @@
   }
  },
  "git": {
-  "sha": "421cf574f9ff6f391231aacb0eca1091d4aed08d",
+  "sha": "9723dfb2254911756d257bb2917a76c352d14f55",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "9723dfb",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/functions/_shared/corridaEventos.test.ts",
+     "supabase/functions/_shared/corridaEventos.ts",
+     "supabase/functions/_shared/pedidoCorrida.test.ts",
+     "supabase/functions/_shared/pedidoCorrida.ts",
+     "supabase/functions/lalamove-api/index.ts",
+     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts",
+     "supabase/migrations-ledger.txt",
+     "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+     "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
+     "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+     "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
+     "supabase/tests/corrida_loggi.setup.sql",
+     "supabase/tests/corrida_loggi.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
+   {
+    "sha": "cd29bfa",
+    "date": "2027-01-01",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1920)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "421cf57",
     "date": "2027-01-01",
@@ -140899,36 +141898,12 @@
     "files": [
      "scripts/ci/github-settings-baseline.json"
     ]
-   },
-   {
-    "sha": "1519b1c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(db): telefone digitado no pedido fica guardado para sempre (#1843)",
-    "files": [
-     "docs/LGPD_SISTEMA.md",
-     "scripts/ci/migration-data-futura-baseline.json",
-     "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
-     "supabase/rollbacks/20270110009500_telefone_digitado_fica_no_pedido.sql",
-     "supabase/tests/run.sh",
-     "supabase/tests/telefone_digitado.setup.sql",
-     "supabase/tests/telefone_digitado.test.sql"
-    ]
-   },
-   {
-    "sha": "1a796e1",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "test: cada teste passa a ter 30 s de limite, em vez de 5 (#1841)",
-    "files": [
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations-ledger.txt",
-    7
+    8
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
@@ -140941,6 +141916,14 @@
    [
     "supabase/tests/run.sh",
     4
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    3
+   ],
+   [
+    "graphify-out/manifest.json",
+    3
    ],
    [
     ".github/workflows/apply-migrations.yml",
@@ -140957,6 +141940,10 @@
    [
     ".github/workflows/restore-drill.yml",
     3
+   ],
+   [
+    "supabase/functions/lalamove-api/index.ts",
+    2
    ],
    [
     "src/pages/OrdersPage.tsx",
@@ -140992,18 +141979,6 @@
    ],
    [
     ".github/workflows/contexto.yml",
-    2
-   ],
-   [
-    ".github/workflows/deploy-edges.yml",
-    2
-   ],
-   [
-    ".github/workflows/e2e-autenticado.yml",
-    2
-   ],
-   [
-    ".github/workflows/graphify-diario.yml",
     2
    ]
   ]

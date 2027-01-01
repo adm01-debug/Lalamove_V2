@@ -14,11 +14,11 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 711,
+ "total": 714,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 188,
+  "edge (deno)": 189,
   "guard (node --test)": 58,
   "unit (vitest)": 394
  },
@@ -29,7 +29,7 @@
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 191
+   "arquivos": 192
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4724,11 +4724,11 @@
   {
    "arquivo": "supabase/functions/_shared/corridaEventos.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 112,
+   "linhas": 150,
    "testa": [
     "supabase/functions/_shared/corridaEventos.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/cors-edges.test.ts",
@@ -5050,6 +5050,15 @@
     "supabase/functions/_shared/orderStatus.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/_shared/pedidoCorrida.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 60,
+   "testa": [
+    "supabase/functions/_shared/pedidoCorrida.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/phone.test.ts",
@@ -6378,6 +6387,8 @@
   "supabase/tests/agregados_de_entrega.test.sql",
   "supabase/tests/arquiva_pedido_so_gerencia.setup.sql",
   "supabase/tests/arquiva_pedido_so_gerencia.test.sql",
+  "supabase/tests/corrida_loggi.setup.sql",
+  "supabase/tests/corrida_loggi.test.sql",
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -6863,6 +6874,7 @@
   "supabase/functions/_shared/networkGuard.ts": 1,
   "supabase/functions/_shared/order-status-vocabulary.ts": 3,
   "supabase/functions/_shared/orderStatus.ts": 4,
+  "supabase/functions/_shared/pedidoCorrida.ts": 1,
   "supabase/functions/_shared/phone.ts": 3,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
