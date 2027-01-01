@@ -469,6 +469,18 @@ echo "--- corrida_loggi.test.sql"
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
+# E166: cancelar/editar pedido, editar/aprovar motorista e configurar exigem papel E 2FA. Banco
+# proprio, estrutura igual a producao (lal/usuarios, has_role lendo user_roles, current_aal2 lendo
+# o 'aal' do JWT). A migration nova e aplicada duas vezes (idempotencia). O teste abre e fecha a
+# transacao via RUN_TX (tx_ini/tx_fim), para o ON_ERROR_STOP=1 do run_sql nao abortar em RECUSA.
+echo "--- papel_e_segundo_fator.test.sql"
+{
+  cat "$HERE/papel_e_segundo_fator.setup.sql"
+  cat "$MIG/20270110027000_segundo_fator_nas_funcoes_de_motorista.sql" "$MIG/20270110027000_segundo_fator_nas_funcoes_de_motorista.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+RUN_TX=1 run_sql -v RUN_TX=1 -f "$HERE/papel_e_segundo_fator.test.sql"
 # E167: depois da 20270101120000 nenhum papel apaga pedido, motorista ou parada em aal1 nem em
 # aal2; a correcao e a insercao de parada continuam. Banco proprio, como o de arquivamento.
 echo "--- stops_sem_delete.test.sql"

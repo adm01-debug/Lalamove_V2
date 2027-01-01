@@ -2,11 +2,13 @@
 -- fator (2FA) no banco. Cada papel roda como o usuario logado roda: SET ROLE authenticated com
 -- a sessao de teste. Espera, por caso: RECUSA (42501 ou 0 linha alterada) ou PASSA (linha
 -- alterada). O teste imprime uma linha por caso e falha se qualquer um sair diferente.
+\if :{?RUN_TX}
+  \ir papel_e_segundo_fator.tx_ini.sql
+\endif
 \set QUIET on
 \set ON_ERROR_STOP off
 \pset format unaligned
 \pset tuples_only on
-BEGIN;
 CREATE TEMP TABLE f164 (ordem serial, caso text, papel text, aal text, via text, resultado text, det text);
 GRANT ALL ON f164 TO PUBLIC;
 
@@ -19,7 +21,9 @@ DECLARE
   v_fila text := split_part(p_espera, ' ', 1);
   v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera);
 BEGIN
-  DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa';
+  IF p_papel <> 'servidor' THEN
+    DELETE FROM public.user_roles WHERE user_id = '00000000-0000-0000-0000-00000000aaaa';
+  END IF;
   IF p_papel IN ('admin', 'manager', 'operator', 'viewer') THEN
     INSERT INTO public.user_roles (user_id, role, is_active) VALUES ('00000000-0000-0000-0000-00000000aaaa', p_papel::app_role, true);
   END IF;
@@ -27,21 +31,22 @@ BEGIN
   INSERT INTO f164 (caso, papel, aal, via, resultado, det) VALUES (p_caso, p_papel, p_aal, p_via, 'erro', '?');
   BEGIN
     IF p_via = 'rpc' THEN
-      IF p_sql LIKE '%REJEITAR%' THEN
-        EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.rejeitar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste');
-      ELSIF p_sql LIKE '%CLASSIFICAR%' THEN
-        EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.classificar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'APPROVED'::approval_status, 'WHITELIST'::driver_status, 'LOW', 10, 'teste', NULL, true);
-      ELSIF p_sql LIKE '%APROVAR%' THEN
-        EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.aprovar_motorista_da_fila(('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste');
-      ELSIF p_sql LIKE '%aplicar_transicao_status_pedido%' THEN
-        EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.aplicar_transicao_status_pedido('00000000-0000-0000-0000-00000000a001', 'ASSIGNING_DRIVER', 'CANCELLED', NULL, 'teste E166', '{}'::jsonb);
+      IF p_papel = 'servidor' THEN
+        PERFORM set_config('request.jwt.claims', '', true);
+        EXECUTE 'SET LOCAL ROLE service_role';
       ELSE
         EXECUTE 'SET LOCAL ROLE authenticated';
-        PERFORM public.guardar_telefone_digitado('00000000-0000-0000-0000-00000000a001', 'entrega', NULL, 'Teste', '11900000000');
+      END IF;
+      IF p_sql LIKE '%REJEITAR%' THEN
+        EXECUTE 'SELECT public.rejeitar_motorista_da_fila($1, $2)' USING ('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste';
+      ELSIF p_sql LIKE '%CLASSIFICAR%' THEN
+        EXECUTE 'SELECT public.classificar_motorista_da_fila($1, $2::approval_status, $3::driver_status, $4, $5, $6, $7, $8)' USING ('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'APPROVED', 'WHITELIST', 'LOW', 10::numeric, 'teste', NULL::text, true;
+      ELSIF p_sql LIKE '%APROVAR%' THEN
+        EXECUTE 'SELECT public.aprovar_motorista_da_fila($1, $2)' USING ('00000000-0000-0000-0000-00000000' || v_fila)::uuid, 'teste';
+      ELSIF p_sql LIKE '%aplicar_transicao%' THEN
+        EXECUTE 'SELECT public.aplicar_transicao_status_pedido($1, $2, $3, $4, $5, $6)' USING '00000000-0000-0000-0000-00000000a001'::uuid, 'ASSIGNING_DRIVER', 'CANCELLED', NULL::text, 'teste E166', '{}'::jsonb;
+      ELSE
+        EXECUTE 'SELECT public.guardar_telefone_digitado($1, $2, $3::integer, $4, $5)' USING '00000000-0000-0000-0000-00000000a001'::uuid, 'entrega', NULL::integer, 'Teste', '11900000000';
       END IF;
       v_msg := 'passou';
     ELSE
@@ -82,10 +87,12 @@ SELECT pg_temp.tenta('editar_sem_papel_aal2','sem_papel','aal2','tabela','UPDATE
 SELECT pg_temp.tenta('editar_gerencia_aal2','manager','aal2','tabela','UPDATE public.lalamove_orders SET total_cost = 150 WHERE id = ''00000000-0000-0000-0000-00000000a001''','PASSA');
 SELECT pg_temp.tenta('editar_operador_aal2','operator','aal2','tabela','UPDATE public.lalamove_orders SET total_cost = 160 WHERE id = ''00000000-0000-0000-0000-00000000a001''','PASSA');
 
-\echo '-- cancelar: RPC de transicao de status (aplicar_transicao_status_pedido) e telefone digitado (guardar_telefone_digitado)'
-SELECT pg_temp.tenta('cancelar_gerencia_aal2_rpc','manager','aal2','rpc','SELECT public.aplicar_transicao_status_pedido($1,$2,$3,$4,$5,$6)','RECUSA');
-SELECT pg_temp.tenta('cancelar_operador_aal2_telefone_rpc','operator','aal2','rpc','SELECT public.guardar_telefone_digitado($1,$2,$3,$4,$5)','RECUSA');
-SELECT pg_temp.tenta('cancelar_gerencia_aal2_telefone_rpc','manager','aal2','rpc','SELECT public.guardar_telefone_digitado($1,$2,$3,$4,$5)','RECUSA');
+\echo '-- cancelar: quem a tela chama e o servidor (service_role); os RPCs de status e telefone NAO tem EXECUTE para authenticated (conferido em producao)'
+SELECT pg_temp.tenta('cancelar_authenticated_sem_execute','manager','aal2','rpc','aplicar_transicao','RECUSA');
+SELECT pg_temp.tenta('telefone_authenticated_sem_execute','manager','aal2','rpc','telefone','RECUSA');
+SELECT pg_temp.tenta('cancelar_servidor_aal1_rpc','servidor','aal1','rpc','aplicar_transicao','PASSA');
+SELECT pg_temp.tenta('telefone_servidor_sem_claims','servidor','aal1','rpc','telefone','RECUSA');
+SELECT pg_temp.tenta('telefone_gerencia_aal1_rpc','manager','aal1','rpc','telefone','RECUSA');
 
 -- MOTORISTA ------------------------------------------------------------
 \echo '-- motorista: editar cadastro (UPDATE em drivers)'
@@ -137,4 +144,8 @@ SELECT 'orders_total_cost=' || (SELECT total_cost::text FROM public.lalamove_ord
     || ' fila=' || (SELECT string_agg(status::text, ',' ORDER BY status) FROM public.driver_approval_queue)
     || ' permissions=' || (SELECT allowed::text FROM public.permissions WHERE id = '00000000-0000-0000-0000-0000000000b1')
     || ' mensageria=' || (SELECT auto_notify_supplier::text FROM public.messaging_settings WHERE id = '00000000-0000-0000-0000-0000000000c1');
-ROLLBACK;
+\if :{?RUN_TX}
+  \ir papel_e_segundo_fator.tx_fim.sql
+\else
+  ROLLBACK;
+\endif
