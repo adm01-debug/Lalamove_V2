@@ -38,6 +38,7 @@ import { decideTransition, mapLalamoveStatus } from "../_shared/orderStatus.ts";
 import { STATUS_LIVE } from "../_shared/order-status-vocabulary.ts";
 import { statusDaImportacao } from "./statusImportacao.ts";
 import { publicarTransicao } from "../_shared/corridaEventos.ts";
+import { lerPedidoCorrida } from "../_shared/pedidoCorrida.ts";
 import { readLalamoveRateLimitsFromRecord } from "../_shared/lalamove-rate-limits.ts";
 import { calcularEsperaDeCota, type CotaRegistrada } from "./cotaPreventiva.ts";
 import { descreverCotacao, QUOTATION_TTL_MS } from "./cotacaoPersistida.ts";
@@ -2137,11 +2138,14 @@ serve(async (req) => {
             // nao passa pelo webhook; sem isto o Loggi que pediu a corrida nunca
             // saberia que ela nao vai sair.
             try {
+              const origem = pedidoId ? await lerPedidoCorrida(supabase, pedidoId) : null;
               const malha = await publicarTransicao(supabase, {
                 corrida_id: pedidoId ?? cancelOrderId,
                 lalamove_id: cancelOrderId,
                 motorista_id: motoristaId ?? null,
-                pedido_origem_id: null,
+                pedido_origem_id: origem?.pedido_origem_id ?? null,
+                motorista_primeiro_nome: origem?.motorista_primeiro_nome ?? null,
+                veiculo_placa: origem?.veiculo_placa ?? null,
                 motivo,
                 atualizado_em: new Date().toISOString(),
                 de: null,

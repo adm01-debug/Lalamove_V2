@@ -355,10 +355,14 @@ echo "--- transicao_status_pedido.test.sql"
 
 # O telefone digitado num pedido nao some. Banco proprio; a migration entra duas vezes.
 echo "--- telefone_digitado.test.sql"
-cat "$HERE/telefone_digitado.setup.sql" \
-  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
-  "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
-  "$HERE/telefone_digitado.test.sql" | run_sql
+{
+  cat "$HERE/telefone_digitado.setup.sql" \
+    "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+    "$MIG/20270110009500_telefone_digitado_fica_no_pedido.sql" \
+    "$HERE/telefone_digitado.test.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
@@ -451,5 +455,18 @@ fi
   echo "ALTER VIEW public.orders_operator_view SET (security_invoker = true);"
   echo "ALTER VIEW public.drivers_safe_view SET (security_invoker = true);"
 } | run_sql
+
+# corrida do Loggi de ponta a ponta: as duas migrations aplicadas duas vezes (subida e segunda
+# passada) num banco proprio, com barramento de eventos, pg_cron, Vault e pg_net em forma.
+echo "--- corrida_loggi.test.sql"
+{
+  cat "$HERE/corrida_loggi.setup.sql"
+  for m in 20270110026000_corrida_loggi_ponta_a_ponta 20270110026100_stops_sem_select_de_tabela; do
+    cat "$MIG/$m.sql" "$MIG/$m.sql"
+  done
+  cat "$HERE/corrida_loggi.test.sql"
+  # O setup conectou no banco proprio: volta para a base para os testes seguintes.
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
 echo "OK — harness completo"
