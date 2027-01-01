@@ -9,6 +9,7 @@ const db = vi.hoisted(() => ({ filtros: [] as Filtro[], updates: [] as Array<{ t
 const { filtros, updates, rpcs } = db;
 let linhasAfetadas = 1;
 let rpcAplicou = true;
+let rpcErro: Error | null = null;
 let motorista: Record<string, unknown> | null = null;
 let motoristaLido = false;
 
@@ -21,7 +22,7 @@ vi.mock('@/integrations/supabase/client', () => {
       // Etapa 122: as escritas passaram para RPC transacional.
       rpc: async (nome: string, params: Record<string, unknown>) => {
         rpcs.push({ nome, params });
-        return { data: rpcAplicou, error: null };
+        return { data: rpcAplicou, error: rpcErro };
       },
       from: (tabela: string) => {
         type MockBuilder = {
@@ -64,13 +65,15 @@ vi.mock('@/hooks/useGlobalUndo', () => ({
   showUndoToast: (_id: string, _t: string, fn: () => Promise<void>) => { undo.fn = fn; },
 }));
 
+import { toast } from 'sonner';
+import { logger } from '@/utils/logger';
 import { useApprovalActions } from '../useApprovalActions';
 
 const wrapper = ({ children }: { children: React.ReactNode }) =>
   React.createElement(QueryClientProvider, { client: new QueryClient() }, children);
 
 describe('etapa 094: decisao da fila de aprovacao', () => {
-  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; motorista = null; undo.fn = undefined; });
+  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; rpcErro = null; motorista = null; undo.fn = undefined; });
 
   it('aprovar so afeta a solicitacao ainda pendente', async () => {
     const { result } = renderHook(() => useApprovalActions(), { wrapper });
@@ -80,6 +83,18 @@ describe('etapa 094: decisao da fila de aprovacao', () => {
     // Etapa 122: fila e cadastro sao gravados na mesma transacao, dentro do banco.
     expect(rpcs).toEqual([{ nome: 'aprovar_motorista_da_fila', params: { p_approval_id: 'a1', p_notes: 'Aprovado manualmente' } }]);
     expect(updates.some((u) => u.tabela === 'drivers')).toBe(false);
+  });
+
+  it('sem segundo fator a tela avisa que falta o 2FA em vez de "falhou"', async () => {
+    // E166: a funcao no banco recusa (42501) quem entrou so com a senha.
+    rpcErro = new Error('aprovacao de motorista exige segundo fator (2FA)');
+    const { result } = renderHook(() => useApprovalActions(), { wrapper });
+    await act(async () => {
+      await result.current.approveMutation.mutateAsync({ approvalId: 'a1', driverId: 'd1' }).catch(() => undefined);
+    });
+    await waitFor(() => expect(result.current.approveMutation.isError).toBe(true));
+    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('segundo fator (2FA)'));
+    expect(logger.error).not.toHaveBeenCalled();
   });
 
   it('segunda decisao nao sobrescreve: fila ja decidida vira erro tratado', async () => {
@@ -95,7 +110,7 @@ describe('etapa 094: decisao da fila de aprovacao', () => {
 });
 
 describe('etapa 189: whitelist e blacklist sao reversiveis', () => {
-  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; motorista = null; undo.fn = undefined; });
+  beforeEach(() => { filtros.length = 0; updates.length = 0; rpcs.length = 0; linhasAfetadas = 1; rpcAplicou = true; rpcErro = null; motorista = null; undo.fn = undefined; });
 
   it('blacklist captura o estado do motorista antes de sobrescrever risk_score e risk_level', async () => {
     motorista = { status: 'PENDING_APPROVAL', blacklisted: false, whitelisted: false, risk_level: 'HIGH', risk_score: 7, blacklist_reason: null };
