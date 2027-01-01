@@ -100,6 +100,8 @@ COMMENT ON VIEW public.drivers_safe_view IS
 -- 2. orders_operator_view: observacao interna e metadata mascaradas abaixo de administrador/gerente
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE VIEW public.orders_operator_view WITH (security_invoker = false) AS
+-- Produção: a coluna `id` vem na frente e precisa continuar (recado 10516); tirá-la reprova com
+-- "cannot drop columns from view".
  SELECT o.id,
         o.lalamove_id,
         o.status,

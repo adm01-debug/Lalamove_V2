@@ -587,4 +587,16 @@ export type views_t = {
         }
         Relationships: []
   },
+  promo_corridas_a_vincular: {
+        Row: {
+          criada_por: string | null
+          loggi_corrida_id: string | null
+          pedida_em: string | null
+          situacao: string | null
+          tipo: string | null
+          ultimo_erro: string | null
+          valor_maximo: number | null
+        }
+        Relationships: []
+  },
 };
