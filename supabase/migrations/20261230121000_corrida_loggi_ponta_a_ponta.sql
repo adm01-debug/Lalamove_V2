@@ -155,7 +155,6 @@ as $fn$
 declare
   v_id text := nullif(btrim(coalesce(p_loggi_corrida_id, '')), '');
   v_atual uuid;
-  v_outra text;
 begin
   if v_id is null or p_lalamove_order_id is null then
     raise exception 'vinculo_incompleto' using errcode = '22023';
@@ -166,24 +165,26 @@ begin
   end if;
   -- Segundo pedido para a mesma corrida: responder 'vinculada' deixava o pedido
   -- novo solto (risco de duas corridas pagas). Recusa com o pedido que ja esta la.
+  -- (Fora do bloco de excecao: o `exception` no fim absorveria o unique_violation.)
   select c.lalamove_order_id into v_atual
     from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
   if v_atual is not null and v_atual <> p_lalamove_order_id then
     raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
   end if;
-  insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
-  values (v_id, p_lalamove_order_id, 'corrida')
-  on conflict (loggi_corrida_id) do update
-    set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
-        atualizada_em = now(),
-        ultimo_erro = null;
+  begin
+    insert into public.promo_corrida_do_loggi (loggi_corrida_id, lalamove_order_id, criada_por)
+    values (v_id, p_lalamove_order_id, 'corrida')
+    on conflict (loggi_corrida_id) do update
+      set lalamove_order_id = coalesce(public.promo_corrida_do_loggi.lalamove_order_id, excluded.lalamove_order_id),
+          atualizada_em = now(),
+          ultimo_erro = null;
+  exception when unique_violation then
+    -- Disparo simultaneo: o outro pedido chegou primeiro. Devolve o erro de recusa.
+    select c.lalamove_order_id into v_atual
+      from public.promo_corrida_do_loggi c where c.loggi_corrida_id = v_id;
+    raise exception 'corrida_ja_vinculada: corrida % ja tem o pedido %', v_id, v_atual using errcode = '23505';
+  end;
   return 'vinculada';
-exception when unique_violation then
-  -- Disparo simultaneo com outro pedido: devolve qual pedido ficou, em vez de um erro generico.
-  select c.loggi_corrida_id into v_outra
-    from public.promo_corrida_do_loggi c where c.lalamove_order_id = p_lalamove_order_id;
-  raise exception 'corrida_ja_vinculada: corrida % ja tem pedido (pedido % disputado)', v_id, p_lalamove_order_id
-    using errcode = '23505';
 end;
 $fn$;
 

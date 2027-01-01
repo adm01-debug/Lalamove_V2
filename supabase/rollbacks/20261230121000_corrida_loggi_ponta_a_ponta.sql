@@ -6,7 +6,6 @@
 -- Rodar duas vezes da o mesmo resultado.
 \set ON_ERROR_STOP on
 BEGIN;
-
 -- 1. Visao antes das colunas.
 DROP VIEW IF EXISTS public.promo_corridas_a_vincular;
 
