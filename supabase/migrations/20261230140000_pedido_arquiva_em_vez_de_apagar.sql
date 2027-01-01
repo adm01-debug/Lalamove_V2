@@ -62,6 +62,70 @@ CREATE POLICY "Managers can update drivers" ON public.drivers
     AND current_aal2()
   );
 
+-- A policy "Operators can update orders" e a mesma para editar o pedido normal e para
+-- arquivar; ela nao tem como distinguir os dois. Quem garante que arquivar e desarquivar
+-- e da gerencia e este gatilho, que roda para todo INSERT e UPDATE vindo da API.
+--   * com usuario logado (auth.uid() nao nulo): so admin ou manager mexe nas colunas de
+--     arquivamento, para ligar ou desligar; arquivar grava autor e data do relogio do
+--     banco e exige motivo.
+--   * sem usuario (consulta de servico, migrations, testes): passa como antes.
+CREATE OR REPLACE FUNCTION public.guard_lalamove_order_archive()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, pg_temp
+AS $fn$
+DECLARE
+  v_uid uuid := auth.uid();
+  v_arquivando boolean := false;
+BEGIN
+  IF v_uid IS NULL THEN
+    RETURN NEW;
+  END IF;
+
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.archived_at IS NOT NULL OR NEW.archived_by IS NOT NULL
+       OR nullif(btrim(coalesce(NEW.archive_reason, '')), '') IS NOT NULL THEN
+      IF NOT (public.has_role(v_uid, 'admin'::public.app_role)
+              OR public.has_role(v_uid, 'manager'::public.app_role)) THEN
+        RAISE EXCEPTION 'E167: so admin ou gerencia arquiva pedido' USING ERRCODE = '42501';
+      END IF;
+      v_arquivando := NEW.archived_at IS NOT NULL OR NEW.archive_reason IS NOT NULL;
+    ELSE
+      RETURN NEW;
+    END IF;
+  ELSE
+    IF NEW.archived_at IS NOT DISTINCT FROM OLD.archived_at
+       AND NEW.archived_by IS NOT DISTINCT FROM OLD.archived_by
+       AND NEW.archive_reason IS NOT DISTINCT FROM OLD.archive_reason THEN
+      RETURN NEW;
+    END IF;
+    IF NOT (public.has_role(v_uid, 'admin'::public.app_role)
+            OR public.has_role(v_uid, 'manager'::public.app_role)) THEN
+      RAISE EXCEPTION 'E167: so admin ou gerencia arquiva ou desarquiva pedido' USING ERRCODE = '42501';
+    END IF;
+    v_arquivando := NEW.archived_at IS NOT NULL AND OLD.archived_at IS NULL;
+  END IF;
+
+  IF v_arquivando THEN
+    IF nullif(btrim(coalesce(NEW.archive_reason, '')), '') IS NULL THEN
+      RAISE EXCEPTION 'E167: arquivar pedido exige motivo' USING ERRCODE = '22023';
+    END IF;
+    NEW.archived_by := v_uid;
+    NEW.archived_at := now();
+  END IF;
+  RETURN NEW;
+END
+$fn$;
+
+REVOKE ALL ON FUNCTION public.guard_lalamove_order_archive() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS lalamove_orders_arquiva_so_gerencia ON public.lalamove_orders;
+CREATE TRIGGER lalamove_orders_arquiva_so_gerencia
+  BEFORE INSERT OR UPDATE ON public.lalamove_orders
+  FOR EACH ROW
+  EXECUTE FUNCTION public.guard_lalamove_order_archive();
+
 -- A 20270109090000 recria o update de pedidos so com papel. Depois dela, o
 -- segundo fator volta a valer aqui: quem edita pedido tem que estar em aal2.
 DROP POLICY IF EXISTS "Operators can update orders" ON public.lalamove_orders;
