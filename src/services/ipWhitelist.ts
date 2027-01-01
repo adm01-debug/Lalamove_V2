@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 
 export interface IPWhitelistEntry {
   id: string;
@@ -31,8 +32,15 @@ export async function addIpWhitelist(entry: {
 }
 
 export async function updateIpWhitelist(id: string, data: Partial<IPWhitelistEntry>): Promise<void> {
-  const { error } = await supabase.from('ip_whitelist').update(data).eq('id', id);
+  // Mesmo padrao do `removeIpWhitelist`: update barrado por RLS responde
+  // sucesso com zero linhas, entao a tela dizia "salvo" sem gravar (item 856).
+  const { data: linhas, error } = await supabase
+    .from('ip_whitelist')
+    .update(data)
+    .eq('id', id)
+    .select('id');
   if (error) throw error;
+  exigirLinhasGravadas(linhas, 'editar esta regra de IP');
 }
 
 export async function removeIpWhitelist(id: string): Promise<void> {
