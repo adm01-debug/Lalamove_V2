@@ -191,7 +191,14 @@ export function ReportsPage() {
                     resumo: stats,
                     diario: dailyStats,
                     // E167 — o nome do motorista fica na tela; sai do arquivo.
-                    motoristas: driverPerformance.map(({ name: _nome, ...resto }) => resto),
+                    motoristas: driverPerformance.map((d) => ({
+                      id: d.id,
+                      completedDeliveries: d.completedDeliveries,
+                      avgTime: d.avgTime,
+                      rating: d.rating,
+                      onTimeRate: d.onTimeRate,
+                      incidents: d.incidents,
+                    })),
                     veiculos: vehicleDistribution,
                     status: statusDistribution,
                   },

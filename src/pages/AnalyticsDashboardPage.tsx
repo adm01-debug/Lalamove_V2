@@ -69,7 +69,11 @@ export default function AnalyticsDashboardPage() {
     if (!data) return;
     // E167 — o export leva metricas por motorista sem o nome: posicao identifica
     // a linha na tela, e o arquivo nao sai com dado de pessoa.
-    const rankingSemNome = data.driverRanking.map(({ name: _nome, ...resto }) => resto);
+    const rankingSemNome = data.driverRanking.map((d) => ({
+      entregas: d.entregas,
+      rating: d.rating,
+      taxa: d.taxa,
+    }));
     const rows = data.chartData.map((d) => ({
       Data: d.date,
       Pedidos: d.pedidos,
