@@ -21,7 +21,7 @@
 -- 20261231123000 ressuscita. Em producao a de pedido e a de motorista ja nao existiam, entao
 -- o DROP nao muda nada la.
 --
--- Reversao: supabase/rollbacks/20270101120000_stops_sem_delete.sql
+-- Reversao: supabase/rollbacks/20270110027000_stops_sem_delete.sql
 
 begin;
 

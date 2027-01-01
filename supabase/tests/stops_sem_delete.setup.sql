@@ -1,4 +1,4 @@
--- Minimo que a 20270101120000 usa, em banco proprio (ver run.sh). Colunas e tipos como em producao.
+-- Minimo que a 20270110027000 usa, em banco proprio (ver run.sh). Colunas e tipos como em producao.
 -- As policies sao as que estao no ar: as de escrita das tres tabelas sao as recriadas pela
 -- 20261231123000_escrita_sensivel_exige_mfa (unica que as substitui depois de 20260108144121/
 -- 20260108144200), e a de DELETE de parada entra aqui exatamente como esta em producao hoje,

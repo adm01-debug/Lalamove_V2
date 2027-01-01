@@ -10,7 +10,7 @@ shopt -s nullglob
 
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$AQUI/../.." && pwd)"
-MIG="$REPO/supabase/migrations"
+MIG="${MIG_ALT:-$REPO/supabase/migrations}"
 EXC="$AQUI/replay-excecoes"
 BANCO=replay_migrations
 # Ultima migration que le as colunas do Bitrix devolvidas pelos ajustes.
