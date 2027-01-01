@@ -267,12 +267,10 @@ PY
 
 # --- 3. sobe o Postgres descartavel (ou usa o service container do CI) -----
 run_sql() {
-  local alvo=()
-  [ -n "${1:-}" ] && alvo=(-d "$1")
   if [ "$EXTERNAL_PG" = 1 ]; then
-    psql -q -v ON_ERROR_STOP=1 "${alvo[@]}" -f -
+    psql -q -v ON_ERROR_STOP=1 -f -
   else
-    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 "${alvo[@]}" -f -
+    docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 -f -
   fi
 }
 
@@ -374,30 +372,20 @@ echo "--- agregados_de_entrega.test.sql"
 echo "--- pii_telefone_796.test.sql"
 # O banco nasce em `-c` separado do setup: `-f -` poe o arquivo inteiro numa transacao
 # so, e o `CREATE DATABASE` nunca ficaria visivel para o `\connect` do arquivo.
-# No CI o Postgres e service container (EXTERNAL_PG): nao existe "$CONT" para
-# docker cp/exec — o arquivo vai direto do host pelo psql.
-if [ "$EXTERNAL_PG" = 1 ]; then
-  :
-else
-  docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
-    -c "DROP DATABASE IF EXISTS lalamove_pii796" \
-    -c "CREATE DATABASE lalamove_pii796"
-  docker cp "$HERE/pii_telefone_796.setup.sql" "$CONT":/setup796.sql
-  docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
-    -f /setup796.sql
-fi
+docker exec -i "$CONT" psql -U postgres -q -v ON_ERROR_STOP=1 \
+  -c "DROP DATABASE IF EXISTS lalamove_pii796" \
+  -c "CREATE DATABASE lalamove_pii796"
+docker cp "$HERE/pii_telefone_796.setup.sql" "$CONT":/setup796.sql
+docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
+  -f /setup796.sql
 
 # O teste le por papel, e cada leitura e uma conexao propria (`\connect`): por isso vai
 # como ARQUIVO dentro do container, e nao por `-f -`, que poe tudo numa transacao so.
 python3 "$HERE/pii_telefone_796.dividir.py" "$HERE/pii_telefone_796.test.sql"
 for parte in /tmp/796_antes.sql "$MIG/20270110007000_pii_telefone_restrito_796.sql" /tmp/796_depois.sql; do
-  if [ "$EXTERNAL_PG" = 1 ]; then
-    psql -q -v ON_ERROR_STOP=1 -d lalamove_pii796 -f "$parte"
-  else
-    docker cp "$parte" "$CONT":/"$(basename "$parte")"
-    docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
-      -f /"$(basename "$parte")"
-  fi
+  docker cp "$parte" "$CONT":/"$(basename "$parte")"
+  docker exec -i "$CONT" psql -U postgres -d lalamove_pii796 -q -v ON_ERROR_STOP=1 \
+    -f /"$(basename "$parte")"
 done
 
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
