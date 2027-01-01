@@ -33,9 +33,11 @@ export function WebhookSecurityPanel() {
     setExporting(true);
     try {
       const since = new Date(Date.now() - windowHours * 3600 * 1000).toISOString();
+      // E167 — o CSV de rejeicoes sai sem o corpo bruto do evento e sem o id do
+      // pedido: so o que a seguranca precisa conferir (quando, o que, por que).
       const { data: rows, error } = await supabase
         .from('webhook_events')
-        .select('id, event_type, received_at, error_message, lalamove_order_id, raw_payload')
+        .select('id, event_type, received_at, error_message')
         .in('event_type', ['SIGNATURE_INVALID', 'REPLAY_REJECTED', 'DUPLICATE_IGNORED'])
         .gte('received_at', since)
         .order('received_at', { ascending: false })
@@ -49,12 +51,7 @@ export function WebhookSecurityPanel() {
         id: r.id,
         event_type: r.event_type,
         received_at: r.received_at,
-        lalamove_order_id: r.lalamove_order_id ?? '',
         error_message: r.error_message ?? '',
-        raw_payload:
-          typeof r.raw_payload === 'object' && r.raw_payload !== null
-            ? JSON.stringify(r.raw_payload)
-            : String(r.raw_payload ?? ''),
       }));
       exportToCSV(flat, `webhook-security-${windowHours}h`);
       toast.success(`${rows.length} evento(s) exportado(s)`);

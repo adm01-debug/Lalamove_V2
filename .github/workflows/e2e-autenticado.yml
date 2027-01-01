@@ -50,6 +50,13 @@ jobs:
           E2E_OPERATOR_PASSWORD: ${{ secrets.E2E_OPERATOR_PASSWORD }}
           E2E_VIEWER_EMAIL: ${{ secrets.E2E_VIEWER_EMAIL }}
           E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}
+      - name: Confere que o banco do E2E nao e o de producao (E212)
+        # E212: o secret aponta para o banco de teste; se apontar para producao o
+        # job para antes de abrir o app. Imprime so IGUAL/DIFERENTE, nunca a ref.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: node scripts/ci/confere-banco-de-teste.mjs e2e
       - name: Run E2E tests
         # Etapa 185: este job prova o RBAC com sessao real. Rodar
         # `npx playwright test` (a suite inteira) misturava regressao visual
