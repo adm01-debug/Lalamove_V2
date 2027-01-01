@@ -17,11 +17,9 @@ DECLARE
   v_msg text := 'ok';
   v_res text;
   v_fila text := split_part(p_espera, ' ', 1);
-  v_esper text := split_part(p_espera, ' ', 2);
+  v_esper text := coalesce(nullif(split_part(p_espera, ' ', 2), ''), p_espera);
 BEGIN
-  PERFORM set_config('teste.uid', CASE WHEN p_papel = 'anonimo' THEN '' ELSE '00000000-0000-0000-0000-00000000aaaa' END, true);
-  PERFORM set_config('teste.papel', p_papel, true);
-  PERFORM set_config('teste.aal', p_aal, true);
+  PERFORM set_config('request.jwt.claims', CASE WHEN p_papel = 'anonimo' THEN '{}' ELSE json_build_object('sub', '00000000-0000-0000-0000-00000000aaaa', 'aal', p_aal, 'role', 'authenticated')::text END, true);
   INSERT INTO f164 (caso, papel, aal, via, resultado, det) VALUES (p_caso, p_papel, p_aal, p_via, 'erro', '?');
   BEGIN
     IF p_via = 'rpc' THEN

@@ -10,16 +10,40 @@ DO $$ BEGIN CREATE ROLE authenticated NOLOGIN; EXCEPTION WHEN duplicate_object T
 DO $$ BEGIN CREATE ROLE service_role NOLOGIN BYPASSRLS; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 CREATE SCHEMA auth;GRANT USAGE ON SCHEMA auth TO PUBLIC;
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE FUNCTION extensions.uuid_nil() RETURNS uuid LANGUAGE sql IMMUTABLE AS $$ SELECT '00000000-0000-0000-0000-000000000000'::uuid $$;
+-- Sessao de teste como o PostgREST entrega: auth.uid() le o 'sub' e current_aal2() le o 'aal' do mesmo JWT.
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
-  $$ SELECT nullif(current_setting('teste.uid', true), '')::uuid $$;
+  $$ SELECT nullif(current_setting('request.jwt.claims', true)::jsonb ->> 'sub', '')::uuid $$;
+CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS
+  $$ SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 CREATE TYPE public.app_role AS ENUM ('admin', 'manager', 'operator', 'viewer');
 CREATE TYPE public.approval_status AS ENUM ('PENDING', 'APPROVED', 'REJECTED');
 CREATE TYPE public.driver_status AS ENUM ('APPROVED', 'PENDING_APPROVAL', 'BLOCKED', 'WHITELIST', 'BLACKLIST');
 CREATE TYPE public.order_status AS ENUM ('PENDING', 'ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED');
 CREATE FUNCTION public.current_aal2() RETURNS boolean LANGUAGE sql STABLE AS
-  $$ SELECT current_setting('teste.aal', true) = 'aal2' $$;
-CREATE FUNCTION public.has_role(p_user uuid, p_role public.app_role) RETURNS boolean LANGUAGE sql STABLE AS
-  $$ SELECT current_setting('teste.papel', true) = p_role::text AND p_user IS NOT NULL $$;
+  $$ SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false) $$;
+CREATE TABLE public.user_roles (
+  user_id uuid NOT NULL,
+  role public.app_role NOT NULL,
+  is_active boolean NOT NULL DEFAULT true,
+  expires_at timestamptz
+);
+GRANT SELECT ON public.user_roles TO authenticated, anon;
+-- has_role como esta em producao (pg_get_functiondef lido em 01/01): le a tabela, nao a sessao de teste.
+CREATE FUNCTION public.has_role(_user_id uuid, _role public.app_role) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public' AS $function$
+  SELECT EXISTS (
+    SELECT 1 FROM public.user_roles
+    WHERE user_id = _user_id AND role = _role AND is_active = true
+      AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id
+  )
+$function$;
+GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO PUBLIC, anon, authenticated, service_role;
+INSERT INTO public.user_roles (user_id, role) VALUES
+  ('00000000-0000-0000-0000-00000000aaaa', 'admin'),
+  ('00000000-0000-0000-0000-00000000aaaa', 'manager'),
+  ('00000000-0000-0000-0000-00000000aaaa', 'operator'),
+  ('00000000-0000-0000-0000-00000000aaaa', 'viewer');
 
 CREATE TABLE public.lalamove_orders (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -277,12 +301,12 @@ CREATE POLICY "Authorized roles can view approvals" ON public.driver_approval_qu
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
 CREATE POLICY "Admins can update permissions" ON public.permissions FOR UPDATE TO authenticated
-USING (public.has_role(auth.uid(), 'admin'))
+USING (public.has_role(auth.uid(), 'admin') AND public.current_aal2())
 WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
 CREATE POLICY "Admins can insert permissions" ON public.permissions FOR INSERT TO authenticated
 WITH CHECK (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
 CREATE POLICY "Admins can delete permissions" ON public.permissions FOR DELETE TO authenticated
-USING (public.has_role(auth.uid(), 'admin'));
+USING (public.has_role(auth.uid(), 'admin') AND public.current_aal2());
 CREATE POLICY "Authorized roles can view permissions" ON public.permissions FOR SELECT TO authenticated
 USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
 
