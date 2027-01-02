@@ -482,6 +482,33 @@ export type sistema_t = {
         }
         Relationships: []
   },
+  registros_arquivados: {
+        Row: {
+          arquivado_em: string
+          arquivado_por: string | null
+          chave: string
+          id: string
+          registro: Json
+          tabela: string
+        }
+        Insert: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          chave: string
+          id?: string
+          registro: Json
+          tabela: string
+        }
+        Update: {
+          arquivado_em?: string
+          arquivado_por?: string | null
+          chave?: string
+          id?: string
+          registro?: Json
+          tabela?: string
+        }
+        Relationships: []
+  },
   report_presets: {
         Row: {
           created_at: string

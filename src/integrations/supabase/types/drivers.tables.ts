@@ -348,6 +348,9 @@ export type drivers_t = {
   drivers: {
         Row: {
           avg_delay_minutes: number | null
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
           blacklist_reason: string | null
           blacklisted: boolean | null
           cancelled_deliveries: number | null
@@ -386,6 +389,9 @@ export type drivers_t = {
         }
         Insert: {
           avg_delay_minutes?: number | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           blacklist_reason?: string | null
           blacklisted?: boolean | null
           cancelled_deliveries?: number | null
@@ -424,6 +430,9 @@ export type drivers_t = {
         }
         Update: {
           avg_delay_minutes?: number | null
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           blacklist_reason?: string | null
           blacklisted?: boolean | null
           cancelled_deliveries?: number | null

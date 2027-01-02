@@ -292,4 +292,52 @@ export type lalamove_api_t = {
         }
         Relationships: []
   },
+  promo_corrida_do_loggi: {
+        Row: {
+          atualizada_em: string
+          champions_pedido_id: string | null
+          criada_em: string
+          criada_por: string
+          lalamove_order_id: string | null
+          loggi_coleta_id: string | null
+          loggi_corrida_id: string
+          loggi_entrega_id: string | null
+          pedida_em: string
+          pedida_pelo_evento: string | null
+          tipo: string | null
+          ultimo_erro: string | null
+          valor_maximo: number | null
+        }
+        Insert: {
+          atualizada_em?: string
+          champions_pedido_id?: string | null
+          criada_em?: string
+          criada_por?: string
+          lalamove_order_id?: string | null
+          loggi_coleta_id?: string | null
+          loggi_corrida_id?: string
+          loggi_entrega_id?: string | null
+          pedida_em?: string
+          pedida_pelo_evento?: string | null
+          tipo?: string | null
+          ultimo_erro?: string | null
+          valor_maximo?: number | null
+        }
+        Update: {
+          atualizada_em?: string
+          champions_pedido_id?: string | null
+          criada_em?: string
+          criada_por?: string
+          lalamove_order_id?: string | null
+          loggi_coleta_id?: string | null
+          loggi_corrida_id?: string
+          loggi_entrega_id?: string | null
+          pedida_em?: string
+          pedida_pelo_evento?: string | null
+          tipo?: string | null
+          ultimo_erro?: string | null
+          valor_maximo?: number | null
+        }
+        Relationships: []
+  },
 };
