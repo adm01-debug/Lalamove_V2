@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "c40d035e9411473d127c929f40b163f66a548f86",
+  "commit": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
   "branch": "main",
-  "data_commit": "2027-01-02T14:36:31-03:00",
+  "data_commit": "2027-01-02T15:28:18-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "60e0dd3",
+    "data": "2027-01-02",
+    "assunto": "fix(alertas): histórico de notificações volta a abrir (#1904)"
+   },
    {
     "sha": "c40d035",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "4d531f7",
     "data": "2026-12-31",
     "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)"
-   },
-   {
-    "sha": "2cd8733",
-    "data": "2026-12-31",
-    "assunto": "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 106
+    "mudancas": 105
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2541,
-  "arquivos_codigo": 1703,
-  "linhas_codigo": 246993,
+  "arquivos_total": 2542,
+  "arquivos_codigo": 1704,
+  "linhas_codigo": 247032,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 109,
   "migrations": 392,
   "cron_jobs": 40,
-  "testes": 736,
+  "testes": 737,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -571,8 +571,8 @@
    "linhas": 1436
   },
   "src/hooks": {
-   "arquivos": 240,
-   "linhas": 31426
+   "arquivos": 241,
+   "linhas": 31465
   },
   "src/i18n": {
    "arquivos": 2,

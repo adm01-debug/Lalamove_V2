@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c40d035e9411473d127c929f40b163f66a548f86",
+  "sha": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 17:37 UTC",
-  "files_total": 2509,
-  "code_files": 2185,
-  "code_lines": 302801
+  "generated_at": "2027-01-02 18:29 UTC",
+  "files_total": 2510,
+  "code_files": 2186,
+  "code_lines": 302840
  },
  "version": "1.3.2",
- "facts_hash": "7dd7421cbb94c2ce",
+ "facts_hash": "72c3f73367c5b012",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -239,7 +239,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 991,
-   ".tsx": 541,
+   ".tsx": 542,
    ".sql": 480,
    ".mjs": 163,
    ".js": 8,
@@ -30214,6 +30214,7 @@
     "tables_transitive": [
      "alerts_sent_operator_view",
      "notification_messages",
+     "notification_messages_operator_view",
      "order_geo_events"
     ],
     "invokes_transitive": [],
@@ -30227,6 +30228,7 @@
     "tables_transitive": [
      "alerts_sent_operator_view",
      "notification_messages",
+     "notification_messages_operator_view",
      "order_geo_events"
     ],
     "invokes_transitive": [],
@@ -30240,6 +30242,7 @@
     "tables_transitive": [
      "alerts_sent_operator_view",
      "notification_messages",
+     "notification_messages_operator_view",
      "order_geo_events"
     ],
     "invokes_transitive": [],
@@ -34152,8 +34155,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 240,
-   "lines": 31426,
+   "files": 241,
+   "lines": 31465,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -34191,6 +34194,7 @@
     "messaging_settings",
     "messaging_usage",
     "notification_messages",
+    "notification_messages_operator_view",
     "notification_optouts",
     "notification_routes",
     "order_geo_events",
@@ -36140,6 +36144,11 @@
      "supabase/functions/_shared/messaging/manual.ts",
      "supabase/functions/_shared/messaging/notify-driver.ts",
      "supabase/functions/zapp-callback/ledger.ts"
+    ]
+   },
+   "notification_messages_operator_view": {
+    "select": [
+     "src/hooks/useNotificationHistory.ts"
     ]
    },
    "notification_optouts": {
@@ -62972,6 +62981,14 @@
    {
     "file": "src/hooks/useNotificationHistory.test.ts",
     "name": "soma ledger e legado no mesmo criterio dos cards"
+   },
+   {
+    "file": "src/hooks/useNotificationHistory.visao.test.tsx",
+    "name": "useNotificationHistory — telefone pela visao"
+   },
+   {
+    "file": "src/hooks/useNotificationHistory.visao.test.tsx",
+    "name": "nao pede recipient_phone a tabela: o banco recusa a consulta inteira"
    },
    {
     "file": "src/hooks/usePermissions.gate-error.test.ts",
@@ -117000,7 +117017,7 @@
    ],
    "tables": [
     {
-     "table": "notification_messages",
+     "table": "notification_messages_operator_view",
      "op": "select"
     },
     {
@@ -117115,6 +117132,15 @@
    "pagination": [
     "100",
     "5000"
+   ]
+  },
+  "src/hooks/useNotificationHistory.visao.test.tsx": {
+   "path": "src/hooks/useNotificationHistory.visao.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "useNotificationHistory — telefone pela visao",
+    "nao pede recipient_phone a tabela: o banco recusa a consulta inteira"
    ]
   },
   "src/hooks/useOfflineStorage.ts": {
@@ -143495,10 +143521,21 @@
   }
  },
  "git": {
-  "sha": "c40d035e9411473d127c929f40b163f66a548f86",
+  "sha": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "60e0dd3",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): histórico de notificações volta a abrir (#1904)",
+    "files": [
+     "inventario/estado/rotas.json",
+     "src/hooks/useNotificationHistory.ts",
+     "src/hooks/useNotificationHistory.visao.test.tsx"
+    ]
+   },
    {
     "sha": "c40d035",
     "date": "2027-01-02",
@@ -143980,25 +144017,16 @@
      "src/pages/RateLimitDashboardPage.tsx",
      "src/pages/ratelimit/RateLimitDialogs.tsx"
     ]
-   },
-   {
-    "sha": "0dff10e",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)",
-    "files": [
-     ".github/workflows/apply-migrations.yml"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations-ledger.txt",
+    "inventario/estado/rotas.json",
     10
    ],
    [
-    "inventario/estado/rotas.json",
-    9
+    "supabase/migrations-ledger.txt",
+    10
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
@@ -144011,6 +144039,10 @@
    [
     "src/hooks/useAlertConfigurations.ts",
     3
+   ],
+   [
+    "src/hooks/useNotificationHistory.ts",
+    2
    ],
    [
     "supabase/tests/telefone_por_papel_visoes.test.sql",
@@ -144066,10 +144098,6 @@
    ],
    [
     ".github/workflows/e2e-autenticado.yml",
-    2
-   ],
-   [
-    "supabase/tests/corrida_loggi.test.sql",
     2
    ]
   ]

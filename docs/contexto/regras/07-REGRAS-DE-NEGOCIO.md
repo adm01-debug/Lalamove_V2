@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c40d035e94` · branch `main` · 2027-01-02 17:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60e0dd39e1` · branch `main` · 2027-01-02 18:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3042,7 +3042,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `admin` | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
 
-## K. Testes como especificação (4831 testes em 600 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4833 testes em 601 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3346,7 +3346,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-api/cotacao-persistida-557.test.ts` | 6 | 557: cotacao completa vira linha com preco, validade e stops · 557: sem quotationId nao grava linha orfa · 557: expiresAt ausente cai no TTL de 5 min · 557: expiresAt ilegivel nao vira linha sem validade … |
 | `supabase/functions/lalamove-api/driverPosition.test.ts` | 6 | grava a posicao do motorista no rastreio do pedido · abre o rastreio quando o pedido ainda nao tem linha em active_tracking · sem coordenada nao escreve nada — nao apaga a ultima posicao boa · rastreio encerrado nao recebe posicao nova … |
 | `supabase/functions/lalamove-token-refresh/uapi-direct.test.ts` | 6 | [uapi-direct] URL pede refresh_token com cara de portal · [uapi-direct] corpo leva token e refresh_token em args · [uapi-direct] ret=0 devolve o novo par · [uapi-direct] sem refresh_token novo, mantem o atual … |
-| … +300 linhas — lista completa em `context.json` | | |
+| … +301 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

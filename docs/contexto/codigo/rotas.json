@@ -2032,6 +2032,7 @@
    "tabelas": [
     "alerts_sent_operator_view",
     "notification_messages",
+    "notification_messages_operator_view",
     "order_geo_events"
    ],
    "rpcs": [],
@@ -4379,6 +4380,7 @@
     "messaging_settings",
     "messaging_usage",
     "notification_messages",
+    "notification_messages_operator_view",
     "notification_optouts",
     "notification_routes",
     "order_geo_events",

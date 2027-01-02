@@ -23,7 +23,7 @@
   "testes": [
    "co-localizado (__tests__) (311)",
    "supabase/functions/<edge> (193)",
-   "co-localizado (*.test) (81)"
+   "co-localizado (*.test) (82)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(alertas): histórico de notificações volta a abrir (#1904)",
    "test: telefone por papel nas visoes na conferencia automatica da PR (E105) (#1944)",
    "fix(telas): avisos falsos, falhas escondidas e botões sem efeito (E426) (#1942)",
    "fix(e167): registro de acesso é copiado para o arquivo antes de sair (#1940)",
-   "chore: atualiza o grafo do Graphify [auto] (#1941)",
-   "fix(e167): arquivos e cópias saem sem dado de pessoa nem texto digitado (#1939)"
+   "chore: atualiza o grafo do Graphify [auto] (#1941)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
