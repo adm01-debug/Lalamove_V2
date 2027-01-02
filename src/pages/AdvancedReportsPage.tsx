@@ -15,6 +15,7 @@ import { formatDateTime } from '@/lib/format';
 import {
   containerVariants, fmtCurrency, itemVariants, STATUS_LABELS, VEHICLE_LABELS,
 } from './advancedReports/constantes';
+import { codigoSeguro, regiaoSegura, ufDoEndereco } from '@/lib/saidaSegura';
 import { KpiCard } from './advancedReports/StatsCards';
 import { ReportsHeader } from './advancedReports/ReportsHeader';
 import { ReportsFilters } from './advancedReports/ReportsFilters';
@@ -93,28 +94,14 @@ export default function AdvancedReportsPage() {
     savePreset(presetName, filters);
     setPresetName('');
   };
-    filteredRows.map((r) => ({
-      Pedido: r.internal_order_id || r.lalamove_id || r.id,
-      Status: STATUS_LABELS[r.status] || r.status,
-      Veiculo: VEHICLE_LABELS[r.vehicle_type || ''] || r.vehicle_type || '',
-      Departamento: r.department || '',
-      'Centro de Custo': r.cost_center || '',
-      'Custo': r.total_cost ?? '',
-      Moeda: r.currency || '',
-      'Distancia (km)': r.distance_meters ? (r.distance_meters / 1000).toFixed(1) : '',
-      'Duracao (min)': r.duration_minutes ?? '',
-      'Atraso (min)': r.delay_minutes ?? '',
-      Urgente: r.is_urgent ? 'Sim' : 'Não',
-      Data: formatDateTime(r.created_at),
-    }));
 
   const buildDetailRows = () =>
     filteredRows.map((r) => ({
-      Pedido: r.internal_order_id || r.lalamove_id || r.id,
+      Pedido: codigoSeguro(r.internal_order_id) || r.lalamove_id || r.id,
       Status: STATUS_LABELS[r.status] || r.status,
       Veiculo: VEHICLE_LABELS[r.vehicle_type || ''] || r.vehicle_type || '',
-      Departamento: r.department || '',
-      'Centro de Custo': r.cost_center || '',
+      Departamento: codigoSeguro(r.department),
+      'Centro de Custo': codigoSeguro(r.cost_center),
       'Custo': r.total_cost ?? '',
       Moeda: r.currency || '',
       'Distancia (km)': r.distance_meters ? (r.distance_meters / 1000).toFixed(1) : '',
@@ -123,8 +110,38 @@ export default function AdvancedReportsPage() {
       Urgente: r.is_urgent ? 'Sim' : 'Não',
       Data: formatDateTime(r.created_at),
     }));
-  // E167 — cliente, motorista e endereco de entrega ficam fora da planilha:
+  // E167 — cliente, motorista e endereco de entrega ficam fora do arquivo:
   // o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas.
+  // Departamento e centro de custo sao texto aberto no banco: so sai o codigo.
+  const custoParaArquivo = () => ({
+    ...cost,
+    byGroup: cost.byGroup.map((g, i) => ({
+      ...g,
+      label: g.label === 'Sem centro de custo' ? g.label : codigoSeguro(g.label) || `Grupo ${i + 1}`,
+    })),
+  });
+
+  // Regiao geocodificada sai como esta; a tirada do endereco digitado (ou com
+  // cara de endereco) sai so com o estado.
+  const geografiaParaArquivo = () =>
+    geography.map(({ doEndereco, region, ...g }) => ({
+      region: (!doEndereco && regiaoSegura(region)) || ufDoEndereco(region) || 'Região não identificada',
+      ...g,
+    }));
+
+  // Do filtro sai o que foi escolhido em lista; nome de motorista e busca
+  // digitada viram apenas "havia filtro".
+  const filtrosParaArquivo = () => ({
+    period: filters.period,
+    status: filters.status,
+    vehicleType: filters.vehicleType,
+    urgency: filters.urgency,
+    comFiltroDeMotorista: filters.driver !== 'all',
+    comBusca: filters.search.trim() !== '',
+    comFiltroDeCentroDeCusto: filters.costCenter !== 'all',
+    comFiltroDeDepartamento: filters.department !== 'all',
+    comFaixaDeCusto: filters.costMin !== '' || filters.costMax !== '',
+  });
 
   const handleExportCSV = () => {
     exportToCSV(buildDetailRows(), `relatorio_avancado_${filters.period}d`);
@@ -136,7 +153,7 @@ export default function AdvancedReportsPage() {
         { name: 'Entregas', rows: buildDetailRows() },
         {
           name: 'Custo por grupo',
-          rows: cost.byGroup.map((g) => ({
+          rows: custoParaArquivo().byGroup.map((g) => ({
             Grupo: g.label,
             Entregas: g.count,
             'Custo total': g.total,
@@ -146,7 +163,7 @@ export default function AdvancedReportsPage() {
         },
         {
           name: 'Geografia',
-          rows: geography.map((g) => ({
+          rows: geografiaParaArquivo().map((g) => ({
             Região: g.region,
             Entregas: g.count,
             'Custo total': g.totalCost,
@@ -162,7 +179,7 @@ export default function AdvancedReportsPage() {
 
   const handleExportJSON = () => {
     exportToJSON(
-      { filtros: filters, custo: cost, performance, geografia: geography, diario: daily },
+      { filtros: filtrosParaArquivo(), custo: custoParaArquivo(), performance, geografia: geografiaParaArquivo(), diario: daily },
       `relatorio_avancado_${filters.period}d`,
     );
   };
@@ -174,7 +191,7 @@ export default function AdvancedReportsPage() {
         sections: [
           {
             title: 'Custo',
-            content: `Custo total: ${fmtCurrency(cost.totalCost, cost.currency)}\nCusto médio/entrega: ${fmtCurrency(cost.avgCost, cost.currency)}\nCusto por km: ${fmtCurrency(cost.costPerKm, cost.currency)}\n\nPor departamento/centro de custo:\n${cost.byGroup.map((g) => `• ${g.label}: ${fmtCurrency(g.total, cost.currency)} (${g.count} entregas, ${g.percentage}%)`).join('\n')}`,
+            content: `Custo total: ${fmtCurrency(cost.totalCost, cost.currency)}\nCusto médio/entrega: ${fmtCurrency(cost.avgCost, cost.currency)}\nCusto por km: ${fmtCurrency(cost.costPerKm, cost.currency)}\n\nPor departamento/centro de custo:\n${custoParaArquivo().byGroup.map((g) => `• ${g.label}: ${fmtCurrency(g.total, cost.currency)} (${g.count} entregas, ${g.percentage}%)`).join('\n')}`,
           },
           {
             title: 'Performance',
@@ -189,7 +206,7 @@ export default function AdvancedReportsPage() {
           },
           {
             title: 'Geografia (Top regiões)',
-            content: geography.map((g) => `• ${g.region}: ${g.count} entregas, ${fmtCurrency(g.totalCost, cost.currency)}, ${g.avgDistanceKm} km méd., atraso ${g.avgDelay} min, pontualidade ${g.onTimeRate}%`).join('\n'),
+            content: geografiaParaArquivo().map((g) => `• ${g.region}: ${g.count} entregas, ${fmtCurrency(g.totalCost, cost.currency)}, ${g.avgDistanceKm} km méd., atraso ${g.avgDelay} min, pontualidade ${g.onTimeRate}%`).join('\n'),
           },
         ],
       },
