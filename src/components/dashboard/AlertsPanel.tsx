@@ -109,12 +109,12 @@ const AlertCard = memo(
           </p>
         </div>
 
-        {showDismiss && (
+        {showDismiss && onDismiss && (
           <Button aria-label="Dispensar alerta" 
             variant="ghost" 
             size="icon" 
             className="flex-shrink-0 h-8 w-8 text-muted-foreground hover:text-foreground"
-            onClick={() => onDismiss?.(alert)}
+            onClick={() => onDismiss(alert)}
           >
             <X aria-hidden="true" className="w-4 h-4" />
           </Button>
@@ -175,13 +175,13 @@ export function AlertsPanel({ alerts, onDismiss, onView }: AlertsPanelProps) {
                         () => onView?.(alert)
                       ),
                     ]}
-                    rightActions={[
+                    rightActions={!onDismiss ? [] : [
                       createSwipeAction(
                         'dismiss',
                         'Dispensar',
                         <Archive aria-hidden="true" className="w-5 h-5" />,
                         'info',
-                        () => onDismiss?.(alert)
+                        () => onDismiss(alert)
                       ),
                     ]}
                   >

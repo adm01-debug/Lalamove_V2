@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { arquivarRegistro } from '@/lib/arquivar';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { toast } from 'sonner';
 import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import type { Database, Json } from '@/integrations/supabase/types';
