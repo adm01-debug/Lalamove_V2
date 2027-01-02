@@ -1,4 +1,4 @@
-import { isWhatsAppGroupJid, normalizePhone } from "../_shared/phone.ts";
+import { isWhatsAppGroupJid, normalizeGroupJid, normalizePhone } from "../_shared/phone.ts";
 
 /**
  * Etapa 66 do plano Google Maps: destinatários por pedido.
@@ -26,8 +26,17 @@ export interface NotificationRecipient {
   name?: string;
 }
 
-/** Chave de deduplicação: canal + destino já normalizado. */
+/**
+ * Chave de deduplicação: canal + destino já normalizado.
+ *
+ * O mesmo grupo pode estar em `whatsapp_numbers` e em `zapp_group_jids` (a tela
+ * aceita grupo nos dois campos). São canais diferentes, mas a mesma conversa:
+ * a chave é só do grupo, senão a equipe recebe o alerta duas vezes.
+ */
 export function recipientKey(channel: string, to: string): string {
+  if (channel === "zapp_grupo" || (channel === "whatsapp" && isWhatsAppGroupJid(to))) {
+    return `grupo:${normalizeGroupJid(to) ?? to.trim().toLowerCase()}`;
+  }
   return `${channel}:${to.trim().toLowerCase()}`;
 }
 

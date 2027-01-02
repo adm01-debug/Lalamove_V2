@@ -1112,6 +1112,16 @@ serve((req) => {
               success: false,
               error: "invalid_phone",
             });
+            // Sem isto o descarte só existia no log da edge: o histórico não
+            // mostrava que o contato cadastrado nunca recebe.
+            await recordNotificationLog(
+              supabase,
+              alert_id,
+              channel,
+              rawDestination,
+              false,
+              "invalid_phone",
+            );
             return;
           }
           destination = normalized;
