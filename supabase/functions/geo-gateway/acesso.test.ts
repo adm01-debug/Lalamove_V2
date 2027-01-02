@@ -41,7 +41,7 @@ globalThis.fetch = ((entrada: RequestInfo | URL, init?: RequestInit) => {
 }) as unknown as typeof fetch;
 
 let mapa: (req: Request) => Promise<Response> = () => Promise.reject(new Error("a funcao nao subiu"));
-// deno-lint-ignore no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 (Deno as any).serve = (
   a: unknown,
   b: unknown,
