@@ -48,8 +48,8 @@ vi.mock('@/integrations/supabase/client', () => {
           return Promise.resolve({ data: null, error: null }).then(ok, fail);
         };
         b.maybeSingle = async () => {
-          if (tabela === 'drivers' && b.colunas) motoristaLido = true;
-          return { data: tabela === 'drivers' ? motorista : null, error: null };
+          if (tabela === 'drivers_safe_view' && b.colunas) motoristaLido = true;
+          return { data: tabela === 'drivers_safe_view' ? motorista : null, error: null };
         };
         return b;
       },
