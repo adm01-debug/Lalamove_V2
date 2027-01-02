@@ -37,6 +37,7 @@ import {
   type MenuItem,
 } from './sidebar-config';
 import { getHighestRole } from '@/lib/roles';
+import { alcancaDestino } from '@/lib/shortcuts';
 import { cadeiaDeAncestrais, rotaAtiva } from '@/routes/route-config';
 import { usePermissions } from '@/hooks/usePermissions';
 import { useSidebarCounts } from '@/hooks/useSidebarCounts';
@@ -233,10 +234,12 @@ export function Sidebar() {
         <User aria-hidden="true" className="mr-2 h-4 w-4" />
         Meu Perfil
       </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => sairPara('/settings')}>
-        <Settings aria-hidden="true" className="mr-2 h-4 w-4" />
-        Configurações
-      </DropdownMenuItem>
+      {alcancaDestino('/settings', userRole) && (
+        <DropdownMenuItem onClick={() => sairPara('/settings')}>
+          <Settings aria-hidden="true" className="mr-2 h-4 w-4" />
+          Configurações
+        </DropdownMenuItem>
+      )}
       <DropdownMenuItem onClick={toggleTheme}>
         {theme === 'dark' ? <Sun aria-hidden="true" className="mr-2 h-4 w-4" /> : <Moon aria-hidden="true" className="mr-2 h-4 w-4" />}
         {theme === 'dark' ? 'Modo Claro' : 'Modo Escuro'}

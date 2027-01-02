@@ -1,4 +1,5 @@
 import { meetsRole } from "./roles";
+import { papelRequerido } from "@/routes/route-config";
 
 /**
  * Etapa 133 do PLANO_FRONTEND_190_ETAPAS: registro unico dos atalhos de teclado.
@@ -24,15 +25,11 @@ export const SHORTCUT_CATEGORY_ORDER: readonly ShortcutCategory[] = CATEGORIAS;
 export type DestinoDeNavegacao = {
   path: string;
   label: string;
-  /** A-FE-03: papel minimo da rota, espelhando o `requiredRole` do App.tsx.
-   *  Sem isso o atalho levava o viewer a `/settings` so para bater na tela
-   *  de acesso negado do `ProtectedRoute`. */
-  requiredRole?: "manager" | "admin";
 };
 
 /**
  * Destino de cada letra depois de `G`, usado pelo handler do `AppLayout`.
- * O papel de cada destino tem de bater com o `requiredRole` da rota em App.tsx.
+ * O papel de cada destino vem da propria rota (`papelRequerido`).
  */
 export const NAVEGACAO_POR_LETRA = {
   d: { path: "/", label: "Dashboard" },
@@ -43,7 +40,7 @@ export const NAVEGACAO_POR_LETRA = {
   p: { path: "/map", label: "Mapa ao vivo" },
   r: { path: "/reports", label: "Relatórios" },
   i: { path: "/incidents", label: "Incidentes" },
-  s: { path: "/settings", label: "Configurações", requiredRole: "manager" },
+  s: { path: "/settings", label: "Configurações" },
 } as const satisfies Record<"d" | "o" | "m" | "a" | "l" | "p" | "r" | "i" | "s", DestinoDeNavegacao>;
 
 export type NavegacaoLetra = keyof typeof NAVEGACAO_POR_LETRA;
@@ -138,6 +135,17 @@ export function destinoDoAtalho(
 ): string | null {
   const destino = (NAVEGACAO_POR_LETRA as Record<string, DestinoDeNavegacao>)[letra.toLowerCase()];
   if (!destino) return null;
-  if (destino.requiredRole && !meetsRole(papelDoUsuario, destino.requiredRole)) return null;
-  return destino.path;
+  return alcancaDestino(destino.path, papelDoUsuario) ? destino.path : null;
+}
+
+/** E012: o papel alcanca a rota? Rota de viewer vale para qualquer sessao. */
+export function alcancaDestino(path: string, papelDoUsuario: string | null | undefined): boolean {
+  const papel = papelRequerido(path);
+  return papel === "viewer" || meetsRole(papelDoUsuario, papel);
+}
+
+/** Rotulo do atalho que o teclado realmente executa para a rota, se houver. */
+export function atalhoDoDestino(path: string): string | undefined {
+  const letra = Object.entries(NAVEGACAO_POR_LETRA).find(([, destino]) => destino.path === path)?.[0];
+  return letra ? `G ${letra.toUpperCase()}` : undefined;
 }

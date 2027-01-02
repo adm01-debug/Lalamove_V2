@@ -11,6 +11,8 @@ declare global {
   interface ImportMetaEnv {
     // E212: ref do Supabase de producao, injetado por `define` no build.
     readonly VITE_SUPABASE_REF_PRODUCAO__RAW?: string;
+    // E010: destino do "Solicitar acesso"; sem valor o botao nao aparece.
+    readonly VITE_ACCESS_REQUEST_EMAIL?: string;
   }
 }
 

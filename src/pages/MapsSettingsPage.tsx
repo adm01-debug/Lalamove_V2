@@ -400,8 +400,10 @@ export default function MapsSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <p className="text-xs text-muted-foreground">
-              O token novo é gravado como secret da função; a revogação do antigo acontece depois,
-              quando ele já foi substituído.
+              A função cunha o token novo e devolve o valor <strong>uma única vez</strong>; ela não
+              grava o secret. Depois de cunhar, copie o valor da resposta e rode o comando
+              <code className="mx-1">supabase secrets set MAPBOX_SERVER_TOKEN=…</code>
+              que a própria resposta traz. Até isso ser feito, o mapa continua usando o token antigo.
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
@@ -431,15 +433,20 @@ export default function MapsSettingsPage() {
                   rotateToken.mutate(
                     { action: 'rotate-mapbox-token' },
                     {
-                      onSuccess: () => toast.success('Token rotacionado e gravado como secret.'),
+                      onSuccess: () => toast.success('Token cunhado. Copie o valor e rode o comando mostrado para gravar o secret.'),
                       onError: (e: Error) => toast.error(`Rotação falhou: ${e.message}`),
                     },
                   )
                 }
               >
+                {rotateToken.isPending && <Loader2 aria-hidden="true" className="w-4 h-4 mr-2 animate-spin" />}
                 Cunhar novo token
               </Button>
             </div>
+            <p className="text-xs text-muted-foreground">
+              O botão só cunha: ninguém grava o secret automaticamente. Use-o apenas quando puder
+              rodar o comando da resposta na hora — do contrário a chave fica solta na conta.
+            </p>
           </CardContent>
         </Card>
       )}

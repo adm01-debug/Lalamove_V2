@@ -25,6 +25,7 @@ import { useRecentOrders } from '@/hooks/useRecentOrders';
 import { usePendingApprovals, useApprovalActions } from '@/hooks/usePendingApprovals';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
 import { useAuth } from '@/hooks/useAuth';
+import { usePermissions } from '@/hooks/usePermissions';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { useAnnounce } from '@/hooks/useAccessibility';
 import { DriverApproval, Alert, DashboardStats } from '@/types';
@@ -53,6 +54,10 @@ import { useDashboardDerived } from './dashboard/useDashboardDerived';
 export function DashboardRedesigned() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  // E012: botao de decisao so para quem o banco aceita.
+  const { isManagerOrAbove, hasRole } = usePermissions();
+  const podeDecidir = isManagerOrAbove();
+  const podeDispensar = podeDecidir || hasRole('operator');
   const isMobile = useIsMobile();
   const { announce } = useAnnounce();
   const [liveMessage, setLiveMessage] = useState('');
@@ -158,12 +163,14 @@ export function DashboardRedesigned() {
     [navigate],
   );
 
-  const handleDismissAlert = useCallback(
+  const dispensarAlerta = useCallback(
     (alert: Alert) => {
       dismissMutation.mutate(alert.id);
     },
     [dismissMutation],
   );
+  // Sem a funcao, o painel nao desenha o botao.
+  const handleDismissAlert = podeDispensar ? dispensarAlerta : undefined;
 
   // Mapa de erros por métrica (item 61): quando uma das 7 queries falha (ex.: RLS negada),
   // o KPI correspondente mostra "—" em vez de "0".
@@ -423,8 +430,8 @@ export function DashboardRedesigned() {
           <CardBoundary name="fila de aprovações" height="h-64">
             <ApprovalQueue
               approvals={approvals}
-              onApprove={handleApprove}
-              onReject={handleReject}
+              onApprove={podeDecidir ? handleApprove : undefined}
+              onReject={podeDecidir ? handleReject : undefined}
             />
           </CardBoundary>
 

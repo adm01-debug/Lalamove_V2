@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Upload, FileText, Loader2, AlertTriangle, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { mensagemDeErro } from '@/lib/edge-error';
 import { toast } from 'sonner';
 import Papa from 'papaparse';
 import { ImportWizard } from '@/components/import/ImportWizard';
@@ -145,7 +146,7 @@ export function ImportCSVDialog({ open, onOpenChange, onSuccess }: ImportCSVDial
           body: { action: 'fetch-orders-bulk', orderIds: batch },
         });
 
-        if (error) throw error;
+        if (error) throw new Error(await mensagemDeErro(error, 'Falha ao buscar os pedidos'));
 
         const response = typeof data === 'string' ? JSON.parse(data) : data;
         const results = response.data?.results || [];

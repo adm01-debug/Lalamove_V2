@@ -13,6 +13,8 @@ interface UnauthorizedState {
 }
 
 export default function UnauthorizedPage() {
+  // E010: sem destino configurado o botao nao aparece; endereco inventado perde o pedido.
+  const destinoDoPedido = import.meta.env.VITE_ACCESS_REQUEST_EMAIL?.trim();
   const location = useLocation();
   const navigate = useNavigate();
   const state = (location.state ?? {}) as UnauthorizedState;
@@ -78,12 +80,16 @@ export default function UnauthorizedPage() {
                 <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4" />
                 Voltar
               </Button>
-              <a href={`mailto:admin@lalamove.local?subject=Solicitação de acesso&body=Preciso de acesso à rota ${state.attemptedPath ?? '(não informada)'}${roleName ? ` (papel: ${roleName})` : ''}`}>
-                <Button variant="ghost" className="w-full">
-                  <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
-                  Solicitar acesso
-                </Button>
-              </a>
+              {destinoDoPedido && (
+                <a href={`mailto:${destinoDoPedido}?subject=${encodeURIComponent('Solicitação de acesso')}&body=${encodeURIComponent(
+                  `Preciso de acesso à rota ${state.attemptedPath ?? '(não informada)'}${roleName ? ` (papel: ${roleName})` : ''}`,
+                )}`}>
+                  <Button variant="ghost" className="w-full">
+                    <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
+                    Solicitar acesso
+                  </Button>
+                </a>
+              )}
             </div>
           </CardContent>
         </Card>

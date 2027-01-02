@@ -127,23 +127,27 @@ function ApprovalCard({
           
           {showActions && (
             <div className="flex items-center gap-2">
-              <Button 
-                variant="ghost" 
-                size="sm"
-                className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                onClick={onReject}
-              >
-                <X aria-hidden="true" className="w-4 h-4 mr-1" />
-                Rejeitar
-              </Button>
-              <Button 
-                variant="success" 
-                size="sm"
-                onClick={onApprove}
-              >
-                <Check aria-hidden="true" className="w-4 h-4 mr-1" />
-                Aprovar
-              </Button>
+              {onReject && (
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                  onClick={onReject}
+                >
+                  <X aria-hidden="true" className="w-4 h-4 mr-1" />
+                  Rejeitar
+                </Button>
+              )}
+              {onApprove && (
+                <Button 
+                  variant="success" 
+                  size="sm"
+                  onClick={onApprove}
+                >
+                  <Check aria-hidden="true" className="w-4 h-4 mr-1" />
+                  Aprovar
+                </Button>
+              )}
             </div>
           )}
         </div>
@@ -192,22 +196,22 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
               return (
                 <SwipeableListItem
                   key={approval.id}
-                  leftActions={[
+                  leftActions={!onApprove ? [] : [
                     createSwipeAction(
                       'approve',
                       'Aprovar',
                       <Check aria-hidden="true" className="w-5 h-5" />,
                       'success',
-                      () => onApprove?.(approval)
+                      () => onApprove(approval)
                     ),
                   ]}
-                  rightActions={[
+                  rightActions={!onReject ? [] : [
                     createSwipeAction(
                       'reject',
                       'Rejeitar',
                       <X aria-hidden="true" className="w-5 h-5" />,
                       'destructive',
-                      () => onReject?.(approval)
+                      () => onReject(approval)
                     ),
                   ]}
                 >
@@ -225,8 +229,8 @@ export function ApprovalQueue({ approvals, onApprove, onReject }: ApprovalQueueP
               <ApprovalCard
                 key={approval.id}
                 approval={approval}
-                onApprove={() => onApprove?.(approval)}
-                onReject={() => onReject?.(approval)}
+                onApprove={onApprove && (() => onApprove(approval))}
+                onReject={onReject && (() => onReject(approval))}
                 index={index}
               />
             );

@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { arquivarRegistro } from '@/lib/arquivar';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { toast } from 'sonner';
 import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import type { Database, Json } from '@/integrations/supabase/types';
@@ -97,6 +98,9 @@ async function updateAlertConfiguration(
 
   if (error) throw error;
   if (esperadoUpdatedAt && (!data || data.length === 0)) throw new AlertConfigConflictError();
+  // Sem `updated_at` esperado nao havia conferencia: zero linha (policy barrada)
+  // passava como sucesso. O guard levanta SemPermissaoError com a explicacao.
+  if (!esperadoUpdatedAt) exigirLinhasGravadas(data, 'salvar esta configuracao de alerta');
 }
 
 async function createAlertConfiguration(

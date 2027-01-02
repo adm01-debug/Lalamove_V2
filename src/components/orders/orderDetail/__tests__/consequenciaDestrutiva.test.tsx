@@ -65,7 +65,8 @@ describe('UX-130/UX-138 — troca de motorista diz o que muda antes de confirmar
 
     const texto = screen.getByRole('alertdialog').textContent ?? '';
     expect(texto).toContain('não é cancelado');
-    expect(texto).toContain('mesmo valor');
+    // E014: ninguem confirmou o preco da troca com a Lalamove; a tela nao promete.
+    expect(texto).not.toContain('mesmo valor');
     expect(texto).toContain('não pode ser desfeita');
   });
 

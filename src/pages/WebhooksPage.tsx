@@ -38,6 +38,10 @@ import { cn } from '@/lib/utils';
 import { WebhookSecurityPanel } from '@/components/webhooks/WebhookSecurityPanel';
 import { WebhookConfigPanel } from '@/components/webhooks/WebhookConfigPanel';
 
+// E011: nenhum job ou funcao le os eventos remarcados como pendentes, entao a acao
+// nao tem efeito. O codigo fica; ligue quando existir quem reprocesse.
+const REPROCESSAMENTO_DISPONIVEL: boolean = false;
+
 export function WebhooksPage() {
   const [filters, setFilters] = useState({
     eventType: 'ALL',
@@ -377,7 +381,7 @@ export function WebhooksPage() {
                             <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-success" />
                           </Button>
                         )}
-                        {(webhook.processed || webhook.error_message) && (
+                        {REPROCESSAMENTO_DISPONIVEL && (webhook.processed || webhook.error_message) && (
                           <Button
                             variant="ghost"
                             size="icon"
