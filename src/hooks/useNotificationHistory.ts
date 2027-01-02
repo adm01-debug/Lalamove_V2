@@ -105,7 +105,7 @@ export function mapLedgerRow(row: NotificationLedgerRow): NotificationSent {
 
 async function fetchLedger(filters: NotificationFilters): Promise<NotificationSent[]> {
   let query = supabase
-    .from('notification_messages')
+    .from('notification_messages_operator_view')
     .select(LEDGER_SELECT)
     .order('created_at', { ascending: false })
     .limit(HISTORY_LIMIT);

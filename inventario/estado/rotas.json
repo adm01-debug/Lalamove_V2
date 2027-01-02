@@ -1747,6 +1747,7 @@
       "tabelas": [
         "alerts_sent_operator_view",
         "notification_messages",
+        "notification_messages_operator_view",
         "order_geo_events"
       ],
       "imports_quebrados": []
