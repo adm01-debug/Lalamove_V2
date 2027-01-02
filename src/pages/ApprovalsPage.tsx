@@ -46,6 +46,7 @@ import { proximoDaFila } from '@/lib/filaAprovacoes';
 import { decidirAtalhoFila, vizinhoNaFila } from '@/lib/atalhosFila';
 import { toast } from 'sonner';
 import { useOfflineStorage, OfflineSyncManager } from '@/hooks/useOfflineStorage';
+import { Link } from 'react-router-dom';
 import { SYNC_PENDING_ACTIONS_EVENT } from '@/hooks/useServiceWorker';
 
 const ABA_VALIDAS = ['pending', 'history'] as const;
@@ -557,6 +558,12 @@ export function ApprovalsPage() {
                 Histórico
               </TabsTrigger>
             </TabsList>
+
+            <div className="mt-3">
+              <Button variant="outline" size="sm" asChild>
+                <Link to="/aprovacoes-de-corrida">Aprovações de corrida (acima do teto ou fora da Grande SP)</Link>
+              </Button>
+            </div>
 
             <TabsContent value="pending" className="flex-1 space-y-4 mt-4">
               <Card variant="glass" className="overflow-hidden">

@@ -39,6 +39,7 @@ export const pageImports: Record<string, () => Promise<unknown>> = {
   '/mfa-enroll': () => import('@/pages/MFAEnrollPage'),
   '/mfa-verify': () => import('@/pages/MFAVerifyPage'),
   '/notification-history': () => import('@/pages/NotificationHistoryPage'),
+  '/aprovacoes-de-corrida': () => import('@/pages/AprovacoesDeCorridaPage'),
   '/orders': () => import('@/pages/OrdersPage'),
   '/password-reset-approvals': () => import('@/pages/PasswordResetApprovalsPage'),
   '/performance': () => import('@/pages/PerformanceDashboardPage'),

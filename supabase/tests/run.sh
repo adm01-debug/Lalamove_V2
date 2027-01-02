@@ -566,4 +566,15 @@ fi
             -v migracao_025000_volta="$TELEFONE_025000_VOLTA" \
             -v migracao_017000_volta="$TELEFONE_017000_VOLTA"
 
+# E407: corrida ate o teto e na Grande SP sai direto; acima do teto ou fora da Grande SP
+# fica pendente ate a Coordenacao de Logistica (manager, 2o fator) aprovar. Banco proprio,
+# migration aplicada duas vezes (idempotencia), casos por papel/valor/regiao rodando com
+# SET ROLE como o PostgREST entrega (service_role para a edge; authenticated para gerencia).
+echo "--- teto_de_corrida.test.sql"
+{
+  cat "$HERE/teto_de_corrida.setup.sql"
+  cat "$MIG/20270102140000_teto_de_corrida_e_aprovacao_por_valor.sql" "$MIG/20270102140000_teto_de_corrida_e_aprovacao_por_valor.sql"
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+RUN_TX=1 run_sql -v RUN_TX=1 -d lalamove_teto_corrida -f - < "$HERE/teto_de_corrida.test.sql"
 echo "OK — harness completo"

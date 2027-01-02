@@ -673,4 +673,101 @@ export type functions_t = {
           usuarios_com_fab: number
         }[]
       }
+      corrida_teto_inicial: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      corrida_teto_vigente: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      corrida_definir_teto: {
+        Args: {
+          p_valor: number
+          p_motivo?: string | null
+        }
+        Returns: number
+      }
+      corrida_ja_aprovada: {
+        Args: {
+          p_valor: number
+          p_quotation_id: string
+        }
+        Returns: boolean
+      }
+      corrida_criar_pendencia: {
+        Args: {
+          p_idempotencia_key: string
+          p_valor_cotado: number
+          p_teto_vigente: number
+          p_motivo: string
+          p_quotation_id?: string | null
+        }
+        Returns: string
+      }
+      corrida_aprovar: {
+        Args: {
+          p_id: string
+          p_aprovador?: string | null
+        }
+        Returns: Database["public"]["Tables"]["corrida_aprovacoes"]["Row"]
+      }
+      corrida_recusar: {
+        Args: {
+          p_id: string
+          p_motivo?: string | null
+          p_decididor?: string | null
+        }
+        Returns: Database["public"]["Tables"]["corrida_aprovacoes"]["Row"]
+      }
+      corrida_consumir_aprovacao: {
+        Args: {
+          p_id: string
+          p_valor: number
+        }
+        Returns: boolean
+      }
+      corrida_avaliar_teto: {
+        Args: {
+          p_valor: number
+          p_idempotencia: string
+          p_quotation_id: string
+          p_stops: Json
+          p_stops_metadata?: Json | null
+        }
+        Returns: {
+          status: string
+          aprovacao_id: string | null
+          motivo: string | null
+          motivo_descricao: string | null
+          valor: number | null
+          teto: number | null
+        }[]
+      }
+      corrida_ponto_na_grandesp: {
+        Args: {
+          p: Json
+        }
+        Returns: boolean
+      }
+      corrida_uid: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      corrida_texto_motivo: {
+        Args: {
+          p_motivo: string
+        }
+        Returns: string
+      }
+      corrida_consumir_aprovacao_para_criar: {
+        Args: {
+          p_aprovacao_id: string
+          p_valor: number
+        }
+        Returns: {
+          resultado: string
+          aprovacao_id: string | null
+        }[]
+      }
 };

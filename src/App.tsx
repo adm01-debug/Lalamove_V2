@@ -47,6 +47,7 @@ const DashboardRedesigned = lazyWithRetry(() => import('./pages/DashboardRedesig
 const OrdersPage = lazyWithRetry(() => import('./pages/OrdersPage').then(m => ({ default: m.OrdersPage })));
 const DriversPage = lazyWithRetry(() => import('./pages/DriversPage').then(m => ({ default: m.DriversPage })));
 const ApprovalsPage = lazyWithRetry(() => import('./pages/ApprovalsPage').then(m => ({ default: m.ApprovalsPage })));
+const AprovacoesDeCorridaPage = lazyWithRetry(() => import('./pages/AprovacoesDeCorridaPage').then(m => ({ default: m.AprovacoesDeCorridaPage })));
 const IncidentsPage = lazyWithRetry(() => import('./pages/IncidentsPage').then(m => ({ default: m.IncidentsPage })));
 const MetricsPage = lazyWithRetry(() => import('./pages/MetricsPage').then(m => ({ default: m.MetricsPage })));
 const AlertsPage = lazyWithRetry(() => import('./pages/AlertsPage').then(m => ({ default: m.AlertsPage })));
@@ -131,6 +132,7 @@ const PAGINAS: Record<string, React.ComponentType> = {
   ContactsPage,
   LalamoveOperationsPage,
   ApprovalsPage,
+  AprovacoesDeCorridaPage,
   IncidentsPage,
   EvaluationsPage,
   LiveMapPage,

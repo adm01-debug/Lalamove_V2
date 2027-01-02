@@ -43,6 +43,7 @@ const DESCRICOES: Record<string, string> = {
   "orders": "Gerenciamento de pedidos",
   "drivers": "Gestão de motoristas",
   "approvals": "Fila de aprovações pendentes",
+  "aprovacoes-de-corrida": "Corridas acima do teto ou fora da Grande SP e ajuste do teto",
   "alerts": "Central de alertas do sistema",
   "incidents": "Registro de incidentes",
   "evaluations": "Avaliações de motoristas",
@@ -259,6 +260,7 @@ const ROTAS_SEM_MFA: RotaInterna[] = [
   { path: '/contacts', papel: 'operator', componente: 'ContactsPage', requireMFA: false },
   { path: '/lalamove-operacoes', papel: 'operator', componente: 'LalamoveOperationsPage', requireMFA: false },
   { path: '/approvals', papel: 'manager', componente: 'ApprovalsPage', requireMFA: false },
+  { path: '/aprovacoes-de-corrida', papel: 'manager', componente: 'AprovacoesDeCorridaPage', requireMFA: false },
   { path: '/incidents', papel: 'operator', componente: 'IncidentsPage', requireMFA: false },
   { path: '/evaluations', papel: 'operator', componente: 'EvaluationsPage', requireMFA: false },
   { path: '/live-map', papel: 'viewer', componente: 'LiveMapPage', requireMFA: false },
@@ -337,6 +339,7 @@ export const TITULOS_DE_PAGINA: Record<string, { title: string; subtitle: string
   '/orders': { title: 'Pedidos', subtitle: 'Gerencie entregas Lalamove' },
   '/drivers': { title: 'Motoristas', subtitle: 'Avaliação e screening' },
   '/approvals': { title: 'Aprovações', subtitle: 'Fila de aprovação manual' },
+  '/aprovacoes-de-corrida': { title: 'Aprovações de corrida', subtitle: 'Corridas acima do teto ou fora da Grande SP e ajuste do teto' },
   '/incidents': { title: 'Incidentes', subtitle: 'Gestão de ocorrências' },
   '/metrics': { title: 'Métricas', subtitle: 'Dashboard de performance' },
   '/live-map': { title: 'Mapa ao Vivo', subtitle: 'Rastreamento em tempo real' },
@@ -394,6 +397,7 @@ const PAIS_FORA_DO_PREFIXO: Record<string, string> = {
  */
 const PAIS_DOS_ATALHOS: Record<string, string> = {
   '/approvals': '/drivers',
+  '/aprovacoes-de-corrida': '/approvals',
   '/evaluations': '/drivers',
   '/drivers': '/approvals',
   '/live-map': '/orders',
