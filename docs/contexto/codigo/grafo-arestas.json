@@ -2006,9 +2006,9 @@
   "src/hooks/useAlertConfigurations.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/arquivar.ts",
    "src/lib/queryKeys.ts",
    "src/lib/toastErroComRetry.ts",
-   "src/lib/writeGuard.ts",
    "src/types/index.ts"
   ],
   "src/hooks/useAlertGrouping.ts": [
@@ -2078,7 +2078,8 @@
    "src/utils/logger.ts"
   ],
   "src/hooks/useContacts.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/arquivar.ts"
   ],
   "src/hooks/useContextualHints.ts": [
    "src/components/ui/contextual-hints.tsx",
@@ -2189,6 +2190,7 @@
   "src/hooks/useIncidents.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/arquivar.ts",
    "src/lib/queryKeys.ts",
    "src/lib/writeGuard.ts",
    "src/types/index.ts",
@@ -2245,7 +2247,8 @@
   ],
   "src/hooks/useMessaging.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/lib/arquivar.ts"
   ],
   "src/hooks/useMessagingMetrics.ts": [
    "src/integrations/supabase/client.ts"
@@ -2493,6 +2496,7 @@
   ],
   "src/hooks/useWebhookEvents.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/arquivar.ts",
    "src/lib/queryKeys.ts",
    "src/lib/writeGuard.ts"
   ],
@@ -2587,6 +2591,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/realtimeTopic.ts",
    "src/utils/logger.ts"
+  ],
+  "src/lib/arquivar.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/lib/driverFiltersUrl.ts": [
    "src/components/drivers/AdvancedFilters.tsx"

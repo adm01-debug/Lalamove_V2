@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 390,
+ "migrations": 391,
  "seeds": [],
  "avisos": [
-  "44 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "46 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -155,6 +155,7 @@
   "alertas_email_sem_chave",
   "aplicar_transicao_status_pedido",
   "aprovar_motorista_da_fila",
+  "arquivar_registro",
   "audit_driver_changes",
   "auditar_decisao_da_fila",
   "cache_view_count",
@@ -2556,9 +2557,21 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users manage their own contacts",
-     "comando": "all",
-     "para": "public",
+     "nome": "Dono altera contato",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Dono cria contato",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Dono le os contatos",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -9714,8 +9727,20 @@
    "rls": true,
    "policies": [
     {
-     "nome": "admin gerencia opt-outs",
-     "comando": "all",
+     "nome": "admin altera opt-out",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "admin cria opt-out",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "admin le opt-outs",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },
@@ -11020,6 +11045,69 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "registros_arquivados": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "chave": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "registro": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "service role le o arquivo",
+     "comando": "select",
+     "para": "service_role",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "report_presets": {
    "colunas": {
@@ -13009,6 +13097,11 @@
   },
   {
    "nome": "aplicar_transicao_status_pedido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "arquivar_registro",
    "definida": true,
    "usada_em": 1
   },

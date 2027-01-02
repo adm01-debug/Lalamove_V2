@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7027e69e6` · branch `main` · 2027-01-01 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `219760aa50` · branch `main` · 2027-01-02 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -15,16 +15,16 @@
 | `alert_configurations` | Configuracoes de alertas por tipo/canal: templates, intervalo minimo, condicoes personalizadas. | 5 colunas | migration |
 | `alert_dedup` | Controle de deduplicacao de alertas para evitar envio duplicado no mesmo intervalo. | 6 colunas | migration |
 | `alerts` | Alertas do sistema (ROUTE_DEVIATION, DRIVER_STOPPED, LATE_DELIVERY etc) com severidade e status. | 12 colunas | migration |
-| `alerts_sent` | Historico de notificacoes enviadas por canal com status, retry e erro. | 10 colunas | migration |
+| `alerts_sent` | Historico de notificacoes enviadas por canal com status, retry e erro. | 2 colunas | migration |
 | `audit_log` | Registro de auditoria de ações | 10 colunas | migration |
-| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
+| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `auth_logs` | Auditoria de autenticacao: IP, user agent e evento de cada acesso. | 9 colunas | migration |
 | `bitrix24_legado_arquivado` | Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela. | 4 colunas | migration |
 | `blocked_ips` | IPs bloqueados por rate limit/seguranca com motivo e expiracao. | 11 colunas | migration |
 | `cache_refresh_log` | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). | 9 colunas | migration |
 | `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
 | `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
-| `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 10 colunas | migration |
+| `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 5 colunas | migration |
 | `contract_version_usage` | Uso de versoes de contrato por periodo. | 8 colunas | migration |
 | `contract_version_usage_monthly` | Agregado mensal de uso de versoes de contrato. | 9 colunas | migration |
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -32,7 +32,7 @@
 | `cron_job_logs` | Historico de execucoes dos cron jobs do sistema com duracao e resultado. | 9 colunas | migration |
 | `driver_approval_queue` | Fila de aprovacao de motoristas com score de risco, prioridade e status. | 8 colunas | migration |
 | `driver_evaluations` | Historico de avaliacoes de risco dos motoristas com fatores detalhados. | 19 colunas | migration |
-| `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 9 colunas | migration |
+| `driver_incidents` | Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano). | 5 colunas | migration |
 | `driver_locations` | Historico detalhado de posicoes GPS dos motoristas. | 9 colunas | migration |
 | `drivers` | Cadastro de motoristas com metricas de performance e score de risco. | 3 colunas | migration |
 | `edge_secrets` | Cofre de chaves de servico lido por edges e por RPC SECURITY DEFINER. Sem policy de SELECT: o valor nunca vai ao navegador. | 4 colunas | migration |
@@ -85,7 +85,7 @@
 | `net.http_chamadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `new_device_alerts` | Alertas de novo dispositivo detectado no login. | 8 colunas | migration |
 | `notification_messages` | Etapa 73: ledger de mensagens (outbound e inbound) ao motorista e aos contatos. Substitui alerts_sent como fonte de timeline; alerts_sent continua sendo escrito ate a etapa 138 migrar a tela. | 32 colunas | migration |
-| `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 4 colunas | migration |
+| `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 2 colunas | migration |
 | `notification_routes` | Rota evento x papel (etapa 78): canais em ordem, espera antes do fallback e se exige resposta. | 9 colunas | migration |
 | `order_geo_events` | Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) — 1 por (pedido, evento, parada). | 14 colunas | migration |
 | `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -97,6 +97,7 @@
 | `query_telemetry` | Telemetria de consultas (logica/duracao/erro) para auditoria. | 13 colunas | migration |
 | `rate_limit_logs` | Log de requisicoes por endpoint para monitoramento de rate limiting. | 11 colunas | migration |
 | `region_cache` | Cache por regiao para performance de consultas. | 4 colunas | migration |
+| `registros_arquivados` | E167: copia integral do que as telas tiraram de uso. So cresce: nao apague. | 6 colunas | migration |
 | `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `report_presets` | Presets de relatorios salvos pelos usuarios. | 6 colunas | migration |
 | `risk_rules` | Regras configuráveis para cálculo de risk score. Campos aceitos pelo avaliador  | 8 colunas | migration |
@@ -404,6 +405,11 @@ _nenhum item encontrado_
 | coluna | coluna `id` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `notes` usada no código não existe no schema de `user_roles` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `user_roles` |  |
+| coluna | coluna `address` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `last_used_at` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `contacts` |  |
+| coluna | coluna `usage_count` usada no código não existe no schema de `contacts` |  |
 | coluna | coluna `acknowledged_at` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `is_dismissed` usada no código não existe no schema de `alerts` |  |
 | coluna | coluna `changed_by` usada no código não existe no schema de `lalamove_status_history` |  |
@@ -430,6 +436,10 @@ _nenhum item encontrado_
 | coluna | coluna `quiet_hours_tz` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `geo_defaults` |  |
 | coluna | coluna `updated_by` usada no código não existe no schema de `geo_defaults` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `evidence_urls` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `metadata` usada no código não existe no schema de `driver_incidents` |  |
+| coluna | coluna `order_id` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `reported_by` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `resolution_notes` usada no código não existe no schema de `driver_incidents` |  |
 | coluna | coluna `resolved` usada no código não existe no schema de `driver_incidents` |  |
@@ -453,6 +463,8 @@ _nenhum item encontrado_
 | coluna | coluna `updated_at` usada no código não existe no schema de `messaging_settings` |  |
 | coluna | coluna `updated_by` usada no código não existe no schema de `messaging_settings` |  |
 | coluna | coluna `whatsapp_provider` usada no código não existe no schema de `messaging_settings` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `notification_optouts` |  |
+| coluna | coluna `created_by` usada no código não existe no schema de `notification_optouts` |  |
 | coluna | coluna `created_at` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `description` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `module` usada no código não existe no schema de `permissions` |  |
@@ -469,6 +481,8 @@ _nenhum item encontrado_
 | coluna | coluna `collected_at` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
 | coluna | coluna `resource` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
 | coluna | coluna `updated_at` usada no código não existe no schema de `lalamove_uapi_snapshot` |  |
+| coluna | coluna `recipient` usada no código não existe no schema de `alerts_sent` |  |
+| coluna | coluna `sent_at` usada no código não existe no schema de `alerts_sent` |  |
 | tabela | tabela `...` usada no código não existe nas migrations/types do repo | `scripts/ci/check-camadas.mjs` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ci/gerar-matriz-edge-tabela.unit.mjs` |
 | tabela | tabela `alert_configurations_operator_view` usada no código não existe nas migrations/types do repo | `src/hooks/useAlertConfigurations.ts`<br>`src/hooks/useAlertSettings.ts` |
@@ -495,6 +509,7 @@ _nenhum item encontrado_
 | edge | edge function `edge` invocada mas não existe em supabase/functions/ | `scripts/inventario/gerar-rotas.mjs` |
 | edge | edge function `inexistente` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
 | edge | edge function `nada` invocada mas não existe em supabase/functions/ | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `arquivar_registro` chamada mas não definida nas migrations/types | `src/lib/arquivar.ts` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `exec_sql` chamada mas não definida nas migrations/types | `scripts/legacy/fix-dashboard-via-api.ts`<br>`scripts/legacy/list-tables.ts` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
@@ -513,7 +528,7 @@ _nenhum item encontrado_
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/client.ts` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-companies/index.ts` |
-| dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
+| dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts` |
 | segurança | função `cleanup_old_system_logs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251226000001_create_system_logs.sql` |
 | segurança | função `run_rls_security_audit` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260513180724_3f8df4ed-2b79-4254-a66e-c07ac0297cfe.sql` |
@@ -532,7 +547,6 @@ _nenhum item encontrado_
 - `lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `alerts_sent.status` tem valores ['failed', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -554,7 +568,7 @@ _nenhum item encontrado_
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 39/130 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …
+- 39/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

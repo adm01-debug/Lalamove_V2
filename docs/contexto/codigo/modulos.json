@@ -350,7 +350,9 @@
    "tabelas": [
     "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "arquivar_registro"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -567,6 +569,7 @@
     "drivers_safe_view"
    ],
    "rpcs": [
+    "arquivar_registro",
     "classificar_motorista_da_fila",
     "registrar_eventos_navegacao",
     "upsert_runtime_error"
@@ -1164,6 +1167,7 @@
     "admin_list_user_roles",
     "admin_revoke_user_role",
     "alertas_email_sem_chave",
+    "arquivar_registro",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
     "delivery_metrics_manager",
@@ -1564,6 +1568,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "arquivar_registro",
     "get_user_permissions",
     "listar_operadores_mensagem",
     "registrar_eventos_navegacao",
@@ -2000,8 +2005,8 @@
   {
    "modulo": "functions",
    "arquivos": 193,
-   "testes": 194,
-   "linhas": 38733,
+   "testes": 195,
+   "linhas": 38723,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2318,7 +2323,7 @@
    "modulo": "hooks",
    "arquivos": 132,
    "testes": 14,
-   "linhas": 19373,
+   "linhas": 19342,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2997,6 +3002,7 @@
     "admin_list_user_roles",
     "admin_revoke_user_role",
     "alertas_email_sem_chave",
+    "arquivar_registro",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
     "delivery_metrics_manager",
@@ -3433,7 +3439,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 22,
    "testes": 0,
-   "linhas": 6733,
+   "linhas": 6737,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3479,9 +3485,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 78,
+   "arquivos": 79,
    "testes": 29,
-   "linhas": 6311,
+   "linhas": 6328,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3516,6 +3522,7 @@
     "lalamove_uapi_write_queue"
    ],
    "rpcs": [
+    "arquivar_registro",
     "upsert_runtime_error"
    ],
    "buckets": [],
@@ -3540,7 +3547,9 @@
     "tabelas": [
      "active_tracking"
     ],
-    "rpcs": []
+    "rpcs": [
+     "arquivar_registro"
+    ]
    },
    "importado_por_outros_modulos": [
     "components",
@@ -4095,6 +4104,7 @@
     "admin_list_user_roles",
     "admin_revoke_user_role",
     "alertas_email_sem_chave",
+    "arquivar_registro",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
     "delivery_metrics_manager",
@@ -4333,7 +4343,9 @@
     "alert_configurations",
     "alert_configurations_operator_view"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "arquivar_registro"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -4815,6 +4827,7 @@
     "drivers_safe_view"
    ],
    "rpcs": [
+    "arquivar_registro",
     "classificar_motorista_da_fila",
     "registrar_eventos_navegacao",
     "upsert_runtime_error"
@@ -5154,6 +5167,7 @@
     "orders_operator_view"
    ],
    "rpcs": [
+    "arquivar_registro",
     "messaging_month_cost_cents"
    ],
    "buckets": [],
@@ -5948,6 +5962,7 @@
     "admin_list_user_roles",
     "admin_revoke_user_role",
     "alertas_email_sem_chave",
+    "arquivar_registro",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
     "delivery_metrics_manager",

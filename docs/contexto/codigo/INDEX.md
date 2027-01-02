@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7027e69e6748f6b996976d3f0d4bf4875fa3a04` (2027-01-01T23:11:51Z).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `219760aa50d211386016f3c19c2b4c66b2c24da2` (2027-01-02T00:07:20-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1523), SQL (471), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1526), SQL (475), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2522 |
-| arquivos_codigo | 1693 |
-| linhas_codigo | 245749 |
+| arquivos_total | 2529 |
+| arquivos_codigo | 1696 |
+| linhas_codigo | 245810 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -46,10 +46,10 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | componentes | 349 |
 | hooks | 159 |
 | edge_functions | 37 |
-| tabelas | 108 |
-| migrations | 390 |
+| tabelas | 109 |
+| migrations | 391 |
 | cron_jobs | 40 |
-| testes | 724 |
+| testes | 728 |
 | workflows | 13 |
 | scripts | 152 |
 | docs_md | 195 |
@@ -58,8 +58,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - telas: src/pages (52)
 - componentes: src/components (214), src/pages (127), src/hooks (6)
 - hooks: src/hooks (126), src/components (27), src/pages (4)
-- servicos_logica: src/lib (77), src/integrations (23), src/services (11)
-- testes: co-localizado (__tests__) (306), supabase/functions/<edge> (192), co-localizado (*.test) (80)
+- servicos_logica: src/lib (78), src/integrations (23), src/services (11)
+- testes: co-localizado (__tests__) (307), supabase/functions/<edge> (193), co-localizado (*.test) (80)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (51), scripts/legacy (21), scripts/db-audit (20)
@@ -86,7 +86,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 0 | 0 | 132 | 302 | 20 | 58 |
 | hooks/advancedReports | 0 | 0 | 5 | 3 | 1 | 2 |
 | integrations/supabase | 0 | 0 | 22 | 0 | 0 | 0 |
-| lib | 0 | 0 | 78 | 14 | 5 | 3 |
+| lib | 0 | 0 | 79 | 14 | 5 | 3 |
 | pages | 45 | 52 | 54 | 281 | 19 | 58 |
 | pages/advancedReports | 0 | 0 | 8 | 5 | 2 | 3 |
 | pages/alert-configurations | 0 | 0 | 8 | 8 | 1 | 2 |
@@ -328,18 +328,18 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17089 nós · 37746 arestas · 1167 comunidades · grafo do commit `d7027e69`
-- comunidades maiores: cn (279), lucide-react (268), vitest (251), contract.ts (203), icones-lucide.tsx (198), @tanstack/react-query (176), types/index.ts (156), send-notification/index.ts (153), ContactsPage.tsx (147), react (142), EvaluationsPage.tsx (140), ApprovalsPage (138)
+- 17121 nós · 37799 arestas · 1202 comunidades · grafo do commit `219760aa`
+- comunidades maiores: lucide-react (297), vitest (266), cn (229), contract.ts (209), 4. Componentes, hooks, libs e estado — **revisado** (198), icones-lucide.tsx (198), ApprovalsPage.tsx (171), types/index.ts (164), DashboardRedesigned.tsx (155), App.tsx (137), ref_node_fs (136), react-router-dom (130)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (94)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (93)
 - supabase/migrations-ledger.txt (32)
-- inventario/estado/rotas.json (28)
+- inventario/estado/rotas.json (29)
 - package-lock.json (23)
 - package.json (20)
-- scripts/ci/migration-data-futura-baseline.json (13)
-- supabase/tests/run.sh (13)
+- scripts/ci/migration-data-futura-baseline.json (14)
+- supabase/tests/run.sh (14)
 - .github/workflows/ci.yml (12)
 - supabase/functions/lalamove-api/index.ts (12)
 - performance-budget.json (11)
@@ -444,6 +444,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-02 `219760a` fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)
 - 2027-01-01 `d7027e6` fix(db): cadastros externos e mascara nova - o que a 1866 tem e a main ainda nao (#1905)
 - 2027-01-01 `c7a0364` feat(ambiente): resgate da #1877 - parada de emergencia das integracoes e teste E212 com o ref real (#1934)
 - 2027-01-01 `5de511f` fix(e166): aviso de segundo fator nas telas quando o banco recusa (#1927)
@@ -458,7 +459,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2027-01-01 `421cf57` fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)
 - 2027-01-01 `a51ac2a` fix: escrita sensível exige papel e segundo fator (E166) (#1884)
 - 2026-12-31 `bb603e0` fix(db): resgata #1881 e #1882 — telefone por papel, sem SELECT de tabela (#1892)
-- 2026-12-31 `c6b2c64` fix(pedidos): paradas, codigos de entrega e edicao voltam a abrir (#1906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

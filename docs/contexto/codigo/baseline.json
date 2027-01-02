@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
+  "commit": "219760aa50d211386016f3c19c2b4c66b2c24da2",
   "branch": "main",
-  "data_commit": "2027-01-01T23:11:51Z",
+  "data_commit": "2027-01-02T00:07:20-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "219760a",
+    "data": "2027-01-02",
+    "assunto": "fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)"
+   },
    {
     "sha": "d7027e6",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "0dff10e",
     "data": "2026-12-30",
     "assunto": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)"
-   },
-   {
-    "sha": "027d013",
-    "data": "2026-12-30",
-    "assunto": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)"
    }
   ],
-  "arquivos_mudados_7d": 412,
+  "arquivos_mudados_7d": 426,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -173,11 +173,11 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "supabase/functions/lalamove-webhook",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 94
+    "mudancas": 93
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "package-lock.json",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "scripts/ci/migration-data-futura-baseline.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/tests/run.sh",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -290,12 +290,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/OrdersPage.tsx",
+    "arquivo": "src/hooks/useAlertConfigurations.ts",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/contexto.yml",
-    "mudancas": 7
+    "arquivo": "src/pages/OrdersPage.tsx",
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2522,
-  "arquivos_codigo": 1693,
-  "linhas_codigo": 245749,
+  "arquivos_total": 2529,
+  "arquivos_codigo": 1696,
+  "linhas_codigo": 245810,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -325,10 +325,10 @@
   "componentes": 349,
   "hooks": 159,
   "edge_functions": 37,
-  "tabelas": 108,
-  "migrations": 390,
+  "tabelas": 109,
+  "migrations": 391,
   "cron_jobs": 40,
-  "testes": 724,
+  "testes": 728,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -352,7 +352,7 @@
   },
   "e2e/confirmacoes-destrivas.e2e.ts": {
    "arquivos": 1,
-   "linhas": 233
+   "linhas": 238
   },
   "e2e/deep-link-aba-nova.e2e.ts": {
    "arquivos": 1,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 239,
-   "linhas": 31335
+   "linhas": 31304
   },
   "src/i18n": {
    "arquivos": 2,
@@ -580,11 +580,11 @@
   },
   "src/integrations": {
    "arquivos": 23,
-   "linhas": 6772
+   "linhas": 6776
   },
   "src/lib": {
-   "arquivos": 146,
-   "linhas": 11522
+   "arquivos": 148,
+   "linhas": 11605
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -615,7 +615,7 @@
    "linhas": 816
   },
   "supabase/functions": {
-   "arquivos": 387,
+   "arquivos": 388,
    "linhas": 63604
   },
   "tailwind.config.ts": {
@@ -693,12 +693,12 @@
    "linhas": 680
   },
   {
-   "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
-   "linhas": 675
+   "arquivo": "src/integrations/supabase/types/functions.tables.ts",
+   "linhas": 677
   },
   {
-   "arquivo": "src/integrations/supabase/types/functions.tables.ts",
-   "linhas": 673
+   "arquivo": "supabase/functions/_shared/messaging/notify-driver.ts",
+   "linhas": 675
   },
   {
    "arquivo": "src/services/drivers.ts",

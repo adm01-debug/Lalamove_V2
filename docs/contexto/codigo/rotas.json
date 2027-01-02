@@ -345,7 +345,9 @@
     "alert_configurations",
     "alert_configurations_operator_view"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "arquivar_registro"
+   ],
    "edges": [
     "test-notification"
    ],
@@ -796,7 +798,9 @@
    "tabelas": [
     "contacts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "arquivar_registro"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -804,7 +808,7 @@
     "button",
     "heading"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/dashboard",
@@ -989,6 +993,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "arquivar_registro",
     "classificar_motorista_da_fila",
     "get_user_permissions",
     "registrar_eventos_navegacao",
@@ -1005,7 +1010,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 100
   },
   {
    "caminho": "/error-monitoring",
@@ -1378,6 +1383,7 @@
     "drivers_safe_view"
    ],
    "rpcs": [
+    "arquivar_registro",
     "classificar_motorista_da_fila",
     "registrar_eventos_navegacao",
     "upsert_runtime_error"
@@ -1388,7 +1394,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 66
   },
   {
    "caminho": "/ip-whitelist",
@@ -2248,6 +2254,7 @@
     "user_roles"
    ],
    "rpcs": [
+    "arquivar_registro",
     "get_user_permissions",
     "listar_operadores_mensagem",
     "registrar_eventos_navegacao",
@@ -2283,7 +2290,7 @@
     "region",
     "status"
    ],
-   "arquivos_puxados": 198
+   "arquivos_puxados": 199
   },
   {
    "caminho": "/password-reset-approvals",
@@ -3227,6 +3234,7 @@
     "orders_operator_view"
    ],
    "rpcs": [
+    "arquivar_registro",
     "messaging_month_cost_cents"
    ],
    "edges": [
@@ -3238,7 +3246,7 @@
     "alert",
     "group"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 55
   },
   {
    "caminho": "/settings/uapi",
@@ -3666,6 +3674,7 @@
     "webhook_events"
    ],
    "rpcs": [
+    "arquivar_registro",
     "get_user_permissions",
     "upsert_runtime_error"
    ],
@@ -3682,7 +3691,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 51
   }
  ],
  "layouts": [
@@ -4396,6 +4405,7 @@
     "admin_list_user_roles",
     "admin_revoke_user_role",
     "alertas_email_sem_chave",
+    "arquivar_registro",
     "check_login_lockout_v2",
     "classificar_motorista_da_fila",
     "delivery_metrics_manager",
@@ -4482,7 +4492,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 654
+   "arquivos_puxados": 655
   }
  ],
  "menu": [

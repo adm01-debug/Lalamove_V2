@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 121,
+ "total": 122,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 77,
+  "lib": 78,
   "services": 11,
   "types": 4,
   "utils": 5
@@ -89,7 +89,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "usado_por_modulos": [
     "components/dashboard",
     "components/map",
@@ -328,7 +328,7 @@
     "functions_t"
    ],
    "export_default": null,
-   "linhas": 673,
+   "linhas": 677,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -679,6 +679,31 @@
     "components/orders"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/arquivar.ts",
+   "camada": "lib",
+   "exports": [
+    "arquivarRegistro"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "tabelas": [],
+   "rpcs": [
+    "arquivar_registro"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 5,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2755,7 +2780,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 6,
    "usado_por_modulos": [
     "hooks",
     "services"

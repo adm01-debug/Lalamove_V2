@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
+  "sha": "219760aa50d211386016f3c19c2b4c66b2c24da2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-01 23:12 UTC",
-  "files_total": 2490,
-  "code_files": 2166,
-  "code_lines": 300446
+  "generated_at": "2027-01-02 03:07 UTC",
+  "files_total": 2497,
+  "code_files": 2173,
+  "code_lines": 300841
  },
  "version": "1.3.2",
- "facts_hash": "ac0b32219787d92a",
+ "facts_hash": "c007c77201e20545",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,9 +238,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 987,
-   ".tsx": 535,
-   ".sql": 471,
+   ".ts": 989,
+   ".tsx": 536,
+   ".sql": 475,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -516,72 +516,42 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "driver_id",
-      "type": "UUID REFERENCES public.drivers(id) ON DELETE CASCADE NOT NULL",
-      "fk": "drivers.id ON DELETE CASCADE",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "order_id",
-      "type": "UUID REFERENCES public.lalamove_orders(id) ON DELETE SET NULL",
-      "fk": "lalamove_orders.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "type",
-      "type": "public.incident_type NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "severity",
-      "type": "public.incident_severity NOT NULL DEFAULT 'LOW'",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "description",
-      "type": "TEXT NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB DEFAULT '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "evidence_urls",
-      "type": "TEXT[]",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      }
     ],
-    "constraints": [
-     "constraint driver_incidents_resolution_consistency CHECK ( (resolved IS NOT TRUE AND resolved_at IS NULL) OR (resolved IS TRUE) )"
-    ],
-    "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
+    "constraints": [],
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
     "comment": "Incidentes registrados por motorista (desvio de rota, parada longa, atraso, dano).",
     "origin": "migration"
    },
@@ -858,80 +828,21 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "alert_id",
-      "type": "UUID REFERENCES public.alerts(id) ON DELETE CASCADE NOT NULL",
-      "fk": "alerts.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "channel",
-      "type": "TEXT NOT NULL",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "recipient",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pending'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "sent_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "error_message",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB DEFAULT '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql"
-     },
-     {
-      "name": "delivered_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251224181640_86877442-4075-4c58-8fcf-7a698b3af567.sql"
+      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
      }
     ],
-    "constraints": [
-     "constraint alerts_sent_status_valid CHECK (status IN ('pending', 'sent', 'failed')) NOT VALID",
-     "constraint alerts_sent_channel_valid CHECK ( split_part(channel, ':', 1) IN ( 'whatsapp', 'email', 'slack', 'sms', 'zapp_grupo', 'zapp_message', 'n8n', 'bitrix24', 'none' ) ) NOT VALID"
-    ],
-    "src": "supabase/migrations/20251224143803_3b1f0374-1b95-4fba-a31b-f44a9fd14494.sql",
+    "constraints": [],
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
     "comment": "Historico de notificacoes enviadas por canal com status, retry e erro.",
     "origin": "migration"
    },
@@ -4021,80 +3932,44 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "owner_id",
-      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL CONSTRAINT contacts_owner_id_fkey REFERENCES auth.users(id) ON DELETE CASCADE",
       "fk": "users.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "name",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "phone_e164",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-     },
-     {
-      "name": "address",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "kind",
-      "type": "TEXT NOT NULL DEFAULT 'both' CHECK (kind IN ('sender','recipient','both'))",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-     },
-     {
-      "name": "usage_count",
-      "type": "INTEGER NOT NULL DEFAULT 1",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-     },
-     {
-      "name": "last_used_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      }
     ],
     "constraints": [
-     "CONSTRAINT contacts_phone_e164_format CHECK (phone_e164 ~ '^\\+[1-9][0-9]{7,14}$')",
-     "CONSTRAINT contacts_owner_phone_unique UNIQUE (owner_id, phone_e164)"
+     "UNIQUE (owner_id, phone_e164)"
     ],
-    "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
     "comment": "Contatos cadastrados (empresas/parceiros) para integracao externa.",
     "origin": "migration"
    },
@@ -4746,32 +4621,18 @@
       "type": "text PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      },
      {
       "name": "reason",
-      "type": "text NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
-     },
-     {
-      "name": "created_by",
-      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
-      "fk": "users.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
     "comment": "Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar.",
     "origin": "migration"
    },
@@ -6871,6 +6732,56 @@
     "constraints": [],
     "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
     "comment": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
+    "origin": "migration"
+   },
+   "registros_arquivados": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     },
+     {
+      "name": "tabela",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     },
+     {
+      "name": "chave",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     },
+     {
+      "name": "registro",
+      "type": "jsonb not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     },
+     {
+      "name": "arquivado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+    "comment": "E167: copia integral do que as telas tiraram de uso. So cresce: nao apague.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -9303,11 +9214,18 @@
       "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+     },
+     {
+      "name": "email",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -10629,16 +10547,6 @@
     "src": "supabase/migrations/20260723133439_622ac986-0c37-4560-84ca-de587b0496cc.sql"
    },
    {
-    "name": "Users manage their own contacts",
-    "table": "contacts",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = owner_id",
-    "check": "auth.uid() = owner_id",
-    "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-   },
-   {
     "name": "Admins manage diagnostics grants",
     "table": "mcp_diagnostics_grants",
     "cmd": "ALL",
@@ -10707,16 +10615,6 @@
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_permission(auth.uid(), 'maps.usage.read')",
     "check": "",
     "src": "supabase/migrations/20261123190002_geo_maps_permissions.sql"
-   },
-   {
-    "name": "admin gerencia opt-outs",
-    "table": "notification_optouts",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
    },
    {
     "name": "service role escreve opt-outs",
@@ -11107,6 +11005,16 @@
     "using": "(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
     "check": "",
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "name": "service role le o arquivo",
+    "table": "registros_arquivados",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -11877,6 +11785,26 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Users manage their own contacts",
+    "table": "contacts",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = owner_id",
+    "check": "auth.uid() = owner_id",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+   },
+   {
+    "name": "admin gerencia opt-outs",
+    "table": "notification_optouts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
    },
    {
     "name": "Admins managers can view all drivers",
@@ -16675,6 +16603,19 @@
      "cron"
     ]
    },
+   "como": {
+    "args": "p_uid text, p_aal text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare r text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); set local role authenticated; begin execute p_sql into r; exception when others then r := 'ERRO ' || sqlstate; end; reset role; return r; end",
+    "raises": [],
+    "tables": [
+     "r"
+    ]
+   },
    "uuid_nil": {
     "args": "",
     "returns": "uuid",
@@ -20283,6 +20224,7 @@
    "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+   "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -20305,6 +20247,7 @@
    "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
+   "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20323,6 +20266,8 @@
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
+   "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+   "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
    "supabase/tests/papel_e_segundo_fator.setup.sql",
    "supabase/tests/papel_e_segundo_fator.test.sql",
    "supabase/tests/retry_job.test.sql",
@@ -20443,6 +20388,7 @@
    "edge_secrets": "enabled",
    "pedido_telefones_digitados": "enabled",
    "promo_corrida_do_loggi": "enabled",
+   "registros_arquivados": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -26628,6 +26574,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_registro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_registro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -28459,6 +28437,14 @@
    },
    {
     "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "authenticated",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "user_roles",
     "objkind": "table",
@@ -28920,6 +28906,21 @@
     "function": "promo_corrida_do_loggi_vincular",
     "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
     "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: arquivar exige usuario identificado",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: sem permissao para arquivar",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: tabela sem arquivamento",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
    },
    {
     "function": "acesso_pode",
@@ -29449,6 +29450,7 @@
    "table:pedido_telefones_digitados": "Todo telefone digitado em pedido ou parada, na ordem em que foi informado. So acrescenta: ver 20270110009500.",
    "table:promo_corrida_do_loggi": "E284: uma linha por corrida pedida pelo Loggi. lalamove_order_id UNIQUE = o mesmo pedido nao atende duas corridas.",
    "table:evento_destinos": "Destinos do barramento. corrida.status e assinado por loggi e champions: ",
+   "table:registros_arquivados": "E167: copia integral do que as telas tiraram de uso. So cresce: nao apague.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -29510,7 +29512,9 @@
     "invokes_transitive": [
      "test-notification"
     ],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "arquivar_registro"
+    ],
     "deps_count": 54
    },
    {
@@ -29608,8 +29612,10 @@
      "contacts"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 50
+    "rpc_transitive": [
+     "arquivar_registro"
+    ],
+    "deps_count": 51
    },
    {
     "path": "",
@@ -29669,12 +29675,13 @@
      "evaluate-driver"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "classificar_motorista_da_fila",
      "get_user_permissions",
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -29789,11 +29796,12 @@
      "evaluate-driver"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "classificar_motorista_da_fila",
      "registrar_eventos_navegacao",
      "upsert_runtime_error"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -29958,9 +29966,10 @@
      "test-notification"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "messaging_month_cost_cents"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -29982,9 +29991,10 @@
      "test-notification"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "messaging_month_cost_cents"
     ],
-    "deps_count": 52
+    "deps_count": 53
    },
    {
     "path": "",
@@ -30351,9 +30361,10 @@
      "lalamove-api"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "get_user_permissions"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "",
@@ -30380,13 +30391,14 @@
      "get-mapbox-token"
     ],
     "rpc_transitive": [
+     "arquivar_registro",
      "get_cron_jobs_health",
      "get_http_cron_health",
      "get_performance_por_periodo",
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "*",
@@ -33362,7 +33374,7 @@
   {
    "module": "e2e",
    "files": 40,
-   "lines": 3959,
+   "lines": 3964,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -33938,7 +33950,7 @@
   {
    "module": "src/hooks",
    "files": 239,
-   "lines": 31335,
+   "lines": 31304,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -34182,7 +34194,7 @@
   {
    "module": "src/integrations",
    "files": 23,
-   "lines": 6772,
+   "lines": 6776,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -34250,8 +34262,8 @@
   },
   {
    "module": "src/lib",
-   "files": 146,
-   "lines": 11522,
+   "files": 148,
+   "lines": 11605,
    "tables": [
     "active_tracking",
     "lalamove_orders"
@@ -34260,6 +34272,7 @@
     "activeDeliveries.ts: ActiveDelivery, ActiveTrackingEventPayload, EventListener, JANELA_EVENTOS_MS, REDE_SEGURANCA_MS, REDE_SEGURANCA_CAIDA_MS",
     "alertRuleChannel.ts: ALERT_RULE_CHANNEL, AlertRowForRule, pickAlertRuleRows",
     "approach.ts: APPROACH_RADIUS_RANGE, APPROACH_ETA_RANGE, ApproachValidationResult, validateApproachRadius, validateApproachEta",
+    "arquivar.ts: arquivarRegistro",
     "atalhosFila.ts: AcaoDaFila, alvoAceitaTexto, ContextoTeclaFila, decidirAtalhoFila, vizinhoNaFila",
     "authRedirect.ts: resolveRedirectFrom",
     "cep.ts: CepValidation, sanitizeCep, maskCep, validateCep, ViaCepAddress, lookupCep",
@@ -34295,16 +34308,15 @@
     "lazyWithRetry.ts: lazyWithRetry",
     "limpezaDeLogout.ts: CHAVES_LOCAIS_POR_USUARIO, CHAVES_SESSAO_POR_USUARIO, limparPreferenciasDoUsuario",
     "linksCanonicos.ts: linkDoPedido, linkDoMotorista, linkDoItem, linkDoAlerta",
-    "linksPedido.ts: hrefDoPedido",
-    "localDay.ts: OPERATION_TIME_ZONE, localDayKey, localDayLabel"
+    "linksPedido.ts: hrefDoPedido"
    ],
    "docs": [
     "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
     "approach.ts: Faixas de raio e ETA de aproximacao aceitas pelo gatilho de aviso \"motorista chegando\". Mesmos limites de supabase/functions/_shared/schemas.ts.",
+    "arquivar.ts: E167: dado de pessoa não se apaga. A linha inteira vai para o arquivo no banco (função `arquivar_registro`), que confere o papel de quem pede.",
     "atalhosFila.ts: UX-133: atalhos da fila de aprovacao. A ajuda de teclado (KeyboardShortcutsHelp) prometia `a`, `x`, `j` e `k` na categoria \"Aprovacoes\" e nenhum handler os tratava. A decisao de qual acao a tecla significa fica aqui, para o teste nao precisar montar a pagina inteira.",
     "authRedirect.ts: Destino após o login a partir de `location.state.from`. Só caminho interno: `//host` e `/\\host` são protocol-relative e levariam o usuário para fora do app. Item 511 (etapa 162): o `location` do react-router separa `search` e `hash` do `pathname`; preservar os três é o que mantém um deep-link canôni …",
-    "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço",
-    "dedupeRadix.test.ts: Regressao do budget de bundle (22/12/2026): `@radix-ui/react-alert-dialog` 1.2.1 fixa `@radix-ui/react-dialog` 1.3.1, enquanto o topo pede ^1.3.4. Eram duas copias do dialog no bundle (2,7 KB gzip no chunk react-vendor, que reprovava toda PR com 452,9 KB). O `overrides` do package.json forca o alert …"
+    "cep.ts: Utilidades para CEP brasileiro: - Validação de formato (8 dígitos, não sequencial) - Máscara automática (00000-000) - Consulta ViaCEP com timeout e normalização de endereço"
    ],
    "deps": [
     "@date-fns/tz",
@@ -34340,6 +34352,7 @@
     "src/lib/alertRuleChannel.ts",
     "src/lib/approach.test.ts",
     "src/lib/approach.ts",
+    "src/lib/arquivar.ts",
     "src/lib/atalhosFila.ts",
     "src/lib/authRedirect.ts",
     "src/lib/cep.ts",
@@ -34413,8 +34426,7 @@
     "src/lib/riskLevel.test.ts",
     "src/lib/riskLevel.ts",
     "src/lib/roleAssignment.test.ts",
-    "src/lib/roleAssignment.ts",
-    "src/lib/roles.ts"
+    "src/lib/roleAssignment.ts"
    ]
   },
   {
@@ -34465,7 +34477,7 @@
     "RateLimitDashboardPage.tsx: RateLimitDashboardPage"
    ],
    "docs": [
-    "ContactsPage.tsx: Gerenciamento de contatos reutilizáveis. Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos.",
+    "ContactsPage.tsx: Gerenciamento de contatos reutilizáveis. Lista, busca, edita (nome/endereço/tipo) e arquiva contatos salvos.",
     "LiveMapPage.erroUnico.test.tsx: Dois defeitos no mesmo bloco: o aviso de falha ao atualizar era renderizado DUAS vezes no mesmo return (LiveMapPage.tsx:178 e :260) — aparecia em duplicata na tela — e nenhuma das copias tinha role, entao a tela mudava em silencio para quem usa leitor de tela. WCAG 4.1.3.",
     "PermanentDecisionDialog.erro.test.tsx: WCAG 3.3.1: o campo se declarava invalido (`aria-invalid`) sem dizer por que. O texto do erro ja estava na tela, so nao estava ligado ao campo — entao quem usa leitor de tela ouvia \"invalido\" e nada mais, no formulario que manda um motorista para a blacklist.",
     "constants.ts: Use displayStats after loading guard",
@@ -34778,7 +34790,7 @@
   },
   {
    "module": "supabase/functions",
-   "files": 387,
+   "files": 388,
    "lines": 63604,
    "tables": [
     "active_tracking",
@@ -34990,8 +35002,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 390,
-   "lines": 31959,
+   "files": 391,
+   "lines": 32087,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35099,8 +35111,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 17,
-   "lines": 1124,
+   "files": 18,
+   "lines": 1190,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35123,13 +35135,14 @@
     "supabase/rollbacks/20270110025000_observacoes_das_visoes_mascaradas.sql",
     "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
     "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
-    "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql"
+    "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
+    "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 30,
-   "lines": 7597,
+   "files": 32,
+   "lines": 7737,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35153,6 +35166,8 @@
     "supabase/tests/corrida_loggi.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
+    "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+    "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
     "supabase/tests/papel_e_segundo_fator.setup.sql",
     "supabase/tests/papel_e_segundo_fator.test.sql",
     "supabase/tests/retry_job.test.sql",
@@ -35225,9 +35240,6 @@
      "supabase/functions/send-notification/index.ts",
      "supabase/functions/test-notification/resolveDestino.ts",
      "supabase/functions/test-notification/webhook.ts"
-    ],
-    "delete": [
-     "src/hooks/useAlertConfigurations.ts"
     ]
    },
    "alert_configurations_operator_view": {
@@ -35338,8 +35350,7 @@
      "scripts/db-audit/select-star.test.mjs"
     ],
     "delete": [
-     "scripts/legacy/seed-contacts.ts",
-     "src/hooks/useContacts.ts"
+     "scripts/legacy/seed-contacts.ts"
     ],
     "insert": [
      "scripts/legacy/seed-contacts.ts",
@@ -35412,9 +35423,6 @@
      "src/services/reportData.ts"
     ],
     "update": [
-     "src/hooks/useIncidents.ts"
-    ],
-    "delete": [
      "src/hooks/useIncidents.ts"
     ]
    },
@@ -35927,9 +35935,6 @@
     "upsert": [
      "src/hooks/useMessaging.ts"
     ],
-    "delete": [
-     "src/hooks/useMessaging.ts"
-    ],
     "insert": [
      "supabase/functions/zapp-callback/inbound-exec.ts",
      "supabase/functions/zapp-callback/index.ts"
@@ -36240,9 +36245,6 @@
      "src/hooks/useWebhookEvents.ts",
      "supabase/functions/lalamove-webhook/gravacao.ts",
      "supabase/functions/lalamove-webhook/index.ts"
-    ],
-    "delete": [
-     "src/hooks/useWebhookEvents.ts"
     ]
    },
    "x": {
@@ -37687,6 +37689,9 @@
    "aplicar_transicao_status_pedido": [
     "supabase/functions/lalamove-webhook/orderStatusUpdate.ts"
    ],
+   "arquivar_registro": [
+    "src/lib/arquivar.ts"
+   ],
    "can_run_db_diagnostics": [
     "supabase/functions/mcp-query/index.ts"
    ],
@@ -38115,7 +38120,7 @@
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
-    "count": 4
+    "count": 3
    },
    {
     "file": "supabase/functions/lalamove-webhook/orderStatusUpdate.test.ts",
@@ -38141,16 +38146,12 @@
     "lalamove_priority_fee_history",
     "order_geo_events"
    ],
-   "drivers": [
-    "driver_incidents",
-    "driver_evaluations",
-    "tracking_events"
-   ],
-   "alerts": [
-    "alerts_sent"
-   ],
    "active_tracking": [
     "driver_locations"
+   ],
+   "drivers": [
+    "driver_evaluations",
+    "tracking_events"
    ],
    "permissions": [
     "role_permissions"
@@ -38220,6 +38221,7 @@
    "outbox_entregas",
    "password_reset_tokens",
    "pedido_telefones_digitados",
+   "registros_arquivados",
    "regras_tarefa",
    "saved_filters",
    "secrets",
@@ -38455,6 +38457,26 @@
     "column": "updated_at"
    },
    {
+    "table": "contacts",
+    "column": "address"
+   },
+   {
+    "table": "contacts",
+    "column": "created_at"
+   },
+   {
+    "table": "contacts",
+    "column": "last_used_at"
+   },
+   {
+    "table": "contacts",
+    "column": "updated_at"
+   },
+   {
+    "table": "contacts",
+    "column": "usage_count"
+   },
+   {
     "table": "alerts",
     "column": "acknowledged_at"
    },
@@ -38560,6 +38582,22 @@
    },
    {
     "table": "driver_incidents",
+    "column": "created_at"
+   },
+   {
+    "table": "driver_incidents",
+    "column": "evidence_urls"
+   },
+   {
+    "table": "driver_incidents",
+    "column": "metadata"
+   },
+   {
+    "table": "driver_incidents",
+    "column": "order_id"
+   },
+   {
+    "table": "driver_incidents",
     "column": "reported_by"
    },
    {
@@ -38651,6 +38689,14 @@
     "column": "whatsapp_provider"
    },
    {
+    "table": "notification_optouts",
+    "column": "created_at"
+   },
+   {
+    "table": "notification_optouts",
+    "column": "created_by"
+   },
+   {
     "table": "permissions",
     "column": "created_at"
    },
@@ -38713,6 +38759,14 @@
    {
     "table": "lalamove_uapi_snapshot",
     "column": "updated_at"
+   },
+   {
+    "table": "alerts_sent",
+    "column": "recipient"
+   },
+   {
+    "table": "alerts_sent",
+    "column": "sent_at"
    }
   ]
  },
@@ -41196,10 +41250,6 @@
    },
    {
     "file": "src/hooks/useContacts.ts",
-    "msg": "Nenhum contato foi excluido (sem permissao ou ja removido)."
-   },
-   {
-    "file": "src/hooks/useContacts.ts",
     "msg": "Usuário não autenticado"
    },
    {
@@ -41289,10 +41339,6 @@
    {
     "file": "src/hooks/useMapSettings.ts",
     "msg": "User not authenticated"
-   },
-   {
-    "file": "src/hooks/useMessaging.ts",
-    "msg": "Nenhum opt-out foi removido (sem permissao ou ja removido)."
    },
    {
     "file": "src/hooks/useMessaging.ts",
@@ -42619,6 +42665,10 @@
    {
     "file": "supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql",
     "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+    "value": "admin"
    }
   ],
   "comments": [
@@ -43257,6 +43307,10 @@
    {
     "file": "src/lib/alertRuleChannel.ts",
     "text": "* Uma linha por alert_type, de forma deterministica: a do canal da regra vence"
+   },
+   {
+    "file": "src/lib/arquivar.ts",
+    "text": "A regra que barra responde sem erro e com \"falso\": sem isto a tela diria que arquivou."
    },
    {
     "file": "src/lib/cep.ts",
@@ -45215,47 +45269,12 @@
    {
     "table": "driver_incidents",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "rule": "PK"
    },
    {
     "table": "driver_incidents",
     "column": "driver_id",
-    "rule": "obrigatório; FK → drivers.id ON DELETE CASCADE"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "order_id",
-    "rule": "FK → lalamove_orders.id ON DELETE SET NULL"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "type",
     "rule": "obrigatório"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "severity",
-    "rule": "default 'LOW'"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "description",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "metadata",
-    "rule": "default '{}'"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "driver_incidents",
-    "column": "(tabela)",
-    "rule": "constraint driver_incidents_resolution_consistency CHECK ( (resolved IS NOT TRUE AND resolved_at IS NULL) OR (resolved IS TRUE) )"
    },
    {
     "table": "driver_approval_queue",
@@ -45380,47 +45399,7 @@
    {
     "table": "alerts_sent",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "alert_id",
-    "rule": "obrigatório; FK → alerts.id ON DELETE CASCADE"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "channel",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "recipient",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "status",
-    "rule": "default 'pending'"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "metadata",
-    "rule": "default '{}'"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "(tabela)",
-    "rule": "constraint alerts_sent_status_valid CHECK (status IN ('pending', 'sent', 'failed')) NOT VALID"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "(tabela)",
-    "rule": "constraint alerts_sent_channel_valid CHECK ( split_part(channel, ':', 1) IN ( 'whatsapp', 'email', 'slack', 'sms', 'zapp_grupo', 'zapp_message', 'n8n', 'bitrix24', 'none' ) ) NOT VALID"
+    "rule": "PK"
    },
    {
     "table": "alert_configurations",
@@ -46930,37 +46909,12 @@
    {
     "table": "contacts",
     "column": "kind",
-    "rule": "default 'both'; CHECK kind IN ('sender','recipient','both')"
-   },
-   {
-    "table": "contacts",
-    "column": "usage_count",
-    "rule": "default 1"
-   },
-   {
-    "table": "contacts",
-    "column": "last_used_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "contacts",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "contacts",
-    "column": "updated_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "contacts",
     "column": "(tabela)",
-    "rule": "CONSTRAINT contacts_phone_e164_format CHECK (phone_e164 ~ '^\\+[1-9][0-9]{7,14}$')"
-   },
-   {
-    "table": "contacts",
-    "column": "(tabela)",
-    "rule": "CONSTRAINT contacts_owner_phone_unique UNIQUE (owner_id, phone_e164)"
+    "rule": "UNIQUE (owner_id, phone_e164)"
    },
    {
     "table": "mcp_diagnostics_grants",
@@ -47326,21 +47280,6 @@
     "table": "notification_optouts",
     "column": "phone",
     "rule": "PK"
-   },
-   {
-    "table": "notification_optouts",
-    "column": "reason",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "notification_optouts",
-    "column": "created_by",
-    "rule": "FK → users.id ON DELETE SET NULL"
-   },
-   {
-    "table": "notification_optouts",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "notification_messages",
@@ -48180,6 +48119,31 @@
    {
     "table": "pedido_telefones_digitados",
     "column": "informado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "tabela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "chave",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "registro",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "arquivado_em",
     "rule": "default now()"
    },
    {
@@ -66472,6 +66436,18 @@
     "name": "volta para 30 s e recarrega na hora ao reconectar"
    },
    {
+    "file": "src/lib/__tests__/arquivar.test.tsx",
+    "name": "arquivar no lugar de apagar (E167)"
+   },
+   {
+    "file": "src/lib/__tests__/arquivar.test.tsx",
+    "name": "recusa do banco (falso) vira erro, sem falso sucesso"
+   },
+   {
+    "file": "src/lib/__tests__/arquivar.test.tsx",
+    "name": "erro do banco é repassado"
+   },
+   {
     "file": "src/lib/__tests__/atalhosFila.test.ts",
     "name": "decidirAtalhoFila (UX-133)"
    },
@@ -72872,6 +72848,10 @@
     "name": "[risk 091] sem pedido nenhum a recencia nao penaliza duas vezes"
    },
    {
+    "file": "supabase/functions/external-db-bridge/apagar.test.ts",
+    "name": "external-db-bridge nao tem caminho de apagar no banco externo"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.test.ts",
     "name": "classifySeverity: error takes priority"
    },
@@ -78604,16 +78584,6 @@
     "src": "supabase/migrations/20260723133439_622ac986-0c37-4560-84ca-de587b0496cc.sql"
    },
    {
-    "name": "Users manage their own contacts",
-    "table": "contacts",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.uid() = owner_id",
-    "check": "auth.uid() = owner_id",
-    "src": "supabase/migrations/20260723135010_e3a23b59-7351-4ad8-afaf-6c2a3af32f23.sql"
-   },
-   {
     "name": "Admins manage diagnostics grants",
     "table": "mcp_diagnostics_grants",
     "cmd": "ALL",
@@ -78682,16 +78652,6 @@
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_permission(auth.uid(), 'maps.usage.read')",
     "check": "",
     "src": "supabase/migrations/20261123190002_geo_maps_permissions.sql"
-   },
-   {
-    "name": "admin gerencia opt-outs",
-    "table": "notification_optouts",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "check": "public.has_role(auth.uid(), 'admin'::public.app_role)",
-    "src": "supabase/migrations/20261123200000_optout_and_tracking_end.sql"
    },
    {
     "name": "service role escreve opt-outs",
@@ -79082,6 +79042,16 @@
     "using": "(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))",
     "check": "",
     "src": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql"
+   },
+   {
+    "name": "service role le o arquivo",
+    "table": "registros_arquivados",
+    "cmd": "SELECT",
+    "roles": "service_role",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -79852,6 +79822,26 @@
     "using": "true",
     "check": "true",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   {
+    "name": "Users manage their own contacts",
+    "table": "contacts",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "auth.uid() = owner_id",
+    "check": "auth.uid() = owner_id",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+   },
+   {
+    "name": "admin gerencia opt-outs",
+    "table": "notification_optouts",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
    },
    {
     "name": "Admins managers can view all drivers",
@@ -84650,6 +84640,19 @@
      "cron"
     ]
    },
+   "como": {
+    "args": "p_uid text, p_aal text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare r text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); set local role authenticated; begin execute p_sql into r; exception when others then r := 'ERRO ' || sqlstate; end; reset role; return r; end",
+    "raises": [],
+    "tables": [
+     "r"
+    ]
+   },
    "uuid_nil": {
     "args": "",
     "returns": "uuid",
@@ -85069,6 +85072,21 @@
     "function": "promo_corrida_do_loggi_vincular",
     "msg": "corrida_ja_vinculada: corrida % ja tem o pedido %",
     "src": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: arquivar exige usuario identificado",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: sem permissao para arquivar",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "function": "arquivar_registro",
+    "msg": "E167: tabela sem arquivamento",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
    },
    {
     "function": "acesso_pode",
@@ -85859,18 +85877,6 @@
      "allowed": [],
      "default": "ACTIVE",
      "type": "text DEFAULT 'ACTIVE'"
-    },
-    {
-     "table": "alerts_sent",
-     "column": "status",
-     "enum": "",
-     "allowed": [
-      "failed",
-      "pending",
-      "sent"
-     ],
-     "default": "pending",
-     "type": "TEXT NOT NULL DEFAULT 'pending'"
     },
     {
      "table": "job_queue",
@@ -88236,20 +88242,20 @@
    "notification_optouts": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
     "INSERT": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
     "UPDATE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
     "DELETE": [
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
-     "service_role: true"
+     "service_role: true",
+     "authenticated: public.has_role(auth.uid(), 'admin')"
     ]
    },
    "notification_routes": {
@@ -88380,6 +88386,15 @@
     "INSERT": [
      "authenticated: length(btrim(coord_key)) BETWEEN 1 AND 100 AND length(btrim(region)) BETWEEN 1 AND 200"
     ],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "registros_arquivados": {
+    "rls": "enabled",
+    "SELECT": [
+     "service_role: true"
+    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -89160,6 +89175,7 @@
    "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
    "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+   "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -89179,6 +89195,7 @@
    "supabase/tests/cadastros_externos_e_mascara.test.sql",
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
+   "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
    "supabase/tests/papel_e_segundo_fator.setup.sql",
    "supabase/tests/papel_e_segundo_fator.test.sql",
    "supabase/tests/retry_job.test.sql",
@@ -95569,6 +95586,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "registros_arquivados",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_registro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "arquivar_registro",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -97400,6 +97449,14 @@
    },
    {
     "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "authenticated",
+    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "user_roles",
     "objkind": "table",
@@ -97848,17 +97905,13 @@
    ],
    "lalamove_stops": [],
    "lalamove_status_history": [],
-   "driver_incidents": [
-    "created_at"
-   ],
+   "driver_incidents": [],
    "driver_approval_queue": [],
    "active_tracking": [],
    "alerts": [
     "created_at"
    ],
-   "alerts_sent": [
-    "created_at"
-   ],
+   "alerts_sent": [],
    "alert_configurations": [],
    "webhook_events": [],
    "risk_rules": [
@@ -97980,10 +98033,7 @@
    "lalamove_priority_fee_history": [
     "created_at"
    ],
-   "contacts": [
-    "created_at",
-    "updated_at"
-   ],
+   "contacts": [],
    "mcp_diagnostics_grants": [
     "created_at",
     "updated_at"
@@ -98012,10 +98062,7 @@
    ],
    "order_geo_events": [],
    "cache_refresh_log": [],
-   "notification_optouts": [
-    "created_at",
-    "created_by"
-   ],
+   "notification_optouts": [],
    "notification_messages": [
     "created_at",
     "updated_at"
@@ -98082,6 +98129,7 @@
     "updated_at"
    ],
    "pedido_telefones_digitados": [],
+   "registros_arquivados": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -98240,10 +98288,6 @@
     "longitude"
    ],
    [
-    "contacts",
-    "address"
-   ],
-   [
     "notification_optouts",
     "phone"
    ],
@@ -98281,6 +98325,10 @@
    ],
    [
     "acesso_usuario",
+    "email"
+   ],
+   [
+    "auth.users",
     "email"
    ]
   ],
@@ -98868,6 +98916,31 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `address` usada no código não existe no schema de `contacts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `contacts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `last_used_at` usada no código não existe no schema de `contacts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_at` usada no código não existe no schema de `contacts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `usage_count` usada no código não existe no schema de `contacts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `acknowledged_at` usada no código não existe no schema de `alerts`",
     "where": []
    },
@@ -98998,6 +99071,26 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `driver_incidents`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `evidence_urls` usada no código não existe no schema de `driver_incidents`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `metadata` usada no código não existe no schema de `driver_incidents`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `order_id` usada no código não existe no schema de `driver_incidents`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `reported_by` usada no código não existe no schema de `driver_incidents`",
     "where": []
    },
@@ -99113,6 +99206,16 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `notification_optouts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_by` usada no código não existe no schema de `notification_optouts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `created_at` usada no código não existe no schema de `permissions`",
     "where": []
    },
@@ -99189,6 +99292,16 @@
    {
     "kind": "coluna",
     "msg": "coluna `updated_at` usada no código não existe no schema de `lalamove_uapi_snapshot`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `recipient` usada no código não existe no schema de `alerts_sent`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `sent_at` usada no código não existe no schema de `alerts_sent`",
     "where": []
    },
    {
@@ -99376,6 +99489,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `arquivar_registro` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/lib/arquivar.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `demo` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/test_snapshot.py"
@@ -99504,7 +99624,7 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/external-db-bridge/index.ts"
     ]
@@ -99574,7 +99694,6 @@
    "`lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`alerts_sent.status` tem valores ['failed', 'pending', 'sent'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -99596,7 +99715,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "39/130 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …",
+   "39/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -99737,7 +99856,7 @@
   },
   "e2e/confirmacoes-destrivas.e2e.ts": {
    "path": "e2e/confirmacoes-destrivas.e2e.ts",
-   "lines": 233,
+   "lines": 238,
    "params": [
     {
      "name": "DONO_FIXTURE",
@@ -99745,7 +99864,8 @@
     }
    ],
    "rule_comments": [
-    "Telemetria de navegacao e `POST` para `/rpc/...` e nao e escrita de negocio:"
+    "Telemetria de navegacao e `POST` para `/rpc/...` e nao e escrita de negocio:",
+    "E167: arquivar e uma escrita de negocio feita por rpc; conta com o nome da tabela arquivada."
    ],
    "side_effects": [
     "notify_email",
@@ -112989,7 +113109,7 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 234,
+   "lines": 227,
    "exports": [
     "class AlertConfigConflictError",
     "interface AlertConfiguration",
@@ -113010,10 +113130,6 @@
     {
      "table": "alert_configurations",
      "op": "insert,select"
-    },
-    {
-     "table": "alert_configurations",
-     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -113748,7 +113864,7 @@
   },
   "src/hooks/useContacts.ts": {
    "path": "src/hooks/useContacts.ts",
-   "lines": 192,
+   "lines": 189,
    "exports": [
     "interface Contact",
     "type ContactKind",
@@ -113774,10 +113890,6 @@
     {
      "table": "contacts",
      "op": "select,update"
-    },
-    {
-     "table": "contacts",
-     "op": "delete"
     }
    ],
    "table_cols": {
@@ -113795,7 +113907,6 @@
     ]
    },
    "errors": [
-    "Nenhum contato foi excluido (sem permissao ou ja removido).",
     "Usuário não autenticado"
    ],
    "params": [
@@ -115011,7 +115122,7 @@
   },
   "src/hooks/useIncidents.ts": {
    "path": "src/hooks/useIncidents.ts",
-   "lines": 427,
+   "lines": 418,
    "exports": [
     "interface Incident",
     "interface CreateIncidentInput",
@@ -115067,10 +115178,6 @@
     {
      "table": "driver_incidents",
      "op": "select"
-    },
-    {
-     "table": "driver_incidents",
-     "op": "delete,select"
     },
     {
      "table": "driver_incidents",
@@ -115741,7 +115848,7 @@
   },
   "src/hooks/useMessaging.ts": {
    "path": "src/hooks/useMessaging.ts",
-   "lines": 500,
+   "lines": 494,
    "exports": [
     "type MessagingSettingsRow",
     "type NotificationRouteRow",
@@ -115826,10 +115933,6 @@
     {
      "table": "notification_optouts",
      "op": "select,upsert"
-    },
-    {
-     "table": "notification_optouts",
-     "op": "delete"
     },
     {
      "table": "notification_messages",
@@ -115940,7 +116043,6 @@
     "test-notification"
    ],
    "errors": [
-    "Nenhum opt-out foi removido (sem permissao ou ja removido).",
     "Resposta invalida de test-notification",
     "Telefone incompleto"
    ],
@@ -118599,7 +118701,7 @@
   },
   "src/hooks/useWebhookEvents.ts": {
    "path": "src/hooks/useWebhookEvents.ts",
-   "lines": 226,
+   "lines": 220,
    "exports": [
     "interface WebhookEvent",
     "const WEBHOOK_PAGE_SIZE",
@@ -118628,10 +118730,6 @@
     {
      "table": "webhook_events",
      "op": "select,update"
-    },
-    {
-     "table": "webhook_events",
-     "op": "delete,select"
     },
     {
      "table": "webhook_events",
@@ -120375,7 +120473,7 @@
   },
   "src/integrations/supabase/types/functions.tables.ts": {
    "path": "src/integrations/supabase/types/functions.tables.ts",
-   "lines": 673,
+   "lines": 677,
    "exports": [
     "type functions_t"
    ]
@@ -120597,6 +120695,20 @@
      "body": "return validateNumberInRange(input, APPROACH_ETA_RANGE, 'ETA de aproximacao', 'minutos');"
     }
    ]
+  },
+  "src/lib/arquivar.ts": {
+   "path": "src/lib/arquivar.ts",
+   "lines": 17,
+   "exports": [
+    "function arquivarRegistro"
+   ],
+   "rpc": [
+    "arquivar_registro"
+   ],
+   "rule_comments": [
+    "A regra que barra responde sem erro e com \"falso\": sem isto a tela diria que arquivou."
+   ],
+   "doc": "E167: dado de pessoa não se apaga. A linha inteira vai para o arquivo no banco (função `arquivar_registro`), que confere o papel de quem pede."
   },
   "src/lib/atalhosFila.ts": {
    "path": "src/lib/atalhosFila.ts",
@@ -122699,6 +122811,17 @@
     "volta para 30 s e recarrega na hora ao reconectar"
    ]
   },
+  "src/lib/__tests__/arquivar.test.tsx": {
+   "path": "src/lib/__tests__/arquivar.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "doc": "E167: os cinco \"excluir\" de dado de pessoa arquivam. Nenhum deles chama DELETE.",
+   "tests": [
+    "arquivar no lugar de apagar (E167)",
+    "recusa do banco (falso) vira erro, sem falso sucesso",
+    "erro do banco é repassado"
+   ]
+  },
   "src/lib/__tests__/atalhosFila.test.ts": {
    "path": "src/lib/__tests__/atalhosFila.test.ts",
    "lines": 85,
@@ -123645,7 +123768,7 @@
      "rules": "disabled, readOnly"
     }
    ],
-   "doc": "Gerenciamento de contatos reutilizáveis. Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos."
+   "doc": "Gerenciamento de contatos reutilizáveis. Lista, busca, edita (nome/endereço/tipo) e arquiva contatos salvos."
   },
   "src/pages/DashboardRedesigned.tsx": {
    "path": "src/pages/DashboardRedesigned.tsx",
@@ -133436,6 +133559,15 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/external-db-bridge/apagar.test.ts": {
+   "path": "supabase/functions/external-db-bridge/apagar.test.ts",
+   "lines": 10,
+   "is_test": true,
+   "doc": "E167: a ponte com o banco externo nao apaga. Le o proprio index.ts porque o modulo sobe o servidor ao ser importado.",
+   "tests": [
+    "external-db-bridge nao tem caminho de apagar no banco externo"
+   ]
+  },
   "supabase/functions/external-db-bridge/index.test.ts": {
    "path": "supabase/functions/external-db-bridge/index.test.ts",
    "lines": 474,
@@ -133495,7 +133627,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 380,
+   "lines": 370,
    "exports": [
     "function classifySeverity",
     "function buildTelemetry",
@@ -133507,7 +133639,7 @@
      "op": "insert"
     }
    ],
-   "dyn_from": 4,
+   "dyn_from": 3,
    "env": [
     "EXTERNAL_DB_ALLOWED_RPCS",
     "EXTERNAL_SUPABASE_SERVICE_ROLE_KEY",
@@ -142465,6 +142597,14 @@
    "lines": 88,
    "uses_service_role": true
   },
+  "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql": {
+   "path": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+   "lines": 128,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -142577,6 +142717,10 @@
    "path": "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "lines": 38,
    "uses_service_role": true
+  },
+  "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql": {
+   "path": "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+   "lines": 66
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -142727,6 +142871,17 @@
    "lines": 51,
    "is_test": true
   },
+  "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql": {
+   "path": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+   "lines": 51,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql": {
+   "path": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+   "lines": 89,
+   "is_test": true
+  },
   "supabase/tests/papel_e_segundo_fator.setup.sql": {
    "path": "supabase/tests/papel_e_segundo_fator.setup.sql",
    "lines": 336,
@@ -142807,10 +142962,39 @@
   }
  },
  "git": {
-  "sha": "d7027e69e6748f6b996976d3f0d4bf4875fa3a04",
+  "sha": "219760aa50d211386016f3c19c2b4c66b2c24da2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "219760a",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)",
+    "files": [
+     "e2e/confirmacoes-destrivas.e2e.ts",
+     "inventario/estado/rotas.json",
+     "scripts/ci/migration-data-futura-baseline.json",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useContacts.ts",
+     "src/hooks/useIncidents.ts",
+     "src/hooks/useMessaging.ts",
+     "src/hooks/useWebhookEvents.ts",
+     "src/integrations/supabase/types/functions.tables.ts",
+     "src/lib/__tests__/arquivar.test.tsx",
+     "src/lib/arquivar.ts",
+     "src/pages/ContactsPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/alert-configurations/AlertConfigCard.tsx",
+     "supabase/functions/external-db-bridge/apagar.test.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+     "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+     "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+     "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
    {
     "sha": "d7027e6",
     "date": "2027-01-01",
@@ -143238,16 +143422,6 @@
      "src/pages/orders/OrderCard.tsx",
      "supabase/tests/run.sh"
     ]
-   },
-   {
-    "sha": "623d550",
-    "date": "2026-12-29",
-    "author": "github-actions[bot]",
-    "subject": "chore: atualiza o grafo do Graphify [auto] (#1865)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -143257,15 +143431,15 @@
    ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
-    8
-   ],
-   [
-    "supabase/tests/run.sh",
-    6
+    9
    ],
    [
     "inventario/estado/rotas.json",
-    6
+    7
+   ],
+   [
+    "supabase/tests/run.sh",
+    7
    ],
    [
     ".github/workflows/e2e-autenticado.yml",
@@ -143284,19 +143458,15 @@
     3
    ],
    [
+    "src/hooks/useAlertConfigurations.ts",
+    2
+   ],
+   [
     "supabase/tests/corrida_loggi.test.sql",
     2
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "graphify-out/GRAPH_REPORT.md",
-    2
-   ],
-   [
-    "graphify-out/manifest.json",
     2
    ],
    [
@@ -143329,6 +143499,10 @@
    ],
    [
     ".github/workflows/deploy-edges.yml",
+    2
+   ],
+   [
+    ".github/workflows/graphify-diario.yml",
     2
    ]
   ]

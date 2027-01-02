@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7027e69e6` · branch `main` · 2027-01-01 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `219760aa50` · branch `main` · 2027-01-02 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -136,7 +136,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_rate_limits` | System roles can insert rate limits | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `lalamove_priority_fee_history` | Operational roles view priority fee history | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |  |
 | `lalamove_priority_fee_history` | Admin/manager insert priority fee history | INSERT | public | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |
-| `contacts` | Users manage their own contacts | ALL | public | permissive | `auth.uid() = owner_id` | `auth.uid() = owner_id` |
 | `mcp_diagnostics_grants` | Admins manage diagnostics grants | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
 | `query_telemetry` | System can insert telemetry | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR public.can_run_db_diagnostics(auth.uid())` |
 | `lalamove_webhook_config` | Admins manage webhook config | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
@@ -144,7 +143,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `job_queue` | Service role full access | ALL | service_role | permissive | `true` | `true` |
 | `job_queue` | Admins view jobs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` |  |
 | `geo_usage` | geo_usage_read_manager | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_permission(auth.uid(), 'maps.usage.read')` |  |
-| `notification_optouts` | admin gerencia opt-outs | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role)` | `public.has_role(auth.uid(), 'admin'::public.app_role)` |
 | `notification_optouts` | service role escreve opt-outs | ALL | service_role | permissive | `true` | `true` |
 | `notification_messages` | operator le ledger de mensagens | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'admin'::public.app_role)` |  |
 | `notification_messages` | service role escreve ledger de mensagens | ALL | service_role | permissive | `true` | `true` |
@@ -184,6 +182,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | Admins can view IP whitelist | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `password_reset_requests` | Admins can view reset requests | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()` |  |
 | `pedido_telefones_digitados` | Telefones digitados: administrador e gerente leem | SELECT | authenticated | permissive | `(SELECT public.current_aal2()) AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'manager'::public.app_role))` |  |
+| `registros_arquivados` | service role le o arquivo | SELECT | service_role | permissive | `true` |  |
 | `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = public.acesso_meu_time_id()` |  |
 | `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
@@ -261,6 +260,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_stops` | Admins managers can view all stops | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin') OR has_role(auth.uid(), 'manager') OR has_role(auth.uid(), 'operator') OR has_role(auth.uid(), 'viewer')` |  |
 | `user_roles` | Users can view own roles | SELECT | authenticated | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin')` |  |
 | `user_roles` | Service role full access user_roles | ALL | service_role | permissive | `true` | `true` |
+| `contacts` | Users manage their own contacts | ALL | public | permissive | `auth.uid() = owner_id` | `auth.uid() = owner_id` |
+| `notification_optouts` | admin gerencia opt-outs | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
 | `drivers` | Admins managers can view all drivers | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `driver_approval_queue` | Managers can update approvals | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `driver_approval_queue` | Authorized roles can view approvals | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
@@ -313,15 +314,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `lalamove_status_history` | `order_id` | obrigatório; FK → lalamove_orders.id |
 | `lalamove_status_history` | `status` | obrigatório |
 | `lalamove_status_history` | `metadata` | default '{}' |
-| `driver_incidents` | `id` | PK; default gen_random_uuid() |
-| `driver_incidents` | `driver_id` | obrigatório; FK → drivers.id ON DELETE CASCADE |
-| `driver_incidents` | `order_id` | FK → lalamove_orders.id ON DELETE SET NULL |
-| `driver_incidents` | `type` | obrigatório |
-| `driver_incidents` | `severity` | default 'LOW' |
-| `driver_incidents` | `description` | obrigatório |
-| `driver_incidents` | `metadata` | default '{}' |
-| `driver_incidents` | `created_at` | default now() |
-| `driver_incidents` | `(tabela)` | constraint driver_incidents_resolution_consistency CHECK ( (resolved IS NOT TRUE AND resolved_at IS NULL) OR (resolved IS TRUE) ) |
+| `driver_incidents` | `id` | PK |
+| `driver_incidents` | `driver_id` | obrigatório |
 | `driver_approval_queue` | `id` | PK |
 | `driver_approval_queue` | `driver_id` | obrigatório; FK → drivers.id |
 | `driver_approval_queue` | `status` | default 'PENDING' |
@@ -346,15 +340,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts` | `metadata` | default '{}' |
 | `alerts` | `created_at` | default now() |
 | `alerts` | `is_read` | default false |
-| `alerts_sent` | `id` | PK; default gen_random_uuid() |
-| `alerts_sent` | `alert_id` | obrigatório; FK → alerts.id ON DELETE CASCADE |
-| `alerts_sent` | `channel` | obrigatório |
-| `alerts_sent` | `recipient` | obrigatório |
-| `alerts_sent` | `status` | default 'pending' |
-| `alerts_sent` | `metadata` | default '{}' |
-| `alerts_sent` | `created_at` | default now() |
-| `alerts_sent` | `(tabela)` | constraint alerts_sent_status_valid CHECK (status IN ('pending', 'sent', 'failed')) NOT VALID |
-| `alerts_sent` | `(tabela)` | constraint alerts_sent_channel_valid CHECK ( split_part(channel, ':', 1) IN ( 'whatsapp', 'email', 'slack', 'sms', 'zapp_grupo', 'zapp_message', 'n8n', 'bitrix24', 'none' ) ) NOT VALID |
+| `alerts_sent` | `id` | PK |
 | `alert_configurations` | `id` | PK; default gen_random_uuid() |
 | `alert_configurations` | `alert_type` | obrigatório |
 | `alert_configurations` | `channel` | obrigatório |
@@ -593,7 +579,22 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `map_settings_overrides` | `created_at` | default now() |
 | `map_settings_overrides` | `updated_at` | default now() |
 | `map_settings_overrides` | `(tabela)` | UNIQUE(user_id, context_key) |
-| … +538 linhas — lista completa em `context.json` | | |
+| `contract_version_usage` | `id` | PK; default gen_random_uuid() |
+| `contract_version_usage` | `contract_name` | obrigatório |
+| `contract_version_usage` | `contract_version` | obrigatório |
+| `contract_version_usage` | `deprecated` | default false |
+| `contract_version_usage` | `usage_date` | default current_date |
+| `contract_version_usage` | `request_count` | default 0 |
+| `contract_version_usage` | `last_seen_at` | default now() |
+| `contract_version_usage` | `created_at` | default now() |
+| `contract_version_usage` | `(tabela)` | CONSTRAINT contract_version_usage_unique UNIQUE (contract_name, contract_version, usage_date) |
+| `contract_version_usage_monthly` | `id` | PK; default gen_random_uuid() |
+| `contract_version_usage_monthly` | `contract_name` | obrigatório |
+| `contract_version_usage_monthly` | `contract_version` | obrigatório |
+| `contract_version_usage_monthly` | `deprecated` | default false |
+| `contract_version_usage_monthly` | `usage_month` | obrigatório |
+| `contract_version_usage_monthly` | `request_count` | default 0 |
+| … +520 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -720,6 +721,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
 | `promo_corrida_do_loggi_vincular` | corrida_ja_vinculada: corrida % ja tem o pedido % | `supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql` |
+| `arquivar_registro` | E167: arquivar exige usuario identificado | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
+| `arquivar_registro` | E167: sem permissao para arquivar | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
+| `arquivar_registro` | E167: tabela sem arquivamento | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -806,7 +810,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `lalamove_status_history` | `old_status` | **livre (sem enum/CHECK)** |  |
 | `driver_approval_queue` | `status` | `PENDING`, `APPROVED`, `REJECTED` | `PENDING` |
 | `active_tracking` | `tracking_status` | **livre (sem enum/CHECK)** | `ACTIVE` |
-| `alerts_sent` | `status` | `failed`, `pending`, `sent` | `pending` |
 | `job_queue` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `lalamove_stop_proofs` | `pod_status` | `NOT_REQUIRED`, `delivered`, `failed`, `pending` |  |
@@ -2919,7 +2922,6 @@ _nenhum item encontrado_
 | useAuth must be used within an AuthProvider | `src/hooks/useAuth.tsx` |
 | Erro ao atualizar cache | `src/hooks/useCacheViews.ts` |
 | , title: alert.title, subtitle: alert.message?.substring(0, 50), badge: { label: alert.severity, variant: alert.severity ===  | `src/hooks/useCommandPaletteSearch.ts` |
-| Nenhum contato foi excluido (sem permissao ou ja removido). | `src/hooks/useContacts.ts` |
 | Usuário não autenticado | `src/hooks/useContacts.ts` |
 | Contagem por dia maior que a do periodo: limites de fuso inconsistentes | `src/hooks/useDeliveryMetrics.ts` |
 | Aprovação Manual Necessária | `src/hooks/useDriverEvaluations.ts` |
@@ -2943,7 +2945,6 @@ _nenhum item encontrado_
 | Factor ID não encontrado | `src/hooks/useMFA.ts` |
 | Nenhum fator MFA verificado | `src/hooks/useMFA.ts` |
 | User not authenticated | `src/hooks/useMapSettings.ts` |
-| Nenhum opt-out foi removido (sem permissao ou ja removido). | `src/hooks/useMessaging.ts` |
 | Resposta invalida de test-notification | `src/hooks/useMessaging.ts` |
 | Telefone incompleto | `src/hooks/useMessaging.ts` |
 | ] \| null; }  /**  * Etapa 138 do plano de mensageria: a timeline passa a ler o ledger  * ( | `src/hooks/useNotificationHistory.ts` |
@@ -2978,7 +2979,9 @@ _nenhum item encontrado_
 | Teste executado | `src/hooks/useTestNotification.ts` |
 | Erro: ${error.message} | `src/hooks/useUserDevices.ts` |
 | Autenticacao cancelada pelo usuario | `src/hooks/useWebAuthn.ts` |
-| … +253 linhas — lista completa em `context.json` | |
+| Erro ao registrar passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
+| Erro ao remover passkey: ${error.message} | `src/hooks/useWebAuthn.ts` |
+| … +251 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3028,8 +3031,9 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261219140000_webhook_status_de_job.sql` |
 | `admin` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
+| `admin` | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
 
-## K. Testes como especificação (4774 testes em 593 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4778 testes em 595 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3333,7 +3337,7 @@ _nenhum item encontrado_
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/passkey-login/limite.test.ts` | 6 | pedirDesafio: devolve o desafio gerado quando o banco grava · pedirDesafio: 429 quando o banco devolve null (limite estourado) · pedirDesafio: 500 quando a RPC da erro, sem expor a mensagem do banco · pedirDesafio: x-forwarded-for usa o cliente, nao o proxy … |
 | `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
-| … +293 linhas — lista completa em `context.json` | | |
+| … +295 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3736,6 +3740,7 @@ _nenhum item encontrado_
 | * Limite maximo de linhas que o PostgREST devolve quando a consulta nao pede `.range()`. */ | `src/hooks/advancedReports/tipos.ts` |
 | pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga | `src/lib/alertRuleChannel.ts` |
 | * Uma linha por alert_type, de forma deterministica: a do canal da regra vence | `src/lib/alertRuleChannel.ts` |
+| A regra que barra responde sem erro e com "falso": sem isto a tela diria que arquivou. | `src/lib/arquivar.ts` |
 | - Validação de formato (8 dígitos, não sequencial) | `src/lib/cep.ts` |
 | * Antes cada tela tinha a sua regra: o Analytics somava apenas pedidos com os | `src/lib/deliveryDuration.ts` |
 | apenas pelos pedidos que tem duracao mensuravel. `null` = sem dado, para a | `src/lib/deliveryDuration.ts` |
@@ -3876,5 +3881,4 @@ _nenhum item encontrado_
 | invocacao ate o limite de parede da plataforma — e, onde existe retry, cada | `supabase/functions/_shared/httpTimeout.ts` |
 | de prazo curto nao anula o cancelamento do chamador nem vice-versa. | `supabase/functions/_shared/httpTimeout.ts` |
 | `ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` / | `supabase/functions/_shared/lalamove-rate-limits.ts` |
-| 20261228120000) e devolve 403 com motivo quando a requisicao nao pode seguir. | `supabase/functions/_shared/networkGuard.ts` |
-| … +322 linhas — lista completa em `context.json` | |
+| … +323 linhas — lista completa em `context.json` | |

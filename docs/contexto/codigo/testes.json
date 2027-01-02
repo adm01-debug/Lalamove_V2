@@ -14,22 +14,22 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 724,
+ "total": 728,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
-  "edge (deno)": 189,
+  "edge (deno)": 190,
   "guard (node --test)": 59,
-  "unit (vitest)": 398
+  "unit (vitest)": 399
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 306
+   "arquivos": 307
   },
   {
    "padrao": "supabase/functions/<edge>",
-   "arquivos": 192
+   "arquivos": 193
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -82,7 +82,7 @@
   {
    "arquivo": "e2e/confirmacoes-destrivas.e2e.ts",
    "tipo": "e2e (playwright)",
-   "linhas": 233,
+   "linhas": 238,
    "testa": [],
    "casos": 4
   },
@@ -3436,6 +3436,20 @@
    "casos": 10
   },
   {
+   "arquivo": "src/lib/__tests__/arquivar.test.tsx",
+   "tipo": "unit (vitest)",
+   "linhas": 66,
+   "testa": [
+    "src/hooks/useAlertConfigurations.ts",
+    "src/hooks/useContacts.ts",
+    "src/hooks/useIncidents.ts",
+    "src/hooks/useMessaging.ts",
+    "src/hooks/useWebhookEvents.ts",
+    "src/lib/arquivar.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/__tests__/atalhosFila.test.ts",
    "tipo": "unit (vitest)",
    "linhas": 85,
@@ -5431,6 +5445,13 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/external-db-bridge/apagar.test.ts",
+   "tipo": "edge (deno)",
+   "linhas": 10,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/external-db-bridge/index.test.ts",
    "tipo": "edge (deno)",
    "linhas": 474,
@@ -6435,6 +6456,8 @@
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
+  "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+  "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
   "supabase/tests/papel_e_segundo_fator.setup.sql",
   "supabase/tests/papel_e_segundo_fator.test.sql",
   "supabase/tests/retry_job.test.sql",
@@ -6670,7 +6693,7 @@
   "src/hooks/useAchievementsSystem.tsx": 1,
   "src/hooks/useActiveAlerts.ts": 5,
   "src/hooks/useAdvancedReports.ts": 3,
-  "src/hooks/useAlertConfigurations.ts": 1,
+  "src/hooks/useAlertConfigurations.ts": 2,
   "src/hooks/useAlertGrouping.ts": 1,
   "src/hooks/useAlertSettings.ts": 1,
   "src/hooks/useAlertsUrlState.ts": 2,
@@ -6680,7 +6703,7 @@
   "src/hooks/useCacheViews.ts": 1,
   "src/hooks/useCachedStats.ts": 2,
   "src/hooks/useCommandPaletteSearch.ts": 2,
-  "src/hooks/useContacts.ts": 1,
+  "src/hooks/useContacts.ts": 2,
   "src/hooks/useContractVersionUsage.ts": 1,
   "src/hooks/useContractVersionUsageMonthly.ts": 1,
   "src/hooks/useCronJobsHealth.ts": 1,
@@ -6700,7 +6723,7 @@
   "src/hooks/useGeoAdmin.ts": 2,
   "src/hooks/useGeoSearch.ts": 3,
   "src/hooks/useHighlightParam.ts": 1,
-  "src/hooks/useIncidents.ts": 2,
+  "src/hooks/useIncidents.ts": 3,
   "src/hooks/useLalamove.ts": 1,
   "src/hooks/useLalamoveQuota.ts": 1,
   "src/hooks/useLalamoveUapi.ts": 1,
@@ -6710,7 +6733,7 @@
   "src/hooks/useMapProviderPolicy.ts": 1,
   "src/hooks/useMapSettings.ts": 2,
   "src/hooks/useMapbox.ts": 2,
-  "src/hooks/useMessaging.ts": 3,
+  "src/hooks/useMessaging.ts": 4,
   "src/hooks/useMessagingMetrics.ts": 1,
   "src/hooks/useMessagingOrderVariables.ts": 1,
   "src/hooks/useMetrics.ts": 1,
@@ -6743,13 +6766,14 @@
   "src/hooks/useTrackingHistory.ts": 2,
   "src/hooks/useTransicaoDeRota.ts": 2,
   "src/hooks/useVoltarComAtalho.ts": 1,
-  "src/hooks/useWebhookEvents.ts": 1,
+  "src/hooks/useWebhookEvents.ts": 2,
   "src/i18n/index.ts": 3,
   "src/integrations/supabase/client.ts": 21,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/activeDeliveries.ts": 3,
   "src/lib/alertRuleChannel.ts": 1,
   "src/lib/approach.ts": 2,
+  "src/lib/arquivar.ts": 1,
   "src/lib/atalhosFila.ts": 1,
   "src/lib/authRedirect.ts": 1,
   "src/lib/cep.ts": 2,

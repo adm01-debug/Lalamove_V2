@@ -971,7 +971,7 @@
     "useDeleteAlertConfiguration",
     "useUpdateAlertConfiguration"
    ],
-   "linhas": 234,
+   "linhas": 227,
    "dominio": "hooks",
    "tabelas": [
     "alert_configurations",
@@ -991,7 +991,7 @@
     "src/pages/alert-configurations/AlertConfigCard.tsx",
     "src/pages/alert-configurations/alertConfigCard/EscalationToggle.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAlertGrouping.ts",
@@ -1304,7 +1304,7 @@
    "hooks_exportados": [
     "useContacts"
    ],
-   "linhas": 192,
+   "linhas": 189,
    "dominio": "hooks",
    "tabelas": [
     "contacts"
@@ -1328,7 +1328,7 @@
     "src/components/orders/newOrder/useOrderSubmission.ts",
     "src/pages/ContactsPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useContextualHints.ts",
@@ -2134,7 +2134,7 @@
     "useResolveIncident",
     "useUpdateIncident"
    ],
-   "linhas": 427,
+   "linhas": 418,
    "dominio": "hooks",
    "tabelas": [
     "driver_incidents"
@@ -2157,7 +2157,7 @@
     "src/pages/incidents/IncidentDialogs.tsx",
     "src/pages/incidents/IncidentMobileList.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useJobQueue.ts",
@@ -2475,7 +2475,7 @@
     "useUpdateMessagingSettings",
     "useUpdateNotificationRoute"
    ],
-   "linhas": 500,
+   "linhas": 494,
    "dominio": "hooks",
    "tabelas": [
     "message_templates",
@@ -2509,7 +2509,7 @@
     "src/pages/messagingSettings/UsageTab.tsx",
     "src/pages/messagingSettings/providersForm.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useMessagingMetrics.ts",
@@ -4000,7 +4000,7 @@
     "useWebhookCounts",
     "useWebhookEvents"
    ],
-   "linhas": 226,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [
     "webhook_events"
@@ -4017,7 +4017,7 @@
    "usado_por_arquivos": [
     "src/pages/WebhooksPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useWebhookSecurityMetrics.ts",
