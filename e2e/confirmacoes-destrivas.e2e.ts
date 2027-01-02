@@ -35,8 +35,13 @@ async function capturarEscritas(page: Page): Promise<Escrita[]> {
     if (pedido.method() === 'GET' || pedido.method() === 'HEAD') return rota.fallback();
     // Telemetria de navegacao e `POST` para `/rpc/...` e nao e escrita de negocio:
     // conta-la aqui reprovava todo dialogo so porque alguem navegou.
-    if (new URL(pedido.url()).pathname.startsWith('/rest/v1/rpc/')) return rota.fallback();
-    const tabela = new URL(pedido.url()).pathname.split('/rest/v1/')[1]?.split('/')[0] ?? '';
+    const caminho = new URL(pedido.url()).pathname;
+    // E167: arquivar e uma escrita de negocio feita por rpc; conta com o nome da tabela arquivada.
+    const arquiva = caminho.endsWith('/rpc/arquivar_registro');
+    if (caminho.startsWith('/rest/v1/rpc/') && !arquiva) return rota.fallback();
+    const tabela = arquiva
+      ? (pedido.postDataJSON() as { p_tabela: string }).p_tabela
+      : (caminho.split('/rest/v1/')[1]?.split('/')[0] ?? '');
     escritas.push({ metodo: pedido.method(), tabela });
     return rota.fulfill({
       status: 200,
@@ -45,7 +50,7 @@ async function capturarEscritas(page: Page): Promise<Escrita[]> {
         'content-range': '0-0/1',
         'access-control-expose-headers': 'content-range',
       },
-      body: JSON.stringify([{ id: '00000000-0000-4000-8000-0000000000ff' }]),
+      body: arquiva ? 'true' : JSON.stringify([{ id: '00000000-0000-4000-8000-0000000000ff' }]),
     });
   });
   return escritas;
@@ -182,27 +187,27 @@ const DISPOSITIVO: LinhasFixture = {
 };
 
 test.describe('Confirmacoes destrutivas (etapa 144)', () => {
-  test('excluir configuracao de alerta avisa a consequencia e so grava no clique', async ({ page }) => {
+  test('arquivar configuracao de alerta avisa a consequencia e so grava no clique', async ({ page }) => {
     const abriu = await abrirFluxo(page, '/alert-configurations', CONFIG_ALERTA);
     exigirAcesso(abriu);
 
-    await conferirConfirmacao(page, page.getByRole('button', { name: 'Excluir configuração' }).first(), {
-      titulo: /Excluir configuração/,
+    await conferirConfirmacao(page, page.getByRole('button', { name: 'Arquivar configuração' }).first(), {
+      titulo: /Arquivar configuração/,
       consequencia: /O alerta para de ser notificado/,
-      botaoDestrutivo: 'Excluir',
-      acao: { metodo: 'DELETE', tabela: 'alert_configurations' },
+      botaoDestrutivo: 'Arquivar',
+      acao: { metodo: 'POST', tabela: 'alert_configurations' },
     });
   });
 
-  test('excluir contato avisa que a remocao e permanente e so grava no clique', async ({ page }) => {
+  test('arquivar contato avisa que o registro fica guardado e so grava no clique', async ({ page }) => {
     const abriu = await abrirFluxo(page, '/contacts', CONTATO);
     exigirAcesso(abriu);
 
-    await conferirConfirmacao(page, page.getByRole('button', { name: 'Excluir Cliente Teste' }), {
-      titulo: /Excluir contato\?/,
-      consequencia: /será removido permanentemente\. Esta ação não pode ser desfeita\./,
-      botaoDestrutivo: 'Excluir',
-      acao: { metodo: 'DELETE', tabela: 'contacts' },
+    await conferirConfirmacao(page, page.getByRole('button', { name: 'Arquivar Cliente Teste' }), {
+      titulo: /Arquivar contato\?/,
+      consequencia: /sairá da lista\. O registro fica arquivado no sistema\./,
+      botaoDestrutivo: 'Arquivar',
+      acao: { metodo: 'POST', tabela: 'contacts' },
     });
   });
 
@@ -212,9 +217,9 @@ test.describe('Confirmacoes destrutivas (etapa 144)', () => {
 
     await conferirConfirmacao(page, page.getByTitle('Remover').first(), {
       titulo: /Remover Webhook/,
-      consequencia: /Esta ação não pode ser desfeita\./,
+      consequencia: /fica guardado no sistema\./,
       botaoDestrutivo: 'Remover',
-      acao: { metodo: 'DELETE', tabela: 'webhook_events' },
+      acao: { metodo: 'POST', tabela: 'webhook_events' },
     });
   });
 

@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { supabase } from '@/integrations/supabase/client';
+import { arquivarRegistro } from '@/lib/arquivar';
 import { qk } from '@/lib/queryKeys';
 
 export interface WebhookEvent {
@@ -138,14 +139,7 @@ async function markAsProcessed(id: string): Promise<void> {
 }
 
 async function deleteWebhook(id: string): Promise<void> {
-  const { data, error } = await supabase
-    .from('webhook_events')
-    .delete()
-    .eq('id', id)
-    .select('id');
-
-  if (error) throw error;
-  exigirLinhasGravadas(data, 'excluir este evento');
+  await arquivarRegistro('webhook_events', id, 'Não foi possível arquivar este evento (sem permissão ou já removido).');
 }
 
 async function fetchEventTypes(): Promise<string[]> {
