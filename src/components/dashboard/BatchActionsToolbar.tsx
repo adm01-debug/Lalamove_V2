@@ -16,6 +16,7 @@ import { MessageSquare, Share2, Square, X } from 'lucide-react';
 import { Order } from '@/types';
 import { openExternal } from '@/lib/html';
 import { toConversaUrl } from '@/lib/phone';
+import { codigoSeguro } from '@/lib/saidaSegura';
 import { toast } from 'sonner';
 import { destinatariosDoLote, type DestinatarioDoLote } from './batchWhatsApp';
 
@@ -155,7 +156,7 @@ export function BatchActionsToolbar({ selectedOrders, onClear }: BatchActionsToo
     }
 
     const trackingLinks = comLink
-      .map((o) => `${o.internalOrderId}: ${o.shareLink}`)
+      .map((o) => `${codigoSeguro(o.internalOrderId) || o.lalamoveId}: ${o.shareLink}`)
       .join('\n');
     navigator.clipboard.writeText(trackingLinks).then(
       () => toast.success(

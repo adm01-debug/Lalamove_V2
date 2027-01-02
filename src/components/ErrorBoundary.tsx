@@ -2,6 +2,7 @@ import { logger } from '@/utils/logger';
 import { captureError } from '@/services/errorMonitoring';
 import React, { Component, ErrorInfo, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { linkSemTextoDigitado, pilhaSemMensagem } from '@/lib/linkSeguro';
 import { 
   AlertTriangle, 
   RefreshCw, 
@@ -97,16 +98,16 @@ export class ErrorBoundary extends Component<Props, State> {
 === Error Report ===
 ID: ${errorId}
 Time: ${new Date().toISOString()}
-URL: ${window.location.href}
+URL: ${linkSemTextoDigitado(window.location.href)}
 User Agent: ${navigator.userAgent}
 
-Error: ${error?.name}: ${error?.message}
+Error: ${/^\w{1,40}$/.test(error?.name ?? '') ? error?.name : 'Error'}
 
 Stack Trace:
-${error?.stack || "N/A"}
+${pilhaSemMensagem(error?.stack) || "N/A"}
 
 Component Stack:
-${errorInfo?.componentStack || "N/A"}
+${pilhaSemMensagem(errorInfo?.componentStack) || "N/A"}
 `.trim();
 
     try {
