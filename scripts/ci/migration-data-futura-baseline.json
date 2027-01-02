@@ -339,5 +339,6 @@
   "20270110026100_stops_sem_select_de_tabela.sql",
   "20270110160000_cadastros_externos_e_mascara_nova.sql",
   "20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
-  "20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+  "20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
+  "20270110190000_teto_de_corrida_e_aprovacao_por_valor.sql"
 ]

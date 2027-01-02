@@ -1,3 +1,4 @@
+-- Reversao: supabase/rollbacks/20270110190000_teto_de_corrida_e_aprovacao_por_valor.sql (tira as funcoes; tabelas e dados ficam).
 -- E407: corrida ate o teto, na Grande SP, sai sem aprovacao; acima do teto ou fora
 -- da Grande SP fica pendente ate a Coordenacao de Logistica aprovar (DD-13).
 --
@@ -255,9 +256,11 @@ create table if not exists public.corrida_aprovacoes (
   order_id         uuid,
   constraint corrida_aprovacoes_status check (status in ('pendente', 'aprovada', 'recusada', 'consumida')),
   constraint corrida_aprovacoes_motivo check (motivo in ('valor', 'regiao', 'valor_e_regiao')),
-  constraint corrida_aprovacoes_valor check (valor_cotado >= 0 and teto_vigente > 0),
-  constraint corrida_aprovacoes_chave unique (idempotencia_key, valor_cotado)
+  constraint corrida_aprovacoes_valor check (valor_cotado >= 0 and teto_vigente > 0)
 );
+
+create unique index if not exists corrida_aprovacoes_chave_pendente
+  on public.corrida_aprovacoes (idempotencia_key, valor_cotado) where status = 'pendente';
 
 create index if not exists corrida_aprovacoes_pendentes_idx
   on public.corrida_aprovacoes (solicitado_em) where status = 'pendente';
@@ -325,7 +328,7 @@ begin
     (idempotencia_key, valor_cotado, teto_vigente, motivo, quotation_id, solicitado_por)
   values
     (p_idempotencia_key, round(p_valor_cotado, 2), round(p_teto_vigente, 2), p_motivo, p_quotation_id, public.corrida_uid())
-  on conflict (idempotencia_key, valor_cotado) do nothing;
+  on conflict do nothing;
 
   -- Devolve a pendencia do mesmo pedido e mesmo valor (repeticao do clique ou da recotacao).
   select id into v_id
@@ -508,7 +511,8 @@ create or replace function public.corrida_avaliar_teto(
   p_idempotencia   text,
   p_quotation_id   text,
   p_stops          jsonb,
-  p_stops_metadata jsonb default '{}'::jsonb
+  p_stops_metadata jsonb default '{}'::jsonb,
+  p_solicitante    uuid default null
 )
 returns table (
   status           text,
@@ -526,7 +530,6 @@ as $$
 declare
   v_teto      numeric;
   v_valor     numeric(12,2);
-  v_fora      boolean;
   v_dentro    boolean;
   v_motivo    text;
   v_pend      public.corrida_aprovacoes;
@@ -541,34 +544,16 @@ begin
   select count(*) into v_municipios from public.corrida_grandesp;
 
   -- Regiao: cada parada precisa estar na Grande SP. Sem coordenada = nao comprova.
-  v_dentro := true;
-  if v_municipios = 0 then
-    v_dentro := false;
-  elsif p_stops is not null and jsonb_typeof(p_stops) = 'array' and jsonb_array_length(p_stops) > 0 then
-    -- Cada parada precisa comprovar que esta na Grande SP. Sem coordenada na parada
-    -- (so `stopId`, formato do carrinho), vale a posicao do cadastro do ponto
-    -- (`stopId` no metadata) ou a que a edge manda no metadata (`pickup`/`delivery`,
-    -- enderecos capturados no autocomplete).
-    for v_fora in
-      select not (
-               public.corrida_ponto_na_grandesp(s.value)
-            or public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> (s.value ->> 'stopId'), '{}'::jsonb))
-            or (s.ord = 1 and public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> 'pickup', '{}'::jsonb)))
-            or (s.ord = n and public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> 'delivery', '{}'::jsonb)))
-             )
-        from jsonb_array_elements(p_stops) with ordinality as s(value, ord),
-             lateral (select jsonb_array_length(p_stops) as n) total
-    loop
-      if v_fora then v_dentro := false; exit; end if;
-    end loop;
-  elsif p_stops_metadata is not null and p_stops_metadata <> '{}'::jsonb then
-    if not public.corrida_ponto_na_grandesp(p_stops_metadata->'pickup')
-       or not public.corrida_ponto_na_grandesp(p_stops_metadata->'delivery') then
-      v_dentro := false;
-    end if;
-  else
-    v_dentro := false;
+  -- So a coordenada da propria cotacao decide a regiao. O que o navegador mandou
+  -- a parte (p_stops_metadata) nao libera corrida; parada sem coordenada = duvida.
+  v_dentro := v_municipios > 0
+    and p_stops is not null and jsonb_typeof(p_stops) = 'array' and jsonb_array_length(p_stops) > 0;
+  if v_dentro then
+    v_dentro := not exists (
+      select 1 from jsonb_array_elements(p_stops) as s(value)
+       where not public.corrida_ponto_na_grandesp(s.value));
   end if;
+
   if v_valor > v_teto and not v_dentro then
     v_motivo := 'valor_e_regiao';
   elsif v_valor > v_teto then
@@ -583,6 +568,9 @@ begin
   -- Ja existe pendencia para este pedido e este valor?
   select * into v_pend from public.corrida_aprovacoes a
    where a.idempotencia_key = p_idempotencia and a.valor_cotado = v_valor
+     and (a.status = 'pendente'
+          or (a.status in ('aprovada', 'recusada')
+              and coalesce(a.aprovado_em, a.recusado_em) > now() - interval '24 hours'))
    order by a.solicitado_em desc limit 1;
 
   if found then
@@ -599,19 +587,41 @@ begin
   insert into public.corrida_aprovacoes
     (idempotencia_key, valor_cotado, teto_vigente, motivo, quotation_id, solicitado_por)
   values
-    (p_idempotencia, v_valor, v_teto, v_motivo, p_quotation_id, public.corrida_uid())
-  on conflict (idempotencia_key, valor_cotado) do nothing;
+    (p_idempotencia, v_valor, v_teto, v_motivo, p_quotation_id, coalesce(public.corrida_uid(), p_solicitante))
+  on conflict do nothing;
 
   select * into v_pend from public.corrida_aprovacoes a
-   where a.idempotencia_key = p_idempotencia and a.valor_cotado = v_valor;
+   where a.idempotencia_key = p_idempotencia and a.valor_cotado = v_valor
+     and (a.status = 'pendente'
+          or (a.status in ('aprovada', 'recusada')
+              and coalesce(a.aprovado_em, a.recusado_em) > now() - interval '24 hours'))
+   order by a.solicitado_em desc limit 1;
 
   return query select v_pend.status::text, v_pend.id, v_pend.motivo,
                       public.corrida_texto_motivo(v_pend.motivo), v_valor, v_teto;
 end;
 $$;
 
-revoke all on function public.corrida_avaliar_teto(numeric, text, text, jsonb, jsonb) from public, anon, authenticated;
-grant execute on function public.corrida_avaliar_teto(numeric, text, text, jsonb, jsonb) to service_role;
+revoke all on function public.corrida_avaliar_teto(numeric, text, text, jsonb, jsonb, uuid) from public, anon, authenticated;
+grant execute on function public.corrida_avaliar_teto(numeric, text, text, jsonb, jsonb, uuid) to service_role;
+
+-- A Lalamove recusou o pedido: a aprovacao volta a valer (so se nenhum pedido foi ligado a ela).
+create or replace function public.corrida_devolver_aprovacao(p_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path to 'public', 'pg_temp'
+as $$
+begin
+  update public.corrida_aprovacoes
+     set status = 'aprovada', consumido_em = null
+   where id = p_id and status = 'consumida' and order_id is null;
+  return found;
+end;
+$$;
+
+revoke all on function public.corrida_devolver_aprovacao(uuid) from public, anon, authenticated;
+grant execute on function public.corrida_devolver_aprovacao(uuid) to service_role;
 
 -- Ponto (parada) dentro de algum municipio da Grande SP?
 -- Aceita {coordinates:{lat,lng}} (formato Lalamove), {location:{lat,lng}}, {lat,lng} ou

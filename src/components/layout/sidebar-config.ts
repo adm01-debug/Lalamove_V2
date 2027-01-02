@@ -44,6 +44,7 @@ export const menuCategories: MenuCategory[] = [
     id: 'operations', label: 'Operações', icon: Gauge,
     items: [
       { id: 'approvals', path: '/approvals', label: 'Aprovações', icon: Shield, badgeType: 'approvals', requiredRole: 'manager' },
+      { id: 'ride-approvals', path: '/aprovacoes-de-corrida', label: 'Aprovações de corrida', icon: ClipboardCheck, requiredRole: 'manager' },
       { id: 'incidents', path: '/incidents', label: 'Incidentes', icon: AlertTriangle, badgeType: 'incidents', requiredRole: 'operator' },
       // `/map` so redireciona para `/live-map` (App.tsx); o menu tem uma entrada so.
       { id: 'live-map', path: '/live-map', label: 'Mapa ao Vivo', icon: Map },

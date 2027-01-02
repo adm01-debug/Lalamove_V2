@@ -22,6 +22,10 @@ export const qk = {
     approvals: () => ['pending-approvals'] as const,
     approvalStats: () => ['approval-stats'] as const,
   },
+  corridaAprovacoes: {
+    all: () => ['corrida-aprovacoes'] as const,
+    teto: () => ['corrida-teto'] as const,
+  },
   dashboard: {
     stats: () => ['dashboard', 'stats'] as const,
     metrics: (daysBack?: number) => ['metrics', 'deliveries', daysBack ?? 90] as const,
