@@ -173,6 +173,21 @@ test('test-results e e2e/.auth tambem contam como caminho sensivel', () => {
   }
 });
 
+test('reprova: credencial por papel (E2E_<PAPEL>_*) com upload incondicional', () => {
+  const workflow = [
+    'jobs:', '  e2e:', '    steps:',
+    '      - run: npx playwright test',
+    '        env:',
+    '          E2E_VIEWER_PASSWORD: ${{ secrets.E2E_VIEWER_PASSWORD }}',
+    '      - uses: actions/upload-artifact@v4',
+    '        if: always()',
+    '        with:',
+    '          path: playwright-report/',
+  ].join('\n');
+  assert.deepEqual(credenciaisUsadas(workflow), ['E2E_VIEWER_PASSWORD']);
+  assert.equal(avaliarWorkflow('papel.yml', workflow).length, 1);
+});
+
 test('o repositorio real esta em conformidade hoje', () => {
   // Caminho resolvido a partir do arquivo (e nao do cwd): o teste passa tanto por
   // `node --test scripts/ci/*.unit.mjs` na raiz quanto rodado dentro de scripts/ci.
