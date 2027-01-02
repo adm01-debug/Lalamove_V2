@@ -525,4 +525,45 @@ echo "--- registro_de_acesso_arquiva.test.sql"
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
+# E105: telefone por papel nas cinco visoes (drivers, pedidos, paradas, mensagens e alerts).
+# Banco proprio lalamove_telefone_por_papel (o setup conecta nele). Aplica o pacote das visoes
+# na ordem em que a producao o recebeu (009000 visoes de parada/mensagens; 021000 mascaras de
+# texto/json; 023000 visoes de operador; 024000 alerts sem telefone cru; 025000 observacoes
+# mascaradas; 026100 stops sem SELECT de tabela; 017000 visao decide pelo papel). O teste
+# prova operador mascarado, admin/manager inteiro, anonimo sem leitura, nulo/vazio, limites,
+# funcoes, repetido, simultaneo e desfazer/reaplicar o rollback da 017000.
+echo "--- telefone_por_papel_visoes.test.sql"
+TELEFONE_VOLTA="/tmp/lala_volta_20270110017000.sql"
+TELEFONE_025000_VOLTA="/tmp/lala_025000.sql"
+TELEFONE_017000_VOLTA="/tmp/lala_017000.sql"
+if [ "$EXTERNAL_PG" = 1 ]; then
+  TELEFONE_VOLTA="$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql"
+  TELEFONE_025000_VOLTA="$MIG/20270110025000_observacoes_das_visoes_mascaradas.sql"
+  TELEFONE_017000_VOLTA="$MIG/20270110017000_visoes_e_telefone_por_papel.sql"
+else
+  for par in "TELEFONE_VOLTA:$HERE/../rollbacks/20270110017000_visoes_e_telefone_por_papel.sql" \
+             "TELEFONE_025000_VOLTA:$MIG/20270110025000_observacoes_das_visoes_mascaradas.sql" \
+             "TELEFONE_017000_VOLTA:$MIG/20270110017000_visoes_e_telefone_por_papel.sql"; do
+    nome="${par%%:*}"; arq="${par#*:}"
+    docker exec -i "$CONT" sh -c "cat > /tmp/$(basename "$arq")" < "$arq"
+  done
+  TELEFONE_VOLTA="/tmp/20270110017000_visoes_e_telefone_por_papel.sql"
+  TELEFONE_025000_VOLTA="/tmp/20270110025000_observacoes_das_visoes_mascaradas.sql"
+  TELEFONE_017000_VOLTA="/tmp/20270110017000_visoes_e_telefone_por_papel.sql"
+fi
+{
+  cat "$HERE/telefone_por_papel_visoes.setup.sql"
+  for m in 20270110009000_visoes_de_paradas_e_mensagens 20270110021000_telefone_por_papel_demais_leituras \
+           20270110023000_telefones_e_visoes_de_operador 20270110024000_alerta_enviado_sem_telefone_cru \
+           20270110025000_observacoes_das_visoes_mascaradas 20270110026100_stops_sem_select_de_tabela \
+           20270110017000_visoes_e_telefone_por_papel; do
+    cat "$MIG/$m.sql"
+  done
+  cat "$HERE/telefone_por_papel_visoes.test.sql"
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}" \
+            -v telefone_volta="$TELEFONE_VOLTA" \
+            -v migracao_025000_volta="$TELEFONE_025000_VOLTA" \
+            -v migracao_017000_volta="$TELEFONE_017000_VOLTA"
+
 echo "OK — harness completo"
