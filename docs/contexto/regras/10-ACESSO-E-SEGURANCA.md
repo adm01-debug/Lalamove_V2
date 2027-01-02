@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `279813bbaf` · branch `main` · 2027-01-02 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a459a90e59` · branch `main` · 2027-01-02 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -8,7 +8,7 @@
 `admin`, `assistant`, `delivery_contact`, `denied`, `driver`, `granted`, `manager`, `operator`, `option`, `permission`, `role`, `service_role`, `string`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
-- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `permissions.role` (public.app_role NOT NULL), `role_permissions.role` (public.app_role NOT NULL), `notification_messages.role` (text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `pedido_telefones_digitados.papel` (text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
+- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `permissions.role` (public.app_role NOT NULL), `role_permissions.role` (public.app_role NOT NULL), `notification_messages.role` (text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `pedido_telefones_digitados.papel` (text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null), `casos.papel` (text)
 - Claims do JWT usados em políticas/funções: `aal`
 - Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_run_db_diagnostics`, `has_permission`, `has_role`, `role`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `uid`
 
@@ -29,8 +29,9 @@
 | `auth.users` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `auth_logs` | enabled | public: auth.uid() = user_id<br>public: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `bitrix24_legado_arquivado` | enabled | — | — | — | — |
-| `blocked_ips` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'manager') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
+| `blocked_ips` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'manager')<br>public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin')<br>public: public.has_role(auth.uid(), 'admin') |
 | `cache_refresh_log` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) | — | — | — |
+| `casos` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `chave_mestra_alvo` | enabled | — | — | — | — |
 | `chave_mestra_registro` | enabled | — | — | — | — |
 | `contacts` | enabled | public: auth.uid() = owner_id | public: auth.uid() = owner_id | public: auth.uid() = owner_id | public: auth.uid() = owner_id |
@@ -67,7 +68,7 @@
 | `geo_settings` | enabled | — | — | — | — |
 | `geo_usage` | enabled | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_permission(auth.uid(), 'maps.usage.read | — | — | — |
 | `http_post_log` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| `ip_whitelist` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2() |
+| `ip_whitelist` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2() | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()<br>authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2() |
 | `job_queue` | enabled | service_role: true<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) | service_role: true | service_role: true | service_role: true |
 | `job_queue_processing_log` | enabled | — | — | — | — |
 | `lalamove_cotacao_ref` | enabled | authenticated: public.has_role(auth.uid(), 'viewer') | — | — | — |
@@ -84,7 +85,7 @@
 | `lalamove_uapi_statement_item` | enabled | — | — | — | — |
 | `lalamove_uapi_write_queue` | enabled | public: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public. | — | — | — |
 | `lalamove_webhook_config` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) | authenticated: public.has_role(auth.uid(), 'admin'::app_role) |
-| `login_attempts` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
+| `login_attempts` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: public.has_role(auth.uid(), 'admin') | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `map_settings_overrides` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `mcp_diagnostics_grants` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `message_templates` | enabled | authenticated: public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public<br>authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>service_role: true | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>service_role: true |
@@ -150,7 +151,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 304 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 306 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.mjs`
@@ -302,7 +303,7 @@
 - `supabase/migrations/20260715184538_b9d1dde2-5dfd-41f8-87f9-e4017f5a2acf.sql`
 - `supabase/migrations/20260723122332_c21c9304-eed8-478e-a96e-274111e49528.sql`
 - `supabase/migrations/20260723130425_76481d2c-7b89-4ed7-9e3c-b89a98051ac3.sql`
-- … +154 (lista completa em `context.json`)
+- … +156 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -606,7 +607,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `increment_contract_usage`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar` |
 | revoke | public, anon | all | `current_aal2`, `admin_list_user_roles`, `admin_assign_user_role`, `admin_revoke_user_role`, `arquivar_registro`, `acesso_auditar`, `acesso_meu_time_id`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util` … +13 |
 | revoke | public, anon | execute | `geo_budget_status`, `geo_budget_status`, `is_phone_opted_out`, `messaging_month_cost_cents`, `refresh_cache_view` |
-| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino`, `evento_fila_saude`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `evento_inbox_processar`, `evento_inbox_ao_receber` … +107 |
+| revoke | public, anon, authenticated | all | `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino`, `evento_fila_saude`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `evento_inbox_processar`, `evento_inbox_ao_receber` … +108 |
 | revoke | public, anon, authenticated | execute | `geo_audit_config`, `geo_evaluate_tracking`, `geo_usage_increment`, `geo_audit_config`, `geo_evaluate_tracking`, `geo_usage_increment`, `process_job_queue`, `refresh_geo_jobs`, `cleanup_processing_logs`, `notification_messages_scrub_bodies`, `geo_budget_notify_if_needed`, `create_audit_log`, `cache_view_count`, `end_order_tracking`, `record_messaging_usage` … +4 |
 | revoke | public, anon, authenticated, service_role | all | `registros_arquivados` |
 
@@ -634,7 +635,6 @@ Middleware matcher (Next.js): nenhum
 |---|---|
 | `risk_rules` | `is_active` |
 | `user_roles` | `is_active` |
-| `ip_whitelist` | `is_active` |
 | `lalamove_uapi_sessions` | `is_active` |
 | `mcp_diagnostics_grants` | `is_active` |
 | `lalamove_webhook_config` | `is_active` |
@@ -666,17 +666,12 @@ Middleware matcher (Next.js): nenhum
 | `geo_blocks` | `created_at`, `updated_at` |
 | `rate_limit_logs` | `created_at` |
 | `blocked_ips` | `created_at` |
-| `ip_whitelist` | `created_at`, `updated_at` |
-| `mfa_sessions` | `created_at` |
 | `auth_logs` | `created_at` |
 | `password_reset_tokens` | `created_at` |
 | `email_verifications` | `created_at` |
-| `user_devices` | `created_at` |
-| `new_device_alerts` | `created_at` |
 | `user_passkeys` | `created_at` |
 | `webauthn_challenges` | `created_at` |
 | `password_reset_requests` | `created_at` |
-| `login_attempts` | `created_at` |
 | `cron_job_logs` | `created_at` |
 | `runtime_error_logs` | `created_at` |
 | `lalamove_uapi_sessions` | `created_at`, `updated_at` |
@@ -748,12 +743,9 @@ Middleware matcher (Next.js): nenhum
 | `rate_limit_logs` | `ip_address` |
 | `blocked_ips` | `ip_address` |
 | `ip_whitelist` | `ip_address` |
-| `mfa_sessions` | `ip_address` |
 | `auth_logs` | `ip_address` |
 | `password_reset_tokens` | `ip_address` |
 | `email_verifications` | `email` |
-| `user_devices` | `ip_address` |
-| `new_device_alerts` | `ip_address` |
 | `password_reset_requests` | `ip_address` |
 | `login_attempts` | `email` |
 | `login_attempts` | `ip_address` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "279813bbaf67903d86a435da3490830442afe5bc",
+  "sha": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 04:59 UTC",
-  "files_total": 2500,
-  "code_files": 2176,
-  "code_lines": 301346
+  "generated_at": "2027-01-02 10:21 UTC",
+  "files_total": 2504,
+  "code_files": 2180,
+  "code_lines": 301600
  },
  "version": "1.3.2",
- "facts_hash": "3bb72b9b231672d5",
+ "facts_hash": "5481a940a4ca42c3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 991,
    ".tsx": 537,
-   ".sql": 475,
+   ".sql": 479,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -1838,63 +1838,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "ip_address",
-      "type": "INET NOT NULL",
+      "type": "inet NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "cidr_range",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "description",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "added_by",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "is_active",
-      "type": "BOOLEAN DEFAULT true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251231115949_817e6539-79a0-43fd-98e6-e7bb705cf1b2.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
     "comment": "IPs autorizados com CIDR para acesso privilegiado.",
     "origin": "migration"
    },
@@ -1902,77 +1867,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
-      "fk": "users.id ON DELETE CASCADE",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "factor_id",
-      "type": "UUID",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
-     },
-     {
-      "name": "aal_level",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
-     },
-     {
-      "name": "ip_address",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql"
-     },
-     {
-      "name": "verified",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261212090000_fix_mfa_sessions_contrato.sql"
-     },
-     {
-      "name": "verified_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261212090000_fix_mfa_sessions_contrato.sql"
-     },
-     {
-      "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE SET DEFAULT (now() + interval '1 hour')",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261212090000_fix_mfa_sessions_contrato.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260516112923_4931320e-6f67-4667-8eae-490bb7d9564c.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
     "comment": "Sessoes MFA (TOTP) registradas por usuario.",
     "origin": "migration"
    },
@@ -2165,107 +2081,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID NOT NULL",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "device_fingerprint",
-      "type": "TEXT NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "ip_address",
-      "type": "INET",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "browser",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "os",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "device_name",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "is_trusted",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "first_seen_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "last_seen_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "location_city",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "location_country",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      }
     ],
-    "constraints": [
-     "UNIQUE(user_id, device_fingerprint)"
-    ],
-    "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql",
+    "constraints": [],
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
     "comment": "Dispositivos registrados dos usuarios para deteccao de novo login.",
     "origin": "migration"
    },
@@ -2273,63 +2110,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID NOT NULL",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "device_id",
-      "type": "UUID REFERENCES public.user_devices(id) ON DELETE CASCADE",
+      "type": "uuid REFERENCES public.user_devices(id) ON DELETE CASCADE",
       "fk": "user_devices.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "ip_address",
-      "type": "INET",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "email_sent",
-      "type": "BOOLEAN DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "sent_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251231121414_f2fd5361-347b-4762-a085-7cb787a4effa.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
     "comment": "Alertas de novo dispositivo detectado no login.",
     "origin": "migration"
    },
@@ -2566,84 +2368,35 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "email",
-      "type": "text NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "ip_address",
       "type": "inet",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "attempt_count",
-      "type": "integer NOT NULL DEFAULT 1",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "first_attempt_at",
-      "type": "timestamp with time zone NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      },
      {
       "name": "last_attempt_at",
-      "type": "timestamp with time zone NOT NULL DEFAULT now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "locked_until",
-      "type": "timestamp with time zone",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamp with time zone NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "user_agent",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "is_suspicious",
-      "type": "boolean DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
-     },
-     {
-      "name": "block_reason",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/00_stubs.sql"
+      "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/00_stubs.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
     "comment": "Tentativas de login com IP e resultado para lockout de conta.",
     "origin": "migration"
    },
@@ -6779,7 +6532,9 @@
       "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint e167_falha check (false) not valid"
+    ],
     "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
     "comment": "E167: copia integral do que as telas tiraram de uso. So cresce: nao apague.",
     "origin": "migration"
@@ -9226,6 +8981,35 @@
     ],
     "constraints": [],
     "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "casos": {
+    "columns": [
+     {
+      "name": "papel",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/registro_de_acesso_arquiva.test.sql"
+     },
+     {
+      "name": "uid",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/registro_de_acesso_arquiva.test.sql"
+     },
+     {
+      "name": "aal",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/registro_de_acesso_arquiva.test.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/registro_de_acesso_arquiva.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -11895,6 +11679,36 @@
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')",
     "check": "",
     "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+   },
+   {
+    "name": "admin gerencia bloqueios",
+    "table": "blocked_ips",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
+   },
+   {
+    "name": "admin gerencia liberados",
+    "table": "ip_whitelist",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
+   },
+   {
+    "name": "admin le tentativas",
+    "table": "login_attempts",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
    },
    {
     "name": "Operators can insert orders",
@@ -16604,17 +16418,15 @@
     ]
    },
    "como": {
-    "args": "p_uid text, p_aal text, p_sql text",
+    "args": "p_papel text, p_uid text, p_aal text, p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "declare r text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); set local role authenticated; begin execute p_sql into r; exception when others then r := 'ERRO ' || sqlstate; end; reset role; return r; end",
+    "body": "declare r text; n bigint; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', p_papel)::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); execute format('set local role %I', p_papel); begin execute p_sql; get diagnostics n = row_count; r := n::text; exception when others then r := 'ERRO ' || sqlstate; end; reset role; perform set_config('request.jwt.claims', '', true); perform set_config('request.jwt.claim.sub', '', true); return r; end",
     "raises": [],
-    "tables": [
-     "r"
-    ]
+    "tables": []
    },
    "uuid_nil": {
     "args": "",
@@ -16664,6 +16476,24 @@
     "tables": [
      "f164",
      "user_roles"
+    ]
+   },
+   "semear": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "insert into public.blocked_ips (id, ip_address, reason) values ('e167b000-0000-0000-0000-0000000000b1', '192.0.2.1', 'teste'); insert into public.ip_whitelist (id, ip_address, description) values ('e167b000-0000-0000-0000-0000000000b2', '192.0.2.2', 'teste'); insert into public.login_attempts (id, email, ip_address) values ('e167b000-0000-0000-0000-0000000000b3', 'dono@exemplo.invalid', '192.0.2.3'); insert into public.mfa_sessions (id, user_id, factor_id) values ('e167b000-0000-0000-0000-0000000000b4', 'e167b000-0000-0000-0000-000000000002', 'fator-ficticio'); insert into public.user_devices (id, user_id, device_fingerprint) values ('e167b000-0000-0000-0000-0000000000b5', 'e167b000-0000-000 …",
+    "raises": [],
+    "tables": [
+     "blocked_ips",
+     "ip_whitelist",
+     "login_attempts",
+     "mfa_sessions",
+     "new_device_alerts",
+     "user_devices"
     ]
    },
    "role": {
@@ -20225,6 +20055,7 @@
    "supabase/migrations/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+   "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -20248,6 +20079,7 @@
    "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
    "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
    "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+   "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
    "supabase/tests/00_stubs.sql",
    "supabase/tests/01_functions.sql",
    "supabase/tests/02_scenarios.sql",
@@ -20270,6 +20102,8 @@
    "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
    "supabase/tests/papel_e_segundo_fator.setup.sql",
    "supabase/tests/papel_e_segundo_fator.test.sql",
+   "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+   "supabase/tests/registro_de_acesso_arquiva.test.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/stops_sem_delete.setup.sql",
    "supabase/tests/stops_sem_delete.test.sql",
@@ -26602,6 +26436,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "arquivar_exclusao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
    },
    {
     "kind": "revoke",
@@ -35008,8 +34850,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 391,
-   "lines": 32087,
+   "files": 392,
+   "lines": 32138,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35117,8 +34959,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 18,
-   "lines": 1190,
+   "files": 19,
+   "lines": 1211,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35142,13 +34984,14 @@
     "supabase/rollbacks/20270110026000_corrida_loggi_ponta_a_ponta.sql",
     "supabase/rollbacks/20270110026100_stops_sem_select_de_tabela.sql",
     "supabase/rollbacks/20270110160000_cadastros_externos_e_mascara_nova.sql",
-    "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+    "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+    "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
    ]
   },
   {
    "module": "supabase/tests",
-   "files": 32,
-   "lines": 7737,
+   "files": 34,
+   "lines": 7919,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35176,6 +35019,8 @@
     "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
     "supabase/tests/papel_e_segundo_fator.setup.sql",
     "supabase/tests/papel_e_segundo_fator.test.sql",
+    "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+    "supabase/tests/registro_de_acesso_arquiva.test.sql",
     "supabase/tests/retry_job.test.sql",
     "supabase/tests/stops_sem_delete.setup.sql",
     "supabase/tests/stops_sem_delete.test.sql",
@@ -38136,7 +37981,6 @@
   "cascade_chains": {
    "users": [
     "saved_filters",
-    "mfa_sessions",
     "webauthn_challenges",
     "map_settings_overrides",
     "report_presets",
@@ -38204,6 +38048,7 @@
    "acesso_usuario",
    "alert_dedup",
    "bitrix24_legado_arquivado",
+   "casos",
    "chave_mestra_alvo",
    "chave_mestra_registro",
    "contratos_produzidos",
@@ -38717,6 +38562,70 @@
    {
     "table": "permissions",
     "column": "name"
+   },
+   {
+    "table": "ip_whitelist",
+    "column": "added_by"
+   },
+   {
+    "table": "ip_whitelist",
+    "column": "cidr_range"
+   },
+   {
+    "table": "ip_whitelist",
+    "column": "created_at"
+   },
+   {
+    "table": "ip_whitelist",
+    "column": "is_active"
+   },
+   {
+    "table": "ip_whitelist",
+    "column": "updated_at"
+   },
+   {
+    "table": "user_devices",
+    "column": "browser"
+   },
+   {
+    "table": "user_devices",
+    "column": "created_at"
+   },
+   {
+    "table": "user_devices",
+    "column": "device_name"
+   },
+   {
+    "table": "user_devices",
+    "column": "first_seen_at"
+   },
+   {
+    "table": "user_devices",
+    "column": "ip_address"
+   },
+   {
+    "table": "user_devices",
+    "column": "is_trusted"
+   },
+   {
+    "table": "user_devices",
+    "column": "last_seen_at"
+   },
+   {
+    "table": "user_devices",
+    "column": "location_city"
+   },
+   {
+    "table": "user_devices",
+    "column": "location_country"
+   },
+   {
+    "table": "user_devices",
+    "column": "os"
+   },
+   {
+    "table": "user_devices",
+    "column": "user_agent"
    },
    {
     "table": "lalamove_stops",
@@ -45957,21 +45866,6 @@
     "rule": "obrigatório"
    },
    {
-    "table": "ip_whitelist",
-    "column": "is_active",
-    "rule": "default true"
-   },
-   {
-    "table": "ip_whitelist",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "ip_whitelist",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
     "table": "mfa_sessions",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -45979,27 +45873,7 @@
    {
     "table": "mfa_sessions",
     "column": "user_id",
-    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
-   },
-   {
-    "table": "mfa_sessions",
-    "column": "aal_level",
     "rule": "obrigatório"
-   },
-   {
-    "table": "mfa_sessions",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "mfa_sessions",
-    "column": "verified",
-    "rule": "default false"
-   },
-   {
-    "table": "mfa_sessions",
-    "column": "expires_at",
-    "rule": "default (now()"
    },
    {
     "table": "auth_logs",
@@ -46092,36 +45966,6 @@
     "rule": "obrigatório"
    },
    {
-    "table": "user_devices",
-    "column": "device_fingerprint",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "user_devices",
-    "column": "is_trusted",
-    "rule": "default false"
-   },
-   {
-    "table": "user_devices",
-    "column": "first_seen_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "user_devices",
-    "column": "last_seen_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "user_devices",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "user_devices",
-    "column": "(tabela)",
-    "rule": "UNIQUE(user_id, device_fingerprint)"
-   },
-   {
     "table": "new_device_alerts",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -46135,16 +45979,6 @@
     "table": "new_device_alerts",
     "column": "device_id",
     "rule": "FK → user_devices.id ON DELETE CASCADE"
-   },
-   {
-    "table": "new_device_alerts",
-    "column": "email_sent",
-    "rule": "default false"
-   },
-   {
-    "table": "new_device_alerts",
-    "column": "created_at",
-    "rule": "default now()"
    },
    {
     "table": "user_passkeys",
@@ -46258,33 +46092,8 @@
    },
    {
     "table": "login_attempts",
-    "column": "email",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "login_attempts",
-    "column": "attempt_count",
-    "rule": "default 1"
-   },
-   {
-    "table": "login_attempts",
-    "column": "first_attempt_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "login_attempts",
     "column": "last_attempt_at",
     "rule": "default now()"
-   },
-   {
-    "table": "login_attempts",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "login_attempts",
-    "column": "is_suspicious",
-    "rule": "default false"
    },
    {
     "table": "cron_job_logs",
@@ -48155,6 +47964,11 @@
     "table": "registros_arquivados",
     "column": "arquivado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "registros_arquivados",
+    "column": "(tabela)",
+    "rule": "constraint e167_falha check (false) not valid"
    },
    {
     "table": "chave_mestra_registro",
@@ -80021,6 +79835,36 @@
     "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
    },
    {
+    "name": "admin gerencia bloqueios",
+    "table": "blocked_ips",
+    "cmd": "ALL",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
+   },
+   {
+    "name": "admin gerencia liberados",
+    "table": "ip_whitelist",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') AND public.current_aal2()",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
+   },
+   {
+    "name": "admin le tentativas",
+    "table": "login_attempts",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/tests/registro_de_acesso_arquiva.setup.sql"
+   },
+   {
     "name": "Operators can insert orders",
     "table": "lalamove_orders",
     "cmd": "INSERT",
@@ -84728,17 +84572,15 @@
     ]
    },
    "como": {
-    "args": "p_uid text, p_aal text, p_sql text",
+    "args": "p_papel text, p_uid text, p_aal text, p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "declare r text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); set local role authenticated; begin execute p_sql into r; exception when others then r := 'ERRO ' || sqlstate; end; reset role; return r; end",
+    "body": "declare r text; n bigint; begin perform set_config('request.jwt.claims', json_build_object('sub', p_uid, 'aal', p_aal, 'role', p_papel)::text, true); perform set_config('request.jwt.claim.sub', p_uid, true); execute format('set local role %I', p_papel); begin execute p_sql; get diagnostics n = row_count; r := n::text; exception when others then r := 'ERRO ' || sqlstate; end; reset role; perform set_config('request.jwt.claims', '', true); perform set_config('request.jwt.claim.sub', '', true); return r; end",
     "raises": [],
-    "tables": [
-     "r"
-    ]
+    "tables": []
    },
    "uuid_nil": {
     "args": "",
@@ -84788,6 +84630,24 @@
     "tables": [
      "f164",
      "user_roles"
+    ]
+   },
+   "semear": {
+    "args": "",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/registro_de_acesso_arquiva.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "insert into public.blocked_ips (id, ip_address, reason) values ('e167b000-0000-0000-0000-0000000000b1', '192.0.2.1', 'teste'); insert into public.ip_whitelist (id, ip_address, description) values ('e167b000-0000-0000-0000-0000000000b2', '192.0.2.2', 'teste'); insert into public.login_attempts (id, email, ip_address) values ('e167b000-0000-0000-0000-0000000000b3', 'dono@exemplo.invalid', '192.0.2.3'); insert into public.mfa_sessions (id, user_id, factor_id) values ('e167b000-0000-0000-0000-0000000000b4', 'e167b000-0000-0000-0000-000000000002', 'fator-ficticio'); insert into public.user_devices (id, user_id, device_fingerprint) values ('e167b000-0000-0000-0000-0000000000b5', 'e167b000-0000-000 …",
+    "raises": [],
+    "tables": [
+     "blocked_ips",
+     "ip_whitelist",
+     "login_attempts",
+     "mfa_sessions",
+     "new_device_alerts",
+     "user_devices"
     ]
    },
    "role": {
@@ -87379,6 +87239,11 @@
     "tarefa_papeis_vagos",
     "papel",
     "text not null"
+   ],
+   [
+    "casos",
+    "papel",
+    "text"
    ]
   ],
   "jwt_claims": [
@@ -87557,15 +87422,19 @@
     "rls": "enabled",
     "SELECT": [
      "public: public.has_role(auth.uid(), 'admin')",
-     "public: public.has_role(auth.uid(), 'manager')"
+     "public: public.has_role(auth.uid(), 'manager')",
+     "public: public.has_role(auth.uid(), 'admin')"
     ],
     "INSERT": [
+     "public: public.has_role(auth.uid(), 'admin')",
      "public: public.has_role(auth.uid(), 'admin')"
     ],
     "UPDATE": [
+     "public: public.has_role(auth.uid(), 'admin')",
      "public: public.has_role(auth.uid(), 'admin')"
     ],
     "DELETE": [
+     "public: public.has_role(auth.uid(), 'admin')",
      "public: public.has_role(auth.uid(), 'admin')"
     ]
    },
@@ -87574,6 +87443,13 @@
     "SELECT": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role)"
     ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "casos": {
+    "rls": "não encontrado",
+    "SELECT": [],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -87947,19 +87823,23 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "INSERT": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "UPDATE": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ],
     "DELETE": [
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
-     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()"
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) and public.current_aal2()",
+     "authenticated: public.has_role(auth.uid(), 'admin') AND public.current_aal2()"
     ]
    },
    "job_queue": {
@@ -88171,7 +88051,8 @@
    "login_attempts": {
     "rls": "enabled",
     "SELECT": [
-     "public: has_role(auth.uid(), 'admin'::app_role)"
+     "public: has_role(auth.uid(), 'admin'::app_role)",
+     "public: public.has_role(auth.uid(), 'admin')"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)"
@@ -89285,6 +89166,8 @@
    "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
    "supabase/tests/papel_e_segundo_fator.setup.sql",
    "supabase/tests/papel_e_segundo_fator.test.sql",
+   "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+   "supabase/tests/registro_de_acesso_arquiva.test.sql",
    "supabase/tests/retry_job.test.sql",
    "supabase/tests/stops_sem_delete.setup.sql",
    "supabase/tests/telefone_digitado.setup.sql",
@@ -95705,6 +95588,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "arquivar_exclusao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -97917,10 +97808,6 @@
     "is_active"
    ],
    [
-    "ip_whitelist",
-    "is_active"
-   ],
-   [
     "lalamove_uapi_sessions",
     "is_active"
    ],
@@ -98032,13 +97919,8 @@
    "blocked_ips": [
     "created_at"
    ],
-   "ip_whitelist": [
-    "created_at",
-    "updated_at"
-   ],
-   "mfa_sessions": [
-    "created_at"
-   ],
+   "ip_whitelist": [],
+   "mfa_sessions": [],
    "auth_logs": [
     "created_at"
    ],
@@ -98048,12 +97930,8 @@
    "email_verifications": [
     "created_at"
    ],
-   "user_devices": [
-    "created_at"
-   ],
-   "new_device_alerts": [
-    "created_at"
-   ],
+   "user_devices": [],
+   "new_device_alerts": [],
    "user_passkeys": [
     "created_at"
    ],
@@ -98063,9 +97941,7 @@
    "password_reset_requests": [
     "created_at"
    ],
-   "login_attempts": [
-    "created_at"
-   ],
+   "login_attempts": [],
    "cron_job_logs": [
     "created_at"
    ],
@@ -98302,6 +98178,7 @@
    "net.http_chamadas": [],
    "cron.job": [],
    "auth.users": [],
+   "casos": [],
    "vault.decrypted_secrets": [],
    "http_post_log": []
   },
@@ -98331,10 +98208,6 @@
     "ip_address"
    ],
    [
-    "mfa_sessions",
-    "ip_address"
-   ],
-   [
     "auth_logs",
     "ip_address"
    ],
@@ -98345,14 +98218,6 @@
    [
     "email_verifications",
     "email"
-   ],
-   [
-    "user_devices",
-    "ip_address"
-   ],
-   [
-    "new_device_alerts",
-    "ip_address"
    ],
    [
     "password_reset_requests",
@@ -99323,6 +99188,86 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `added_by` usada no código não existe no schema de `ip_whitelist`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `cidr_range` usada no código não existe no schema de `ip_whitelist`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `ip_whitelist`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `is_active` usada no código não existe no schema de `ip_whitelist`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `updated_at` usada no código não existe no schema de `ip_whitelist`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `browser` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `created_at` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `device_name` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `first_seen_at` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `ip_address` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `is_trusted` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `last_seen_at` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `location_city` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `location_country` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `os` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `user_agent` usada no código não existe no schema de `user_devices`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `address` usada no código não existe no schema de `lalamove_stops`",
     "where": []
    },
@@ -99802,7 +99747,7 @@
    "`tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "39/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …",
+   "40/132 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -142747,6 +142692,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql": {
+   "path": "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
+   "lines": 51
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -142863,6 +142812,10 @@
   "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql": {
    "path": "supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
    "lines": 66
+  },
+  "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql": {
+   "path": "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
+   "lines": 21
   },
   "supabase/tests/00_stubs.sql": {
    "path": "supabase/tests/00_stubs.sql",
@@ -143036,6 +142989,21 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/registro_de_acesso_arquiva.setup.sql": {
+   "path": "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+   "lines": 30,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/registro_de_acesso_arquiva.test.sql": {
+   "path": "supabase/tests/registro_de_acesso_arquiva.test.sql",
+   "lines": 152,
+   "is_test": true,
+   "temporal": [
+    "select 'rotina@exemplo.invalid', '192.0.2.9', now() - interval '8 days' from generate_series(1, 3);"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/retry_job.test.sql": {
    "path": "supabase/tests/retry_job.test.sql",
    "lines": 139,
@@ -143104,10 +143072,34 @@
   }
  },
  "git": {
-  "sha": "279813bbaf67903d86a435da3490830442afe5bc",
+  "sha": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "a459a90",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e167): registro de acesso é copiado para o arquivo antes de sair (#1940)",
+    "files": [
+     "scripts/ci/migration-data-futura-baseline.json",
+     "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
+     "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
+     "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+     "supabase/tests/registro_de_acesso_arquiva.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
+   {
+    "sha": "08c0745",
+    "date": "2027-01-02",
+    "author": "github-actions[bot]",
+    "subject": "chore: atualiza o grafo do Graphify [auto] (#1941)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "279813b",
     "date": "2027-01-02",
@@ -143531,42 +143523,15 @@
     "files": [
      "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql"
     ]
-   },
-   {
-    "sha": "05e7ae6",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): as quatro visoes de operador respeitam o RLS (#1859)",
-    "files": [
-     "scripts/ci/migration-data-futura-baseline.json",
-     "supabase/migrations-ledger.txt",
-     "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql",
-     "supabase/migrations/20270110010000_visoes_respeitam_quem_consulta.sql",
-     "supabase/migrations/20270110011000_visoes_alcancam_as_tabelas_base.sql",
-     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
-     "supabase/rollbacks/20270110010000_visoes_respeitam_quem_consulta.sql",
-     "supabase/rollbacks/20270110011000_visoes_alcancam_as_tabelas_base.sql"
-    ]
-   },
-   {
-    "sha": "7f30b4d",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "infra(backup): criptografa o backup em repouso com prova de leitura antes de apagar o original (#1840)",
-    "files": [
-     ".github/workflows/backup-diario.yml",
-     ".github/workflows/restore-drill.yml",
-     "docs/BACKUP_E_RESTORE.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations-ledger.txt",
-    10
+    "scripts/ci/migration-data-futura-baseline.json",
+    9
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
+    "supabase/migrations-ledger.txt",
     9
    ],
    [
@@ -143575,7 +143540,15 @@
    ],
    [
     "supabase/tests/run.sh",
-    6
+    7
+   ],
+   [
+    "graphify-out/GRAPH_REPORT.md",
+    2
+   ],
+   [
+    "graphify-out/manifest.json",
+    2
    ],
    [
     "src/components/webhooks/WebhookSecurityPanel.tsx",
@@ -143618,27 +143591,19 @@
     2
    ],
    [
-    ".github/workflows/backup-diario.yml",
-    2
-   ],
-   [
-    ".github/workflows/restore-drill.yml",
-    2
-   ],
-   [
-    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
-    2
-   ],
-   [
-    "inventario/estado/edges.json",
+    "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
     1
    ],
    [
-    "src/components/ErrorBoundary.tsx",
+    "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
     1
    ],
    [
-    "src/components/dashboard/BatchActionsToolbar.tsx",
+    "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+    1
+   ],
+   [
+    "supabase/tests/registro_de_acesso_arquiva.test.sql",
     1
    ]
   ]

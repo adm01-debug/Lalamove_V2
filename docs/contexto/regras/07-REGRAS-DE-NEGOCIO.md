@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `279813bbaf` · branch `main` · 2027-01-02 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a459a90e59` · branch `main` · 2027-01-02 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -271,6 +271,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Authorized roles can view permissions | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')` |  |
 | `messaging_settings` | admin edita configuracao de mensageria | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |
 | `messaging_settings` | equipe le configuracao de mensageria | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |  |
+| `blocked_ips` | admin gerencia bloqueios | ALL | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
+| `ip_whitelist` | admin gerencia liberados | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin') AND public.current_aal2()` |  |
+| `login_attempts` | admin le tentativas | SELECT | public | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `lalamove_orders` | Operators can insert orders | INSERT | authenticated | permissive |  | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` |
 | `lalamove_orders` | Operators can update orders | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')` | `(public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator')) AND public.current_aal2()` |
 | `lalamove_orders` | Operators can view orders | SELECT | authenticated | permissive | `true` |  |
@@ -450,15 +453,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ip_whitelist` | `id` | PK; default gen_random_uuid() |
 | `ip_whitelist` | `ip_address` | obrigatório |
 | `ip_whitelist` | `description` | obrigatório |
-| `ip_whitelist` | `is_active` | default true |
-| `ip_whitelist` | `created_at` | default now() |
-| `ip_whitelist` | `updated_at` | default now() |
 | `mfa_sessions` | `id` | PK; default gen_random_uuid() |
-| `mfa_sessions` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
-| `mfa_sessions` | `aal_level` | obrigatório |
-| `mfa_sessions` | `created_at` | default now() |
-| `mfa_sessions` | `verified` | default false |
-| `mfa_sessions` | `expires_at` | default (now() |
+| `mfa_sessions` | `user_id` | obrigatório |
 | `auth_logs` | `id` | PK; default gen_random_uuid() |
 | `auth_logs` | `event_type` | obrigatório |
 | `auth_logs` | `success` | default true |
@@ -477,17 +473,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `email_verifications` | `created_at` | default now() |
 | `user_devices` | `id` | PK; default gen_random_uuid() |
 | `user_devices` | `user_id` | obrigatório |
-| `user_devices` | `device_fingerprint` | obrigatório |
-| `user_devices` | `is_trusted` | default false |
-| `user_devices` | `first_seen_at` | default now() |
-| `user_devices` | `last_seen_at` | default now() |
-| `user_devices` | `created_at` | default now() |
-| `user_devices` | `(tabela)` | UNIQUE(user_id, device_fingerprint) |
 | `new_device_alerts` | `id` | PK; default gen_random_uuid() |
 | `new_device_alerts` | `user_id` | obrigatório |
 | `new_device_alerts` | `device_id` | FK → user_devices.id ON DELETE CASCADE |
-| `new_device_alerts` | `email_sent` | default false |
-| `new_device_alerts` | `created_at` | default now() |
 | `user_passkeys` | `id` | PK; default gen_random_uuid() |
 | `user_passkeys` | `user_id` | obrigatório |
 | `user_passkeys` | `credential_id` | obrigatório; único |
@@ -510,12 +498,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `expires_at` | default (now() |
 | `password_reset_requests` | `created_at` | default now() |
 | `login_attempts` | `id` | PK; default gen_random_uuid() |
-| `login_attempts` | `email` | obrigatório |
-| `login_attempts` | `attempt_count` | default 1 |
-| `login_attempts` | `first_attempt_at` | default now() |
 | `login_attempts` | `last_attempt_at` | default now() |
-| `login_attempts` | `created_at` | default now() |
-| `login_attempts` | `is_suspicious` | default false |
 | `cron_job_logs` | `id` | PK; default gen_random_uuid() |
 | `cron_job_logs` | `job_name` | obrigatório |
 | `cron_job_logs` | `executed_at` | default now() |
@@ -594,7 +577,27 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contract_version_usage_monthly` | `deprecated` | default false |
 | `contract_version_usage_monthly` | `usage_month` | obrigatório |
 | `contract_version_usage_monthly` | `request_count` | default 0 |
-| … +520 linhas — lista completa em `context.json` | | |
+| `contract_version_usage_monthly` | `created_at` | default now() |
+| `contract_version_usage_monthly` | `updated_at` | default now() |
+| `contract_version_usage_monthly` | `(tabela)` | CONSTRAINT contract_version_usage_monthly_unique UNIQUE (contract_name, contract_version, usage_month) |
+| `alert_dedup` | `dedup_key` | PK |
+| `alert_dedup` | `alert_type` | obrigatório |
+| `alert_dedup` | `first_seen_at` | default now() |
+| `alert_dedup` | `last_notified_at` | default now() |
+| `alert_dedup` | `occurrence_count` | default 1 |
+| `alert_dedup` | `suppressed_count` | default 0 |
+| `report_presets` | `id` | PK; default gen_random_uuid() |
+| `report_presets` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `report_presets` | `name` | obrigatório |
+| `report_presets` | `filters` | default '{}'::jsonb |
+| `report_presets` | `created_at` | default now() |
+| `report_presets` | `updated_at` | default now() |
+| `report_presets` | `(tabela)` | UNIQUE (user_id, name) |
+| `region_cache` | `coord_key` | PK |
+| `region_cache` | `region` | obrigatório |
+| `region_cache` | `created_at` | default now() |
+| `region_cache` | `updated_at` | default now() |
+| … +501 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

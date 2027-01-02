@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "279813bbaf67903d86a435da3490830442afe5bc",
+  "commit": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
   "branch": "main",
-  "data_commit": "2027-01-02T01:58:32-03:00",
+  "data_commit": "2027-01-02T07:21:02-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "a459a90",
+    "data": "2027-01-02",
+    "assunto": "fix(e167): registro de acesso é copiado para o arquivo antes de sair (#1940)"
+   },
+   {
+    "sha": "08c0745",
+    "data": "2027-01-02",
+    "assunto": "chore: atualiza o grafo do Graphify [auto] (#1941)"
+   },
    {
     "sha": "279813b",
     "data": "2027-01-02",
@@ -121,19 +131,9 @@
     "sha": "a04d331",
     "data": "2026-12-30",
     "assunto": "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)"
-   },
-   {
-    "sha": "4977e48",
-    "data": "2026-12-30",
-    "assunto": "fix(tipos): os tipos do front voltam a bater com o banco (#1883)"
-   },
-   {
-    "sha": "f127748",
-    "data": "2026-12-30",
-    "assunto": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 441,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 110
+    "mudancas": 108
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 92
+    "mudancas": 90
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 30
+    "mudancas": 28
    },
    {
     "arquivo": "package-lock.json",
@@ -219,11 +219,11 @@
    },
    {
     "arquivo": "scripts/ci/migration-data-futura-baseline.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "supabase/tests/run.sh",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 269
+    "commits": 268
    },
    {
     "autor": "dependabot[bot]",
@@ -309,12 +309,12 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 12
+    "commits": 13
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2532,
+  "arquivos_total": 2536,
   "arquivos_codigo": 1699,
   "linhas_codigo": 246315,
   "rotas": 56,
@@ -326,9 +326,9 @@
   "hooks": 159,
   "edge_functions": 37,
   "tabelas": 109,
-  "migrations": 391,
+  "migrations": 392,
   "cron_jobs": 40,
-  "testes": 729,
+  "testes": 731,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195

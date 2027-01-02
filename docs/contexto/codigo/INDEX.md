@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `279813bbaf67903d86a435da3490830442afe5bc` (2027-01-02T01:58:32-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `a459a90e594f0b5af32e5fdf2a74c28c9b132120` (2027-01-02T07:21:02-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1529), SQL (475), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1529), SQL (479), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,7 +35,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2532 |
+| arquivos_total | 2536 |
 | arquivos_codigo | 1699 |
 | linhas_codigo | 246315 |
 | rotas | 56 |
@@ -47,9 +47,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | hooks | 159 |
 | edge_functions | 37 |
 | tabelas | 109 |
-| migrations | 391 |
+| migrations | 392 |
 | cron_jobs | 40 |
-| testes | 729 |
+| testes | 731 |
 | workflows | 13 |
 | scripts | 152 |
 | docs_md | 195 |
@@ -328,18 +328,18 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17147 nós · 37867 arestas · 1217 comunidades · grafo do commit `279813bb`
-- comunidades maiores: lucide-react (228), contract.ts (218), cn (211), icones-lucide.tsx (198), vitest (191), @tanstack/react-query (176), App.tsx (174), lalamove-api/index.ts (171), types/index.ts (167), react (165), DashboardRedesigned.tsx (152), 4. Componentes, hooks, libs e estado — **revisado** (146)
+- 17161 nós · 37877 arestas · 1238 comunidades · grafo do commit `a459a90e`
+- comunidades maiores: lucide-react (262), @tanstack/react-query (252), contract.ts (225), vitest (215), cn (203), icones-lucide.tsx (198), react (163), send-notification/index.ts (162), route-config.ts (151), ref_node_url (144), 4. Componentes, hooks, libs e estado — **revisado** (136), Sidebar.tsx (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), usePermissions() (src/hooks/usePermissions.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (92)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (90)
 - supabase/migrations-ledger.txt (32)
-- inventario/estado/rotas.json (30)
+- inventario/estado/rotas.json (28)
 - package-lock.json (23)
 - package.json (20)
-- scripts/ci/migration-data-futura-baseline.json (14)
-- supabase/tests/run.sh (14)
+- scripts/ci/migration-data-futura-baseline.json (15)
+- supabase/tests/run.sh (15)
 - .github/workflows/ci.yml (12)
 - supabase/functions/lalamove-api/index.ts (12)
 - performance-budget.json (11)
@@ -444,6 +444,8 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-02 `a459a90` fix(e167): registro de acesso é copiado para o arquivo antes de sair (#1940)
+- 2027-01-02 `08c0745` chore: atualiza o grafo do Graphify [auto] (#1941)
 - 2027-01-02 `279813b` fix(e167): arquivos e cópias saem sem dado de pessoa nem texto digitado (#1939)
 - 2027-01-02 `219760a` fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)
 - 2027-01-01 `d7027e6` fix(db): cadastros externos e mascara nova - o que a 1866 tem e a main ainda nao (#1905)
@@ -457,8 +459,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2027-01-01 `f44e3a4` test(corrida): cobre id aparado e falha sem derrubar o processador da entrada (#1922)
 - 2027-01-01 `9723dfb` feat(corrida): E284 ponta a ponta — recebedor, despachante e envelope do Loggi (#1880)
 - 2027-01-01 `cd29bfa` chore: atualiza o grafo do Graphify [auto] (#1920)
-- 2027-01-01 `421cf57` fix(e167): traz arquivamento sem apagar da #1885 para a main atual (#1918)
-- 2027-01-01 `a51ac2a` fix: escrita sensível exige papel e segundo fator (E166) (#1884)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 391,
+ "migrations": 392,
  "seeds": [],
  "avisos": [
-  "46 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "48 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -155,6 +155,7 @@
   "alertas_email_sem_chave",
   "aplicar_transicao_status_pedido",
   "aprovar_motorista_da_fila",
+  "arquivar_exclusao",
   "arquivar_registro",
   "audit_driver_changes",
   "auditar_decisao_da_fila",
@@ -663,6 +664,20 @@
    "evento": "truncate",
    "tabela": "pedido_telefones_digitados",
    "funcao": "pedido_telefones_digitados_so_acrescenta"
+  },
+  {
+   "nome": "arquiva_esvaziamento",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "public",
+   "funcao": "arquivar_exclusao"
+  },
+  {
+   "nome": "arquiva_exclusao",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "arquivar_exclusao"
   },
   {
    "nome": "update_region_cache_updated_at",
@@ -10708,7 +10723,10 @@
    "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "arquiva_esvaziamento",
+    "arquiva_exclusao"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

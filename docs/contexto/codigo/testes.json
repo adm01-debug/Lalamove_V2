@@ -14,7 +14,7 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 729,
+ "total": 731,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
@@ -6482,6 +6482,8 @@
   "supabase/tests/nada_de_dado_de_pessoa_se_apaga.test.sql",
   "supabase/tests/papel_e_segundo_fator.setup.sql",
   "supabase/tests/papel_e_segundo_fator.test.sql",
+  "supabase/tests/registro_de_acesso_arquiva.setup.sql",
+  "supabase/tests/registro_de_acesso_arquiva.test.sql",
   "supabase/tests/retry_job.test.sql",
   "supabase/tests/stops_sem_delete.setup.sql",
   "supabase/tests/stops_sem_delete.test.sql",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `279813bbaf` · branch `main` · 2027-01-02 04:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a459a90e59` · branch `main` · 2027-01-02 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -22,6 +22,7 @@
 | `bitrix24_legado_arquivado` | Conteudo das tabelas bitrix24_* no momento do descomissionamento (2026-12). Guarda historica: nada no app le esta tabela. | 4 colunas | migration |
 | `blocked_ips` | IPs bloqueados por rate limit/seguranca com motivo e expiracao. | 11 colunas | migration |
 | `cache_refresh_log` | Historico de refresh das materialized views de cache (inicio, fim, duracao, erro). | 9 colunas | migration |
+| `casos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `chave_mestra_alvo` | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. | 3 colunas | migration |
 | `chave_mestra_registro` | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. | 6 colunas | migration |
 | `contacts` | Contatos cadastrados (empresas/parceiros) para integracao externa. | 5 colunas | migration |
@@ -58,7 +59,7 @@
 | `geo_settings` | Provedor de mapas por funcao (google\|mapbox\|off) com fallback. Admin edita em /settings/maps. | 6 colunas | migration |
 | `geo_usage` | Uso diario de APIs de mapa por provedor/funcao/sku com custo estimado (USD). | 7 colunas | migration |
 | `http_post_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `ip_whitelist` | IPs autorizados com CIDR para acesso privilegiado. | 8 colunas | migration |
+| `ip_whitelist` | IPs autorizados com CIDR para acesso privilegiado. | 3 colunas | migration |
 | `job_queue` | Fila assincrona (webhook, notificacao, POD, sync). Recriada no baseline 2026-11 por drift: estava no ledger mas ausente na producao. | 11 colunas | migration |
 | `job_queue_processing_log` | Historico das rodadas do processador de fila (processados, sucesso, falha, duracao). | 8 colunas | migration |
 | `lalamove_cotacao_ref` | Dados da cotacao que a Lalamove nao devolve e que o pedido precisa (telefones E.164 e referencia do pedido no Promo Gifts). Gravada pelo F01 do n8n pela RPC lalamove_api_gravar_cotacao_ref. | 7 colunas | migration |
@@ -75,15 +76,15 @@
 | `lalamove_uapi_statement_item` | Lançamentos do extrato UAPI deduplicados por conteúdo (item_key). Base da paginação por chave montada na edge. | 6 colunas | migration |
 | `lalamove_uapi_write_queue` | B-EDGE-04: pedidos de escrita da UAPI que o gateway recusa ao servidor. Drenados por scripts/uapi-collector dentro da pagina autenticada. | 11 colunas | migration |
 | `lalamove_webhook_config` | URL de webhook registrada na Lalamove por ambiente (GET /v3/webhook retorna 405, mantemos o registro). | 9 colunas | migration |
-| `login_attempts` | Tentativas de login com IP e resultado para lockout de conta. | 11 colunas | migration |
+| `login_attempts` | Tentativas de login com IP e resultado para lockout de conta. | 4 colunas | migration |
 | `map_settings_overrides` | Overrides de configuracao de mapa por usuario/contexto. | 8 colunas | migration |
 | `mcp_diagnostics_grants` | Grants de acesso a diagnosticos via MCP (query_telemetry). | 7 colunas | migration |
 | `message_templates` | Textos aprovados por evento x canal (etapas 76/77). O SMS tem linha propria por causa do limite de 160 caracteres. | 13 colunas | migration |
 | `messaging_settings` | Configuracao unica da mensageria (etapa 75). shadow_mode=true decide tudo e nao envia nada. | 2 colunas | migration |
 | `messaging_usage` | Consumo diario de mensageria por canal e provedor (etapa 81). Alimenta o teto mensal (Z5). | 7 colunas | migration |
-| `mfa_sessions` | Sessoes MFA (TOTP) registradas por usuario. | 10 colunas | migration |
+| `mfa_sessions` | Sessoes MFA (TOTP) registradas por usuario. | 3 colunas | migration |
 | `net.http_chamadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `new_device_alerts` | Alertas de novo dispositivo detectado no login. | 8 colunas | migration |
+| `new_device_alerts` | Alertas de novo dispositivo detectado no login. | 3 colunas | migration |
 | `notification_messages` | Etapa 73: ledger de mensagens (outbound e inbound) ao motorista e aos contatos. Substitui alerts_sent como fonte de timeline; alerts_sent continua sendo escrito ate a etapa 138 migrar a tela. | 32 colunas | migration |
 | `notification_optouts` | Telefones que pediram para nao receber avisos geo (etapa 60). send-notification consulta antes de enviar. | 2 colunas | migration |
 | `notification_routes` | Rota evento x papel (etapa 78): canais em ordem, espera antes do fallback e se exige resposta. | 9 colunas | migration |
@@ -129,7 +130,7 @@
 | `tarefas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 50 colunas | migration |
 | `tracking_events` | Eventos de tracking particionados por mes (particionamento). | 10 colunas | migration |
 | `ui_navigation_events` | Eventos de navegacao do app (etapas 166/167). Escrita: RPC registrar_eventos_navegacao. Leitura: admin. | 13 colunas | migration |
-| `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 14 colunas | migration |
+| `user_devices` | Dispositivos registrados dos usuarios para deteccao de novo login. | 3 colunas | migration |
 | `user_passkeys` | Chaves WebAuthn/passkeys registradas por usuario. | 11 colunas | migration |
 | `user_preferences` | Preferencias de UI por usuario (tema, idioma, densidade, acessibilidade). Espelho do localStorage. | 4 colunas | migration |
 | `user_roles` | Roles atribuidas a cada usuario (RBAC). | 4 colunas | migration |
@@ -469,6 +470,22 @@ _nenhum item encontrado_
 | coluna | coluna `description` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `module` usada no código não existe no schema de `permissions` |  |
 | coluna | coluna `name` usada no código não existe no schema de `permissions` |  |
+| coluna | coluna `added_by` usada no código não existe no schema de `ip_whitelist` |  |
+| coluna | coluna `cidr_range` usada no código não existe no schema de `ip_whitelist` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `ip_whitelist` |  |
+| coluna | coluna `is_active` usada no código não existe no schema de `ip_whitelist` |  |
+| coluna | coluna `updated_at` usada no código não existe no schema de `ip_whitelist` |  |
+| coluna | coluna `browser` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `created_at` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `device_name` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `first_seen_at` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `ip_address` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `is_trusted` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `last_seen_at` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `location_city` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `location_country` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `os` usada no código não existe no schema de `user_devices` |  |
+| coluna | coluna `user_agent` usada no código não existe no schema de `user_devices` |  |
 | coluna | coluna `address` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `completed_at` usada no código não existe no schema de `lalamove_stops` |  |
 | coluna | coluna `latitude` usada no código não existe no schema de `lalamove_stops` |  |
@@ -568,7 +585,7 @@ _nenhum item encontrado_
 - `tarefa_ferias.situacao` tem valores ['cancelada', 'encerrada', 'marcada'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_execucoes.status` tem valores ['erro', 'ignorada', 'morta', 'ok', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefa_robo_passos.status` tem valores ['desfeito', 'erro', 'ok', 'pulado', 'sem_destino'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- 39/131 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …
+- 40/132 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha`, `evento_inbox_erros`, `contratos_produzidos`, `acesso_usuario`, `acesso_papeis`, `acesso_delegacao`, `acesso_auditoria`, `tarefa_feriados`, `tarefa_quadros` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
