@@ -7,7 +7,7 @@ import { logger } from '@/utils/logger';
  * passa pelas RPCs — a tabela e fechada para escrita direta pelo navegador.
  */
 
-export type StatusDeAprovacaoDeCorrida = 'pendente' | 'aprovada' | 'recusada' | 'consumida';
+type StatusDeAprovacaoDeCorrida = 'pendente' | 'aprovada' | 'recusada' | 'consumida';
 
 export interface AprovacaoDeCorrida {
   id: string;
@@ -24,7 +24,7 @@ export interface AprovacaoDeCorrida {
   order_id: string | null;
 }
 
-export interface TetoDaCorrida {
+interface TetoDaCorrida {
   valor: number;
   historico: Array<{ valor_anterior: number | null; valor_novo: number; alterado_em: string; motivo: string | null }>;
 }

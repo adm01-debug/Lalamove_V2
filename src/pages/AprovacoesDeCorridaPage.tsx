@@ -8,8 +8,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Clock, RefreshCw, CheckCircle2, XCircle } from 'lucide-react';
 import { AVISO_SEGUNDO_FATOR, ehFaltaDeSegundoFator } from '@/lib/writeGuard';
-import {
 import { qk } from '@/lib/queryKeys';
+import {
   aprovarCorrida,
   definirTetoDaCorrida,
   descricaoDoMotivo,

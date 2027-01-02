@@ -449,12 +449,21 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 10,
       "hooks": [],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [],
+      "rpcs": [
+        "corrida_aprovar",
+        "corrida_definir_teto",
+        "corrida_recusar",
+        "corrida_teto_vigente",
+        "upsert_runtime_error"
+      ],
+      "tabelas": [
+        "corrida_aprovacoes",
+        "corrida_parametros_historico"
+      ],
       "imports_quebrados": []
     },
     {
