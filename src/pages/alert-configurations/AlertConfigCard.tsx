@@ -438,7 +438,7 @@ export function AlertConfigCard({
                   variant="ghost"
                   size="icon-sm"
                   disabled={deleteMutation.isPending}
-                  title="Excluir configuração"
+                  title="Arquivar configuração"
                   className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity text-destructive hover:text-destructive"
                 >
                   <Trash2 aria-hidden="true" className="w-4 h-4" />
@@ -446,15 +446,15 @@ export function AlertConfigCard({
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Excluir configuração</AlertDialogTitle>
+                  <AlertDialogTitle>Arquivar configuração</AlertDialogTitle>
                   <AlertDialogDescription>
-                    {`Excluir a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`}
+                    {`Arquivar a configuração de ${alertTypeLabels[config.alert_type] || config.alert_type}? O alerta para de ser notificado.`}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
                   <AlertDialogAction onClick={() => deleteMutation.mutate(config.id)}>
-                    Excluir
+                    Arquivar
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

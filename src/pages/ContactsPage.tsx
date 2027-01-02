@@ -1,6 +1,6 @@
 /**
  * Gerenciamento de contatos reutilizáveis.
- * Lista, busca, edita (nome/endereço/tipo) e exclui contatos salvos.
+ * Lista, busca, edita (nome/endereço/tipo) e arquiva contatos salvos.
  */
 import { useMemo, useState } from 'react';
 import { Pencil, Trash2, Users, Search, Loader2, Upload } from 'lucide-react';
@@ -169,7 +169,7 @@ export default function ContactsPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => setDeleting(c)}
-                        aria-label={`Excluir ${c.name}`}
+                        aria-label={`Arquivar ${c.name}`}
                         className="text-destructive hover:text-destructive"
                       >
                         <Trash2 aria-hidden="true" className="h-4 w-4" />
@@ -217,9 +217,9 @@ export default function ContactsPage() {
       <AlertDialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Excluir contato?</AlertDialogTitle>
+            <AlertDialogTitle>Arquivar contato?</AlertDialogTitle>
             <AlertDialogDescription>
-              {deleting ? `"${deleting.name}" (${formatPhoneDisplay(deleting.phone_e164)}) será removido permanentemente. Esta ação não pode ser desfeita.` : ''}
+              {deleting ? `"${deleting.name}" (${formatPhoneDisplay(deleting.phone_e164)}) sairá da lista. O registro fica arquivado no sistema.` : ''}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -239,7 +239,7 @@ export default function ContactsPage() {
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Excluir
+              Arquivar
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
