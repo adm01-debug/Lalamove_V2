@@ -2,10 +2,10 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/route-config.ts, src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
-    "rotas": 56,
-    "rotas_protegidas": 45,
+    "rotas": 57,
+    "rotas_protegidas": 46,
     "rotas_com_mfa": 16,
-    "itens_de_menu": 45,
+    "itens_de_menu": 46,
     "hooks_distintos": 240,
     "problemas": 0
   },
@@ -427,6 +427,42 @@
         "driver_incidents",
         "drivers",
         "drivers_safe_view"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/aprovacoes-de-corrida",
+      "componente": "AprovacoesDeCorridaPage",
+      "arquivo": "src/pages/AprovacoesDeCorridaPage.tsx",
+      "layout": "AppLayout",
+      "protegida": true,
+      "papel": "manager",
+      "requer_mfa": false,
+      "redireciona": null,
+      "menu": {
+        "id": "corrida-approvals",
+        "rotulo": "Aprovações de Corrida",
+        "categoria": "operations",
+        "categoria_rotulo": "Operações",
+        "papel": "manager",
+        "papel_categoria": null,
+        "papel_efetivo": "manager",
+        "badge": null
+      },
+      "arquivos_lidos": 9,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "corrida_aprovar",
+        "corrida_definir_teto",
+        "corrida_recusar",
+        "corrida_teto_vigente",
+        "upsert_runtime_error"
+      ],
+      "tabelas": [
+        "corrida_aprovacoes",
+        "corrida_parametros_historico"
       ],
       "imports_quebrados": []
     },

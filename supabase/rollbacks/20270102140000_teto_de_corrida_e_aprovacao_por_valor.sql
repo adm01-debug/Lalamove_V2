@@ -1,4 +1,4 @@
--- Desfazer da 20270110190000 (E407: teto de corrida e aprovacao por valor/regiao).
+-- Desfazer da 20270102140000 (E407: teto de corrida e aprovacao por valor/regiao).
 -- Fica fora de supabase/migrations para nunca ser aplicada em fila. Roda em transacao
 -- propria como os demais desfazer do repo: se parar no meio, nada fica pela metade.
 --

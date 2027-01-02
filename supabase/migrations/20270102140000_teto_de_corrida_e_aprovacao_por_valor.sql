@@ -34,6 +34,9 @@
 --     aprovacoes simultaneas do mesmo pedido nao chamem a Lalamove duas vezes.
 --
 -- Seguro repetir. Nao toca em dado de pedido. Prova: supabase/tests/teto_corrida.test.sql.
+-- Reversao: supabase/rollbacks/20270102140000_teto_de_corrida_e_aprovacao_por_valor.sql
+-- Tira as funcoes do ar (a edge recusa com TETO_INDISPONIVEL); tabelas e dados ficam guardados.
+-- Reaplicar esta migration (idempotente) devolve tudo.
 
 -- `public.corrida_uid()` estoura 22P02 quando alguem deixa `request.jwt.claims` como string
 -- vazia (service_role na edge, por exemplo): o `->>` recebe '' e o cast para json falha.
