@@ -34,10 +34,6 @@ DECLARE
   v_n     integer;
   v_late  numeric;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '11111111-0000-4000-8000-000000000001';
-  DELETE FROM lalamove_orders WHERE id = '11111111-0000-4000-8000-000000000001';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -82,10 +78,6 @@ DECLARE
   v_order uuid := '22222222-0000-4000-8000-000000000002';
   v_n integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '22222222-0000-4000-8000-000000000002';
-  DELETE FROM lalamove_orders WHERE id = '22222222-0000-4000-8000-000000000002';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -116,10 +108,6 @@ DECLARE
   v_order uuid := '33333333-0000-4000-8000-000000000003';
   v_n integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '33333333-0000-4000-8000-000000000003';
-  DELETE FROM lalamove_orders WHERE id = '33333333-0000-4000-8000-000000000003';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM lalamove_stops WHERE order_id = v_order;
@@ -155,10 +143,6 @@ DECLARE
   v_arr   timestamptz;
   v_dist  numeric;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '44444444-0000-4000-8000-000000000004';
-  DELETE FROM lalamove_orders WHERE id = '44444444-0000-4000-8000-000000000004';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -208,10 +192,6 @@ DECLARE
   v_order uuid := '55555555-0000-4000-8000-000000000005';
   v_idx integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '55555555-0000-4000-8000-000000000005';
-  DELETE FROM lalamove_orders WHERE id = '55555555-0000-4000-8000-000000000005';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -242,10 +222,6 @@ DECLARE
   v_n integer;
   v_idx integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '66666666-0000-4000-8000-000000000006';
-  DELETE FROM lalamove_orders WHERE id = '66666666-0000-4000-8000-000000000006';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM lalamove_stops WHERE order_id = v_order;
@@ -295,10 +271,6 @@ DECLARE
   v_total integer := 0;
   v_last_dist numeric;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000007';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000007';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -357,10 +329,6 @@ DECLARE
   v_on boolean;
   v_cyc integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '88888888-0000-4000-8000-000000000008';
-  DELETE FROM lalamove_orders WHERE id = '88888888-0000-4000-8000-000000000008';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM lalamove_stops WHERE order_id = v_order;
@@ -401,7 +369,6 @@ DECLARE
   v_route jsonb;
   v_cyc integer;
 BEGIN
-
   SELECT rota INTO v_route FROM public.fixture_route_curitiba WHERE true;
   UPDATE active_tracking
      SET current_latitude = (v_route->2->>'lat')::numeric,
@@ -425,10 +392,6 @@ DECLARE
   v_n integer;
   v_rec jsonb;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '99999999-0000-4000-8000-000000000011';
-  DELETE FROM lalamove_orders WHERE id = '99999999-0000-4000-8000-000000000011';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -479,10 +442,6 @@ DO $$ DECLARE
   v_order uuid := 'dddddddd-0000-4000-8000-000000000012';
   v_rec jsonb;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = 'dddddddd-0000-4000-8000-000000000012';
-  DELETE FROM lalamove_orders WHERE id = 'dddddddd-0000-4000-8000-000000000012';
-
 
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM active_tracking WHERE order_id = v_order;
@@ -753,18 +712,9 @@ $test$;
 -- ===========================================================================
 DO $test$
 DECLARE
-  v_order uuid := '77777777-0000-4000-8000-000000000097';
+  v_order uuid := '77777777-0000-4000-8000-000000000017';
   v_n integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000097';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000097';
-
-  -- O harness roda mais de uma vez no mesmo banco do service container do CI;
-  -- limpar o pedido da rodada anterior deixa o cenario repetivel (as FKs do
-  -- stub nao tem ON DELETE CASCADE em active_tracking).
-  DELETE FROM active_tracking WHERE order_id = v_order;
-  DELETE FROM lalamove_orders WHERE id = v_order;
   INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
       pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
       scheduled_at)
@@ -806,10 +756,6 @@ DECLARE
   v_n integer;
   v_cycles integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000018';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000018';
-
   INSERT INTO lalamove_orders (id, lalamove_id, lalamove_status, status,
       pickup_latitude, pickup_longitude, delivery_latitude, delivery_longitude,
       scheduled_at)
@@ -848,10 +794,6 @@ DECLARE
   v_order uuid := '77777777-0000-4000-8000-000000000024';
   v_n integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000024';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000024';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -893,10 +835,6 @@ DECLARE
   v_order uuid := '77777777-0000-4000-8000-000000000025';
   v_n integer;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000025';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000025';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -987,10 +925,6 @@ BEGIN
   END; $body$;
 
   -- get_next_jobs devolve sempre o mesmo job: e o pior caso do laco infinito.
-  -- Repetivel: no mesmo banco do service container do CI a funcao ja existe com
-  -- outra forma (o DEFAULT de p_types varia entre migrations), e CREATE OR REPLACE
-  -- recusa mudar defaults. DROP antes garante a mesma forma em toda rodada.
-  DROP FUNCTION IF EXISTS public.get_next_jobs(integer, text[]);
   CREATE OR REPLACE FUNCTION public.get_next_jobs(p_limit integer, p_types text[] DEFAULT NULL)
   RETURNS SETOF public.job_queue LANGUAGE sql STABLE AS $body$
     SELECT * FROM public.job_queue
@@ -1054,10 +988,6 @@ DECLARE
   v_to text;
   v_dist numeric;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000027';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000027';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
@@ -1186,10 +1116,6 @@ DECLARE
   v_n integer;
   v_dist numeric;
 BEGIN
-  -- repetivel no mesmo banco do service container do CI
-  DELETE FROM active_tracking WHERE order_id = '77777777-0000-4000-8000-000000000030';
-  DELETE FROM lalamove_orders WHERE id = '77777777-0000-4000-8000-000000000030';
-
   DELETE FROM active_tracking WHERE order_id = v_order;
   DELETE FROM order_geo_events WHERE order_id = v_order;
   DELETE FROM alerts WHERE order_id = v_order;
