@@ -532,7 +532,7 @@ echo "--- registro_de_acesso_arquiva.test.sql"
 echo "--- teto_de_corrida.test.sql"
 {
   cat "$HERE/teto_de_corrida.setup.sql"
-  cat "$MIG/20270110190000_teto_de_corrida_e_aprovacao_por_valor.sql" "$MIG/20270110190000_teto_de_corrida_e_aprovacao_por_valor.sql"
+  cat "$MIG/20270102140000_teto_de_corrida_e_aprovacao_por_valor.sql" "$MIG/20270102140000_teto_de_corrida_e_aprovacao_por_valor.sql"
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 RUN_TX=1 run_sql -v RUN_TX=1 -d lalamove_teto_corrida -f - < "$HERE/teto_de_corrida.test.sql"

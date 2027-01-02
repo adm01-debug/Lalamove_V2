@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Clock, RefreshCw, CheckCircle2, XCircle } from 'lucide-react';
 import { AVISO_SEGUNDO_FATOR, ehFaltaDeSegundoFator } from '@/lib/writeGuard';
 import {
+import { qk } from '@/lib/queryKeys';
   aprovarCorrida,
   definirTetoDaCorrida,
   descricaoDoMotivo,
@@ -34,22 +35,22 @@ export function AprovacoesDeCorridaPage() {
   const [motivoRecusa, setMotivoRecusa] = useState<Record<string, string>>({});
 
   const aprovacoes = useQuery({
-    queryKey: ['corrida-aprovacoes'],
+    queryKey: qk.corridaAprovacoes.all(),
     queryFn: listarAprovacoesDeCorrida,
     refetchInterval: 15000,
     refetchIntervalInBackground: false,
   });
 
   const teto = useQuery({
-    queryKey: ['corrida-teto'],
+    queryKey: qk.corridaTeto.all(),
     queryFn: lerTetoDaCorrida,
     refetchInterval: 30000,
     refetchIntervalInBackground: false,
   });
 
   const invalidar = () => {
-    queryClient.invalidateQueries({ queryKey: ['corrida-aprovacoes'] });
-    queryClient.invalidateQueries({ queryKey: ['corrida-teto'] });
+    queryClient.invalidateQueries({ queryKey: qk.corridaAprovacoes.all() });
+    queryClient.invalidateQueries({ queryKey: qk.corridaTeto.all() });
   };
 
   const tratarErro = (error: unknown, fallback: string) => {
@@ -124,10 +125,10 @@ export function AprovacoesDeCorridaPage() {
             onChange={(e) => setMotivoRecusa((m) => ({ ...m, [a.id]: e.target.value }))}
           />
           <Button size="sm" onClick={() => aprovar.mutate(a.id)} disabled={aprovar.isPending || recusar.isPending}>
-            <CheckCircle2 className="mr-1 h-4 w-4" /> Aprovar
+            <CheckCircle2 aria-hidden="true" className="mr-1 h-4 w-4" /> Aprovar
           </Button>
           <Button size="sm" variant="outline" onClick={() => recusar.mutate(a.id)} disabled={aprovar.isPending || recusar.isPending}>
-            <XCircle className="mr-1 h-4 w-4" /> Recusar
+            <XCircle aria-hidden="true" className="mr-1 h-4 w-4" /> Recusar
           </Button>
         </div>
       )}
@@ -140,7 +141,7 @@ export function AprovacoesDeCorridaPage() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-base">Teto da corrida sem aprovacao</CardTitle>
           <Button variant="ghost" size="sm" onClick={invalidar} disabled={aprovacoes.isFetching}>
-            <RefreshCw className={aprovacoes.isFetching ? 'h-4 w-4 animate-spin' : 'h-4 w-4'} />
+            <RefreshCw aria-hidden="true" className={aprovacoes.isFetching ? 'h-4 w-4 animate-spin' : 'h-4 w-4'} />
           </Button>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -189,7 +190,7 @@ export function AprovacoesDeCorridaPage() {
           )}
           {!aprovacoes.isLoading && !aprovacoes.isError && pendentes.length === 0 && (
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Clock className="h-4 w-4" /> Nenhuma corrida aguardando aprovação.
+              <Clock aria-hidden="true" className="h-4 w-4" /> Nenhuma corrida aguardando aprovação.
             </p>
           )}
           {pendentes.map((a) => linha(a, a.status === 'pendente'))}
