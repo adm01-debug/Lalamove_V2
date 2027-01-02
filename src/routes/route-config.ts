@@ -316,7 +316,6 @@ export function liberaSemMFA(path: string): boolean {
 const ROTAS_FORA_DO_MENU: RouteConfig[] = [
   { path: '/cache-status', label: 'Cache', description: 'Status do cache', section: 'Sistema', parent: '/settings', menu: false },
   { path: '/system-health-expanded', label: 'Saúde Detalhada', description: 'Métricas detalhadas', section: 'Sistema', parent: '/system-health', menu: false },
-  { path: '/aprovacoes-de-corrida', label: 'Aprovações de corrida', description: 'Corridas acima do teto ou fora da Grande SP e ajuste do teto', section: 'Operações', parent: '/approvals', requiredRole: 'manager', menu: false },
 ];
 
 /**
