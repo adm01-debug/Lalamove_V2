@@ -1,15 +1,25 @@
-import { useCallback } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
+import { usePermissions } from '@/hooks/usePermissions';
 import { getSeverityConfig } from './header/header-utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { toast } from 'sonner';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+
+/**
+ * E012: dispensar exige operador, como no painel inicial. O papel e lido aqui, so
+ * com o sino aberto, para o cabecalho continuar sem depender dele.
+ */
+function SoParaQuemDispensa({ children }: { children: ReactNode }) {
+  const { hasRole, isManagerOrAbove } = usePermissions();
+  return isManagerOrAbove() || hasRole('operator') ? <>{children}</> : null;
+}
 
 /**
  * Sino com os alertas ativos. `useActiveAlerts` refaz a consulta a cada 30 s;
@@ -24,10 +34,12 @@ export function HeaderNotifications() {
 
   const handleDismissAlert = useCallback(
     (alertId: string) => {
-      dismissMutation.mutate(alertId);
-      toast.success('Alerta dispensado', {
-        duration: 8000,
-        action: { label: 'Desfazer', onClick: () => restoreMutation.mutate(alertId) },
+      dismissMutation.mutate(alertId, {
+        onSuccess: () =>
+          toast.success('Alerta dispensado', {
+            duration: 8000,
+            action: { label: 'Desfazer', onClick: () => restoreMutation.mutate(alertId) },
+          }),
       });
     },
     [dismissMutation, restoreMutation],
@@ -161,18 +173,20 @@ export function HeaderNotifications() {
                                 <Clock aria-hidden="true" className="w-3 h-3" />
                                 {formatDistanceToNow(alert.createdAt, { addSuffix: true, locale: ptBR })}
                               </div>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Dispensar alerta"
-                                className="w-6 h-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleDismissAlert(alert.id);
-                                }}
-                              >
-                                <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
-                              </Button>
+                              <SoParaQuemDispensa>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  aria-label="Dispensar alerta"
+                                  className="w-6 h-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDismissAlert(alert.id);
+                                  }}
+                                >
+                                  <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
+                                </Button>
+                              </SoParaQuemDispensa>
                             </div>
                           </div>
                         </div>

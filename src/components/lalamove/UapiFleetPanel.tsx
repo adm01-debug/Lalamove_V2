@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,9 +27,11 @@ interface FleetListProps {
 }
 
 function FleetList({ kind, search }: FleetListProps) {
+  const [page, setPage] = useState(1);
   const { data, isLoading, isError, error, isFetching, refetch } = useUapiFleet(
     kind,
     search || undefined,
+    page,
   );
   const mutate = useFleetMutation();
   // B-EDGE-04: o endpoint passou a exigir admin/manager; esconder o botao evita
@@ -36,6 +39,18 @@ function FleetList({ kind, search }: FleetListProps) {
   const podeGerirFrota = usePermissions().isManagerOrAbove();
 
   const drivers = data?.items ?? [];
+  const copia = Boolean(data?.freshness?.servedFromSnapshot);
+  const paginacao = (page > 1 || data?.paginaCheia) && (
+    <div className="flex items-center justify-between gap-2">
+      <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1 || isFetching}>
+        Anterior
+      </Button>
+      <span className="text-xs text-muted-foreground">Página {page}</span>
+      <Button variant="outline" size="sm" onClick={() => setPage((p) => p + 1)} disabled={!data?.paginaCheia || isFetching}>
+        Próxima
+      </Button>
+    </div>
+  );
 
   const handleAction = async (driverFid: string) => {
     const action = kind === 'favorites' ? 'remove' : 'unblock';
@@ -72,6 +87,7 @@ function FleetList({ kind, search }: FleetListProps) {
       <div className="space-y-2">
         <UapiSnapshotBadge info={data?.freshness} />
         <p className="text-sm text-muted-foreground">Nenhum motorista nesta lista.</p>
+        {!copia && paginacao}
       </div>
     );
   }
@@ -79,12 +95,13 @@ function FleetList({ kind, search }: FleetListProps) {
   return (
     <div className="space-y-2">
       <UapiSnapshotBadge info={data?.freshness} />
-      {/* Etapa 267 — o hook fixa page_no 1; sem o aviso o resto da frota ficava invisível. */}
-      {drivers.length >= FLEET_PAGE_SIZE && (
+      {/* E013: a copia do robo guarda so a primeira pagina; ao vivo, da para avancar. */}
+      {copia && data?.paginaCheia && (
         <p className="text-xs text-muted-foreground">
-          Mostrando os {FLEET_PAGE_SIZE} primeiros. Use a busca acima para encontrar outro motorista.
+          Lista vinda da cópia guardada: só os {FLEET_PAGE_SIZE} primeiros motoristas foram copiados.
         </p>
       )}
+      {!copia && paginacao}
       <ul className="space-y-2">
         {drivers.map((driver) => (
           <li
@@ -147,10 +164,10 @@ export function UapiFleetPanel() {
             </TabsTrigger>
           </TabsList>
           <TabsContent value="favorites" className="mt-4">
-            <FleetList kind="favorites" search={term} />
+            <FleetList key={term} kind="favorites" search={term} />
           </TabsContent>
           <TabsContent value="blocked" className="mt-4">
-            <FleetList kind="blocked" search={term} />
+            <FleetList key={term} kind="blocked" search={term} />
           </TabsContent>
         </Tabs>
         <UapiWriteQueueNotice actions={['favorite-driver', 'block-driver']} />

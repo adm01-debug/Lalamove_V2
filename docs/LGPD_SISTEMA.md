@@ -110,7 +110,7 @@ guardam nome de tabela/função/erro, não conteúdo de linha.
 
 | Terceiro | Papel | O que recebe |
 |---|---|---|
-| Lalamove (API) | operador/parceiro | endereço e telefones do pedido, para atribuir motorista |
+| Lalamove (API) | operador/parceiro | endereço e telefones do pedido, para atribuir motorista. O `metadata` enviado carrega **somente** o identificador interno do pedido (`internalOrderId`); contato do fornecedor, contato da coleta, componentes de endereço e regras internas de alerta ficam só no banco local (E021) |
 | Zapp / Comtele / Zenvia | operador de canal | telefone e texto da mensagem daquele envio |
 | Supabase | operador de infraestrutura | a base inteira, com RLS e criptografia em repouso |
 | Vercel | operador de hospedagem | código e log de execução, sem base de dados |

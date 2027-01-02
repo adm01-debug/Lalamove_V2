@@ -245,12 +245,12 @@ export function GeoBlockingPage() {
             <AlertTriangle aria-hidden="true" className="h-6 w-6 text-warning" />
           </div>
           <div>
-            <h3 className="font-semibold">Lista ainda não é aplicada no acesso</h3>
+            <h3 className="font-semibold">Esta lista vale em parte do sistema</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Esta tela guarda a lista de países que devem ser permitidos, mas hoje nenhum
-              ponto do sistema consulta essa lista: usuários de qualquer país continuam
-              entrando normalmente. O bloqueio efetivo precisa ser configurado na borda
-              (WAF da Vercel ou do Supabase). Não conte com esta lista como proteção ativa.
+              A lista é consultada ao criar e ao avaliar entregas (as funções que falam com a
+              Lalamove e a que avalia motorista). Nas demais telas e funções ela ainda não barra
+              nada, então não conte com ela como proteção completa do acesso: o bloqueio de rede
+              precisa também estar na borda (WAF da Vercel ou do Supabase).
             </p>
           </div>
         </CardContent>

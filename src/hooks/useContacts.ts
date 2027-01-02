@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Fuse from 'fuse.js';
 import { supabase } from '@/integrations/supabase/client';
+import { arquivarRegistro } from '@/lib/arquivar';
 
 export interface Contact {
   id: string;
@@ -163,11 +164,7 @@ export function useContacts() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      // RLS que barra o DELETE responde sucesso com zero linhas; o contato continuava
-      // na lista depois de "excluido" (item 856).
-      const { error, count } = await supabase.from('contacts').delete({ count: 'exact' }).eq('id', id);
-      if (error) throw error;
-      if (!count) throw new Error('Nenhum contato foi excluido (sem permissao ou ja removido).');
+      await arquivarRegistro('contacts', id, 'Nenhum contato foi arquivado (sem permissao ou ja removido).');
       return id;
     },
     onSuccess: () => {

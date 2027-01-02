@@ -82,7 +82,7 @@ Deno.test("123: pedido minimo manda so quotationId, sender e recipients", () => 
   });
 });
 
-Deno.test("123: pedido com POD e metadata carrega os dois, e isPODEnabled=false tambem vai", () => {
+Deno.test("123: pedido com POD carrega isPODEnabled=false e so o internalOrderId em metadata", () => {
   const comPod = montarCorpoDePedido({
     quotationId: "q-2",
     sender: { stopId: "s-1", name: "Promo", phone: "+5561999990000" },
@@ -93,10 +93,10 @@ Deno.test("123: pedido com POD e metadata carrega os dois, e isPODEnabled=false 
       remarks: "portaria",
     }],
     isPODEnabled: false,
-    metadata: { pedido: "1234" },
+    metadata: { internalOrderId: "ped-9" },
   });
   assertEquals(comPod.data.isPODEnabled, false);
-  assertEquals(comPod.data.metadata, { pedido: "1234" });
+  assertEquals(comPod.data.metadata, { internalOrderId: "ped-9" });
   assertEquals(comPod.data.recipients[0].remarks, "portaria");
   assertEquals(Object.keys(comPod.data).sort(), [
     "isPODEnabled",
@@ -105,4 +105,36 @@ Deno.test("123: pedido com POD e metadata carrega os dois, e isPODEnabled=false 
     "recipients",
     "sender",
   ]);
+});
+
+Deno.test("E021: metadata com dado interno sai so com internalOrderId", () => {
+  // O formulario mandava tudo isto para a Lalamove (contato do fornecedor,
+  // quem entrega na coleta, regras de alerta). Nada disso e usado por ela.
+  const corpo = montarCorpoDePedido({
+    quotationId: "q-3",
+    sender: { stopId: "s-1", name: "Promo", phone: "+5561999990000" },
+    recipients: [{ stopId: "s-2", name: "Cliente", phone: "+5561988880000" }],
+    metadata: {
+      internalOrderId: "ped-1",
+      supplierContact: "+5561977776666",
+      pickupContactName: "Fulano",
+      pickupContactPhone: "+5561966665555",
+      pickupAddressComponents: "{}",
+      deliveryAddressComponents: "{}",
+      stalledThresholdMinutes: "15",
+      requiresPod: "true",
+      autoNotifySupplier: "true",
+    },
+  });
+  assertEquals(corpo.data.metadata, { internalOrderId: "ped-1" });
+});
+
+Deno.test("E021: sem campo permitido, metadata nao vai no corpo", () => {
+  const corpo = montarCorpoDePedido({
+    quotationId: "q-4",
+    sender: { stopId: "s-1", name: "Promo", phone: "+5561999990000" },
+    recipients: [{ stopId: "s-2", name: "Cliente", phone: "+5561988880000" }],
+    metadata: { supplierContact: "+5561977776666" },
+  });
+  assertEquals("metadata" in corpo.data, false);
 });

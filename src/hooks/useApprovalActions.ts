@@ -79,6 +79,7 @@ export function useApprovalActions() {
         return;
       }
       logger.error('Error approving:', error);
+      toast.error('Falha ao aprovar o motorista. A solicitação continua na fila; tente novamente.');
     },
   });
 
@@ -107,6 +108,7 @@ export function useApprovalActions() {
         return;
       }
       logger.error('Error rejecting:', error);
+      toast.error('Falha ao rejeitar o motorista. A solicitação continua na fila; tente novamente.');
     },
   });
 

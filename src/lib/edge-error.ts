@@ -15,6 +15,26 @@ export interface EdgeErrorInfo {
 }
 
 /**
+ * E015: a Lalamove fora do ar ou desligada pela operacao. A chamada nem saiu, e o
+ * operador precisa saber quando tentar de novo.
+ */
+function lalamoveIndisponivel(body: Record<string, unknown>): EdgeErrorInfo | null {
+  const code = body.circuito_aberto ? 'circuito_aberto' : body.integracao_desativada ? 'integracao_desativada' : null;
+  if (!code) return null;
+  const espera = /tente em (\d+)s/.exec(String(body.error ?? ''))?.[1];
+  const quando =
+    code === 'integracao_desativada'
+      ? 'A operação desligou a integração; tente mais tarde.'
+      : `Tente novamente em ${espera ? `cerca de ${espera} segundos` : 'instantes'}.`;
+  return {
+    code,
+    message: `A Lalamove está indisponível no momento. ${quando} O que você preencheu continua na tela.`,
+    fields: [],
+    raw: body,
+  };
+}
+
+/**
  * Normaliza o erro de uma Edge Function para o formato único de erro
  * (`{ error: { code, message, fields } }`).
  *
@@ -33,6 +53,8 @@ export async function parseEdgeError(error: unknown): Promise<EdgeErrorInfo | nu
   }
 
   if (!body || typeof body !== 'object') return null;
+  const indisponivel = lalamoveIndisponivel(body as Record<string, unknown>);
+  if (indisponivel) return indisponivel;
   const err = (body as { error?: unknown }).error;
 
   // Formato legado das edges mais antigas: `{ error: 'texto', message?: 'detalhe' }`

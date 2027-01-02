@@ -5,6 +5,7 @@ import { Bell, Send, Loader2, AlertTriangle } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
+import { mensagemDeErro } from '@/lib/edge-error';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -97,7 +98,7 @@ export function OrderGeoEvents({ orderId, driverId }: OrderGeoEventsProps) {
           metadata: { manual: true, geo_event_id: event.id, source: 'order_detail_geo_events' },
         },
       });
-      if (error) throw error;
+      if (error) throw new Error(await mensagemDeErro(error, 'Falha ao reenviar o aviso'));
       const payload = data as { success?: boolean; error?: string; reason?: string } | null;
       if (payload?.success === false) {
         throw new Error(payload.error ?? payload.reason ?? 'Falha no reenvio');

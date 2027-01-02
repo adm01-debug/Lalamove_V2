@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 70,
+      "arquivos_lidos": 71,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -167,7 +167,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -206,7 +206,9 @@
       "edges": [
         "test-notification"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "arquivar_registro"
+      ],
       "tabelas": [
         "alert_configurations",
         "alert_configurations_operator_view"
@@ -438,7 +440,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -587,7 +589,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useContacts",
@@ -608,7 +610,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "arquivar_registro"
+      ],
       "tabelas": [
         "contacts"
       ],
@@ -697,7 +701,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -789,6 +793,7 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "arquivar_registro",
         "classificar_motorista_da_fila",
         "get_user_permissions",
         "registrar_eventos_navegacao",
@@ -1077,7 +1082,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1125,6 +1130,7 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "arquivar_registro",
         "classificar_motorista_da_fila",
         "registrar_eventos_navegacao",
         "upsert_runtime_error"
@@ -1156,7 +1162,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2084,7 +2090,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAchievementsSystem",
@@ -2245,7 +2251,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2445,7 +2451,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2533,7 +2539,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -2578,7 +2584,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useLalamoveActionMutation",
@@ -2778,7 +2784,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -2854,6 +2860,7 @@
         "test-notification"
       ],
       "rpcs": [
+        "arquivar_registro",
         "messaging_month_cost_cents"
       ],
       "tabelas": [
@@ -3229,7 +3236,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3274,6 +3281,7 @@
         "lalamove-webhook"
       ],
       "rpcs": [
+        "arquivar_registro",
         "get_user_permissions",
         "upsert_runtime_error"
       ],

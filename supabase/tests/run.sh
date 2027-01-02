@@ -500,4 +500,29 @@ sed "s#\\i supabase/rollbacks/20270101120000_stops_sem_delete.sql#\\i $STOPS_VOL
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
+# E167: nenhum papel apaga dado de pessoa direto; arquivar move a linha inteira para o arquivo.
+echo "--- nada_de_dado_de_pessoa_se_apaga.test.sql"
+{
+  cat "$HERE/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+  cat "$MIG/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+  cat "$HERE/nada_de_dado_de_pessoa_se_apaga.test.sql"
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+
+# E167: registro de acesso (bloqueios, liberados, tentativas, sessoes de segundo fator, aparelhos e avisos)
+# so sai da tabela viva depois de copiado para o arquivo. Aplica, repete, desfaz e reaplica.
+echo "--- registro_de_acesso_arquiva.test.sql"
+{
+  cat "$HERE/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+  cat "$HERE/registro_de_acesso_arquiva.setup.sql"
+  cat "$MIG/20261226210000_pausa_rotinas_de_expurgo.sql"
+  cat "$MIG/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql"
+  cat "$MIG/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+  cat "$MIG/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+  cat "$HERE/../rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+  cat "$MIG/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql"
+  cat "$HERE/registro_de_acesso_arquiva.test.sql"
+  printf '\\connect :DBNAME\n'
+} | run_sql -v DBNAME="${PGDATABASE:-postgres}"
+
 echo "OK — harness completo"

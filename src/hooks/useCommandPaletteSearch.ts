@@ -9,6 +9,7 @@ import { buildOrIlike } from '@/lib/postgrest';
 import { colunasDaBuscaDeMotorista } from '@/lib/telefoneRestrito';
 import { useFuseSearchWithMatches } from '@/hooks/useFuseSearch';
 import { getHighestRole, meetsRole, type AppRole } from '@/lib/roles';
+import { atalhoDoDestino } from '@/lib/shortcuts';
 import { usePermissions } from '@/hooks/usePermissions';
 import { linkDoPedido, linkDoMotorista, linkDoAlerta, linkDoItem } from '@/lib/linksCanonicos';
 import {
@@ -169,11 +170,11 @@ export function useCommandPaletteSearch() {
   const handleRefreshPage = useCallback(() => { window.location.reload(); setOpen(false); }, []);
 
   const navigationItems: NavigationItem[] = useMemo(() => ([
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/', keywords: ['home', 'inicio', 'principal'], shortcut: 'G D', category: 'main' },
-    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', keywords: ['entregas', 'delivery', 'compras'], shortcut: 'G O', category: 'main', requiredRole: 'operator' },
-    { id: 'drivers', label: 'Motoristas', icon: Users, path: '/drivers', keywords: ['entregadores', 'condutores'], shortcut: 'G M', category: 'main', requiredRole: 'operator' },
-    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', keywords: ['pendentes', 'revisar', 'aprovar'], shortcut: 'G A', category: 'main', requiredRole: 'manager' },
-    { id: 'map', label: 'Mapa ao Vivo', icon: Map, path: '/map', keywords: ['rastreamento', 'tracking', 'localizacao', 'gps'], shortcut: 'G L', category: 'main' },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/', keywords: ['home', 'inicio', 'principal'], category: 'main' },
+    { id: 'orders', label: 'Pedidos', icon: Package, path: '/orders', keywords: ['entregas', 'delivery', 'compras'], category: 'main', requiredRole: 'operator' },
+    { id: 'drivers', label: 'Motoristas', icon: Users, path: '/drivers', keywords: ['entregadores', 'condutores'], category: 'main', requiredRole: 'operator' },
+    { id: 'approvals', label: 'Aprovações', icon: Shield, path: '/approvals', keywords: ['pendentes', 'revisar', 'aprovar'], category: 'main', requiredRole: 'manager' },
+    { id: 'map', label: 'Mapa ao Vivo', icon: Map, path: '/map', keywords: ['rastreamento', 'tracking', 'localizacao', 'gps'], category: 'main' },
     { id: 'incidents', label: 'Incidentes', icon: AlertTriangle, path: '/incidents', keywords: ['problemas', 'ocorrencias', 'eventos'], category: 'operations', requiredRole: 'operator' },
     { id: 'evaluations', label: 'Avaliações', icon: ClipboardCheck, path: '/evaluations', keywords: ['score', 'risco', 'nota'], category: 'operations', requiredRole: 'operator' },
     { id: 'risk-rules', label: 'Regras de Risco', icon: Scale, path: '/risk-rules', keywords: ['configuracao', 'regras'], category: 'operations', requiredRole: 'manager' },
@@ -186,7 +187,7 @@ export function useCommandPaletteSearch() {
     { id: 'alert-config', label: 'Config. Alertas', icon: Bell, path: '/alert-configurations', keywords: ['configuracao', 'regras'], category: 'operations', requiredRole: 'manager' },
     { id: 'notification-history', label: 'Histórico Notificações', icon: History, path: '/notification-history', keywords: ['log', 'historico'], category: 'operations' },
     { id: 'webhooks', label: 'Webhooks', icon: Webhook, path: '/webhooks', keywords: ['api', 'eventos', 'integracao'], category: 'settings', requiredRole: 'manager' },
-    { id: 'security', label: 'Central Segurança', icon: Shield, path: '/security', keywords: ['protecao', 'auditoria'], shortcut: 'G S', category: 'security', requiredRole: 'admin' },
+    { id: 'security', label: 'Central Segurança', icon: Shield, path: '/security', keywords: ['protecao', 'auditoria'], category: 'security', requiredRole: 'admin' },
     { id: 'roles', label: 'Roles', icon: Users, path: '/roles', keywords: ['permissoes', 'usuarios', 'cargos'], category: 'security', requiredRole: 'admin' },
     { id: 'permissions', label: 'Permissões', icon: Shield, path: '/permissions', keywords: ['acesso', 'controle'], category: 'security', requiredRole: 'admin' },
     { id: 'ip-whitelist', label: 'IP Whitelist', icon: Shield, path: '/ip-whitelist', keywords: ['seguranca', 'bloqueio'], category: 'security', requiredRole: 'admin' },
@@ -194,8 +195,9 @@ export function useCommandPaletteSearch() {
     { id: 'password-reset', label: 'Reset de Senha', icon: KeyRound, path: '/password-reset-approvals', keywords: ['usuarios', 'senha'], category: 'security', requiredRole: 'admin' },
     { id: 'cache-monitoring', label: 'Cache Monitor', icon: HardDrive, path: '/cache-monitoring', keywords: ['performance', 'sistema', 'memoria'], category: 'settings', requiredRole: 'manager' },
     { id: 'system-health', label: 'Saúde do Sistema', icon: Activity, path: '/system-health', keywords: ['status', 'monitoramento'], category: 'settings', requiredRole: 'manager' },
-    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], shortcut: 'G ,', category: 'settings', requiredRole: 'manager' },
-  ] as NavigationItem[]).filter((item) => meetsRole(userRole, item.requiredRole)), [userRole]);
+    { id: 'settings', label: 'Configurações', icon: Settings, path: '/settings', keywords: ['preferencias', 'conta'], category: 'settings', requiredRole: 'manager' },
+  ] as NavigationItem[]).filter((item) => meetsRole(userRole, item.requiredRole))
+    .map((item) => ({ ...item, shortcut: atalhoDoDestino(item.path ?? '') })), [userRole]);
 
   const quickActions: QuickAction[] = useMemo(() => ([
     { id: 'toggle-theme', label: theme === 'dark' ? 'Modo Claro' : 'Modo Escuro', icon: theme === 'dark' ? Sun : Moon, action: handleToggleTheme, shortcut: 'T', category: 'theme', description: 'Alternar tema da interface' },

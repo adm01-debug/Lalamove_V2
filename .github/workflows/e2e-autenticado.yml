@@ -53,9 +53,10 @@ jobs:
       - name: Confere que o banco do E2E nao e o de producao (E212)
         # E212: o secret aponta para o banco de teste; se apontar para producao o
         # job para antes de abrir o app. Imprime so IGUAL/DIFERENTE, nunca a ref.
+        # A ref de producao vem de supabase/config.toml (project_id, versionado): a
+        # variavel SUPABASE_PROJECT_REF nunca foi criada e o job ficava vermelho na main.
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
         run: node scripts/ci/confere-banco-de-teste.mjs e2e
       - name: Run E2E tests
         # Etapa 185: este job prova o RBAC com sessao real. Rodar

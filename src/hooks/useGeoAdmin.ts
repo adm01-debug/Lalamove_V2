@@ -352,6 +352,17 @@ export interface GeoAdminTokenResult {
   would_change?: boolean;
   token_id?: string;
   token?: string;
+  /** Token novo em claro, devolvido UMA vez ao cunhar. A edge nao grava secret. */
+  new_token?: string;
+  new_token_id?: string;
+  new_token_fingerprint?: string;
+  previous_token_id?: string;
+  previous_token_fingerprint?: string | null;
+  revoke_candidate_id?: string | null;
+  scopes?: string[];
+  revoke_after_ms?: number;
+  /** Comandos que a pessoa precisa rodar para gravar o token no ambiente. */
+  next_steps?: string[];
   revoked?: string[];
   warnings?: string[];
   message?: string;
