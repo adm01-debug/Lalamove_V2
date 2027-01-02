@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ef00f016c` · branch `main` · 2027-01-02 10:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c40d035e94` · branch `main` · 2027-01-02 17:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -306,13 +306,16 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
-| `drivers` | `id` | PK |
+| `drivers` | `id` | PK; default gen_random_uuid() |
+| `drivers` | `created_at` | default now() |
+| `drivers` | `updated_at` | default now() |
 | `lalamove_orders` | `id` | PK |
 | `lalamove_orders` | `status` | obrigatório |
 | `lalamove_orders` | `updated_at` | default '2000-01-01' |
 | `lalamove_stops` | `id` | PK; default gen_random_uuid() |
-| `lalamove_stops` | `order_id` | obrigatório; FK → lalamove_orders.id ON DELETE CASCADE |
-| `lalamove_stops` | `stop_index` | obrigatório |
+| `lalamove_stops` | `order_id` | obrigatório |
+| `lalamove_stops` | `stop_index` | default 0 |
+| `lalamove_stops` | `created_at` | default now() |
 | `lalamove_status_history` | `id` | PK; default gen_random_uuid() |
 | `lalamove_status_history` | `order_id` | obrigatório; FK → lalamove_orders.id |
 | `lalamove_status_history` | `status` | obrigatório |
@@ -343,7 +346,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `alerts` | `metadata` | default '{}' |
 | `alerts` | `created_at` | default now() |
 | `alerts` | `is_read` | default false |
-| `alerts_sent` | `id` | PK |
+| `alerts_sent` | `id` | PK; default gen_random_uuid() |
+| `alerts_sent` | `created_at` | default now() |
+| `alerts_sent` | `retry_count` | default 0 |
 | `alert_configurations` | `id` | PK; default gen_random_uuid() |
 | `alert_configurations` | `alert_type` | obrigatório |
 | `alert_configurations` | `channel` | obrigatório |
@@ -422,6 +427,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `geo_blocks` | `blocked_by` | FK → users.id ON DELETE SET NULL |
 | `geo_blocks` | `created_at` | default now() |
 | `geo_blocks` | `updated_at` | default now() |
+| `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório |
 | `user_roles` | `role` | obrigatório |
 | `user_roles` | `is_active` | default true |
@@ -591,13 +597,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `report_presets` | `name` | obrigatório |
 | `report_presets` | `filters` | default '{}'::jsonb |
 | `report_presets` | `created_at` | default now() |
-| `report_presets` | `updated_at` | default now() |
-| `report_presets` | `(tabela)` | UNIQUE (user_id, name) |
-| `region_cache` | `coord_key` | PK |
-| `region_cache` | `region` | obrigatório |
-| `region_cache` | `created_at` | default now() |
-| `region_cache` | `updated_at` | default now() |
-| … +501 linhas — lista completa em `context.json` | | |
+| … +491 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -807,21 +807,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
+| `drivers` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_orders` | `status` | `PENDING`, `ASSIGNING_DRIVER`, `ON_GOING`, `PICKED_UP`, `COMPLETED`, `CANCELLED`, `REJECTED`, `EXPIRED` |  |
 | `lalamove_orders` | `lalamove_status` | **livre (sem enum/CHECK)** |  |
+| `lalamove_stops` | `pod_status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_status_history` | `old_status` | **livre (sem enum/CHECK)** |  |
 | `driver_approval_queue` | `status` | `PENDING`, `APPROVED`, `REJECTED` | `PENDING` |
 | `active_tracking` | `tracking_status` | **livre (sem enum/CHECK)** | `ACTIVE` |
+| `alerts_sent` | `status` | **livre (sem enum/CHECK)** |  |
 | `job_queue` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `password_reset_requests` | `status` | `approved`, `pending`, `rejected` | `pending` |
 | `lalamove_stop_proofs` | `pod_status` | `NOT_REQUIRED`, `delivered`, `failed`, `pending` |  |
 | `lalamove_stop_proofs` | `pop_status` | `NOT_REQUIRED`, `failed`, `pending`, `picked_up` |  |
 | `lalamove_stop_proofs` | `delivery_code_status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_rate_limits` | `status` | **livre (sem enum/CHECK)** |  |
-| `order_geo_events` | `notification_status` | `cancelled`, `deferred`, `failed`, `no_recipient`, `queued`, `sent`, `skipped` | `queued` |
 | `cache_refresh_log` | `status` | `failed`, `running`, `success` | `running` |
-| `notification_messages` | `status` | `delivered`, `expired`, `failed`, `queued`, `read`, `sent`, `suppressed`, `uncertain` | `queued` |
+| `notification_messages` | `status` | **livre (sem enum/CHECK)** |  |
 | `ext_empresas` | `status` | **livre (sem enum/CHECK)** |  |
 | `ext_colaboradores` | `status` | **livre (sem enum/CHECK)** |  |
 | `lalamove_quotations` | `status` | `CONSUMED`, `EXPIRED`, `QUOTED` | `QUOTED` |
@@ -1613,7 +1615,7 @@ _nenhum item encontrado_
 | `cache_status` | `SELECT v.view_name, CASE WHEN lr.refresh_completed_at IS NULL THEN public.cache_view_count(v.view_name) ELSE lr.row_count END AS row_count, lr.refresh_completed_at AS last_refresh, lr.refresh_duration_ms, (lr.refresh_completed_at IS NULL OR lr.refresh_completed_at < now() - interval '1 hour') AS is_ …` |
 | `orders_operator_view` | `SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meter …` |
 | `drivers_safe_view` | `SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_r …` |
-| `orders_safe_view` | `SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')` |
+| `orders_safe_view` | `SELECT o.id, o.lalamove_id, o.status, o.vehicle_type, o.customer_name, o.customer_phone, o.pickup_address, o.delivery_address, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.share_link, o.tags, o.metadata, o.internal_notes, o.internal_order_id, o.in …` |
 | `geo_usage_month` | `SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku` |
 | `vw_cadastros_externos` | `SELECT e.id, e.nome AS name, e.nome_fantasia AS trading_name, e.razao_social, e.cnpj, e.website, e.ramo_atividade, e.status, array_remove(ARRAY[ CASE WHEN e.is_customer THEN 'customer' END, CASE WHEN e.is_supplier THEN 'supplier' END, CASE WHEN e.is_carrier THEN 'carrier' END ], NULL) AS papeis, c.n …` |
 | `vw_colaboradores` | `SELECT c.id, c.nome, c.nome_social, COALESCE(c.nome_social, c.nome) AS nome_exibicao, c.email, c.telefone, c.celular, c.cargo, c.departamento, c.cbo, c.data_admissao, c.data_demissao, c.status, c.foto_url, c.sincronizado_em FROM public.ext_colaboradores c` |
@@ -1622,13 +1624,14 @@ _nenhum item encontrado_
 | `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
 | `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
 | `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
-| `lalamove_stops_operator_view` | `SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s` |
-| `notification_messages_operator_view` | `SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text …` |
+| `lalamove_stops_operator_view` | `SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, s.contact_phone, s.remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_components, s.geocode_precision, s.geocode_match_conf …` |
+| `notification_messages_operator_view` | `SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, m.recipient_phone, m.client_message_id, m.provider_message_id, m.template_key, m.template_version, m.body_preview, m.status, m.error_code, m.attempt, m.fallback_of, m.cost_cents, m.segme …` |
 | `alerts_sent_operator_view` | `SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN h …` |
 | `promo_corridas_a_vincular` | `select c.loggi_corrida_id, c.tipo, c.valor_maximo, c.pedida_em, c.criada_por, c.ultimo_erro, case when c.lalamove_order_id is null then 'sem_pedido_lalamove' else 'vinculada' end as situacao from public.promo_corrida_do_loggi c where c.lalamove_order_id is null and (public.has_role(auth.uid(), 'admi …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `tarefa_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem` |
 | `vault.decrypted_secrets` | `SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets` |
+| `alert_configurations_operator_view` | `SELECT c.* FROM public.alert_configurations c WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'viewer'::public.app_role)` |
 
 ### G.3 Funções de cálculo/decisão no código
 

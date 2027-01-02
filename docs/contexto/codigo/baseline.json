@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0ef00f016cc3659688868a9587dca4dc699ef8de",
+  "commit": "c40d035e9411473d127c929f40b163f66a548f86",
   "branch": "main",
-  "data_commit": "2027-01-02T07:22:47-03:00",
+  "data_commit": "2027-01-02T14:36:31-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "c40d035",
+    "data": "2027-01-02",
+    "assunto": "test: telefone por papel nas visoes na conferencia automatica da PR (E105) (#1944)"
+   },
    {
     "sha": "0ef00f0",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "2cd8733",
     "data": "2026-12-31",
     "assunto": "fix(alertas): historico de notificacoes filtra e rotula os envios do Zapp (#1893)"
-   },
-   {
-    "sha": "ad67549",
-    "data": "2026-12-31",
-    "assunto": "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)"
    }
   ],
-  "arquivos_mudados_7d": 469,
+  "arquivos_mudados_7d": 388,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 107
+    "mudancas": 106
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -192,18 +192,18 @@
     "mudancas": 34
    },
    {
-    "pasta": "supabase/functions/send-notification",
-    "mudancas": 32
+    "pasta": "supabase/migrations-ledger.txt",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 89
+    "mudancas": 88
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -218,11 +218,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
-    "mudancas": 15
+    "arquivo": "supabase/tests/run.sh",
+    "mudancas": 16
    },
    {
-    "arquivo": "supabase/tests/run.sh",
+    "arquivo": "scripts/ci/migration-data-futura-baseline.json",
     "mudancas": 15
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2540,
+  "arquivos_total": 2541,
   "arquivos_codigo": 1703,
   "linhas_codigo": 246993,
   "rotas": 56,
@@ -328,7 +328,7 @@
   "tabelas": 109,
   "migrations": 392,
   "cron_jobs": 40,
-  "testes": 735,
+  "testes": 736,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195

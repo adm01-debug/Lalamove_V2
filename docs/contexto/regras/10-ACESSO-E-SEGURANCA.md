@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ef00f016c` · branch `main` · 2027-01-02 10:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c40d035e94` · branch `main` · 2027-01-02 17:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -8,7 +8,7 @@
 `admin`, `assistant`, `delivery_contact`, `denied`, `driver`, `granted`, `manager`, `operator`, `option`, `permission`, `role`, `service_role`, `string`, `user`, `viewer`
 
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
-- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `permissions.role` (public.app_role NOT NULL), `role_permissions.role` (public.app_role NOT NULL), `notification_messages.role` (text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `pedido_telefones_digitados.papel` (text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null), `casos.papel` (text)
+- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `permissions.role` (public.app_role NOT NULL), `role_permissions.role` (public.app_role NOT NULL), `notification_messages.role` (text), `message_templates.role` (text NOT NULL DEFAULT 'driver' CHECK (role IN ('driver','supplier','customer','internal'))), `notification_routes.role` (text NOT NULL CHECK (role IN ('driver','supplier','customer','internal'))), `pedido_telefones_digitados.papel` (text NOT NULL CHECK (papel IN ('coleta', 'entrega', 'parada'))), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null), `casos.papel` (text)
 - Claims do JWT usados em políticas/funções: `aal`
 - Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_run_db_diagnostics`, `has_permission`, `has_role`, `role`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `uid`
 
@@ -557,7 +557,7 @@ Middleware matcher (Next.js): nenhum
 | grant | PUBLIC, anon, authenticated, service_role | execute | `has_role` |
 | grant | anon | all | `public`, `public` |
 | grant | anon | select | `user_roles` |
-| grant | anon, authenticated, service_role | execute | `check_login_lockout_v2`, `record_failed_login_v2`, `check_login_lockout_v2`, `has_role` |
+| grant | anon, authenticated, service_role | execute | `check_login_lockout_v2`, `record_failed_login_v2`, `check_login_lockout_v2`, `has_role`, `has_role` |
 | grant | authenticated | all | `public`, `public` |
 | grant | authenticated | execute | `is_aal2`, `log_mfa_session`, `get_cron_jobs_health`, `get_contract_v1_sunset_readiness`, `get_contract_v1_sunset_readiness`, `acknowledge_alert`, `mcp_introspect`, `can_run_db_diagnostics`, `get_http_cron_health`, `get_sla_metrics`, `registrar_eventos_navegacao`, `navegacao_visao_geral`, `navegacao_wizard_funil`, `navegacao_tarefas_resumo`, `upsert_runtime_error` … +21 |
 | grant | authenticated | insert, update, delete | `alert_configurations` |
@@ -567,14 +567,14 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, insert, update, delete | `report_presets`, `lalamove_stop_proofs`, `contacts`, `mcp_diagnostics_grants`, `webauthn_challenges`, `user_preferences`, `public` |
 | grant | authenticated, anon | select | `lalamove_orders`, `user_roles` |
 | grant | authenticated, anon, service_role | select | `driver_stats_cache`, `delivery_metrics_cache`, `hourly_metrics_cache`, `cache_status` |
-| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +94 |
+| grant | authenticated, service_role | execute | `get_driver_stats`, `get_top_drivers`, `get_hourly_stats`, `get_risk_distribution`, `get_user_permissions`, `get_user_roles`, `has_permission`, `is_aal2`, `get_user_permissions`, `get_user_roles`, `has_role`, `has_permission`, `has_role`, `create_audit_log`, `refresh_cache_view` … +95 |
 | grant | authenticated, service_role | select | `driver_stats_cache`, `delivery_hourly_stats_cache`, `risk_level_distribution_cache`, `cache_status`, `pedido_telefones_digitados`, `promo_corridas_a_vincular` |
 | grant | service_role | all | `security_test_logs`, `contract_version_usage`, `contract_version_usage_monthly`, `alert_dedup`, `report_presets`, `region_cache`, `lalamove_stop_proofs`, `lalamove_order_replacements`, `lalamove_rate_limits`, `lalamove_priority_fee_history`, `contacts`, `lalamove_rate_limits`, `mcp_diagnostics_grants`, `cache_refresh_log`, `job_queue_processing_log` … +12 |
 | grant | service_role | execute | `process_job_queue`, `get_cron_jobs_status`, `monitor_queue_health`, `is_country_blocked`, `refresh_all_caches`, `cleanup_expired_tokens`, `cleanup_old_cron_logs`, `cleanup_old_login_attempts`, `run_daily_cleanup`, `run_daily_cleanup_with_logging`, `run_rls_security_audit`, `get_active_uapi_token`, `is_known_device`, `is_country_blocked`, `is_ip_blocked` … +194 |
-| grant | service_role | select | `delivery_metrics_cache`, `hourly_metrics_cache`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_rota_saude`, `evento_rota_entrada`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `driver_stats_cache`, `driver_stats_cache`, `promo_corrida_do_loggi` … +10 |
+| grant | service_role | select | `delivery_metrics_cache`, `hourly_metrics_cache`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_rota_saude`, `evento_rota_entrada`, `evento_fila_saude`, `evento_fila_motivos`, `evento_inbox_sem_tratador`, `evento_rota_saude`, `evento_rota_entrada`, `driver_stats_cache`, `driver_stats_cache`, `promo_corrida_do_loggi` … +11 |
 | grant | service_role | select, insert | `bitrix24_legado_arquivado` |
 | grant | service_role | select, insert, update | `contratos_produzidos`, `contratos_produzidos`, `contratos_produzidos` |
-| grant | service_role | select, insert, update, delete | `lalamove_uapi_write_queue`, `webauthn_challenges`, `lalamove_cotacao_ref` |
+| grant | service_role | select, insert, update, delete | `lalamove_uapi_write_queue`, `webauthn_challenges`, `lalamove_cotacao_ref`, `public` |
 | grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `public` |
 | grant | service_role | usage, select | `lalamove_uapi_write_queue_id_seq`, `ui_navigation_events_id_seq`, `web_vitals_id_seq` |
 | grant | service_role, authenticated | execute | `normalize_br_phone`, `is_phone_opted_out`, `end_order_tracking`, `messaging_month_cost_cents` |
@@ -656,8 +656,11 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Colunas |
 |---|---|
 | `saved_filters` | `created_at`, `updated_at` |
+| `drivers` | `created_at`, `updated_at` |
 | `lalamove_orders` | `updated_at` |
+| `lalamove_stops` | `created_at` |
 | `alerts` | `created_at` |
+| `alerts_sent` | `created_at` |
 | `risk_rules` | `created_at`, `updated_at` |
 | `driver_evaluations` | `created_at` |
 | `system_logs` | `created_at` |
@@ -694,6 +697,7 @@ Middleware matcher (Next.js): nenhum
 | `geo_usage` | `updated_at` |
 | `geo_budget` | `updated_at`, `updated_by` |
 | `geo_cache` | `created_at` |
+| `order_geo_events` | `created_at` |
 | `notification_messages` | `created_at`, `updated_at` |
 | `message_templates` | `created_at`, `updated_at`, `updated_by` |
 | `notification_routes` | `updated_at`, `updated_by` |
@@ -737,6 +741,10 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna |
 |---|---|
+| `drivers` | `phone` |
+| `lalamove_stops` | `address` |
+| `lalamove_stops` | `latitude` |
+| `lalamove_stops` | `longitude` |
 | `driver_locations` | `latitude` |
 | `driver_locations` | `longitude` |
 | `audit_log` | `ip_address` |
@@ -767,8 +775,9 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna | Tipo |
 |---|---|---|
+| `drivers` | `total_deliveries` | `integer` |
 | `driver_evaluations` | `total_deliveries` | `integer` |
-| `notification_messages` | `cost_cents` | `int` |
+| `notification_messages` | `cost_cents` | `integer` |
 | `messaging_usage` | `cost_cents` | `integer` |
 | `lalamove_quotations` | `total_fee` | `numeric(12,` |
 | `lalamove_quotations` | `price_breakdown` | `jsonb` |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0ef00f016cc3659688868a9587dca4dc699ef8de",
+  "sha": "c40d035e9411473d127c929f40b163f66a548f86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 10:23 UTC",
-  "files_total": 2508,
-  "code_files": 2184,
-  "code_lines": 302280
+  "generated_at": "2027-01-02 17:37 UTC",
+  "files_total": 2509,
+  "code_files": 2185,
+  "code_lines": 302801
  },
  "version": "1.3.2",
- "facts_hash": "2a366f5d43112783",
+ "facts_hash": "7dd7421cbb94c2ce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 991,
    ".tsx": 541,
-   ".sql": 479,
+   ".sql": 480,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -344,28 +344,231 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/stops_sem_delete.setup.sql"
-     },
-     {
-      "name": "name",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/stops_sem_delete.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "lalamove_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "phone",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "photo_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "vehicle_type",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "vehicle_plate",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "risk_score",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "total_deliveries",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "completed_deliveries",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "failed_deliveries",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "cancelled_deliveries",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "success_rate",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "failure_rate",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "avg_delay_minutes",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "rating",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "last_active_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "last_delivery_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "last_evaluated_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "first_seen_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "external_rating",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "external_success_rate",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "external_total_deliveries",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "risk_reasons",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "risk_level",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "whitelisted",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "blacklisted",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "blacklist_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "notes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/stops_sem_delete.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Cadastro de motoristas com metricas de performance e score de risco.",
     "origin": "migration"
    },
@@ -419,46 +622,144 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_digitado.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "order_id",
-      "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_digitado.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "stop_index",
-      "type": "integer NOT NULL",
+      "type": "integer NOT NULL DEFAULT 0",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_digitado.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "stop_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "address",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "latitude",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "longitude",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "contact_name",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_digitado.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "contact_phone",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_digitado.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "remarks",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "arrived_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "completed_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "pod_status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "pod_image_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "pod_delivered_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "place_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "address_components",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "geocode_precision",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "geocode_match_confidence",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/telefone_digitado.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Paradas/stops dos pedidos Lalamove com endereco e horarios.",
     "origin": "migration"
    },
@@ -828,21 +1129,84 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "alert_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "channel",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "recipient",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "sent_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "error_message",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "delivered_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "retry_count",
+      "type": "integer DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Historico de notificacoes enviadas por canal com status, retry e erro.",
     "origin": "migration"
    },
@@ -895,14 +1259,14 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Log completo de todos webhooks recebidos do Lalamove.",
     "origin": "migration"
    },
@@ -1555,36 +1919,43 @@
    "user_roles": {
     "columns": [
      {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
       "name": "user_id",
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "role",
       "type": "public.app_role NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "is_active",
       "type": "boolean NOT NULL DEFAULT true",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "expires_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/papel_e_segundo_fator.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Roles atribuidas a cada usuario (RBAC).",
     "origin": "migration"
    },
@@ -3500,21 +3871,21 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "raw_payload",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Registro de pedidos de reposicao/reescolha na Lalamove.",
     "origin": "migration"
    },
@@ -4195,104 +4566,39 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "order_id",
-      "type": "uuid NOT NULL REFERENCES public.lalamove_orders(id) ON DELETE CASCADE",
-      "fk": "lalamove_orders.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "event_type",
-      "type": "public.alert_type NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "stop_index",
-      "type": "integer NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "triggered_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "driver_lat",
-      "type": "numeric(10,7)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "driver_lng",
-      "type": "numeric(11,7)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "distance_m",
-      "type": "numeric(10,1)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "eta_min",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "alert_id",
-      "type": "uuid REFERENCES public.alerts(id) ON DELETE SET NULL",
-      "fk": "alerts.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "job_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
-      "name": "notified_at",
-      "type": "timestamptz",
+      "name": "event_type",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
-     },
-     {
-      "name": "notification_status",
-      "type": "text NOT NULL DEFAULT 'queued' CHECK (notification_status IN ('queued','deferred','sent','failed','no_recipient','skipped','cancelled'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "payload",
-      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/fixtures/geo_trigger_schema.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
-    "constraints": [
-     "UNIQUE (order_id, event_type, stop_index)"
-    ],
-    "src": "supabase/tests/fixtures/geo_trigger_schema.sql",
+    "constraints": [],
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Eventos geograficos por pedido (aproximando/chegou coleta e entrega, atraso) — 1 por (pedido, evento, parada).",
     "origin": "migration"
    },
@@ -4396,228 +4702,228 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "alert_id",
-      "type": "uuid REFERENCES public.alerts(id) ON DELETE SET NULL",
-      "fk": "alerts.id ON DELETE SET NULL",
+      "type": "uuid",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "order_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "driver_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "stop_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "event",
-      "type": "text NOT NULL",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "role",
-      "type": "text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "direction",
-      "type": "text NOT NULL DEFAULT 'outbound' CHECK (direction IN ('outbound','inbound'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "channel",
-      "type": "text NOT NULL CHECK (channel IN ('whatsapp','sms','email','slack','n8n'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "provider",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "recipient_phone",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "client_message_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "provider_message_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "template_key",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "template_version",
-      "type": "int",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "body_preview",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "status",
-      "type": "text NOT NULL DEFAULT 'queued' CHECK (status IN ('queued','sent','delivered','read','failed','uncertain','expired','suppressed'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "error_code",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "attempt",
-      "type": "int NOT NULL DEFAULT 1",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "fallback_of",
-      "type": "uuid REFERENCES public.notification_messages(id) ON DELETE SET NULL",
-      "fk": "notification_messages.id ON DELETE SET NULL",
+      "type": "uuid",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "cost_cents",
-      "type": "int",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "segments",
-      "type": "int",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "provider_sequence",
-      "type": "bigint",
+      "type": "integer",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "occurred_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "sent_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "delivered_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "read_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "failed_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "expires_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "metadata",
-      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125120000_notification_ledger.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261125120000_notification_ledger.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Etapa 73: ledger de mensagens (outbound e inbound) ao motorista e aos contatos. Substitui alerts_sent como fonte de timeline; alerts_sent continua sendo escrito ate a etapa 138 migrar a tela.",
     "origin": "migration"
    },
@@ -4880,28 +5186,28 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "payload",
       "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      },
      {
       "name": "expires_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+      "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "comment": "Ultimo estado conhecido das respostas UAPI capturadas por navegador; fallback da edge lalamove-uapi quando o gateway assinado recusa a chamada direta (ret 10010).",
     "origin": "migration"
    },
@@ -12725,10 +13031,10 @@
     "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id)",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active AND (expires_at IS NULL OR expires_at > now()) )",
     "raises": [],
     "tables": [
      "user_roles"
@@ -13732,10 +14038,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false)",
+    "body": "SELECT coalesce(auth.jwt() ->> 'aal', '') = 'aal2'",
     "raises": [],
     "tables": []
    },
@@ -16287,13 +16593,13 @@
     ]
    },
    "mascarar_telefones": {
-    "args": "p_texto text",
+    "args": "text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT regexp_replace(coalesce(p_texto, ''), '(\\d{2})\\d{4,5}(\\d{4})', '\\1*****\\2', 'g')",
+    "body": "SELECT regexp_replace($1, '[0-9]{4,}', '***RESTRITO***', 'g')",
     "raises": [],
     "tables": []
    },
@@ -16301,10 +16607,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -16312,10 +16618,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
+    "body": "SELECT coalesce(NULLIF(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)",
     "raises": [],
     "tables": []
    },
@@ -16500,10 +16806,10 @@
     "args": "",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "body": "SELECT coalesce(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user)",
     "raises": [],
     "tables": []
    }
@@ -19587,16 +19893,16 @@
     "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
-    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id, NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude, NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) …",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, o.share_link, o.internal_notes, o.custom_rating, o.quotation_id, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.metadata, o.created_at, o.updated_at, o.driver_phone, o.pickup_contact_ …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "drivers_safe_view": {
-    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, '***RESTRITO***'::text AS phone FROM public.drivers d WHERE public.has_role( …",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, d.phone FROM public.drivers d WHERE public.has_role(auth.uid(), 'admin'::pub …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.vehicle_type, o.customer_name, o.customer_phone, o.pickup_address, o.delivery_address, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.share_link, o.tags, o.metadata, o.internal_notes, o.internal_order_id, o.internal_status, o.department, o.cost_center, o.quotation_id, o.is_urgent, o.outcome, o.delay_minutes, o.custom_rating, o.distance_meters, o.duration_minutes, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.created_at, o.updated_at FROM public.lalamove_orders o WHER …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -19631,12 +19937,12 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "lalamove_stops_operator_view": {
-    "body": "SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, s.contact_phone, s.remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_components, s.geocode_precision, s.geocode_match_confidence FROM public.lalamove_stops s WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'operator'::public.app_role)",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "notification_messages_operator_view": {
-    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, m.recipient_phone, m.client_message_id, m.provider_message_id, m.template_key, m.template_version, m.body_preview, m.status, m.error_code, m.attempt, m.fallback_of, m.cost_cents, m.segments, m.provider_sequence, m.occurred_at, m.sent_at, m.delivered_at, m.read_at, m.failed_at, m.expires_at, m.metadata, m.created_at, m.updated_at FROM public.notification_messages m WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "alerts_sent_operator_view": {
     "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
@@ -19657,6 +19963,10 @@
    "vault.decrypted_secrets": {
     "body": "SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   "alert_configurations_operator_view": {
+    "body": "SELECT c.* FROM public.alert_configurations c WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'viewer'::public.app_role)",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    }
   },
   "sources": [
@@ -20111,6 +20421,7 @@
    "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
    "supabase/tests/telefone_e_visoes_de_operador.test.sql",
+   "supabase/tests/telefone_por_papel_visoes.setup.sql",
    "supabase/tests/telefone_por_papel_visoes.test.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql",
@@ -28430,6 +28741,38 @@
     "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -35008,8 +35351,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 34,
-   "lines": 7919,
+   "files": 35,
+   "lines": 8440,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35046,6 +35389,7 @@
     "supabase/tests/telefone_digitado.test.sql",
     "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
     "supabase/tests/telefone_e_visoes_de_operador.test.sql",
+    "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "supabase/tests/telefone_por_papel_visoes.test.sql",
     "supabase/tests/transicao_status_pedido.test.sql",
     "supabase/tests/webhook_status_job.test.sql",
@@ -38010,13 +38354,11 @@
     "user_preferences"
    ],
    "lalamove_orders": [
-    "lalamove_stops",
-    "lalamove_stop_proofs",
     "active_tracking",
     "driver_locations",
     "tracking_events",
-    "lalamove_priority_fee_history",
-    "order_geo_events"
+    "lalamove_stop_proofs",
+    "lalamove_priority_fee_history"
    ],
    "active_tracking": [
     "driver_locations"
@@ -38049,7 +38391,6 @@
   "tables_only_in_code": [
    "...",
    "a",
-   "alert_configurations_operator_view",
    "fantasma",
    "ignorada",
    "information_schema.tables",
@@ -38127,35 +38468,7 @@
   "columns_unknown": [
    {
     "table": "drivers",
-    "column": "blacklist_reason"
-   },
-   {
-    "table": "drivers",
-    "column": "blacklisted"
-   },
-   {
-    "table": "drivers",
-    "column": "completed_deliveries"
-   },
-   {
-    "table": "drivers",
     "column": "count"
-   },
-   {
-    "table": "drivers",
-    "column": "created_at"
-   },
-   {
-    "table": "drivers",
-    "column": "failure_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "phone"
-   },
-   {
-    "table": "drivers",
-    "column": "photo_url"
    },
    {
     "table": "drivers",
@@ -38163,43 +38476,7 @@
    },
    {
     "table": "drivers",
-    "column": "rating"
-   },
-   {
-    "table": "drivers",
-    "column": "risk_level"
-   },
-   {
-    "table": "drivers",
-    "column": "risk_score"
-   },
-   {
-    "table": "drivers",
-    "column": "status"
-   },
-   {
-    "table": "drivers",
-    "column": "success_rate"
-   },
-   {
-    "table": "drivers",
-    "column": "total_deliveries"
-   },
-   {
-    "table": "drivers",
-    "column": "vehicle_plate"
-   },
-   {
-    "table": "drivers",
-    "column": "vehicle_type"
-   },
-   {
-    "table": "drivers",
     "column": "whatsapp_status"
-   },
-   {
-    "table": "drivers",
-    "column": "whitelisted"
    },
    {
     "table": "lalamove_orders",
@@ -38319,10 +38596,6 @@
    },
    {
     "table": "user_roles",
-    "column": "id"
-   },
-   {
-    "table": "user_roles",
     "column": "notes"
    },
    {
@@ -38356,6 +38629,30 @@
    {
     "table": "alerts",
     "column": "is_dismissed"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "distance_m"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "eta_min"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "notification_status"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "notified_at"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "stop_index"
+   },
+   {
+    "table": "order_geo_events",
+    "column": "triggered_at"
    },
    {
     "table": "lalamove_status_history",
@@ -38650,38 +38947,6 @@
     "column": "user_agent"
    },
    {
-    "table": "lalamove_stops",
-    "column": "address"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "completed_at"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "latitude"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "longitude"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_delivered_at"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_image_url"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "pod_status"
-   },
-   {
-    "table": "lalamove_stops",
-    "column": "stop_id"
-   },
-   {
     "table": "driver_locations",
     "column": "driver_id"
    },
@@ -38696,14 +38961,6 @@
    {
     "table": "lalamove_uapi_snapshot",
     "column": "updated_at"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "recipient"
-   },
-   {
-    "table": "alerts_sent",
-    "column": "sent_at"
    }
   ]
  },
@@ -45167,7 +45424,17 @@
    {
     "table": "drivers",
     "column": "id",
-    "rule": "PK"
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "drivers",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "drivers",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "lalamove_orders",
@@ -45192,12 +45459,17 @@
    {
     "table": "lalamove_stops",
     "column": "order_id",
-    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE CASCADE"
+    "rule": "obrigatório"
    },
    {
     "table": "lalamove_stops",
     "column": "stop_index",
-    "rule": "obrigatório"
+    "rule": "default 0"
+   },
+   {
+    "table": "lalamove_stops",
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "lalamove_status_history",
@@ -45352,7 +45624,17 @@
    {
     "table": "alerts_sent",
     "column": "id",
-    "rule": "PK"
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "alerts_sent",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "alerts_sent",
+    "column": "retry_count",
+    "rule": "default 0"
    },
    {
     "table": "alert_configurations",
@@ -45743,6 +46025,11 @@
     "table": "geo_blocks",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "user_roles",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
    },
    {
     "table": "user_roles",
@@ -47066,43 +47353,8 @@
    },
    {
     "table": "order_geo_events",
-    "column": "order_id",
-    "rule": "obrigatório; FK → lalamove_orders.id ON DELETE CASCADE"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "event_type",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "stop_index",
-    "rule": "default 0"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "triggered_at",
+    "column": "created_at",
     "rule": "default now()"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "alert_id",
-    "rule": "FK → alerts.id ON DELETE SET NULL"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "notification_status",
-    "rule": "default 'queued'; CHECK notification_status IN ('queued','deferred','sent','failed','no_recipient','skipped','cancelled')"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "payload",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "order_geo_events",
-    "column": "(tabela)",
-    "rule": "UNIQUE (order_id, event_type, stop_index)"
    },
    {
     "table": "cache_refresh_log",
@@ -47138,51 +47390,6 @@
     "table": "notification_messages",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "notification_messages",
-    "column": "alert_id",
-    "rule": "FK → alerts.id ON DELETE SET NULL"
-   },
-   {
-    "table": "notification_messages",
-    "column": "event",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "notification_messages",
-    "column": "role",
-    "rule": "obrigatório; CHECK role IN ('driver','pickup_contact','delivery_contact','internal')"
-   },
-   {
-    "table": "notification_messages",
-    "column": "direction",
-    "rule": "default 'outbound'; CHECK direction IN ('outbound','inbound')"
-   },
-   {
-    "table": "notification_messages",
-    "column": "channel",
-    "rule": "obrigatório; CHECK channel IN ('whatsapp','sms','email','slack','n8n')"
-   },
-   {
-    "table": "notification_messages",
-    "column": "status",
-    "rule": "default 'queued'; CHECK status IN ('queued','sent','delivered','read','failed','uncertain','expired','suppressed')"
-   },
-   {
-    "table": "notification_messages",
-    "column": "attempt",
-    "rule": "default 1"
-   },
-   {
-    "table": "notification_messages",
-    "column": "fallback_of",
-    "rule": "FK → notification_messages.id ON DELETE SET NULL"
-   },
-   {
-    "table": "notification_messages",
-    "column": "metadata",
-    "rule": "default '{}'::jsonb"
    },
    {
     "table": "notification_messages",
@@ -81053,10 +81260,10 @@
     "args": "_user_id uuid, _role public.app_role",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active = true AND (expires_at IS NULL OR expires_at > now()) AND auth.uid() = _user_id)",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role AND is_active AND (expires_at IS NULL OR expires_at > now()) )",
     "raises": [],
     "tables": [
      "user_roles"
@@ -82060,10 +82267,10 @@
     "args": "",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce((auth.jwt() ->> 'aal') = 'aal2', false)",
+    "body": "SELECT coalesce(auth.jwt() ->> 'aal', '') = 'aal2'",
     "raises": [],
     "tables": []
    },
@@ -84615,13 +84822,13 @@
     ]
    },
    "mascarar_telefones": {
-    "args": "p_texto text",
+    "args": "text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT regexp_replace(coalesce(p_texto, ''), '(\\d{2})\\d{4,5}(\\d{4})', '\\1*****\\2', 'g')",
+    "body": "SELECT regexp_replace($1, '[0-9]{4,}', '***RESTRITO***', 'g')",
     "raises": [],
     "tables": []
    },
@@ -84629,10 +84836,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -84640,10 +84847,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/papel_e_segundo_fator.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb",
+    "body": "SELECT coalesce(NULLIF(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb)",
     "raises": [],
     "tables": []
    },
@@ -84828,10 +85035,10 @@
     "args": "",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'authenticated')",
+    "body": "SELECT coalesce(NULLIF(current_setting('request.jwt.claim.role', true), ''), current_user)",
     "raises": [],
     "tables": []
    }
@@ -85602,16 +85809,16 @@
     "src": "supabase/migrations/20261123150000_cache_refresh_log_restaurado.sql"
    },
    "orders_operator_view": {
-    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, NULL::text AS share_link, o.internal_notes, o.custom_rating, o.quotation_id, NULL::numeric(10,8) AS pickup_latitude, NULL::numeric(11,8) AS pickup_longitude, NULL::numeric(10,8) AS delivery_latitude, NULL::numeric(11,8) …",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.pickup_address, o.delivery_address, o.customer_phone, o.customer_name, o.vehicle_type, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.is_urgent, o.outcome, o.delay_minutes, o.duration_minutes, o.distance_meters, o.tags, o.department, o.cost_center, o.internal_status, o.internal_order_id, o.share_link, o.internal_notes, o.custom_rating, o.quotation_id, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.metadata, o.created_at, o.updated_at, o.driver_phone, o.pickup_contact_ …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "drivers_safe_view": {
-    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, '***RESTRITO***'::text AS phone FROM public.drivers d WHERE public.has_role( …",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT d.id, d.name, d.vehicle_type, d.status, d.rating, d.risk_score, d.risk_level, d.total_deliveries, d.completed_deliveries, d.failed_deliveries, d.cancelled_deliveries, d.success_rate, d.failure_rate, d.avg_delay_minutes, d.lalamove_id, d.vehicle_plate, d.photo_url, d.blacklisted, d.blacklist_reason, d.whitelisted, d.notes, d.last_active_at, d.last_delivery_at, d.last_evaluated_at, d.first_seen_at, d.external_rating, d.external_success_rate, d.external_total_deliveries, d.risk_reasons, d.created_at, d.updated_at, d.phone FROM public.drivers d WHERE public.has_role(auth.uid(), 'admin'::pub …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "orders_safe_view": {
-    "body": "SELECT o.* FROM public.lalamove_orders o WHERE public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') OR public.has_role(auth.uid(), 'operator') OR public.has_role(auth.uid(), 'viewer')",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT o.id, o.lalamove_id, o.status, o.vehicle_type, o.customer_name, o.customer_phone, o.pickup_address, o.delivery_address, o.total_cost, o.currency, o.scheduled_at, o.estimated_delivery, o.actual_delivery, o.driver_id, o.share_link, o.tags, o.metadata, o.internal_notes, o.internal_order_id, o.internal_status, o.department, o.cost_center, o.quotation_id, o.is_urgent, o.outcome, o.delay_minutes, o.custom_rating, o.distance_meters, o.duration_minutes, o.pickup_latitude, o.pickup_longitude, o.delivery_latitude, o.delivery_longitude, o.created_at, o.updated_at FROM public.lalamove_orders o WHER …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "geo_usage_month": {
     "body": "SELECT provider, function, sku, SUM(count) AS count, SUM(est_cost_usd) AS est_cost_usd FROM public.geo_usage WHERE day >= date_trunc('month', CURRENT_DATE)::date GROUP BY provider, function, sku",
@@ -85646,12 +85853,12 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "lalamove_stops_operator_view": {
-    "body": "SELECT s.id, s.order_id, s.stop_index, CASE WHEN public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') THEN s.contact_phone ELSE CASE WHEN s.contact_phone IS NULL THEN NULL ELSE '***RESTRITO***' END END AS contact_phone FROM public.lalamove_stops s",
-    "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
+    "body": "SELECT s.id, s.order_id, s.stop_index, s.stop_id, s.address, s.latitude, s.longitude, s.contact_name, s.contact_phone, s.remarks, s.arrived_at, s.completed_at, s.created_at, s.pod_status, s.pod_image_url, s.pod_delivered_at, s.place_id, s.address_components, s.geocode_precision, s.geocode_match_confidence FROM public.lalamove_stops s WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'operator'::public.app_role)",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "notification_messages_operator_view": {
-    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, CASE WHEN m.recipient_phone IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.recipient_phone ELSE '***RESTRITO***'::text END AS recipient_phone, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.client_message_id END AS client_message_id, CASE WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN m.provider_message_id END AS …",
-    "src": "supabase/migrations/20270110009000_visoes_de_paradas_e_mensagens.sql"
+    "body": "SELECT m.id, m.alert_id, m.order_id, m.driver_id, m.stop_id, m.event, m.role, m.direction, m.channel, m.provider, m.recipient_phone, m.client_message_id, m.provider_message_id, m.template_key, m.template_version, m.body_preview, m.status, m.error_code, m.attempt, m.fallback_of, m.cost_cents, m.segments, m.provider_sequence, m.occurred_at, m.sent_at, m.delivered_at, m.read_at, m.failed_at, m.expires_at, m.metadata, m.created_at, m.updated_at FROM public.notification_messages m WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) …",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    },
    "alerts_sent_operator_view": {
     "body": "SELECT s.id, s.alert_id, s.channel, CASE WHEN s.recipient IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.recipient ELSE '***RESTRITO***'::text END AS recipient, s.status, s.sent_at, CASE WHEN s.error_message IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN s.error_message ELSE public.mascarar_telefones(s.error_message) END AS error_message, CASE WHEN s.metadata IS NULL THEN NULL WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_ro …",
@@ -85672,6 +85879,10 @@
    "vault.decrypted_secrets": {
     "body": "SELECT id, name, description, secret, created_at, updated_at, secret AS decrypted_secret FROM vault.secrets",
     "src": "supabase/tests/corrida_loggi.setup.sql"
+   },
+   "alert_configurations_operator_view": {
+    "body": "SELECT c.* FROM public.alert_configurations c WHERE public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'manager'::public.app_role) OR public.has_role(auth.uid(), 'operator'::public.app_role) OR public.has_role(auth.uid(), 'viewer'::public.app_role)",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
    }
   },
   "pagination": [
@@ -85939,6 +86150,14 @@
   "state_machines": {
    "columns": [
     {
+     "table": "drivers",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
      "table": "lalamove_orders",
      "column": "status",
      "enum": "order_status",
@@ -85958,6 +86177,14 @@
     {
      "table": "lalamove_orders",
      "column": "lalamove_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
+     "table": "lalamove_stops",
+     "column": "pod_status",
      "enum": "",
      "allowed": [],
      "default": "",
@@ -85998,6 +86225,14 @@
      "allowed": [],
      "default": "ACTIVE",
      "type": "text DEFAULT 'ACTIVE'"
+    },
+    {
+     "table": "alerts_sent",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "job_queue",
@@ -86062,22 +86297,6 @@
      "type": "INTEGER NOT NULL"
     },
     {
-     "table": "order_geo_events",
-     "column": "notification_status",
-     "enum": "",
-     "allowed": [
-      "cancelled",
-      "deferred",
-      "failed",
-      "no_recipient",
-      "queued",
-      "sent",
-      "skipped"
-     ],
-     "default": "queued",
-     "type": "text NOT NULL DEFAULT 'queued' CHECK (notification_status IN ('queued','deferred','sent','failed','no_recipient','skipped','cancelled'))"
-    },
-    {
      "table": "cache_refresh_log",
      "column": "status",
      "enum": "",
@@ -86093,18 +86312,9 @@
      "table": "notification_messages",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "delivered",
-      "expired",
-      "failed",
-      "queued",
-      "read",
-      "sent",
-      "suppressed",
-      "uncertain"
-     ],
-     "default": "queued",
-     "type": "text NOT NULL DEFAULT 'queued' CHECK (status IN ('queued','sent','delivered','read','failed','uncertain','expired','suppressed'))"
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "ext_empresas",
@@ -87387,7 +87597,7 @@
    [
     "notification_messages",
     "role",
-    "text NOT NULL CHECK (role IN ('driver','pickup_contact','delivery_contact','internal'))"
+    "text"
    ],
    [
     "message_templates",
@@ -89347,7 +89557,7 @@
    "supabase/tests/telefone_digitado.setup.sql",
    "supabase/tests/telefone_digitado.test.sql",
    "supabase/tests/telefone_e_visoes_de_operador.setup.sql",
-   "supabase/tests/telefone_por_papel_visoes.test.sql",
+   "supabase/tests/telefone_por_papel_visoes.setup.sql",
    "supabase/tests/transicao_status_pedido.test.sql",
    "supabase/tests/webhook_status_job.test.sql"
   ],
@@ -97752,6 +97962,38 @@
     "src": "supabase/tests/telefone_e_visoes_de_operador.setup.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "has_role",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mascarar_telefones",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/tests/telefone_por_papel_visoes.setup.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "entregar_webhook_status_job",
@@ -98047,11 +98289,16 @@
     "created_at",
     "updated_at"
    ],
-   "drivers": [],
+   "drivers": [
+    "created_at",
+    "updated_at"
+   ],
    "lalamove_orders": [
     "updated_at"
    ],
-   "lalamove_stops": [],
+   "lalamove_stops": [
+    "created_at"
+   ],
    "lalamove_status_history": [],
    "driver_incidents": [],
    "driver_approval_queue": [],
@@ -98059,7 +98306,9 @@
    "alerts": [
     "created_at"
    ],
-   "alerts_sent": [],
+   "alerts_sent": [
+    "created_at"
+   ],
    "alert_configurations": [],
    "webhook_events": [],
    "risk_rules": [
@@ -98197,7 +98446,9 @@
    "geo_cache": [
     "created_at"
    ],
-   "order_geo_events": [],
+   "order_geo_events": [
+    "created_at"
+   ],
    "cache_refresh_log": [],
    "notification_optouts": [],
    "notification_messages": [
@@ -98358,6 +98609,22 @@
   },
   "pii": [
    [
+    "drivers",
+    "phone"
+   ],
+   [
+    "lalamove_stops",
+    "address"
+   ],
+   [
+    "lalamove_stops",
+    "latitude"
+   ],
+   [
+    "lalamove_stops",
+    "longitude"
+   ],
+   [
     "driver_locations",
     "latitude"
    ],
@@ -98461,6 +98728,11 @@
   "money_float": [],
   "money_cols": [
    [
+    "drivers",
+    "total_deliveries",
+    "integer"
+   ],
+   [
     "driver_evaluations",
     "total_deliveries",
     "integer"
@@ -98468,7 +98740,7 @@
    [
     "notification_messages",
     "cost_cents",
-    "int"
+    "integer"
    ],
    [
     "messaging_usage",
@@ -98731,6 +99003,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `no_recipient` para `notification_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/orders/OrderGeoEvents.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `joined` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/healthChecks.ts"
@@ -98787,42 +99066,7 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `blacklist_reason` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `blacklisted` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `completed_deliveries` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `count` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `created_at` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `failure_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `phone` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `photo_url` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -98832,52 +99076,7 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `rating` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `risk_level` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `risk_score` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `status` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `success_rate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `total_deliveries` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `vehicle_plate` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `vehicle_type` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `whatsapp_status` usada no código não existe no schema de `drivers`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `whitelisted` usada no código não existe no schema de `drivers`",
     "where": []
    },
    {
@@ -99027,11 +99226,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `id` usada no código não existe no schema de `user_roles`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `notes` usada no código não existe no schema de `user_roles`",
     "where": []
    },
@@ -99073,6 +99267,36 @@
    {
     "kind": "coluna",
     "msg": "coluna `is_dismissed` usada no código não existe no schema de `alerts`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `distance_m` usada no código não existe no schema de `order_geo_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `eta_min` usada no código não existe no schema de `order_geo_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `notification_status` usada no código não existe no schema de `order_geo_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `notified_at` usada no código não existe no schema de `order_geo_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `stop_index` usada no código não existe no schema de `order_geo_events`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `triggered_at` usada no código não existe no schema de `order_geo_events`",
     "where": []
    },
    {
@@ -99442,46 +99666,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `address` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `completed_at` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `latitude` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `longitude` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_delivered_at` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_image_url` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `pod_status` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `stop_id` usada no código não existe no schema de `lalamove_stops`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `driver_id` usada no código não existe no schema de `driver_locations`",
     "where": []
    },
@@ -99501,16 +99685,6 @@
     "where": []
    },
    {
-    "kind": "coluna",
-    "msg": "coluna `recipient` usada no código não existe no schema de `alerts_sent`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `sent_at` usada no código não existe no schema de `alerts_sent`",
-    "where": []
-   },
-   {
     "kind": "tabela",
     "msg": "tabela `...` usada no código não existe nas migrations/types do repo",
     "where": [
@@ -99522,14 +99696,6 @@
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
-    ]
-   },
-   {
-    "kind": "tabela",
-    "msg": "tabela `alert_configurations_operator_view` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "src/hooks/useAlertConfigurations.ts",
-     "src/hooks/useAlertSettings.ts"
     ]
    },
    {
@@ -99894,21 +100060,23 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
+   "`drivers.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_orders.status` tem valores ['PENDING', 'ASSIGNING_DRIVER', 'ON_GOING', 'PICKED_UP', 'COMPLETED', 'CANCELLED', 'REJECTED', 'EXPIRED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_orders.lalamove_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`lalamove_stops.pod_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_status_history.old_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`driver_approval_queue.status` tem valores ['PENDING', 'APPROVED', 'REJECTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`active_tracking.tracking_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`alerts_sent.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`job_queue.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`password_reset_requests.status` tem valores ['approved', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.pod_status` tem valores ['NOT_REQUIRED', 'delivered', 'failed', 'pending'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.pop_status` tem valores ['NOT_REQUIRED', 'failed', 'pending', 'picked_up'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`lalamove_stop_proofs.delivery_code_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_rate_limits.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "`order_geo_events.notification_status` tem valores ['cancelled', 'deferred', 'failed', 'no_recipient', 'queued', 'sent', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`cache_refresh_log.status` tem valores ['failed', 'running', 'success'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "`notification_messages.status` tem valores ['delivered', 'expired', 'failed', 'queued', 'read', 'sent', 'suppressed', 'uncertain'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`notification_messages.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ext_empresas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ext_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`lalamove_quotations.status` tem valores ['CONSUMED', 'EXPIRED', 'QUOTED'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -143294,11 +143462,16 @@
    "lines": 269,
    "is_test": true
   },
-  "supabase/tests/telefone_por_papel_visoes.test.sql": {
-   "path": "supabase/tests/telefone_por_papel_visoes.test.sql",
-   "lines": 229,
+  "supabase/tests/telefone_por_papel_visoes.setup.sql": {
+   "path": "supabase/tests/telefone_por_papel_visoes.setup.sql",
+   "lines": 266,
    "is_test": true,
    "uses_service_role": true
+  },
+  "supabase/tests/telefone_por_papel_visoes.test.sql": {
+   "path": "supabase/tests/telefone_por_papel_visoes.test.sql",
+   "lines": 484,
+   "is_test": true
   },
   "supabase/tests/transicao_status_pedido.test.sql": {
    "path": "supabase/tests/transicao_status_pedido.test.sql",
@@ -143322,10 +143495,22 @@
   }
  },
  "git": {
-  "sha": "0ef00f016cc3659688868a9587dca4dc699ef8de",
+  "sha": "c40d035e9411473d127c929f40b163f66a548f86",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "c40d035",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "test: telefone por papel nas visoes na conferencia automatica da PR (E105) (#1944)",
+    "files": [
+     "supabase/migrations-ledger.txt",
+     "supabase/tests/run.sh",
+     "supabase/tests/telefone_por_papel_visoes.setup.sql",
+     "supabase/tests/telefone_por_papel_visoes.test.sql"
+    ]
+   },
    {
     "sha": "0ef00f0",
     "date": "2027-01-02",
@@ -143804,18 +143989,13 @@
     "files": [
      ".github/workflows/apply-migrations.yml"
     ]
-   },
-   {
-    "sha": "027d013",
-    "date": "2026-12-30",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump minimatch from 11.0.10 to 11.0.31 (#1878)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/migrations-ledger.txt",
+    10
+   ],
    [
     "inventario/estado/rotas.json",
     9
@@ -143825,16 +144005,16 @@
     9
    ],
    [
-    "supabase/migrations-ledger.txt",
-    9
-   ],
-   [
     "supabase/tests/run.sh",
-    7
+    8
    ],
    [
     "src/hooks/useAlertConfigurations.ts",
     3
+   ],
+   [
+    "supabase/tests/telefone_por_papel_visoes.test.sql",
+    2
    ],
    [
     ".env.example",
@@ -143890,10 +144070,6 @@
    ],
    [
     "supabase/tests/corrida_loggi.test.sql",
-    2
-   ],
-   [
-    "supabase/functions/lalamove-api/index.ts",
     2
    ]
   ]
