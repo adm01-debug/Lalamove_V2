@@ -254,7 +254,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 173
+   "arquivos_puxados": 175
   },
   {
    "caminho": "/*",
@@ -2718,7 +2718,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 65
   },
   {
    "caminho": "/reset-password",
@@ -3061,7 +3061,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "caminho": "/settings/maps",
@@ -4492,7 +4492,7 @@
     "user",
     "viewer"
    ],
-   "arquivos_puxados": 655
+   "arquivos_puxados": 657
   }
  ],
  "menu": [

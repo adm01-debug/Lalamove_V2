@@ -56,7 +56,7 @@
    "hooks_exportados": [
     "useErrorHandler"
    ],
-   "linhas": 391,
+   "linhas": 392,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
@@ -71,7 +71,7 @@
     "src/App.tsx",
     "src/components/dashboard/CardBoundary.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/layout/header-actions-contexto.ts",
@@ -3654,7 +3654,7 @@
     "src/pages/SLODashboardPage.tsx",
     "src/pages/SystemHealthPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useSoundSettings.ts",
@@ -4145,7 +4145,7 @@
    "usado_por_arquivos": [
     "src/pages/MapsSettingsPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/pages/reports/useReportData.ts",

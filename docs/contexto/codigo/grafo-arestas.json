@@ -163,6 +163,7 @@
   "src/components/ErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/icones-lucide.tsx",
+   "src/lib/linkSeguro.ts",
    "src/services/errorMonitoring.ts",
    "src/utils/logger.ts"
   ],
@@ -453,6 +454,7 @@
    "src/lib/html.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/phone.ts",
+   "src/lib/saidaSegura.ts",
    "src/types/index.ts"
   ],
   "src/components/dashboard/CardBoundary.tsx": [
@@ -1841,6 +1843,7 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/useRouteMeta.ts",
    "src/lib/icones-lucide.tsx",
+   "src/lib/linkSeguro.ts",
    "src/lib/roles.ts",
    "src/lib/utils.ts",
    "src/routes/route-config.ts"
@@ -2658,6 +2661,9 @@
   "src/lib/previaSoLeitura.ts": [
    "src/lib/previewHosts.ts"
   ],
+  "src/lib/saidaSegura.ts": [
+   "src/lib/linkSeguro.ts"
+  ],
   "src/lib/shortcuts.ts": [
    "src/lib/roles.ts"
   ],
@@ -2716,6 +2722,7 @@
    "src/lib/exportUtils.ts",
    "src/lib/format.ts",
    "src/lib/icones-lucide.tsx",
+   "src/lib/saidaSegura.ts",
    "src/pages/advancedReports/ReportsComparisonCard.tsx",
    "src/pages/advancedReports/ReportsCostTab.tsx",
    "src/pages/advancedReports/ReportsFilters.tsx",
@@ -3793,7 +3800,8 @@
    "src/components/ui/select.tsx",
    "src/hooks/useLalamove.ts",
    "src/lib/icones-lucide.tsx",
-   "src/lib/lalamove-api.ts"
+   "src/lib/lalamove-api.ts",
+   "src/lib/saidaSegura.ts"
   ],
   "src/pages/map-tools/CoordinateInput.tsx": [
    "src/components/ui/badge.tsx",

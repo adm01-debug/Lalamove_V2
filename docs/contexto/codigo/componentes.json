@@ -615,7 +615,7 @@
     "BatchActionsToolbar"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 321,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -874,7 +874,7 @@
     "ErrorBoundary"
    ],
    "export_default": "ErrorBoundary",
-   "linhas": 391,
+   "linhas": 392,
    "dominio": "components",
    "hooks_locais": [
     "useErrorHandler"
@@ -1033,7 +1033,7 @@
     "UapiStatementPanel"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 159,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useUapiWalletStatement"
@@ -3245,7 +3245,7 @@
     "SmartBreadcrumbs"
    ],
    "export_default": "SmartBreadcrumbs",
-   "linhas": 418,
+   "linhas": 419,
    "dominio": "components/ui",
    "hooks_locais": [
     "usePermissions",
@@ -3487,7 +3487,7 @@
     "WebhookSecurityPanel"
    ],
    "export_default": null,
-   "linhas": 209,
+   "linhas": 208,
    "dominio": "components/webhooks",
    "hooks_locais": [
     "useWebhookSecurityMetrics"
@@ -3936,7 +3936,7 @@
     "AdvancedReportsPage"
    ],
    "export_default": "AdvancedReportsPage",
-   "linhas": 315,
+   "linhas": 332,
    "dominio": "pages",
    "hooks_locais": [
     "useAdvancedReports",
@@ -4696,7 +4696,7 @@
     "LalamoveV3Explorer"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 233,
    "dominio": "pages/lalamove",
    "hooks_locais": [
     "useLalamoveActionMutation",

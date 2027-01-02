@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
- "total": 122,
+ "total": 124,
  "por_camada": {
   "i18n": 1,
   "integrations": 23,
-  "lib": 78,
+  "lib": 80,
   "services": 11,
   "types": 4,
   "utils": 5
@@ -1677,6 +1677,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/linkSeguro.ts",
+   "camada": "lib",
+   "exports": [
+    "linkSemTextoDigitado",
+    "pilhaSemMensagem"
+   ],
+   "export_default": null,
+   "linhas": 32,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components",
+    "components/ui",
+    "lib"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/linksPedido.ts",
    "camada": "lib",
    "exports": [
@@ -2262,6 +2288,36 @@
     "hooks"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/saidaSegura.ts",
+   "camada": "lib",
+   "exports": [
+    "codigoSeguro",
+    "jsonSemDadoDePessoa",
+    "linkSemTextoDigitado",
+    "pilhaSemMensagem",
+    "regiaoSegura",
+    "ufDoEndereco"
+   ],
+   "export_default": null,
+   "linhas": 53,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/dashboard",
+    "pages",
+    "pages/lalamove"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

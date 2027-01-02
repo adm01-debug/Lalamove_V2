@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1526)",
+   "TypeScript (1529)",
    "SQL (475)",
    "Markdown (195)",
    "JavaScript (172)",
@@ -1225,7 +1225,15 @@
     "arquivos": 2
    },
    {
+    "host": "share.example",
+    "arquivos": 2
+   },
+   {
     "host": "viacep.com.br",
+    "arquivos": 2
+   },
+   {
+    "host": "x.test",
     "arquivos": 2
    },
    {
@@ -1413,10 +1421,6 @@
     "arquivos": 1
    },
    {
-    "host": "share.example",
-    "arquivos": 1
-   },
-   {
     "host": "share.lalamove.com",
     "arquivos": 1
    },
@@ -1446,10 +1450,6 @@
    },
    {
     "host": "x.dev",
-    "arquivos": 1
-   },
-   {
-    "host": "x.test",
     "arquivos": 1
    },
    {

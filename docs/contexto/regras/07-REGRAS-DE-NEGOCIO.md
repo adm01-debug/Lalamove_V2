@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `219760aa50` · branch `main` · 2027-01-02 03:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `279813bbaf` · branch `main` · 2027-01-02 04:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2252,6 +2252,7 @@ _nenhum item encontrado_
 | `RISK_MEDIUM_FROM` | `2.5` | `src/lib/riskLevel.ts` |
 | `RISK_HIGH_FROM` | `5` | `src/lib/riskLevel.ts` |
 | `RISK_CRITICAL_FROM` | `7.5` | `src/lib/riskLevel.ts` |
+| `OMITIDO` | `'[omitido]'` | `src/lib/saidaSegura.ts` |
 | `TELEFONE_RESTRITO` | `'***RESTRITO***'` | `src/lib/telefoneRestrito.ts` |
 | `TELEFONE_INDISPONIVEL` | `'indisponível'` | `src/lib/telefoneRestrito.ts` |
 | `UAPI_SESSION_MISSING_MESSAGE` | `'Sessão UAPI não configurada.'` | `src/lib/uapiErrors.ts` |
@@ -3033,7 +3034,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `admin` | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
 
-## K. Testes como especificação (4778 testes em 595 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4796 testes em 596 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3083,6 +3084,7 @@ _nenhum item encontrado_
 | `src/components/admin/telemetry/__tests__/TelemetryCharts.test.tsx` | 18 | TelemetryCharts · renders nothing when rows are empty · renders charts when rows have data · groups by table correctly … |
 | `src/components/map/__tests__/mapLayers.test.ts` | 18 | setupMapLayers · adiciona sources e layers de zonas de risco, heatmap e geofence · adiciona a camada de tráfego somente quando showTraffic=true · é idempotente: não recria sources já existentes … |
 | `src/lib/lalamoveValidation.test.ts` | 18 | validateScheduleAt · aceita string vazia como imediato · rejeita data inválida · rejeita %s minutos à frente (< 30) … |
+| `src/test/e167-saidas-sem-dado-pessoal.test.tsx` | 18 | E167 — relatorio avancado · CSV, Excel, JSON e PDF saem sem nome, telefone, documento, endereco nem texto digitado · regiao tirada do endereco sai no arquivo so como estado · E167 — demais arquivos e copias … |
 | `supabase/functions/_shared/phone.test.ts` | 18 | normaliza celular com máscara · normaliza celular já com DDI · normaliza celular cru e remove zero de discagem · normaliza telefone fixo de 10 dígitos … |
 | `supabase/functions/zapp-callback/ledger.test.ts` | 18 | status delivered atualiza a linha e grava delivered_at · status atrasado nao regride o ledger · status de mensagem desconhecida nao inventa linha · status failed grava failed_at e o codigo do erro … |
 | `supabase/functions/lalamove-api/coordinates.test.ts` | 17 | stopsCoords converte as coordenadas string da Lalamove em numero · stopsCoords preserva a ordem das paradas (indice = stop_index) · stopsCoords anula 0,0 — placeholder que a Lalamove rejeita · stopsCoords anula coordenada invalida em vez de gravar NaN … |
@@ -3336,8 +3338,7 @@ _nenhum item encontrado_
 | `supabase/functions/lalamove-uapi/session-health.test.ts` | 6 | token expirado mas verificado agora continua ativo · sem verificação recente fica inativo · sem last_refreshed_at cai para token_obtained_at · sessão vazia não é ativa nem renovável … |
 | `supabase/functions/new-device-alert/authorize.test.ts` | 6 | usuario do JWT igual ao do corpo passa · userId de outra pessoa e 403 (nao grava device/auditoria no nome de B) · e-mail diferente do JWT e 403 (nao manda alerta para terceiro) · comparacao de e-mail ignora maiusculas … |
 | `supabase/functions/passkey-login/limite.test.ts` | 6 | pedirDesafio: devolve o desafio gerado quando o banco grava · pedirDesafio: 429 quando o banco devolve null (limite estourado) · pedirDesafio: 500 quando a RPC da erro, sem expor a mensagem do banco · pedirDesafio: x-forwarded-for usa o cliente, nao o proxy … |
-| `supabase/functions/passkey-register/verifyRegistration.test.ts` | 6 | cadastro com desafio/origin/rpId certos passa e devolve a chave · desafio de outra cerimonia e recusado · origin de outro site e recusado · rpIdHash de outro dominio e recusado … |
-| … +295 linhas — lista completa em `context.json` | | |
+| … +296 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3786,6 +3787,7 @@ _nenhum item encontrado_
 | policy) — sem esta traducao a tela dizia "sem permissao" e o gestor nao | `src/lib/writeGuard.ts` |
 | * O telefone passa pela validação que já existe no projeto | `src/lib/zappWeb.ts` |
 | o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas. | `src/pages/AdvancedReportsPage.tsx` |
+| digitada viram apenas "havia filtro". | `src/pages/AdvancedReportsPage.tsx` |
 | Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=), | `src/pages/AlertsPage.tsx` |
 | Regra desligada: o modal e estado da UI aberto em reacao a URL (?motorista=), | `src/pages/DriversPage.tsx` |
 | * Sem permissao de exclusao (RLS so deixa admin apagar) a prop nao vem e o botao some. */ | `src/pages/ErrorMonitoringPage.tsx` |
@@ -3880,5 +3882,4 @@ _nenhum item encontrado_
 | * Etapa 183: prazo em chamada de terceiro. | `supabase/functions/_shared/httpTimeout.ts` |
 | invocacao ate o limite de parede da plataforma — e, onde existe retry, cada | `supabase/functions/_shared/httpTimeout.ts` |
 | de prazo curto nao anula o cancelamento do chamador nem vice-versa. | `supabase/functions/_shared/httpTimeout.ts` |
-| `ratelimits-limit-{endpoint}` / `ratelimits-remaining-{endpoint}` / | `supabase/functions/_shared/lalamove-rate-limits.ts` |
-| … +323 linhas — lista completa em `context.json` | |
+| … +324 linhas — lista completa em `context.json` | |

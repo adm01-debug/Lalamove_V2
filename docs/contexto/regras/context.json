@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "219760aa50d211386016f3c19c2b4c66b2c24da2",
+  "sha": "279813bbaf67903d86a435da3490830442afe5bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 03:07 UTC",
-  "files_total": 2497,
-  "code_files": 2173,
-  "code_lines": 300841
+  "generated_at": "2027-01-02 04:59 UTC",
+  "files_total": 2500,
+  "code_files": 2176,
+  "code_lines": 301346
  },
  "version": "1.3.2",
- "facts_hash": "c007c77201e20545",
+ "facts_hash": "3bb72b9b231672d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -238,8 +238,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 989,
-   ".tsx": 536,
+   ".ts": 991,
+   ".tsx": 537,
    ".sql": 475,
    ".mjs": 163,
    ".js": 8,
@@ -29499,7 +29499,7 @@
      "get_performance_por_periodo",
      "upsert_runtime_error"
     ],
-    "deps_count": 61
+    "deps_count": 63
    },
    {
     "path": "",
@@ -29640,7 +29640,7 @@
      "classificar_motorista_da_fila",
      "upsert_runtime_error"
     ],
-    "deps_count": 83
+    "deps_count": 84
    },
    {
     "path": "",
@@ -29858,7 +29858,7 @@
      "lalamove-uapi"
     ],
     "rpc_transitive": [],
-    "deps_count": 47
+    "deps_count": 49
    },
    {
     "path": "",
@@ -30398,7 +30398,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 98
+    "deps_count": 100
    },
    {
     "path": "*",
@@ -33734,7 +33734,7 @@
   {
    "module": "src/components",
    "files": 408,
-   "lines": 51088,
+   "lines": 51092,
    "tables": [
     "active_tracking",
     "alerts",
@@ -33950,7 +33950,7 @@
   {
    "module": "src/hooks",
    "files": 239,
-   "lines": 31304,
+   "lines": 31308,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -34262,8 +34262,8 @@
   },
   {
    "module": "src/lib",
-   "files": 148,
-   "lines": 11605,
+   "files": 150,
+   "lines": 11690,
    "tables": [
     "active_tracking",
     "lalamove_orders"
@@ -34307,8 +34307,8 @@
     "lalamoveWebhookUrl.ts: urlWebhookLalamove",
     "lazyWithRetry.ts: lazyWithRetry",
     "limpezaDeLogout.ts: CHAVES_LOCAIS_POR_USUARIO, CHAVES_SESSAO_POR_USUARIO, limparPreferenciasDoUsuario",
-    "linksCanonicos.ts: linkDoPedido, linkDoMotorista, linkDoItem, linkDoAlerta",
-    "linksPedido.ts: hrefDoPedido"
+    "linkSeguro.ts: linkSemTextoDigitado, pilhaSemMensagem",
+    "linksCanonicos.ts: linkDoPedido, linkDoMotorista, linkDoItem, linkDoAlerta"
    ],
    "docs": [
     "alertRuleChannel.ts: alert_configurations tem UNIQUE(alert_type, channel), logo o mesmo alerta pode ter varias linhas. So a linha deste canal guarda a regra (liga/desliga e minutos); as demais guardam destinatarios dos seus canais de envio. E o mesmo canal que src/hooks/useAlertSettings.ts grava.",
@@ -34398,6 +34398,7 @@
     "src/lib/lalamoveWebhookUrl.ts",
     "src/lib/lazyWithRetry.ts",
     "src/lib/limpezaDeLogout.ts",
+    "src/lib/linkSeguro.ts",
     "src/lib/linksCanonicos.ts",
     "src/lib/linksPedido.ts",
     "src/lib/localDay.test.ts",
@@ -34425,14 +34426,13 @@
     "src/lib/reducedMotion.ts",
     "src/lib/riskLevel.test.ts",
     "src/lib/riskLevel.ts",
-    "src/lib/roleAssignment.test.ts",
-    "src/lib/roleAssignment.ts"
+    "src/lib/roleAssignment.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 190,
-   "lines": 33854,
+   "lines": 33872,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -34697,21 +34697,27 @@
   },
   {
    "module": "src/test",
-   "files": 2,
-   "lines": 112,
+   "files": 3,
+   "lines": 506,
    "tables": [],
    "exports": [],
    "docs": [
+    "e167-saidas-sem-dado-pessoal.test.tsx: E167 — \"nada baixa nem copia lista com dados de pessoas\". Toda saida de arquivo, impressao e copia do site e das funcoes esta no inventario abaixo. Os arquivos que recebem texto de gente sao exercitados pela tela, com dado ficticio, e o conteudo gerado e lido.",
     "e212-teste-nao-atinge-producao.test.ts: E212: nada de teste encosta em pedido ou motorista de verdade. O banco de producao e reconhecido pelo project-ref. Um teste que sobe a tela ou chama uma edge apontando para ele le e escreve os mesmos dados do cliente. Esta trava e de proposito estatica e sem rede: falha em qualquer ambiente, sem pre …"
    ],
    "deps": [
+    "@tanstack/react-query",
     "@testing-library/jest-dom",
+    "@testing-library/react",
     "node:fs",
     "node:path",
+    "react",
+    "react-router-dom",
     "vitest"
    ],
    "imports_modules": [],
    "file_list": [
+    "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
     "src/test/e212-teste-nao-atinge-producao.test.ts",
     "src/test/setup.ts"
    ]
@@ -43493,6 +43499,10 @@
     "text": "o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas."
    },
    {
+    "file": "src/pages/AdvancedReportsPage.tsx",
+    "text": "digitada viram apenas \"havia filtro\"."
+   },
+   {
     "file": "src/pages/AlertsPage.tsx",
     "text": "Regra desligada: o modal e estado da UI aberto em reacao a URL (?alerta=),"
    },
@@ -49887,6 +49897,11 @@
     "file": "src/lib/riskLevel.ts",
     "name": "RISK_CRITICAL_FROM",
     "value": "7.5"
+   },
+   {
+    "file": "src/lib/saidaSegura.ts",
+    "name": "OMITIDO",
+    "value": "'[omitido]'"
    },
    {
     "file": "src/lib/telefoneRestrito.ts",
@@ -69246,6 +69261,78 @@
    {
     "file": "src/services/__tests__/reportData.test.ts",
     "name": "erro do PostgREST propaga em vez de devolver relatorio vazio"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "E167 — relatorio avancado"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "CSV, Excel, JSON e PDF saem sem nome, telefone, documento, endereco nem texto digitado"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "regiao tirada do endereco sai no arquivo so como estado"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "E167 — demais arquivos e copias"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "relatorios: CSV, JSON e PDF"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "analytics: CSV, Excel, JSON e PDF"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "SLO: o que o arquivo leva (indicadores e serie) nao carrega texto dos registros de erro"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "uso do mapa: CSV"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "telemetria: CSV e PDF dizem que houve erro, sem a mensagem"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "seguranca do webhook: CSV sem a mensagem"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "extrato da carteira: CSV e Excel sem a observacao"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "copiar resposta da API: so identificacao, situacao e valor"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "copiar links de rastreio: codigo digitado fora do padrao nao vai junto"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "copiar erro: sem a mensagem e sem a busca da URL"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "copiar/compartilhar link da tela: busca digitada e parametros livres caem"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "E167 — inventario de saidas do site e das funcoes"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "so existe saida de arquivo e impressao nos pontos conferidos"
+   },
+   {
+    "file": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+    "name": "so existe copia nos pontos conferidos, cada um com este conteudo"
    },
    {
     "file": "src/test/e212-teste-nao-atinge-producao.test.ts",
@@ -105784,7 +105871,7 @@
   },
   "src/components/ErrorBoundary.tsx": {
    "path": "src/components/ErrorBoundary.tsx",
-   "lines": 391,
+   "lines": 392,
    "exports": [
     "class ErrorBoundary",
     "function useErrorHandler",
@@ -106581,7 +106668,7 @@
   },
   "src/components/dashboard/BatchActionsToolbar.tsx": {
    "path": "src/components/dashboard/BatchActionsToolbar.tsx",
-   "lines": 320,
+   "lines": 321,
    "exports": [
     "function BatchActionsToolbar"
    ],
@@ -107197,7 +107284,7 @@
   },
   "src/components/lalamove/UapiStatementPanel.tsx": {
    "path": "src/components/lalamove/UapiStatementPanel.tsx",
-   "lines": 157,
+   "lines": 159,
    "exports": [
     "function UapiStatementPanel"
    ]
@@ -111440,7 +111527,7 @@
   },
   "src/components/ui/smart-breadcrumbs.tsx": {
    "path": "src/components/ui/smart-breadcrumbs.tsx",
-   "lines": 418,
+   "lines": 419,
    "exports": [
     "function SmartBreadcrumbs",
     "const MobileBreadcrumbs"
@@ -112253,7 +112340,7 @@
   },
   "src/components/webhooks/WebhookSecurityPanel.tsx": {
    "path": "src/components/webhooks/WebhookSecurityPanel.tsx",
-   "lines": 209,
+   "lines": 208,
    "exports": [
     "function WebhookSecurityPanel"
    ],
@@ -112265,7 +112352,6 @@
    ],
    "table_cols": {
     "webhook_events": [
-     "error_message",
      "event_type",
      "id",
      "received_at"
@@ -120059,7 +120145,7 @@
   },
   "src/hooks/advancedReports/resumos.ts": {
    "path": "src/hooks/advancedReports/resumos.ts",
-   "lines": 327,
+   "lines": 329,
    "exports": [
     "function buildFilterOptions",
     "function buildPredicate",
@@ -120091,7 +120177,7 @@
   },
   "src/hooks/advancedReports/tipos.ts": {
    "path": "src/hooks/advancedReports/tipos.ts",
-   "lines": 176,
+   "lines": 178,
    "exports": [
     "interface AdvancedReportFilters",
     "const DEFAULT_FILTERS",
@@ -121702,6 +121788,15 @@
     "* Em computador compartilhado o proximo login nao pode herdar tema, som,"
    ]
   },
+  "src/lib/linkSeguro.ts": {
+   "path": "src/lib/linkSeguro.ts",
+   "lines": 32,
+   "exports": [
+    "function linkSemTextoDigitado",
+    "function pilhaSemMensagem"
+   ],
+   "doc": "E167 — só o que as telas que carregam sempre usam; o resto fica em `saidaSegura`, fora do pacote inicial."
+  },
   "src/lib/linksCanonicos.ts": {
    "path": "src/lib/linksCanonicos.ts",
    "lines": 27,
@@ -122291,6 +122386,23 @@
     "function rpcAusente"
    ],
    "doc": "A migration e aplicada a mao, depois do merge: ate la a funcao nao existe no banco (PGRST202 no PostgREST, 42883 no Postgres) e a tela segue pelo caminho antigo. Qualquer outro erro continua sendo erro."
+  },
+  "src/lib/saidaSegura.ts": {
+   "path": "src/lib/saidaSegura.ts",
+   "lines": 53,
+   "exports": [
+    "const codigoSeguro",
+    "function ufDoEndereco",
+    "const regiaoSegura",
+    "function jsonSemDadoDePessoa"
+   ],
+   "params": [
+    {
+     "name": "OMITIDO",
+     "value": "'[omitido]'"
+    }
+   ],
+   "doc": "E167 — o que pode sair do sistema em arquivo ou cópia. É lista do que passa, não do que barra: valor fora do formato não sai."
   },
   "src/lib/shortcuts.ts": {
    "path": "src/lib/shortcuts.ts",
@@ -123558,7 +123670,7 @@
   },
   "src/pages/AdvancedReportsPage.tsx": {
    "path": "src/pages/AdvancedReportsPage.tsx",
-   "lines": 315,
+   "lines": 332,
    "exports": [
     "function AdvancedReportsPage"
    ],
@@ -123575,7 +123687,8 @@
     }
    ],
    "rule_comments": [
-    "o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas."
+    "o detalhe por pedido e para conferir custo e prazo, nao para levar pessoas.",
+    "digitada viram apenas \"havia filtro\"."
    ]
   },
   "src/pages/AlertConfigurationsPage.tsx": {
@@ -125787,7 +125900,7 @@
   },
   "src/pages/lalamove/LalamoveV3Explorer.tsx": {
    "path": "src/pages/lalamove/LalamoveV3Explorer.tsx",
-   "lines": 232,
+   "lines": 233,
    "exports": [
     "function LalamoveV3Explorer"
    ],
@@ -127478,6 +127591,35 @@
     "junta todos os lotes de 1000 ate o ultimo incompleto",
     "um lote menor que o teto encerra na primeira pagina",
     "erro do PostgREST propaga em vez de devolver relatorio vazio"
+   ]
+  },
+  "src/test/e167-saidas-sem-dado-pessoal.test.tsx": {
+   "path": "src/test/e167-saidas-sem-dado-pessoal.test.tsx",
+   "lines": 394,
+   "is_test": true,
+   "errors": [
+    "falha ao salvar ${P.nome}\\n${P.endereco}"
+   ],
+   "doc": "E167 — \"nada baixa nem copia lista com dados de pessoas\". Toda saida de arquivo, impressao e copia do site e das funcoes esta no inventario abaixo. Os arquivos que recebem texto de gente sao exercitados pela tela, com dado ficticio, e o conteudo gerado e lido.",
+   "tests": [
+    "E167 — relatorio avancado",
+    "CSV, Excel, JSON e PDF saem sem nome, telefone, documento, endereco nem texto digitado",
+    "regiao tirada do endereco sai no arquivo so como estado",
+    "E167 — demais arquivos e copias",
+    "relatorios: CSV, JSON e PDF",
+    "analytics: CSV, Excel, JSON e PDF",
+    "SLO: o que o arquivo leva (indicadores e serie) nao carrega texto dos registros de erro",
+    "uso do mapa: CSV",
+    "telemetria: CSV e PDF dizem que houve erro, sem a mensagem",
+    "seguranca do webhook: CSV sem a mensagem",
+    "extrato da carteira: CSV e Excel sem a observacao",
+    "copiar resposta da API: so identificacao, situacao e valor",
+    "copiar links de rastreio: codigo digitado fora do padrao nao vai junto",
+    "copiar erro: sem a mensagem e sem a busca da URL",
+    "copiar/compartilhar link da tela: busca digitada e parametros livres caem",
+    "E167 — inventario de saidas do site e das funcoes",
+    "so existe saida de arquivo e impressao nos pontos conferidos",
+    "so existe copia nos pontos conferidos, cada um com este conteudo"
    ]
   },
   "src/test/e212-teste-nao-atinge-producao.test.ts": {
@@ -142962,10 +143104,33 @@
   }
  },
  "git": {
-  "sha": "219760aa50d211386016f3c19c2b4c66b2c24da2",
+  "sha": "279813bbaf67903d86a435da3490830442afe5bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "279813b",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e167): arquivos e cópias saem sem dado de pessoa nem texto digitado (#1939)",
+    "files": [
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json",
+     "src/components/ErrorBoundary.tsx",
+     "src/components/dashboard/BatchActionsToolbar.tsx",
+     "src/components/lalamove/UapiStatementPanel.tsx",
+     "src/components/ui/smart-breadcrumbs.tsx",
+     "src/components/webhooks/WebhookSecurityPanel.tsx",
+     "src/hooks/advancedReports/resumos.ts",
+     "src/hooks/advancedReports/tipos.ts",
+     "src/lib/linkSeguro.ts",
+     "src/lib/saidaSegura.ts",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/AdvancedReportsPage.tsx",
+     "src/pages/lalamove/LalamoveV3Explorer.tsx",
+     "src/test/e167-saidas-sem-dado-pessoal.test.tsx"
+    ]
+   },
    {
     "sha": "219760a",
     "date": "2027-01-02",
@@ -143393,35 +143558,6 @@
      ".github/workflows/restore-drill.yml",
      "docs/BACKUP_E_RESTORE.md"
     ]
-   },
-   {
-    "sha": "40c73c4",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(ci): o harness espera o Postgres do service subir (corrige Geo geometry e Geo trigger) (#1862)",
-    "files": [
-     ".github/actionlint.yaml",
-     ".github/workflows/apply-migrations.yml",
-     ".github/workflows/avisa-falha.yml",
-     ".github/workflows/backup-diario.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/deploy-edges.yml",
-     ".github/workflows/e2e-autenticado.yml",
-     ".github/workflows/graphify-diario.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/kpi-actions.yml",
-     ".github/workflows/migrations-pendentes.yml",
-     ".github/workflows/replay-migrations.yml",
-     ".github/workflows/restore-drill.yml",
-     "scripts/ci/bundle-budget.mjs",
-     "scripts/ci/bundle-budget.unit.mjs",
-     "src/components/orders/orderDetail/DriverSection.tsx",
-     "src/components/orders/orderDetail/OrderSummarySection.tsx",
-     "src/pages/OrdersPage.tsx",
-     "src/pages/orders/OrderCard.tsx",
-     "supabase/tests/run.sh"
-    ]
    }
   ],
   "hot_files": [
@@ -143435,30 +143571,26 @@
    ],
    [
     "inventario/estado/rotas.json",
-    7
+    8
    ],
    [
     "supabase/tests/run.sh",
-    7
+    6
    ],
    [
-    ".github/workflows/e2e-autenticado.yml",
-    3
+    "src/components/webhooks/WebhookSecurityPanel.tsx",
+    2
    ],
    [
-    ".github/workflows/apply-migrations.yml",
-    3
-   ],
-   [
-    ".github/workflows/backup-diario.yml",
-    3
-   ],
-   [
-    ".github/workflows/restore-drill.yml",
-    3
+    "src/pages/AdvancedReportsPage.tsx",
+    2
    ],
    [
     "src/hooks/useAlertConfigurations.ts",
+    2
+   ],
+   [
+    ".github/workflows/e2e-autenticado.yml",
     2
    ],
    [
@@ -143467,10 +143599,6 @@
    ],
    [
     "supabase/functions/lalamove-api/index.ts",
-    2
-   ],
-   [
-    "src/pages/OrdersPage.tsx",
     2
    ],
    [
@@ -143486,24 +143614,32 @@
     2
    ],
    [
-    ".github/workflows/avisa-falha.yml",
+    ".github/workflows/apply-migrations.yml",
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    ".github/workflows/backup-diario.yml",
     2
    ],
    [
-    ".github/workflows/contexto.yml",
+    ".github/workflows/restore-drill.yml",
     2
    ],
    [
-    ".github/workflows/deploy-edges.yml",
+    "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql",
     2
    ],
    [
-    ".github/workflows/graphify-diario.yml",
-    2
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "src/components/ErrorBoundary.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/BatchActionsToolbar.tsx",
+    1
    ]
   ]
  }

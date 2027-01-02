@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "219760aa50d211386016f3c19c2b4c66b2c24da2",
+  "commit": "279813bbaf67903d86a435da3490830442afe5bc",
   "branch": "main",
-  "data_commit": "2027-01-02T00:07:20-03:00",
+  "data_commit": "2027-01-02T01:58:32-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "279813b",
+    "data": "2027-01-02",
+    "assunto": "fix(e167): arquivos e cópias saem sem dado de pessoa nem texto digitado (#1939)"
+   },
    {
     "sha": "219760a",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "f127748",
     "data": "2026-12-30",
     "assunto": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)"
-   },
-   {
-    "sha": "0dff10e",
-    "data": "2026-12-30",
-    "assunto": "infra(ci): apply-migrations recusa aplicar em producao fora da main (#1874)"
    }
   ],
-  "arquivos_mudados_7d": 426,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 182
+    "mudancas": 183
    },
    {
     "pasta": "src/components/orders",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 111
+    "mudancas": 110
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "src/components/map",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package-lock.json",
@@ -250,6 +250,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/deploy-edges.yml",
     "mudancas": 9
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/components/layout/Sidebar.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2529,
-  "arquivos_codigo": 1696,
-  "linhas_codigo": 245810,
+  "arquivos_total": 2532,
+  "arquivos_codigo": 1699,
+  "linhas_codigo": 246315,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 109,
   "migrations": 391,
   "cron_jobs": 40,
-  "testes": 728,
+  "testes": 729,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -564,7 +564,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 51088
+   "linhas": 51092
   },
   "src/contracts": {
    "arquivos": 3,
@@ -572,7 +572,7 @@
   },
   "src/hooks": {
    "arquivos": 239,
-   "linhas": 31304
+   "linhas": 31308
   },
   "src/i18n": {
    "arquivos": 2,
@@ -583,8 +583,8 @@
    "linhas": 6776
   },
   "src/lib": {
-   "arquivos": 148,
-   "linhas": 11605
+   "arquivos": 150,
+   "linhas": 11690
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 190,
-   "linhas": 33854
+   "linhas": 33872
   },
   "src/routes": {
    "arquivos": 8,
@@ -603,8 +603,8 @@
    "linhas": 2175
   },
   "src/test": {
-   "arquivos": 2,
-   "linhas": 112
+   "arquivos": 3,
+   "linhas": 506
   },
   "src/types": {
    "arquivos": 6,
