@@ -165,7 +165,7 @@
    "rotulo": "Configurações",
    "grupo": null,
    "destino": "/settings",
-   "papel_no_menu": "manager",
+   "papel_no_menu": null,
    "papel_na_rota": "manager",
    "rota_existe": true,
    "rota_protegida": true,
@@ -682,6 +682,7 @@
  "menu_visivel_sem_acesso": [
   "Alertas -> /alerts (menu: todos; rota: operator)",
   "Aprovações -> /approvals (menu: todos; rota: manager)",
+  "Configurações -> /settings (menu: todos; rota: manager)",
   "Incidentes -> /incidents (menu: todos; rota: operator)",
   "Motoristas -> /drivers (menu: todos; rota: operator)",
   "Pedidos -> /orders (menu: todos; rota: operator)"

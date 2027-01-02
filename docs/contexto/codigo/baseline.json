@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
+  "commit": "0ef00f016cc3659688868a9587dca4dc699ef8de",
   "branch": "main",
-  "data_commit": "2027-01-02T07:21:02-03:00",
+  "data_commit": "2027-01-02T07:22:47-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ef00f0",
+    "data": "2027-01-02",
+    "assunto": "fix(telas): avisos falsos, falhas escondidas e botões sem efeito (E426) (#1942)"
+   },
    {
     "sha": "a459a90",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "ad67549",
     "data": "2026-12-31",
     "assunto": "fix(ci): gh de mentira com sufixo .mjs para nao ser lido como ESM (#1891)"
-   },
-   {
-    "sha": "a04d331",
-    "data": "2026-12-30",
-    "assunto": "fix(db): telefone sai da tabela e cada visao decide pelo papel (#1875)"
    }
   ],
-  "arquivos_mudados_7d": 441,
+  "arquivos_mudados_7d": 469,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -145,19 +145,19 @@
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 135
+    "mudancas": 139
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 130
+    "mudancas": 133
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 100
+    "mudancas": 102
    },
    {
     "pasta": "src/components/map",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "supabase/functions/lalamove-api",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "src/integrations/supabase",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -250,6 +250,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/layout/Sidebar.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/ui/smart-breadcrumbs.tsx",
     "mudancas": 10
    },
@@ -258,11 +262,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/layout/AppLayout.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/layout/MobileSidebar.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/Sidebar.tsx",
+    "arquivo": "src/hooks/useAlertConfigurations.ts",
     "mudancas": 9
    },
    {
@@ -282,19 +290,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/AppLayout.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/layout/MobileBottomNav.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useAlertConfigurations.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/OrdersPage.tsx",
+    "arquivo": "src/hooks/useCommandPaletteSearch.ts",
     "mudancas": 8
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2536,
-  "arquivos_codigo": 1699,
-  "linhas_codigo": 246315,
+  "arquivos_total": 2540,
+  "arquivos_codigo": 1703,
+  "linhas_codigo": 246993,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 109,
   "migrations": 392,
   "cron_jobs": 40,
-  "testes": 731,
+  "testes": 735,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -559,20 +559,20 @@
    "linhas": 304
   },
   "src/__tests__": {
-   "arquivos": 12,
-   "linhas": 768
+   "arquivos": 15,
+   "linhas": 1157
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 51092
+   "linhas": 51139
   },
   "src/contracts": {
    "arquivos": 3,
    "linhas": 1436
   },
   "src/hooks": {
-   "arquivos": 239,
-   "linhas": 31308
+   "arquivos": 240,
+   "linhas": 31426
   },
   "src/i18n": {
    "arquivos": 2,
@@ -584,7 +584,7 @@
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 11690
+   "linhas": 11720
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -592,7 +592,7 @@
   },
   "src/pages": {
    "arquivos": 190,
-   "linhas": 33872
+   "linhas": 33904
   },
   "src/routes": {
    "arquivos": 8,
@@ -600,7 +600,7 @@
   },
   "src/services": {
    "arquivos": 16,
-   "linhas": 2175
+   "linhas": 2183
   },
   "src/test": {
    "arquivos": 3,
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 388,
-   "linhas": 63604
+   "linhas": 63658
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -811,6 +811,7 @@
   "menu_visivel_sem_acesso": [
    "Alertas -> /alerts (menu: todos; rota: operator)",
    "Aprovações -> /approvals (menu: todos; rota: manager)",
+   "Configurações -> /settings (menu: todos; rota: manager)",
    "Incidentes -> /incidents (menu: todos; rota: operator)",
    "Motoristas -> /drivers (menu: todos; rota: operator)",
    "Pedidos -> /orders (menu: todos; rota: operator)"

@@ -761,6 +761,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useActiveAlerts.ts",
+   "src/hooks/usePermissions.ts",
    "src/lib/icones-lucide.tsx"
   ],
   "src/components/layout/HeaderSearch.tsx": [
@@ -854,6 +855,7 @@
    "src/hooks/useTheme.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/roles.ts",
+   "src/lib/shortcuts.ts",
    "src/lib/uiChannel.ts",
    "src/lib/user-display.ts",
    "src/lib/utils.ts",
@@ -1197,6 +1199,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/edge-error.ts",
    "src/lib/icones-lucide.tsx"
   ],
   "src/components/orders/NewOrderDialog.tsx": [
@@ -1235,6 +1238,7 @@
    "src/components/ui/data-error-banner.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/edge-error.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/utils.ts"
   ],
@@ -2012,6 +2016,7 @@
    "src/lib/arquivar.ts",
    "src/lib/queryKeys.ts",
    "src/lib/toastErroComRetry.ts",
+   "src/lib/writeGuard.ts",
    "src/types/index.ts"
   ],
   "src/hooks/useAlertGrouping.ts": [
@@ -2023,6 +2028,7 @@
    "src/integrations/supabase/types.ts",
    "src/lib/alertRuleChannel.ts",
    "src/lib/toastErroComRetry.ts",
+   "src/lib/writeGuard.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useAlertsUrlState.ts": [
@@ -2077,6 +2083,7 @@
    "src/lib/linksCanonicos.ts",
    "src/lib/postgrest.ts",
    "src/lib/roles.ts",
+   "src/lib/shortcuts.ts",
    "src/lib/telefoneRestrito.ts",
    "src/utils/logger.ts"
   ],
@@ -2473,7 +2480,8 @@
   "src/hooks/useUserDevices.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/queryKeys.ts"
+   "src/lib/queryKeys.ts",
+   "src/lib/writeGuard.ts"
   ],
   "src/hooks/useUserPreferences.ts": [
    "src/hooks/useAuth.tsx",
@@ -2491,6 +2499,7 @@
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/queryKeys.ts",
+   "src/lib/writeGuard.ts",
    "src/utils/logger.ts"
   ],
   "src/hooks/useWebVitalsSummary.ts": [
@@ -2665,7 +2674,8 @@
    "src/lib/linkSeguro.ts"
   ],
   "src/lib/shortcuts.ts": [
-   "src/lib/roles.ts"
+   "src/lib/roles.ts",
+   "src/routes/route-config.ts"
   ],
   "src/lib/uapi-proxy.ts": [
    "src/lib/lalamove-api.ts"
@@ -2877,6 +2887,7 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useDashboardStats.ts",
    "src/hooks/usePendingApprovals.ts",
+   "src/hooks/usePermissions.ts",
    "src/hooks/useRecentOrders.ts",
    "src/lib/icones-lucide.tsx",
    "src/lib/linksCanonicos.ts",
@@ -4287,7 +4298,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/services/ipWhitelist.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/writeGuard.ts"
   ],
   "src/services/navigationTelemetry.ts": [
    "src/integrations/supabase/client.ts",

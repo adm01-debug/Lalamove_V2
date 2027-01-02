@@ -848,7 +848,7 @@
     "parseEdgeError"
    ],
    "export_default": null,
-   "linhas": 101,
+   "linhas": 123,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -859,7 +859,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/contacts",
     "components/orders",
@@ -869,7 +869,7 @@
     "pages",
     "pages/ip-whitelist"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1892,7 +1892,7 @@
    "usado_por_modulos": [
     "components/orders"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -2331,11 +2331,13 @@
     "SHORTCUT_CATEGORY_ORDER",
     "ShortcutCategory",
     "ShortcutEntry",
+    "alcancaDestino",
+    "atalhoDoDestino",
     "destinoDoAtalho",
     "validarAtalhos"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 152,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2344,14 +2346,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [
-    "manager"
+    "viewer"
    ],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/layout",
-    "components/ui"
+    "components/ui",
+    "hooks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2836,7 +2839,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 11,
    "usado_por_modulos": [
     "hooks",
     "services"
@@ -3056,7 +3059,7 @@
     "updateIpWhitelist"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 57,
    "tabelas": [
     "ip_whitelist"
    ],
@@ -3072,7 +3075,7 @@
     "pages",
     "pages/ip-whitelist"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -3361,7 +3364,7 @@
     "services",
     "types"
    ],
-   "coberto_por_testes": 16,
+   "coberto_por_testes": 18,
    "orfao": false
   },
   {

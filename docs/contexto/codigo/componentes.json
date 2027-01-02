@@ -599,7 +599,7 @@
     "ApprovalQueue"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 243,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useIsMobile"
@@ -952,7 +952,7 @@
     "UapiFleetPanel"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 178,
    "dominio": "components/lalamove",
    "hooks_locais": [
     "useFleetMutation",
@@ -1079,7 +1079,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 408,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAccessibility",
@@ -1141,11 +1141,12 @@
     "HeaderNotifications"
    ],
    "export_default": null,
-   "linhas": 207,
+   "linhas": 221,
    "dominio": "components/layout",
    "hooks_locais": [
     "useActiveAlerts",
-    "useAlertActions"
+    "useAlertActions",
+    "usePermissions"
    ],
    "tabelas": [],
    "edges": [],
@@ -1311,7 +1312,7 @@
     "Sidebar"
    ],
    "export_default": null,
-   "linhas": 431,
+   "linhas": 434,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -1774,7 +1775,7 @@
     "ImportCSVDialog"
    ],
    "export_default": null,
-   "linhas": 468,
+   "linhas": 469,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -2235,7 +2236,7 @@
     "OrderGeoEvents"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 207,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [
@@ -4231,7 +4232,7 @@
     "DashboardRedesigned"
    ],
    "export_default": null,
-   "linhas": 464,
+   "linhas": 471,
    "dominio": "pages",
    "hooks_locais": [
     "useActiveAlerts",
@@ -4243,6 +4244,7 @@
     "useDashboardStats",
     "useIsMobile",
     "usePendingApprovals",
+    "usePermissions",
     "useRecentOrders"
    ],
    "tabelas": [],
@@ -4975,7 +4977,7 @@
     "MapsSettingsPage"
    ],
    "export_default": "MapsSettingsPage",
-   "linhas": 458,
+   "linhas": 465,
    "dominio": "pages",
    "hooks_locais": [
     "useBloqueioDeSaida",
@@ -5863,7 +5865,7 @@
     "UnauthorizedPage"
    ],
    "export_default": "UnauthorizedPage",
-   "linhas": 94,
+   "linhas": 100,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -5896,7 +5898,7 @@
     "WebhooksPage"
    ],
    "export_default": null,
-   "linhas": 492,
+   "linhas": 496,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteWebhook",

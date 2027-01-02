@@ -21,7 +21,7 @@
    "src/services (11)"
   ],
   "testes": [
-   "co-localizado (__tests__) (307)",
+   "co-localizado (__tests__) (311)",
    "supabase/functions/<edge> (193)",
    "co-localizado (*.test) (81)"
   ],
@@ -82,11 +82,11 @@
    "test"
   ],
   "exemplos": [
+   "fix(telas): avisos falsos, falhas escondidas e botões sem efeito (E426) (#1942)",
    "fix(e167): registro de acesso é copiado para o arquivo antes de sair (#1940)",
    "chore: atualiza o grafo do Graphify [auto] (#1941)",
    "fix(e167): arquivos e cópias saem sem dado de pessoa nem texto digitado (#1939)",
-   "fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)",
-   "fix(db): cadastros externos e mascara nova - o que a 1866 tem e a main ainda nao (#1905)"
+   "fix(e167): dado de pessoa passa a ser arquivado em vez de apagado (#1938)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

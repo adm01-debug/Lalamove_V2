@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "nos": 1002,
- "arestas": 3608,
+ "arestas": 3620,
  "hubs": [
   {
    "arquivo": "src/lib/icones-lucide.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/types/index.ts",
-   "importado_por": 65
+   "importado_por": 67
   },
   {
    "arquivo": "src/lib/queryKeys.ts",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/hooks/usePermissions.ts",
-   "importado_por": 31
+   "importado_por": 33
   },
   {
    "arquivo": "supabase/functions/_shared/describe.ts",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/routes/route-config.ts",
-   "importado_por": 26
+   "importado_por": 27
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -129,6 +129,10 @@
    "importado_por": 18
   },
   {
+   "arquivo": "src/lib/edge-error.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/hooks/useSearchParamsState.ts",
    "importado_por": 17
   },
@@ -154,10 +158,6 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/lib/edge-error.ts",
    "importado_por": 15
   },
   {
@@ -219,7 +219,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 6,
+   "depende_de": 7,
    "importado_por": 47
   },
   {
@@ -273,6 +273,11 @@
    "importado_por": 11
   },
   {
+   "modulo": "routes",
+   "depende_de": 3,
+   "importado_por": 7
+  },
+  {
    "modulo": "components/approvals",
    "depende_de": 6,
    "importado_por": 3
@@ -281,11 +286,6 @@
    "modulo": "components/drivers",
    "depende_de": 6,
    "importado_por": 3
-  },
-  {
-   "modulo": "routes",
-   "depende_de": 3,
-   "importado_por": 6
   },
   {
    "modulo": "pages/dashboard",

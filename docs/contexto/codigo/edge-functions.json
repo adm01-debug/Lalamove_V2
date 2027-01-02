@@ -811,7 +811,7 @@
    "servico": "Lalamove API v3",
    "entrada": "supabase/functions/lalamove-api/index.ts",
    "arquivos": 15,
-   "linhas": 3550,
+   "linhas": 3572,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

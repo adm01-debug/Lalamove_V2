@@ -386,7 +386,7 @@
    "modulo": "components/dashboard",
    "arquivos": 19,
    "testes": 8,
-   "linhas": 2869,
+   "linhas": 2873,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -691,7 +691,7 @@
    "modulo": "components/lalamove",
    "arquivos": 9,
    "testes": 3,
-   "linhas": 1043,
+   "linhas": 1060,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -766,7 +766,7 @@
    "modulo": "components/layout",
    "arquivos": 24,
    "testes": 29,
-   "linhas": 2863,
+   "linhas": 2886,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -1205,6 +1205,7 @@
    "env": [
     "DEV",
     "PROD",
+    "VITE_ACCESS_REQUEST_EMAIL",
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1454,7 +1455,7 @@
    "modulo": "components/orders",
    "arquivos": 52,
    "testes": 24,
-   "linhas": 6426,
+   "linhas": 6428,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2006,7 +2007,7 @@
    "modulo": "functions",
    "arquivos": 193,
    "testes": 195,
-   "linhas": 38723,
+   "linhas": 38745,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -2323,7 +2324,7 @@
    "modulo": "hooks",
    "arquivos": 132,
    "testes": 14,
-   "linhas": 19342,
+   "linhas": 19380,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3040,6 +3041,7 @@
    "env": [
     "DEV",
     "PROD",
+    "VITE_ACCESS_REQUEST_EMAIL",
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -3487,7 +3489,7 @@
    "modulo": "lib",
    "arquivos": 81,
    "testes": 29,
-   "linhas": 6413,
+   "linhas": 6443,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],
@@ -3535,7 +3537,10 @@
    ],
    "flags": [],
    "papeis": [
-    "manager"
+    "admin",
+    "manager",
+    "operator",
+    "viewer"
    ],
    "diretos": {
     "edges": [
@@ -3605,6 +3610,7 @@
     "functions",
     "hooks",
     "integrations/supabase",
+    "routes",
     "types",
     "utils"
    ],
@@ -3623,7 +3629,7 @@
    "modulo": "pages",
    "arquivos": 54,
    "testes": 6,
-   "linhas": 17879,
+   "linhas": 17903,
    "itens_menu": [
     "Alertas",
     "Aprovações",
@@ -4142,6 +4148,7 @@
    "env": [
     "DEV",
     "PROD",
+    "VITE_ACCESS_REQUEST_EMAIL",
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6000,6 +6007,7 @@
    "env": [
     "DEV",
     "PROD",
+    "VITE_ACCESS_REQUEST_EMAIL",
     "VITE_GOOGLE_MAPS_BROWSER_KEY",
     "VITE_GOOGLE_MAPS_MAP_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6047,6 +6055,7 @@
     "components/layout",
     "components/ui",
     "hooks",
+    "lib",
     "pages"
    ],
    "depende_de_modulos": [
@@ -6062,7 +6071,7 @@
    "modulo": "services",
    "arquivos": 11,
    "testes": 2,
-   "linhas": 1717,
+   "linhas": 1725,
    "itens_menu": [],
    "telas": [],
    "papeis_das_telas": [],

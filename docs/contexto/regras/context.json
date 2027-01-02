@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
+  "sha": "0ef00f016cc3659688868a9587dca4dc699ef8de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 10:21 UTC",
-  "files_total": 2504,
-  "code_files": 2180,
-  "code_lines": 301600
+  "generated_at": "2027-01-02 10:23 UTC",
+  "files_total": 2508,
+  "code_files": 2184,
+  "code_lines": 302280
  },
  "version": "1.3.2",
- "facts_hash": "5481a940a4ca42c3",
+ "facts_hash": "2a366f5d43112783",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -239,7 +239,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 991,
-   ".tsx": 537,
+   ".tsx": 541,
    ".sql": 479,
    ".mjs": 163,
    ".js": 8,
@@ -29357,7 +29357,7 @@
     "rpc_transitive": [
      "arquivar_registro"
     ],
-    "deps_count": 54
+    "deps_count": 55
    },
    {
     "path": "",
@@ -29422,7 +29422,7 @@
      "record_failed_login_v2",
      "upsert_runtime_error"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -29470,7 +29470,10 @@
      "drivers",
      "drivers_safe_view",
      "lalamove_orders",
-     "orders_operator_view"
+     "orders_operator_view",
+     "permissions",
+     "role_permissions",
+     "user_roles"
     ],
     "invokes_transitive": [
      "check-external-api",
@@ -29480,9 +29483,10 @@
     "rpc_transitive": [
      "acknowledge_alert",
      "classificar_motorista_da_fila",
+     "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 84
+    "deps_count": 86
    },
    {
     "path": "",
@@ -29622,7 +29626,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 61
+    "deps_count": 62
    },
    {
     "path": "",
@@ -29971,7 +29975,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -30112,7 +30116,7 @@
      "get_user_permissions",
      "upsert_runtime_error"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -30126,7 +30130,7 @@
     "rpc_transitive": [
      "upsert_runtime_error"
     ],
-    "deps_count": 48
+    "deps_count": 49
    },
    {
     "path": "",
@@ -33507,7 +33511,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 372,
+   "lines": 374,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -33542,8 +33546,8 @@
   },
   {
    "module": "src/__tests__",
-   "files": 12,
-   "lines": 768,
+   "files": 15,
+   "lines": 1157,
    "tables": [
     "drivers",
     "lalamove_orders"
@@ -33551,12 +33555,23 @@
    "exports": [],
    "docs": [],
    "deps": [
+    "@supabase/supabase-js",
+    "@tanstack/react-query",
+    "@testing-library/react",
     "node:fs",
     "node:path",
+    "react",
+    "react-router-dom",
+    "sonner",
     "vitest"
    ],
    "imports_modules": [
-    "src/lib"
+    "src/components",
+    "src/hooks",
+    "src/lib",
+    "src/pages",
+    "src/services",
+    "src/types"
    ],
    "file_list": [
     "src/__tests__/App.motionConfig.test.tsx",
@@ -33566,6 +33581,9 @@
     "src/__tests__/contraste-alto.test.ts",
     "src/__tests__/contraste-tokens.test.ts",
     "src/__tests__/csp-bloqueio.test.ts",
+    "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "src/__tests__/e426-reprocessar.test.tsx",
+    "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
     "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
     "src/__tests__/leituraDeTelefonePelaVisao.test.ts",
     "src/__tests__/nav-escala-zoom.test.ts",
@@ -33576,7 +33594,7 @@
   {
    "module": "src/components",
    "files": 408,
-   "lines": 51092,
+   "lines": 51139,
    "tables": [
     "active_tracking",
     "alerts",
@@ -33791,8 +33809,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 239,
-   "lines": 31308,
+   "files": 240,
+   "lines": 31426,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -34105,7 +34123,7 @@
   {
    "module": "src/lib",
    "files": 150,
-   "lines": 11690,
+   "lines": 11720,
    "tables": [
     "active_tracking",
     "lalamove_orders"
@@ -34274,7 +34292,7 @@
   {
    "module": "src/pages",
    "files": 190,
-   "lines": 33872,
+   "lines": 33904,
    "tables": [],
    "exports": [
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
@@ -34479,7 +34497,7 @@
   {
    "module": "src/services",
    "files": 16,
-   "lines": 2175,
+   "lines": 2183,
    "tables": [
     "alerts",
     "driver_approval_queue",
@@ -34639,7 +34657,7 @@
   {
    "module": "supabase/functions",
    "files": 388,
-   "lines": 63604,
+   "lines": 63658,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -35085,6 +35103,7 @@
     ],
     "select": [
      "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts",
      "supabase/functions/_shared/despacho-alerta.ts",
      "supabase/functions/check-driver-alerts/index.ts",
      "supabase/functions/job-worker/index.ts",
@@ -37453,6 +37472,9 @@
    ],
    "VITE_A": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "VITE_ACCESS_REQUEST_EMAIL": [
+    "src/pages/UnauthorizedPage.tsx"
    ],
    "VITE_APP_VERSION": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -41152,6 +41174,14 @@
     "msg": "Falha ao adicionar à whitelist."
    },
    {
+    "file": "src/hooks/useApprovalActions.ts",
+    "msg": "Falha ao aprovar o motorista. A solicitação continua na fila; tente novamente."
+   },
+   {
+    "file": "src/hooks/useApprovalActions.ts",
+    "msg": "Falha ao rejeitar o motorista. A solicitação continua na fila; tente novamente."
+   },
+   {
     "file": "src/hooks/useAuth.tsx",
     "msg": "useAuth must be used within an AuthProvider"
    },
@@ -42414,6 +42444,10 @@
     "value": "user"
    },
    {
+    "file": "src/components/layout/HeaderNotifications.tsx",
+    "value": "operator"
+   },
+   {
     "file": "src/components/notifications/NotificationPreferences.tsx",
     "value": "granted"
    },
@@ -42468,6 +42502,10 @@
    {
     "file": "src/lib/roles.ts",
     "value": "role"
+   },
+   {
+    "file": "src/pages/DashboardRedesigned.tsx",
+    "value": "operator"
    },
    {
     "file": "src/pages/DriversPage.tsx",
@@ -43354,10 +43392,6 @@
    {
     "file": "src/lib/roles.ts",
     "text": "* `true` se `role` atende (ou supera) o nível de `required`. */"
-   },
-   {
-    "file": "src/lib/shortcuts.ts",
-    "text": "* A-FE-03: papel minimo da rota, espelhando o `requiredRole` do App.tsx."
    },
    {
     "file": "src/lib/statusPalette.ts",
@@ -58189,6 +58223,118 @@
     "name": "nao aceita script inline sem hash"
    },
    {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "E010: solicitar acesso"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "sem destino configurado o botao nao aparece"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "com destino configurado o link usa o endereco"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "E012: atalhos e painel seguem o papel"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "G %s nao leva o viewer a tela proibida"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "o viewer continua indo ao painel e ao mapa; o botao flutuante usa a mesma regra"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "a busca anuncia o atalho que o teclado executa"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "fila sem permissao de decidir nao desenha Aprovar nem Rejeitar"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "com permissao o clique chega a acao"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "alerta so tem Dispensar quando ha quem dispense"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "E012 e E008: sino"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "quem so consulta nao ve Dispensar"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "o aviso de sucesso so aparece depois que a gravacao volta"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "E013: frota alem dos 50"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "ao vivo com pagina cheia, Proxima pede a pagina 2"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "pagina 2 vazia ainda deixa voltar"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "na copia guardada avisa o limite e nao oferece pagina que nao existe"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "E014 e E015: o motivo da funcao chega ao operador"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "recusa %i mostra o motivo devolvido"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "circuito aberto diz quando tentar e que nada se perdeu"
+   },
+   {
+    "file": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+    "name": "integracao desligada tem texto proprio"
+   },
+   {
+    "file": "src/__tests__/e426-reprocessar.test.tsx",
+    "name": "E011: reprocessar sem efeito"
+   },
+   {
+    "file": "src/__tests__/e426-reprocessar.test.tsx",
+    "name": "a linha do evento aparece sem o botao Reprocessar"
+   },
+   {
+    "file": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+    "name": "E008: zero linha gravada nunca vira "
+   },
+   {
+    "file": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+    "name": "editar configuracao de alerta"
+   },
+   {
+    "file": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+    "name": "editar IP permitido"
+   },
+   {
+    "file": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+    "name": "E014: a recusa da acao no pedido mostra o motivo"
+   },
+   {
+    "file": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+    "name": "%s com %o e status %i"
+   },
+   {
     "file": "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts",
     "name": "OrdersPage — dialogs grandes sob demanda"
    },
@@ -63117,6 +63263,18 @@
     "name": "cobre os tipos que já existem em produção"
    },
    {
+    "file": "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx",
+    "name": "E426: alertas so avisam sucesso quando o banco gravou"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx",
+    "name": "com linha gravada avisa sucesso uma vez"
+   },
+   {
+    "file": "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx",
+    "name": "com zero linha (policy barrou) nao avisa sucesso"
+   },
+   {
     "file": "src/hooks/__tests__/useAlertsUrlState.test.tsx",
     "name": "useAlertsUrlState (UX-145)"
    },
@@ -63147,6 +63305,10 @@
    {
     "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
     "name": "sem segundo fator a tela avisa que falta o 2FA em vez de "
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
+    "name": "E018: falha comum em %s aparece na tela"
    },
    {
     "file": "src/hooks/__tests__/useApprovalActions.test.tsx",
@@ -67866,7 +68028,11 @@
    },
    {
     "file": "src/pages/geo-ip-aviso.test.ts",
-    "name": "GeoBlockingPage avisa que a lista ainda nao e aplicada"
+    "name": "GeoBlockingPage diz o alcance real (criar e avaliar entregas)"
+   },
+   {
+    "file": "src/pages/geo-ip-aviso.test.ts",
+    "name": "GeoBlockingPage nao afirma mais que nenhum ponto consulta a lista"
    },
    {
     "file": "src/pages/geo-ip-aviso.test.ts",
@@ -73838,7 +74004,15 @@
    },
    {
     "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
-    "name": "123: pedido com POD e metadata carrega os dois, e isPODEnabled=false tambem vai"
+    "name": "123: pedido com POD carrega isPODEnabled=false e so o internalOrderId em metadata"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "E021: metadata com dado interno sai so com internalOrderId"
+   },
+   {
+    "file": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+    "name": "E021: sem campo permitido, metadata nao vai no corpo"
    },
    {
     "file": "supabase/functions/lalamove-api/cota-preventiva-805.test.ts",
@@ -105521,7 +105695,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 18,
+   "lines": 20,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/__tests__/App.motionConfig.test.tsx": {
@@ -105657,6 +105831,55 @@
     "trava o que nao tem excecao legitima",
     "libera exatamente as origens que o app consome",
     "nao aceita script inline sem hash"
+   ]
+  },
+  "src/__tests__/e426-botoes-sem-efeito.test.tsx": {
+   "path": "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+   "lines": 229,
+   "is_test": true,
+   "tests": [
+    "E010: solicitar acesso",
+    "sem destino configurado o botao nao aparece",
+    "com destino configurado o link usa o endereco",
+    "E012: atalhos e painel seguem o papel",
+    "G %s nao leva o viewer a tela proibida",
+    "o viewer continua indo ao painel e ao mapa; o botao flutuante usa a mesma regra",
+    "a busca anuncia o atalho que o teclado executa",
+    "fila sem permissao de decidir nao desenha Aprovar nem Rejeitar",
+    "com permissao o clique chega a acao",
+    "alerta so tem Dispensar quando ha quem dispense",
+    "E012 e E008: sino",
+    "quem so consulta nao ve Dispensar",
+    "o aviso de sucesso so aparece depois que a gravacao volta",
+    "E013: frota alem dos 50",
+    "ao vivo com pagina cheia, Proxima pede a pagina 2",
+    "pagina 2 vazia ainda deixa voltar",
+    "na copia guardada avisa o limite e nao oferece pagina que nao existe",
+    "E014 e E015: o motivo da funcao chega ao operador",
+    "recusa %i mostra o motivo devolvido",
+    "circuito aberto diz quando tentar e que nada se perdeu",
+    "integracao desligada tem texto proprio"
+   ]
+  },
+  "src/__tests__/e426-reprocessar.test.tsx": {
+   "path": "src/__tests__/e426-reprocessar.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "E011: reprocessar sem efeito",
+    "a linha do evento aparece sem o botao Reprocessar"
+   ]
+  },
+  "src/__tests__/e426-salvo-so-quando-gravou.test.tsx": {
+   "path": "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "E008: zero linha gravada nunca vira ",
+    "editar configuracao de alerta",
+    "editar IP permitido",
+    "E014: a recusa da acao no pedido mostra o motivo",
+    "%s com %o e status %i"
    ]
   },
   "src/__tests__/etapa-104-dialogs-sob-demanda.test.ts": {
@@ -106603,7 +106826,7 @@
   },
   "src/components/dashboard/ApprovalQueue.tsx": {
    "path": "src/components/dashboard/ApprovalQueue.tsx",
-   "lines": 239,
+   "lines": 243,
    "exports": [
     "function ApprovalQueue"
    ],
@@ -107184,7 +107407,7 @@
   },
   "src/components/lalamove/UapiFleetPanel.tsx": {
    "path": "src/components/lalamove/UapiFleetPanel.tsx",
-   "lines": 161,
+   "lines": 178,
    "exports": [
     "function UapiFleetPanel"
    ]
@@ -107301,7 +107524,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 402,
+   "lines": 408,
    "exports": [
     "function AppLayout"
    ],
@@ -107328,9 +107551,12 @@
   },
   "src/components/layout/HeaderNotifications.tsx": {
    "path": "src/components/layout/HeaderNotifications.tsx",
-   "lines": 207,
+   "lines": 221,
    "exports": [
     "function HeaderNotifications"
+   ],
+   "role_checks": [
+    "operator"
    ]
   },
   "src/components/layout/HeaderSearch.tsx": {
@@ -107465,7 +107691,7 @@
   },
   "src/components/layout/Sidebar.tsx": {
    "path": "src/components/layout/Sidebar.tsx",
-   "lines": 431,
+   "lines": 434,
    "exports": [
     "function Sidebar"
    ],
@@ -109648,7 +109874,7 @@
   },
   "src/components/orders/ImportCSVDialog.tsx": {
    "path": "src/components/orders/ImportCSVDialog.tsx",
-   "lines": 468,
+   "lines": 469,
    "exports": [
     "function ImportCSVDialog"
    ],
@@ -109806,7 +110032,7 @@
   },
   "src/components/orders/OrderGeoEvents.tsx": {
    "path": "src/components/orders/OrderGeoEvents.tsx",
-   "lines": 206,
+   "lines": 207,
    "exports": [
     "function OrderGeoEvents"
    ],
@@ -110751,7 +110977,7 @@
   },
   "src/components/orders/orderDetail/__tests__/consequenciaDestrutiva.test.tsx": {
    "path": "src/components/orders/orderDetail/__tests__/consequenciaDestrutiva.test.tsx",
-   "lines": 78,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "UX-130/UX-138 — troca de motorista diz o que muda antes de confirmar",
@@ -113140,7 +113366,7 @@
   },
   "src/hooks/useAlertConfigurations.ts": {
    "path": "src/hooks/useAlertConfigurations.ts",
-   "lines": 227,
+   "lines": 231,
    "exports": [
     "class AlertConfigConflictError",
     "interface AlertConfiguration",
@@ -113263,7 +113489,7 @@
   },
   "src/hooks/useAlertSettings.ts": {
    "path": "src/hooks/useAlertSettings.ts",
-   "lines": 192,
+   "lines": 198,
    "exports": [
     "interface AlertSettings",
     "function normalizeStoppedPair",
@@ -113285,7 +113511,7 @@
     },
     {
      "table": "alert_configurations",
-     "op": "insert"
+     "op": "insert,select"
     }
    ],
    "table_cols": {
@@ -113316,6 +113542,9 @@
      "sms_numbers",
      "updated_at",
      "whatsapp_numbers"
+    ],
+    "alert_configurations": [
+     "id"
     ]
    },
    "errors": [
@@ -113502,14 +113731,16 @@
   },
   "src/hooks/useApprovalActions.ts": {
    "path": "src/hooks/useApprovalActions.ts",
-   "lines": 186,
+   "lines": 188,
    "exports": [
     "function useApprovalActions"
    ],
    "errors": [
     "Esta solicitacao ja foi decidida por outro usuario.",
     "Falha ao adicionar à blacklist.",
-    "Falha ao adicionar à whitelist."
+    "Falha ao adicionar à whitelist.",
+    "Falha ao aprovar o motorista. A solicitação continua na fila; tente novamente.",
+    "Falha ao rejeitar o motorista. A solicitação continua na fila; tente novamente."
    ],
    "status_values": [
     {
@@ -113758,7 +113989,7 @@
   },
   "src/hooks/useCommandPaletteSearch.ts": {
    "path": "src/hooks/useCommandPaletteSearch.ts",
-   "lines": 269,
+   "lines": 271,
    "exports": [
     "interface SearchResult",
     "interface RecentSearch",
@@ -114853,7 +115084,7 @@
   },
   "src/hooks/useGeoAdmin.ts": {
    "path": "src/hooks/useGeoAdmin.ts",
-   "lines": 386,
+   "lines": 397,
    "exports": [
     "type GeoProviderName",
     "type GeoSettingProvider",
@@ -115551,7 +115782,7 @@
   },
   "src/hooks/useLalamoveUapi.ts": {
    "path": "src/hooks/useLalamoveUapi.ts",
-   "lines": 509,
+   "lines": 510,
    "exports": [
     "interface UapiEnvelope",
     "interface UapiFreshness",
@@ -118526,7 +118757,7 @@
   },
   "src/hooks/useUserDevices.ts": {
    "path": "src/hooks/useUserDevices.ts",
-   "lines": 115,
+   "lines": 122,
    "exports": [
     "interface UserDevice",
     "function useUserDevices"
@@ -118538,15 +118769,15 @@
     },
     {
      "table": "user_devices",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "user_devices",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "user_devices",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -118633,7 +118864,7 @@
   },
   "src/hooks/useWebAuthn.ts": {
    "path": "src/hooks/useWebAuthn.ts",
-   "lines": 336,
+   "lines": 341,
    "exports": [
     "interface Passkey",
     "function useWebAuthn"
@@ -118645,11 +118876,11 @@
     },
     {
      "table": "user_passkeys",
-     "op": "delete"
+     "op": "delete,select"
     },
     {
      "table": "user_passkeys",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -119053,6 +119284,16 @@
     "cobre os tipos que já existem em produção"
    ]
   },
+  "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx": {
+   "path": "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "E426: alertas so avisam sucesso quando o banco gravou",
+    "com linha gravada avisa sucesso uma vez",
+    "com zero linha (policy barrou) nao avisa sucesso"
+   ]
+  },
   "src/hooks/__tests__/useAlertsUrlState.test.tsx": {
    "path": "src/hooks/__tests__/useAlertsUrlState.test.tsx",
    "lines": 65,
@@ -119067,12 +119308,13 @@
   },
   "src/hooks/__tests__/useApprovalActions.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalActions.test.tsx",
-   "lines": 171,
+   "lines": 183,
    "is_test": true,
    "tests": [
     "etapa 094: decisao da fila de aprovacao",
     "aprovar so afeta a solicitacao ainda pendente",
     "sem segundo fator a tela avisa que falta o 2FA em vez de ",
+    "E018: falha comum em %s aparece na tela",
     "segunda decisao nao sobrescreve: fila ja decidida vira erro tratado",
     "etapa 189: whitelist e blacklist sao reversiveis",
     "blacklist captura o estado do motorista antes de sobrescrever risk_score e risk_level",
@@ -120881,7 +121123,7 @@
   },
   "src/lib/edge-error.ts": {
    "path": "src/lib/edge-error.ts",
-   "lines": 101,
+   "lines": 123,
    "exports": [
     "interface EdgeFieldError",
     "interface EdgeErrorInfo",
@@ -122351,7 +122593,7 @@
   },
   "src/lib/shortcuts.ts": {
    "path": "src/lib/shortcuts.ts",
-   "lines": 144,
+   "lines": 152,
    "exports": [
     "type ShortcutCategory",
     "interface ShortcutEntry",
@@ -122361,10 +122603,9 @@
     "type NavegacaoLetra",
     "const SHORTCUTS",
     "function validarAtalhos",
-    "function destinoDoAtalho"
-   ],
-   "rule_comments": [
-    "* A-FE-03: papel minimo da rota, espelhando o `requiredRole` do App.tsx."
+    "function destinoDoAtalho",
+    "function alcancaDestino",
+    "function atalhoDoDestino"
    ],
    "calc_fns": [
     {
@@ -123830,7 +124071,7 @@
   },
   "src/pages/DashboardRedesigned.tsx": {
    "path": "src/pages/DashboardRedesigned.tsx",
-   "lines": 464,
+   "lines": 471,
    "exports": [
     "function DashboardRedesigned"
    ],
@@ -123844,6 +124085,9 @@
    "errors": [
     "Métricas indisponíveis: ${kpisComFalhaChave}",
     "Não foi possível carregar as métricas do dashboard"
+   ],
+   "role_checks": [
+    "operator"
    ]
   },
   "src/pages/DeliveryMetricsPage.tsx": {
@@ -124167,7 +124411,7 @@
   },
   "src/pages/MapsSettingsPage.tsx": {
    "path": "src/pages/MapsSettingsPage.tsx",
-   "lines": 458,
+   "lines": 465,
    "exports": [
     "function MapsSettingsPage"
    ],
@@ -124679,9 +124923,12 @@
   },
   "src/pages/UnauthorizedPage.tsx": {
    "path": "src/pages/UnauthorizedPage.tsx",
-   "lines": 94,
+   "lines": 100,
    "exports": [
     "function UnauthorizedPage"
+   ],
+   "env": [
+    "VITE_ACCESS_REQUEST_EMAIL"
    ],
    "navigates": [
     "/"
@@ -124706,7 +124953,7 @@
   },
   "src/pages/WebhooksPage.tsx": {
    "path": "src/pages/WebhooksPage.tsx",
-   "lines": 492,
+   "lines": 496,
    "exports": [
     "function WebhooksPage"
    ],
@@ -124743,11 +124990,12 @@
   },
   "src/pages/geo-ip-aviso.test.ts": {
    "path": "src/pages/geo-ip-aviso.test.ts",
-   "lines": 41,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "telas de IP/geobloqueio nao prometem protecao inexistente",
-    "GeoBlockingPage avisa que a lista ainda nao e aplicada",
+    "GeoBlockingPage diz o alcance real (criar e avaliar entregas)",
+    "GeoBlockingPage nao afirma mais que nenhum ponto consulta a lista",
     "GeoBlockingPage nao afirma bloqueio automatico global",
     "IPWhitelistPage nao afirma que os IPs listados tem acesso permitido",
     "as telas continuam cadastrando (a lista nao foi removida)"
@@ -127182,7 +127430,7 @@
   },
   "src/services/ipWhitelist.ts": {
    "path": "src/services/ipWhitelist.ts",
-   "lines": 49,
+   "lines": 57,
    "exports": [
     "interface IPWhitelistEntry",
     "function listIpWhitelist",
@@ -127201,7 +127449,7 @@
     },
     {
      "table": "ip_whitelist",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "ip_whitelist",
@@ -135575,7 +135823,7 @@
   },
   "supabase/functions/lalamove-api/corpoRequisicao.test.ts": {
    "path": "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
-   "lines": 109,
+   "lines": 141,
    "is_test": true,
    "doc": "Item 123 (AT-05): o corpo enviado a Lalamove passa a ter teste proprio. Antes a montagem morava dentro do `index.ts` e um campo errado so aparecia em producao. Asserts byte a byte contra a forma que a API v3 documenta.",
    "tests": [
@@ -135583,12 +135831,14 @@
     "123: cotacao com agendamento, rota otimizada, extras e item",
     "123: sem extra limpo, specialRequests nao vai no corpo (nem como lista vazia)",
     "123: pedido minimo manda so quotationId, sender e recipients",
-    "123: pedido com POD e metadata carrega os dois, e isPODEnabled=false tambem vai"
+    "123: pedido com POD carrega isPODEnabled=false e so o internalOrderId em metadata",
+    "E021: metadata com dado interno sai so com internalOrderId",
+    "E021: sem campo permitido, metadata nao vai no corpo"
    ]
   },
   "supabase/functions/lalamove-api/corpoRequisicao.ts": {
    "path": "supabase/functions/lalamove-api/corpoRequisicao.ts",
-   "lines": 73,
+   "lines": 95,
    "exports": [
     "interface CorpoQuotacao",
     "function montarCorpoDeCotacao",
@@ -143072,10 +143322,59 @@
   }
  },
  "git": {
-  "sha": "a459a90e594f0b5af32e5fdf2a74c28c9b132120",
+  "sha": "0ef00f016cc3659688868a9587dca4dc699ef8de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "0ef00f0",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(telas): avisos falsos, falhas escondidas e botões sem efeito (E426) (#1942)",
+    "files": [
+     ".env.example",
+     "docs/LGPD_SISTEMA.md",
+     "inventario/estado/rotas.json",
+     "scripts/ci/exports-sem-uso-baseline.json",
+     "src/__tests__/e426-botoes-sem-efeito.test.tsx",
+     "src/__tests__/e426-reprocessar.test.tsx",
+     "src/__tests__/e426-salvo-so-quando-gravou.test.tsx",
+     "src/components/dashboard/AlertsPanel.tsx",
+     "src/components/dashboard/ApprovalQueue.tsx",
+     "src/components/lalamove/UapiFleetPanel.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/HeaderNotifications.tsx",
+     "src/components/layout/Sidebar.tsx",
+     "src/components/orders/ImportCSVDialog.tsx",
+     "src/components/orders/OrderGeoEvents.tsx",
+     "src/components/orders/orderDetail/ChangeDriverBox.tsx",
+     "src/components/orders/orderDetail/__tests__/consequenciaDestrutiva.test.tsx",
+     "src/components/orders/orderDetail/useOrderActionsController.ts",
+     "src/hooks/__tests__/useAlertSettings.zeroLinha.test.tsx",
+     "src/hooks/__tests__/useApprovalActions.test.tsx",
+     "src/hooks/useAlertConfigurations.ts",
+     "src/hooks/useAlertSettings.ts",
+     "src/hooks/useApprovalActions.ts",
+     "src/hooks/useCommandPaletteSearch.ts",
+     "src/hooks/useGeoAdmin.ts",
+     "src/hooks/useLalamoveUapi.ts",
+     "src/hooks/useUserDevices.ts",
+     "src/hooks/useWebAuthn.ts",
+     "src/lib/edge-error.ts",
+     "src/lib/shortcuts.ts",
+     "src/pages/DashboardRedesigned.tsx",
+     "src/pages/GeoBlockingPage.tsx",
+     "src/pages/IPWhitelistPage.tsx",
+     "src/pages/MapsSettingsPage.tsx",
+     "src/pages/UnauthorizedPage.tsx",
+     "src/pages/WebhooksPage.tsx",
+     "src/pages/geo-ip-aviso.test.ts",
+     "src/services/ipWhitelist.ts",
+     "src/vite-env.d.ts",
+     "supabase/functions/lalamove-api/corpoRequisicao.test.ts",
+     "supabase/functions/lalamove-api/corpoRequisicao.ts"
+    ]
+   },
    {
     "sha": "a459a90",
     "date": "2027-01-02",
@@ -143514,18 +143813,13 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "9daadbc",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(db): visões de paradas e de mensagens para as telas (#1842)",
-    "files": [
-     "supabase/rollbacks/20270110009000_visoes_de_paradas_e_mensagens.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "inventario/estado/rotas.json",
+    9
+   ],
    [
     "scripts/ci/migration-data-futura-baseline.json",
     9
@@ -143535,12 +143829,44 @@
     9
    ],
    [
-    "inventario/estado/rotas.json",
-    8
-   ],
-   [
     "supabase/tests/run.sh",
     7
+   ],
+   [
+    "src/hooks/useAlertConfigurations.ts",
+    3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "scripts/ci/exports-sem-uso-baseline.json",
+    2
+   ],
+   [
+    "src/components/orders/orderDetail/useOrderActionsController.ts",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useApprovalActions.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAlertSettings.ts",
+    2
+   ],
+   [
+    "src/hooks/useApprovalActions.ts",
+    2
+   ],
+   [
+    "src/pages/WebhooksPage.tsx",
+    2
+   ],
+   [
+    "src/vite-env.d.ts",
+    2
    ],
    [
     "graphify-out/GRAPH_REPORT.md",
@@ -143559,10 +143885,6 @@
     2
    ],
    [
-    "src/hooks/useAlertConfigurations.ts",
-    2
-   ],
-   [
     ".github/workflows/e2e-autenticado.yml",
     2
    ],
@@ -143573,38 +143895,6 @@
    [
     "supabase/functions/lalamove-api/index.ts",
     2
-   ],
-   [
-    "supabase/tests/05_policies_rls.sql",
-    2
-   ],
-   [
-    "src/integrations/supabase/types/views.tables.ts",
-    2
-   ],
-   [
-    "supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql",
-    2
-   ],
-   [
-    ".github/workflows/apply-migrations.yml",
-    2
-   ],
-   [
-    "supabase/migrations/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20270110180000_registro_de_acesso_arquiva_antes_de_sair.sql",
-    1
-   ],
-   [
-    "supabase/tests/registro_de_acesso_arquiva.setup.sql",
-    1
-   ],
-   [
-    "supabase/tests/registro_de_acesso_arquiva.test.sql",
-    1
    ]
   ]
  }

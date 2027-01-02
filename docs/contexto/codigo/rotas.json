@@ -6,7 +6,7 @@
   "urls": 56,
   "layouts": 1,
   "itens_menu": 50,
-  "lazy": 68
+  "lazy": 69
  },
  "urls": [
   {
@@ -247,6 +247,7 @@
     "list",
     "listitem",
     "manager",
+    "operator",
     "option",
     "progressbar",
     "radio",
@@ -356,7 +357,7 @@
    "papeis": [
     "heading"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "caminho": "/alerts",
@@ -647,7 +648,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "caminho": "/cache-monitoring",
@@ -1462,7 +1463,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 63
   },
   {
    "caminho": "/job-queue",
@@ -2552,7 +2553,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "caminho": "/rate-limiting",
@@ -2949,7 +2950,7 @@
     "heading",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "caminho": "/settings",
@@ -2992,7 +2993,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "caminho": "/settings/lalamove",
@@ -4537,13 +4538,11 @@
    "destino": "/settings",
    "grupo": null,
    "papel_do_grupo": null,
-   "papeis": [
-    "manager"
-   ],
+   "papeis": [],
    "papeis_nao_resolvidos": null,
    "badge": null,
    "definido_em": "src/lib/shortcuts.ts",
-   "papel_efetivo": "manager",
+   "papel_efetivo": null,
    "resolve_para": "src/pages/SettingsPage.tsx"
   },
   {
@@ -5179,6 +5178,7 @@
   "IPWhitelistPage": "src/pages/IPWhitelistPage.tsx",
   "IncidentsPage": "src/pages/IncidentsPage.tsx",
   "JobQueuePage": "src/pages/JobQueuePage.tsx",
+  "KeyboardShortcutsModal": "src/components/ui/keyboard-shortcuts-modal.tsx",
   "LalamoveOperationsPage": "src/pages/LalamoveOperationsPage.tsx",
   "LalamoveQuotaPage": "src/pages/LalamoveQuotaPage.tsx",
   "LalamoveSettingsPage": "src/pages/LalamoveSettingsPage.tsx",

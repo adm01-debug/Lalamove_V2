@@ -3,7 +3,7 @@
  "format_version": 1,
  "stack": {
   "linguagens": [
-   "TypeScript (1529)",
+   "TypeScript (1533)",
    "SQL (479)",
    "Markdown (195)",
    "JavaScript (172)",
@@ -882,6 +882,7 @@
   "declaradas_no_env_example": [
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
+   "VITE_ACCESS_REQUEST_EMAIL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_REF_PRODUCAO__RAW",
    "VITE_SUPABASE_URL"
@@ -902,6 +903,7 @@
    "DEV",
    "PROD",
    "TZ",
+   "VITE_ACCESS_REQUEST_EMAIL",
    "VITE_GOOGLE_MAPS_BROWSER_KEY",
    "VITE_GOOGLE_MAPS_MAP_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
