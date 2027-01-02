@@ -69,8 +69,8 @@ SELECT pg_temp.avalia('05_sem_coordenada_na_cotacao_fora', 80.00, 'id-05',
   '[]'::jsonb, '{}'::jsonb, 'pendente/regiao/teto=150.00');
 SELECT pg_temp.avalia('05b_uma_parada_dentro_outra_fora', 80.00, 'id-05b',
   '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}},{"coordinates":{"lat":"-25.4284","lng":"-49.2733"}}]'::jsonb, '{}'::jsonb, 'pendente/regiao/teto=150.00');
-SELECT pg_temp.avalia('05d_so_metadata_do_autocomplete_dentro', 80.00, 'id-05d',
-'[{"stopId":"s1"},{"stopId":"s2"}]'::jsonb, '{"pickup":{"lat":-23.5613,"lng":-46.6558},"delivery":{"lat":-23.5505,"lng":-46.6333}}'::jsonb, 'direto/-/teto=150.00');
+SELECT pg_temp.avalia('05d_metadata_do_navegador_nao_libera', 80.00, 'id-05d',
+'[{"stopId":"s1"},{"stopId":"s2"}]'::jsonb, '{"pickup":{"lat":-23.5613,"lng":-46.6558},"delivery":{"lat":-23.5505,"lng":-46.6333}}'::jsonb, 'pendente/regiao/teto=150.00');
 SELECT pg_temp.avalia('05e_so_metadata_fora_da_grandesp', 80.00, 'id-05e',
 '[{"stopId":"s1"},{"stopId":"s2"}]'::jsonb, '{"pickup":{"lat":-25.4284,"lng":-49.2733},"delivery":{"lat":-25.4400,"lng":-49.2800}}'::jsonb, 'pendente/regiao/teto=150.00');
 SELECT pg_temp.avalia('05c_sem_cotacao_valor_zero_recusa', 0, 'id-05c',
@@ -103,6 +103,14 @@ SELECT pg_temp.conta('10e_recusar_exige_2fa', 'ERRO', $$SELECT set_config('reque
 SELECT pg_temp.conta('10f_recusar_com_2fa_grava_motivo', 'recusada/sem verba', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT status || '/' || coalesce(motivo_recusa, '-') FROM public.corrida_recusar((SELECT id FROM public.corrida_aprovacoes WHERE idempotencia_key = 'id-03'), 'sem verba', NULL)$$);
 SELECT pg_temp.avalia('10g_recusada_devolve_recusada', 80.00, 'id-03',
   '[{"coordinates":{"lat":"-25.4284","lng":"-49.2733"}}]'::jsonb, '{}'::jsonb, 'recusada/regiao/teto=150.00');
+
+\echo '-- caso 10h-10l: identidade de quem decide, devolucao e corrida nova apos consumo'
+SELECT pg_temp.conta('10h_operador_nao_se_passa_por_gerente', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa03","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT status FROM public.corrida_aprovar((SELECT '00000000-0000-0000-0000-000000000000'::uuid), '00000000-0000-0000-0000-00000000aa02')$$);
+SELECT pg_temp.conta('10i_operador_nao_aprova_pendencia_alheia', 'pendente', $$DO $d$ BEGIN PERFORM set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa03","aal":"aal2","role":"authenticated"}', true); PERFORM public.corrida_aprovar((SELECT id FROM public.corrida_aprovacoes WHERE idempotencia_key = 'id-05b'), '00000000-0000-0000-0000-00000000aa02'); EXCEPTION WHEN insufficient_privilege THEN NULL; END $d$; SELECT status FROM public.corrida_aprovacoes WHERE idempotencia_key = 'id-05b'$$);
+SELECT pg_temp.avalia('10j_consumida_pede_nova_aprovacao', 150.01, 'id-02',
+  '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}}]'::jsonb, '{}'::jsonb, 'pendente/valor/teto=150.00');
+SELECT pg_temp.conta('10k_devolve_consumida_sem_pedido', 'true', $$SELECT public.corrida_devolver_aprovacao((SELECT id FROM public.corrida_aprovacoes WHERE idempotencia_key = 'id-02' AND status = 'consumida'))::text$$);
+SELECT pg_temp.conta('10l_devolvida_volta_aprovada', '1', $$SELECT count(*)::text FROM public.corrida_aprovacoes WHERE idempotencia_key = 'id-02' AND status = 'aprovada'$$);
 
 \echo '-- casos 11 e 12: teto editavel - valor invalido recusa, quem muda fica no historico'
 SELECT pg_temp.conta('11a_teto_negativo_recusado', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT public.corrida_definir_teto(-1, 'teste')::text$$);

@@ -25,6 +25,7 @@ import {
 import { getSchema } from "../_shared/schemas.ts";
 import { trackContractUsage } from "../_shared/telemetry.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { recusaDefinitiva, travaDoTeto } from "./tetoDaCorrida.ts";
 import { recordQueryTelemetry } from "../_shared/queryTelemetry.ts";
 
 import { corsFor } from "../_shared/cors.ts";
@@ -1688,85 +1689,31 @@ serve(async (req) => {
           }
         }
 
-        let linhaAprovacao: string | null = null;
-        // E407 (DD-13): ate o teto e dentro da Grande SP, a corrida sai sem
-        // aprovacao. Acima do teto ou fora da regiao, ela NAO pode ser criada
-        // aqui: fica pendente ate a Coordenacao de Logistica (manager, 2o fator)
-        // aprovar. A trava mora antes do createOrder — nada e chamado na
-        // Lalamove enquanto o valor estiver acima do teto.
-        //
-        // O valor e o da cotacao que a Lalamove devolveu (fonte da verdade do
-        // preco), nunca o que o navegador informou. A regiao e decidida pela
-        // coordenada das paradas: a da cotacao quando existe, senao a que a
-        // tela capturou no autocomplete (metadata). Sem coordenada nao ha como
-        // afirmar que e Grande SP — a corrida fica pendente.
-        {
-          const precoCotado = Number(cotacaoDados?.priceBreakdown && (cotacaoDados.priceBreakdown as Record<string, string>).total);
-          if (!cotacaoDados || !Number.isFinite(precoCotado) || precoCotado <= 0) {
-            return jsonResponse({
-              error: 'Nao foi possivel confirmar o valor da corrida antes de cria-la. Cote novamente.',
-              code: 'COTACAO_INVALIDA_PARA_TETO',
-            }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-          }
+        // E407: telefone invalido barra antes de consumir uma aprovacao.
+        const pedido = body as unknown as OrderRequest;
+        assertE164(pedido.sender?.phone, 'sender');
+        pedido.recipients?.forEach((r, i) => assertE164(r?.phone, `recipients[${i}]`));
 
-          const { data: decisao, error: erroTeto } = await supabase.rpc('corrida_avaliar_teto', {
-            p_valor: precoCotado,
-            p_idempotencia: effectiveQuotationId ?? (cotacaoDados.quotationId as string | undefined) ?? null,
-            p_quotation_id: effectiveQuotationId ?? null,
-            p_stops: (cotacaoDados.stops as unknown[]) ?? [],
-            p_stops_metadata: {
-              pickup: ((body as Record<string, unknown>).metadata as Record<string, unknown> | undefined)?.pickupAddressComponents ?? null,
-              delivery: ((body as Record<string, unknown>).metadata as Record<string, unknown> | undefined)?.deliveryAddressComponents ?? null,
-            },
-          });
-          const linha = Array.isArray(decisao) ? (decisao[0] as Record<string, unknown> | undefined) : (decisao as Record<string, unknown> | null);
-          if (erroTeto || !linha || typeof linha.status !== 'string') {
-            logger.error('[lalamove-api] Trava do teto da corrida indisponivel', { erro: erroTeto?.message ?? null });
-            return jsonResponse({
-              error: 'Nao foi possivel aplicar a regra do teto da corrida agora. Tente novamente em instantes.',
-              code: 'TETO_INDISPONIVEL',
-            }, 503, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-          }
-
-          if (linha.status === 'pendente' || linha.status === 'recusada') {
-            return jsonResponse({
-              error: linha.motivo_descricao ?? 'Corrida aguardando aprovacao da Coordenacao de Logistica.',
-              code: 'CORRIDA_AGUARDANDO_APROVACAO',
-              aprovacaoId: linha.aprovacao_id ?? null,
-              status: linha.status,
-              motivo: linha.motivo ?? null,
-              valor: linha.valor ?? precoCotado,
-              teto: linha.teto ?? null,
-            }, 202, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-          }
-          // A corrida aprovada so pode nascer UMA vez: consome a aprovacao no banco
-          // (atualiza onde status='aprovada') antes de chamar a Lalamove. Duas chamadas
-          // simultaneas do mesmo pedido: so uma consome; a outra recebe 409 e nao cobra.
-          if ((linha.status === 'aprovada' || linha.status === 'consumida') && linha.aprovacao_id) {
-            const { data: consumo, error: erroConsumo } = await supabase.rpc('corrida_consumir_aprovacao_para_criar', {
-              p_aprovacao_id: linha.aprovacao_id,
-              p_valor: precoCotado,
-            });
-            const r = Array.isArray(consumo) ? (consumo[0] as Record<string, unknown> | undefined) : (consumo as Record<string, unknown> | null);
-            if (erroConsumo || !r) {
-              logger.error('[lalamove-api] Falha ao consumir aprovacao da corrida', { erro: erroConsumo?.message ?? null });
-              return jsonResponse({
-                error: 'Nao foi possivel confirmar a aprovacao da corrida agora. Tente novamente.',
-                code: 'TETO_INDISPONIVEL',
-              }, 503, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-            }
-            if (r.resultado !== 'ok') {
-              return jsonResponse({
-                error: 'Esta corrida ja foi aprovada e criada em outra chamada.',
-                code: 'APROVACAO_JA_CONSUMIDA',
-              }, 409, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
-            }
-            linhaAprovacao = String(linha.aprovacao_id);
-          }
+        // E407 (DD-13): acima do teto ou fora da Grande SP, nada e chamado na
+        // Lalamove ate a Coordenacao de Logistica aprovar (ver tetoDaCorrida.ts).
+        const solicitante = await supabase.auth.getUser((req.headers.get('Authorization') ?? '').replace('Bearer ', ''));
+        const trava = await travaDoTeto(supabase, {
+          cotacao: cotacaoDados,
+          quotationId: effectiveQuotationId ?? null,
+          solicitanteId: solicitante.data?.user?.id ?? null,
+          scheduleAt: ((body as Record<string, unknown>).scheduleAt as string | undefined) ?? null,
+          metadata: (body as Record<string, unknown>).metadata as Record<string, unknown> | undefined,
+        });
+        if (!trava.liberada) {
+          return jsonResponse(trava.corpo, trava.http, { ...corsFor(req), 'Content-Type': 'application/json' }, resolveContractVersion(req));
         }
-
+        const linhaAprovacao = trava.aprovacaoId;
 
         result = await createOrder({ ...(body as unknown as OrderRequest), quotationId: effectiveQuotationId });
+        if (linhaAprovacao && recusaDefinitiva(result)) {
+          const { error: devolucaoError } = await supabase.rpc('corrida_devolver_aprovacao', { p_id: linhaAprovacao });
+          if (devolucaoError) logger.warn('[lalamove-api] Aprovacao da corrida nao devolvida:', devolucaoError.message);
+        }
         if (result.data && !result.error) {
           const orderData = (result.data as Record<string, unknown>).data as Record<string, unknown>;
           const priceBreakdown = orderData.priceBreakdown as Record<string, string> | undefined;
@@ -1827,11 +1774,11 @@ serve(async (req) => {
               : null,
           }).select('id').single();
           // E407: corrida que passou por aprovacao fica ligada a pendencia que a liberou.
-          if (insertedOrder?.id && (linhaAprovacao as string | null)) {
+          if (insertedOrder?.id && linhaAprovacao) {
             const { error: vinculoError } = await supabase
               .from('corrida_aprovacoes')
               .update({ order_id: insertedOrder.id as string })
-              .eq('id', linhaAprovacao as string);
+              .eq('id', linhaAprovacao);
             if (vinculoError) {
               logger.warn('[lalamove-api] Aprovacao da corrida nao vinculada ao pedido:', vinculoError.message);
             }
