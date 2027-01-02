@@ -270,6 +270,8 @@ Uso e tamanho em `stats.md`.
 | public.pedido_telefones_digitados | pedido_telefones_digitados_por_pedido | btree | order_id, papel, stop_index, id | não | sim |  |
 | public.permissions | permissions_name_key | btree | name | sim | sim |  |
 | public.permissions | permissions_pkey | btree | id | sim | sim |  |
+| public.promo_corrida_do_loggi | promo_corrida_do_loggi_order_unico | btree | lalamove_order_id | sim | sim | `(lalamove_order_id IS NOT NULL)` |
+| public.promo_corrida_do_loggi | promo_corrida_do_loggi_pkey | btree | loggi_corrida_id | sim | sim |  |
 | public.query_telemetry | idx_query_telemetry_created_at | btree | created_at | não | sim |  |
 | public.query_telemetry | idx_query_telemetry_errors | btree | created_at | não | sim | `(severity = 'error'::text)` |
 | public.query_telemetry | idx_query_telemetry_operation_created | btree | operation, created_at | não | sim |  |
@@ -282,6 +284,7 @@ Uso e tamanho em `stats.md`.
 | public.rate_limit_logs | idx_rate_limit_logs_ip_created | btree | ip_address, created_at | não | sim |  |
 | public.rate_limit_logs | rate_limit_logs_pkey | btree | id | sim | sim |  |
 | public.region_cache | region_cache_pkey | btree | coord_key | sim | sim |  |
+| public.registros_arquivados | registros_arquivados_pkey | btree | id | sim | sim |  |
 | public.report_presets | idx_report_presets_user_id | btree | user_id | não | sim |  |
 | public.report_presets | report_presets_pkey | btree | id | sim | sim |  |
 | public.report_presets | report_presets_user_id_name_key | btree | user_id, name | sim | sim |  |

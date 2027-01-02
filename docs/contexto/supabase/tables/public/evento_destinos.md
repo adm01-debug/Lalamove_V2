@@ -1,5 +1,7 @@
 # public.evento_destinos
 
+> Destinos do barramento. corrida.status e assinado por loggi e champions: insert into public.evento_destinos (nome, url, tipos, segredo_env, nome_chave, ativo, max_tentativas) values ('loggi', '<url do recebedor do Loggi>', array['corrida.status'], 'PROMO_EVENTOS_HMAC_LOGGI', 'ativa', true, 8) on conflict (nome) do update set url = excluded.url, ativo = true;
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

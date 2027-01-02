@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 1 |
 | realtime (publication) | sim |
 | replica identity | full |
 | vem de extensão | não |
@@ -49,16 +49,6 @@
 
 ## Policies (RLS)
 
-### `Admins can delete order_replacements`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| WITH CHECK |  |
-
 ### `Admins managers can view order_replacements`
 
 | campo | valor |
@@ -79,5 +69,17 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| created_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| new_lalamove_id | authenticated | SELECT |
+| order_id | authenticated | SELECT |
+| previous_lalamove_id | authenticated | SELECT |
+| reason | authenticated | SELECT |

@@ -8,13 +8,11 @@ DECLARE
   v_driver_id uuid;
   v_linhas integer;
 BEGIN
-  IF auth.uid() IS NULL THEN
-    RAISE EXCEPTION 'classificacao exige usuario autenticado' USING ERRCODE = '42501';
-  END IF;
+  PERFORM public.exigir_papel_de_aprovacao();
 
-  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
-       OR public.has_role(auth.uid(), 'manager'::public.app_role)) THEN
-    RAISE EXCEPTION 'classificacao de motorista exige papel admin ou manager'
+  -- E166: a mesma escrita exige segundo fator (login com 2FA).
+  IF NOT public.current_aal2() THEN
+    RAISE EXCEPTION 'classificacao de motorista exige segundo fator (2FA)'
       USING ERRCODE = '42501';
   END IF;
 

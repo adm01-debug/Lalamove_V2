@@ -31,3 +31,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 77 | limpar_desafios_de_passkey_vencidos | `40 3 * * *` | sim | postgres | postgres | `SELECT public.limpar_desafios_de_passkey_vencidos();` |
 | 81 | ui-navigation-retencao | `40 4 * * *` | não | postgres | postgres | `SELECT public.limpar_eventos_de_navegacao_antigos()` |
 | 82 | navegacao-alerta-regressao | `0 11 * * 1` | sim | postgres | postgres | `SELECT public.navegacao_regressao()` |
+| 83 | promo-eventos-despachante-1min | `* * * * *` | sim | postgres | postgres | `select public.eventos_invoke_despachante()` |

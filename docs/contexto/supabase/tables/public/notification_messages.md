@@ -122,5 +122,42 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| alert_id | authenticated | INSERT, SELECT, UPDATE |
+| attempt | authenticated | INSERT, SELECT, UPDATE |
+| body_preview | authenticated | INSERT, SELECT, UPDATE |
+| channel | authenticated | INSERT, SELECT, UPDATE |
+| client_message_id | authenticated | INSERT, SELECT, UPDATE |
+| cost_cents | authenticated | INSERT, SELECT, UPDATE |
+| created_at | authenticated | INSERT, SELECT, UPDATE |
+| delivered_at | authenticated | INSERT, SELECT, UPDATE |
+| direction | authenticated | INSERT, SELECT, UPDATE |
+| driver_id | authenticated | INSERT, SELECT, UPDATE |
+| error_code | authenticated | INSERT, SELECT, UPDATE |
+| event | authenticated | INSERT, SELECT, UPDATE |
+| expires_at | authenticated | INSERT, SELECT, UPDATE |
+| failed_at | authenticated | INSERT, SELECT, UPDATE |
+| fallback_of | authenticated | INSERT, SELECT, UPDATE |
+| id | authenticated | INSERT, SELECT, UPDATE |
+| metadata | authenticated | INSERT, SELECT, UPDATE |
+| occurred_at | authenticated | INSERT, SELECT, UPDATE |
+| order_id | authenticated | INSERT, SELECT, UPDATE |
+| provider | authenticated | INSERT, SELECT, UPDATE |
+| provider_message_id | authenticated | INSERT, SELECT, UPDATE |
+| provider_sequence | authenticated | INSERT, SELECT, UPDATE |
+| read_at | authenticated | INSERT, SELECT, UPDATE |
+| recipient_phone | authenticated | INSERT, UPDATE |
+| role | authenticated | INSERT, SELECT, UPDATE |
+| segments | authenticated | INSERT, SELECT, UPDATE |
+| sent_at | authenticated | INSERT, SELECT, UPDATE |
+| status | authenticated | INSERT, SELECT, UPDATE |
+| stop_id | authenticated | INSERT, SELECT, UPDATE |
+| template_key | authenticated | INSERT, SELECT, UPDATE |
+| template_version | authenticated | INSERT, SELECT, UPDATE |
+| updated_at | authenticated | INSERT, SELECT, UPDATE |

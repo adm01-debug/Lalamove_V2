@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -81,16 +81,6 @@
 
 ## Policies (RLS)
 
-### `Admins can delete alert configs`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())` |
-| WITH CHECK |  |
-
 ### `Admins managers can view alert configs`
 
 | campo | valor |
@@ -133,5 +123,45 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| alert_type | authenticated | SELECT |
+| channel | authenticated | SELECT |
+| conditions | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| created_by | authenticated | SELECT |
+| dedup_window_seconds | authenticated | SELECT |
+| email_addresses | authenticated | SELECT |
+| escalation_after_seconds | authenticated | SELECT |
+| escalation_email_addresses | authenticated | SELECT |
+| escalation_enabled | authenticated | SELECT |
+| escalation_slack_channels | authenticated | SELECT |
+| escalation_whatsapp_numbers | authenticated | SELECT |
+| fallback_channel | authenticated | SELECT |
+| fallback_recipients | authenticated | SELECT |
+| id | authenticated | SELECT |
+| is_enabled | authenticated | SELECT |
+| message_template | authenticated | SELECT |
+| min_interval_seconds | authenticated | SELECT |
+| n8n_webhook_url | authenticated | SELECT |
+| name | authenticated | SELECT |
+| notify_email | authenticated | SELECT |
+| notify_n8n_webhook | authenticated | SELECT |
+| notify_slack | authenticated | SELECT |
+| notify_sms | authenticated | SELECT |
+| notify_whatsapp | authenticated | SELECT |
+| notify_zapp_group | authenticated | SELECT |
+| notify_zapp_message | authenticated | SELECT |
+| recipients | authenticated | SELECT |
+| slack_channels | authenticated | SELECT |
+| sms_numbers | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| whatsapp_numbers | authenticated | SELECT |
+| zapp_group_jids | authenticated | SELECT |
+| zapp_recipients | authenticated | SELECT |

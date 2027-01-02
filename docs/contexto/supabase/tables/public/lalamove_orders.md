@@ -140,6 +140,7 @@
 | public.lalamove_stops | lalamove_stops_order_id_fkey | order_id | CASCADE |
 | public.order_geo_events | order_geo_events_order_id_fkey | order_id | CASCADE |
 | public.pedido_telefones_digitados | pedido_telefones_digitados_order_id_fkey | order_id | RESTRICT |
+| public.promo_corrida_do_loggi | promo_corrida_do_loggi_lalamove_order_id_fkey | lalamove_order_id | SET NULL |
 | public.tracking_events | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_default | tracking_events_order_id_fkey | order_id | CASCADE |
 | public.tracking_events_y2026m06 | tracking_events_order_id_fkey | order_id | CASCADE |
@@ -247,7 +248,7 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 
 

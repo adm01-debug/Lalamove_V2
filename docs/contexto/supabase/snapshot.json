@@ -2,9 +2,7 @@
   "api": {
     "enabled": false
   },
-  "carried": [
-    "grants"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -14907,6 +14905,266 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "loggi_corrida_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "lalamove_order_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "loggi_coleta_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "loggi_entrega_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "champions_pedido_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_maximo",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedida_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedida_pelo_evento",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_em",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'evento'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_por",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_erro",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizada_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "loggi_corrida_id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "valor_maximo",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "numeric(12,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedida_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criada_por",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_erro",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "promo_corridas_a_vincular",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -15267,6 +15525,84 @@
         "position": 4,
         "schema": "public",
         "table": "region_cache",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "registro",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "registros_arquivados",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "registros_arquivados",
         "type": "timestamp with time zone"
       },
       {
@@ -19687,9 +20023,9 @@
           "owner_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
         "name": "contacts_owner_id_fkey",
-        "on_delete": "CASCADE",
+        "on_delete": "RESTRICT",
         "on_update": "NO ACTION",
         "ref_columns": [
           "id"
@@ -23652,6 +23988,76 @@
       },
       {
         "columns": [
+          "loggi_corrida_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (loggi_corrida_id = btrim(loggi_corrida_id) AND length(loggi_corrida_id) >= 1 AND length(loggi_corrida_id) <= 200)",
+        "name": "promo_corrida_do_loggi_chave",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "lalamove_order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (lalamove_order_id) REFERENCES lalamove_orders(id) ON DELETE SET NULL",
+        "name": "promo_corrida_do_loggi_lalamove_order_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "lalamove_orders",
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "loggi_corrida_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (loggi_corrida_id)",
+        "name": "promo_corrida_do_loggi_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo IS NULL OR (tipo = ANY (ARRAY['coleta'::text, 'entrega'::text, 'devolucao'::text, 'transferencia'::text])))",
+        "name": "promo_corrida_do_loggi_tipo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -23732,6 +24138,23 @@
         "ref_table": null,
         "schema": "public",
         "table": "region_cache",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "registros_arquivados_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "registros_arquivados",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -26008,6 +26431,15 @@
           "jobname": "navegacao-alerta-regressao",
           "schedule": "0 11 * * 1",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.eventos_invoke_despachante()",
+          "database": "postgres",
+          "jobid": 83,
+          "jobname": "promo-eventos-despachante-1min",
+          "schedule": "* * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -26425,7 +26857,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "eb8302723c35f509",
+        "definition_sha": "257d26dc9b8baf0f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -26433,6 +26865,45 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "aprovar_motorista_da_fila",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tabela text, p_chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/lib/arquivar.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "f5c2c819929423f0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "arquivar_registro",
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
@@ -26847,7 +27318,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a82b8ace2ab21fdd",
+        "definition_sha": "0bf74f1f0f66ddeb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -27307,6 +27778,14 @@
               "hits": 12
             },
             {
+              "file": "supabase/migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+              "hits": 4
+            },
+            {
               "file": "supabase/migrations/20270104000200_recupera_rpcs_aplicadas_sem_migration.sql",
               "hits": 3
             },
@@ -27325,14 +27804,26 @@
             {
               "file": "supabase/migrations/20270110009500_telefone_digitado_fica_no_pedido.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.admin_assign_user_role",
             "public.admin_list_user_roles",
-            "public.admin_revoke_user_role"
+            "public.admin_revoke_user_role",
+            "public.aprovar_motorista_da_fila",
+            "public.arquivar_registro",
+            "public.classificar_motorista_da_fila",
+            "public.rejeitar_motorista_da_fila"
           ],
           "triggers": [],
           "views": []
@@ -27845,9 +28336,13 @@
             {
               "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.evento_inbox_ao_receber",
@@ -27863,7 +28358,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5d47d7b583369e87",
+        "definition_sha": "2bdb9bdea98769cc",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -28003,6 +28498,43 @@
         "name": "eventos_finalizar",
         "owner": "postgres",
         "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "83:promo-eventos-despachante-1min"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5a07c28f352b6164",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_invoke_despachante",
+        "owner": "postgres",
+        "returns": "bigint",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -28378,17 +28910,66 @@
         "volatility": "stable"
       },
       {
+        "args": "p_evento_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226203000_barramento_kit_eventos_0230.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.evento_inbox_processar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4ce6e1db8547c213",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_tratador_do_sistema",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
+            {
+              "file": "supabase/migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql",
+              "hits": 4
+            },
             {
               "file": "supabase/migrations/20270104000000_aprovacao_motorista_exige_papel.sql",
               "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.aprovar_motorista_da_fila",
+            "public.classificar_motorista_da_fila",
+            "public.rejeitar_motorista_da_fila"
+          ],
           "triggers": [],
           "views": []
         },
@@ -29690,16 +30271,15 @@
               "hits": 1
             }
           ],
-          "code_total_files": 102,
+          "code_total_files": 107,
           "cron": [],
           "db": [
             "public.acknowledge_alert",
             "public.admin_assign_user_role",
             "public.admin_list_user_roles",
             "public.admin_revoke_user_role",
-            "public.aprovar_motorista_da_fila",
+            "public.arquivar_registro",
             "public.can_run_db_diagnostics",
-            "public.classificar_motorista_da_fila",
             "public.delivery_metrics_manager",
             "public.driver_stats_manager",
             "public.enfileirar_job",
@@ -29722,7 +30302,6 @@
             "public.navegacao_visao_geral",
             "public.navegacao_wizard_funil",
             "public.refresh_cache_view",
-            "public.rejeitar_motorista_da_fila",
             "public.retry_job",
             "public.web_vitals_resumo"
           ],
@@ -29734,7 +30313,8 @@
             "public.lalamove_stops_operator_view",
             "public.notification_messages_operator_view",
             "public.orders_operator_view",
-            "public.orders_safe_view"
+            "public.orders_safe_view",
+            "public.promo_corridas_a_vincular"
           ]
         },
         "comment": null,
@@ -30781,9 +31361,13 @@
             {
               "file": "supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270110160000_cadastros_externos_e_mascara_nova.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.mascarar_telefones_json"
@@ -30802,7 +31386,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ee23ee7981a75156",
+        "definition_sha": "0877a5a0b6bcf204",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -31826,6 +32410,117 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_lalamove_order_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/pedidoCorrida.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3b7fa345544bd4b1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "promo_corrida_do_loggi_motorista",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_ids jsonb, p_dados jsonb, p_evento_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.eventos_tratador_do_sistema"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E284: recebe corrida.solicitada do Loggi uma vez por loggi_corrida_id. Chamada pela edge eventos-inbox quando o tipo chega.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2a1442b6d5f3f619",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "promo_corrida_do_loggi_receber",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_loggi_corrida_id text, p_lalamove_order_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0c2e3e9ea03a29ab",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "promo_corrida_do_loggi_vincular",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -32271,7 +32966,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e92784224fbfde17",
+        "definition_sha": "ebd3387b1cf708a7",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -33091,6 +33786,244 @@
     "grants": {
       "columns": [
         {
+          "column": "alert_type",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "channel",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "conditions",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "created_by",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "dedup_window_seconds",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "email_addresses",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "escalation_after_seconds",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "escalation_email_addresses",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "escalation_enabled",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "escalation_slack_channels",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "escalation_whatsapp_numbers",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "fallback_channel",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "fallback_recipients",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "is_enabled",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "message_template",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "min_interval_seconds",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "n8n_webhook_url",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "name",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_email",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_n8n_webhook",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_slack",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_sms",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_whatsapp",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_zapp_group",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "notify_zapp_message",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "recipients",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "slack_channels",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "sms_numbers",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "whatsapp_numbers",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "zapp_group_jids",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
+          "column": "zapp_recipients",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations"
+        },
+        {
           "column": "avg_delay_minutes",
           "grantee": "authenticated",
           "privileges": "SELECT",
@@ -33334,6 +34267,48 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "drivers"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
+        },
+        {
+          "column": "new_lalamove_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
+        },
+        {
+          "column": "order_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
+        },
+        {
+          "column": "previous_lalamove_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
+        },
+        {
+          "column": "reason",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "lalamove_order_replacements"
         },
         {
           "column": "actual_delivery",
@@ -33810,6 +34785,461 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "lalamove_orders"
+        },
+        {
+          "column": "address",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "address_components",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "arrived_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "completed_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "contact_name",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "contact_phone",
+          "grantee": "authenticated",
+          "privileges": "INSERT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "geocode_match_confidence",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "geocode_precision",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "latitude",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "longitude",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "order_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "place_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "pod_delivered_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "pod_image_url",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "pod_status",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "remarks",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "stop_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "stop_index",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "lalamove_stops"
+        },
+        {
+          "column": "alert_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "attempt",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "body_preview",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "channel",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "client_message_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "cost_cents",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "delivered_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "direction",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "driver_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "error_code",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "event",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "expires_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "failed_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "fallback_of",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "metadata",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "occurred_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "order_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "provider",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "provider_message_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "provider_sequence",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "read_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "recipient_phone",
+          "grantee": "authenticated",
+          "privileges": "INSERT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "role",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "segments",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "sent_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "status",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "stop_id",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "template_key",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "template_version",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "notification_messages"
+        },
+        {
+          "column": "alert_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "distance_m",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "driver_lat",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "driver_lng",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "eta_min",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "event_type",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "job_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "notification_status",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "notified_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "order_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "stop_index",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
+        },
+        {
+          "column": "triggered_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "order_geo_events"
         }
       ],
       "default_privileges": [
@@ -34162,7 +35592,7 @@
       "tables": [
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "active_tracking"
         },
@@ -34174,7 +35604,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, TRIGGER, UPDATE",
           "schema": "public",
           "table": "alert_configurations"
         },
@@ -34183,6 +35613,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "alert_configurations"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alert_configurations_operator_view"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "alert_configurations_operator_view"
         },
         {
           "grantee": "authenticated",
@@ -34198,7 +35640,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "alerts"
         },
@@ -34210,7 +35652,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, TRIGGER, UPDATE",
           "schema": "public",
           "table": "alerts_sent"
         },
@@ -34219,6 +35661,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "alerts_sent"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "alerts_sent_operator_view"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "alerts_sent_operator_view"
         },
         {
           "grantee": "authenticated",
@@ -34294,7 +35748,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contacts"
         },
@@ -34348,7 +35802,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "driver_approval_queue"
         },
@@ -34360,7 +35814,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "driver_evaluations"
         },
@@ -34372,7 +35826,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "driver_incidents"
         },
@@ -34384,7 +35838,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "driver_locations"
         },
@@ -34396,7 +35850,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, TRIGGER, UPDATE",
           "schema": "public",
           "table": "drivers"
         },
@@ -34426,7 +35880,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "email_verifications"
         },
@@ -34492,7 +35946,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_cargos"
         },
@@ -34504,7 +35958,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_colaboradores"
         },
@@ -34516,7 +35970,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_contatos"
         },
@@ -34528,7 +35982,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_departamentos"
         },
@@ -34540,7 +35994,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_empresas"
         },
@@ -34552,7 +36006,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_fornecedores"
         },
@@ -34564,7 +36018,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "ext_transportadoras"
         },
@@ -34726,7 +36180,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, TRIGGER, UPDATE",
           "schema": "public",
           "table": "lalamove_order_replacements"
         },
@@ -34738,7 +36192,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, TRIGGER, UPDATE",
           "schema": "public",
           "table": "lalamove_orders"
         },
@@ -34786,7 +36240,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "lalamove_status_history"
         },
@@ -34798,7 +36252,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "lalamove_stop_proofs"
         },
@@ -34807,12 +36261,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "lalamove_stop_proofs"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "lalamove_stops"
         },
         {
           "grantee": "service_role",
@@ -34882,7 +36330,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
@@ -34975,12 +36423,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "new_device_alerts"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "notification_messages"
         },
         {
           "grantee": "service_role",
@@ -35002,7 +36444,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "notification_optouts"
         },
@@ -35026,7 +36468,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "order_geo_events"
         },
@@ -35086,7 +36528,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "password_reset_tokens"
         },
@@ -35119,6 +36561,24 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "permissions"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "promo_corrida_do_loggi"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "promo_corridas_a_vincular"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "promo_corridas_a_vincular"
         },
         {
           "grantee": "authenticated",
@@ -35157,6 +36617,12 @@
           "table": "region_cache"
         },
         {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "registros_arquivados"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -35352,6 +36818,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "tracking_events_y2027m03"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tracking_events_y2027m03"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "ui_navigation_events"
         },
         {
@@ -35410,7 +36888,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "vw_cadastros_externos"
         },
@@ -35422,7 +36900,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "vw_colaboradores"
         },
@@ -35458,7 +36936,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "webhook_events"
         },
@@ -39416,6 +40894,34 @@
       },
       {
         "columns": [
+          "lalamove_order_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX promo_corrida_do_loggi_order_unico ON public.promo_corrida_do_loggi USING btree (lalamove_order_id) WHERE (lalamove_order_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "promo_corrida_do_loggi_order_unico",
+        "predicate": "(lalamove_order_id IS NOT NULL)",
+        "schema": "public",
+        "table": "promo_corrida_do_loggi"
+      },
+      {
+        "columns": [
+          "loggi_corrida_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX promo_corrida_do_loggi_pkey ON public.promo_corrida_do_loggi USING btree (loggi_corrida_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "promo_corrida_do_loggi_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "promo_corrida_do_loggi"
+      },
+      {
+        "columns": [
           "created_at"
         ],
         "definition": "CREATE INDEX idx_query_telemetry_created_at ON public.query_telemetry USING btree (created_at DESC)",
@@ -39587,6 +41093,20 @@
         "predicate": null,
         "schema": "public",
         "table": "region_cache"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX registros_arquivados_pkey ON public.registros_arquivados USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "registros_arquivados_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "registros_arquivados"
       },
       {
         "columns": [
@@ -40995,6 +42515,12 @@
         "severity": "ALTA"
       },
       {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.promo_corridas_a_vincular",
+        "severity": "ALTA"
+      },
+      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.bitrix24_legado_arquivado",
@@ -41067,6 +42593,12 @@
         "severity": "MÉDIA"
       },
       {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.promo_corrida_do_loggi",
+        "severity": "MÉDIA"
+      },
+      {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.lalamove_quotations.lalamove_quotations_created_by_fkey",
@@ -41100,12 +42632,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lalamove_orders.Operators can update orders",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.lalamove_stops.Admins can delete stops",
         "severity": "BAIXA"
       },
       {
@@ -42945,6 +44471,21 @@
         "version": "20270101000000"
       },
       {
+        "name": "stops_sem_delete",
+        "statements": null,
+        "version": "20270101120000"
+      },
+      {
+        "name": "segundo_fator_nas_funcoes_de_motorista",
+        "statements": null,
+        "version": "20270101120100"
+      },
+      {
+        "name": "aprovacao_motorista_papel_igual_a_main",
+        "statements": null,
+        "version": "20270101120200"
+      },
+      {
         "name": "performance_por_periodo",
         "statements": 4,
         "statements_sha": "ecdb812acdc98371",
@@ -43114,6 +44655,11 @@
         "version": "20270110017000"
       },
       {
+        "name": "paradas_de_emergencia_das_integracoes",
+        "statements": null,
+        "version": "20270110019000"
+      },
+      {
         "name": "telefone_por_papel_demais_leituras",
         "statements": null,
         "version": "20270110021000"
@@ -43132,21 +44678,29 @@
         "name": "observacoes_das_visoes_mascaradas",
         "statements": null,
         "version": "20270110025000"
+      },
+      {
+        "name": "corrida_loggi_ponta_a_ponta",
+        "statements": null,
+        "version": "20270110026000"
+      },
+      {
+        "name": "stops_sem_select_de_tabela",
+        "statements": null,
+        "version": "20270110026100"
+      },
+      {
+        "name": "cadastros_externos_e_mascara_nova",
+        "statements": null,
+        "version": "20270110160000"
+      },
+      {
+        "name": "nada_de_dado_de_pessoa_se_apaga",
+        "statements": null,
+        "version": "20270110170000"
       }
     ],
     "policies": [
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete tracking",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "active_tracking",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
       {
         "cmd": "SELECT",
         "name": "Authorized roles can view tracking",
@@ -43193,18 +44747,6 @@
         "schema": "public",
         "table": "active_tracking",
         "using": "has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete alert configs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "alert_configurations",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND current_aal2())",
         "with_check": null
       },
       {
@@ -43268,18 +44810,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Managers can delete alerts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "alerts",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
         "cmd": "INSERT",
         "name": "Operators can insert alerts",
         "permissive": "PERMISSIVE",
@@ -43313,18 +44843,6 @@
         "schema": "public",
         "table": "alerts",
         "using": "has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete alerts sent",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "alerts_sent",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -43484,16 +45002,40 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Users manage their own contacts",
+        "cmd": "UPDATE",
+        "name": "Dono altera contato",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "contacts",
         "using": "(( SELECT auth.uid() AS uid) = owner_id)",
         "with_check": "(( SELECT auth.uid() AS uid) = owner_id)"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Dono cria contato",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contacts",
+        "using": null,
+        "with_check": "(( SELECT auth.uid() AS uid) = owner_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Dono le os contatos",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "contacts",
+        "using": "(( SELECT auth.uid() AS uid) = owner_id)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -43528,18 +45070,6 @@
         ],
         "schema": "public",
         "table": "cron_job_logs",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete approvals",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "driver_approval_queue",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
@@ -43592,18 +45122,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete evaluations",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "driver_evaluations",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Authorized roles can view evaluations",
         "permissive": "PERMISSIVE",
@@ -43649,18 +45167,6 @@
         "schema": "public",
         "table": "driver_evaluations",
         "using": "has_role(( SELECT auth.uid() AS uid), 'viewer'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete incidents",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "driver_incidents",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -43714,18 +45220,6 @@
       {
         "cmd": "SELECT",
         "name": "Admins managers can view all locations",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "driver_locations",
-        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Managers can delete driver locations",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -43832,18 +45326,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete verifications",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "email_verifications",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "INSERT",
         "name": "Users can insert own verifications",
         "permissive": "PERMISSIVE",
@@ -43881,86 +45363,86 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Cargos externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_cargos",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Colaboradores externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_colaboradores",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Contatos externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_contatos",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Departamentos externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_departamentos",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Cadastros externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_empresas",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Fornecedores externos: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_fornecedores",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Transportadoras externas: leitura autenticada",
+        "name": "Cadastros externos: administrador e gerente leem",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "ext_transportadoras",
-        "using": "true",
+        "using": "(( SELECT current_aal2() AS current_aal2) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role)))",
         "with_check": null
       },
       {
@@ -44240,18 +45722,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete order_replacements",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_order_replacements",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Admins managers can view order_replacements",
         "permissive": "PERMISSIVE",
@@ -44384,18 +45854,6 @@
         "with_check": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'manager'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'operator'::app_role))"
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete status history",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_status_history",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Authorized roles can view status history",
         "permissive": "PERMISSIVE",
@@ -44444,18 +45902,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete stop_proofs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_stop_proofs",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Admins managers can view stop_proofs",
         "permissive": "PERMISSIVE",
@@ -44501,18 +45947,6 @@
         "schema": "public",
         "table": "lalamove_stop_proofs",
         "using": "has_role(( SELECT auth.uid() AS uid), 'operator'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete stops",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "lalamove_stops",
-        "using": "(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())",
         "with_check": null
       },
       {
@@ -44610,18 +46044,6 @@
         "table": "lalamove_webhook_config",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete login attempts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "login_attempts",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -44912,8 +46334,8 @@
         "with_check": "true"
       },
       {
-        "cmd": "ALL",
-        "name": "admin gerencia opt-outs",
+        "cmd": "UPDATE",
+        "name": "admin altera opt-out",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -44922,6 +46344,30 @@
         "table": "notification_optouts",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "admin cria opt-out",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notification_optouts",
+        "using": null,
+        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "admin le opt-outs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notification_optouts",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -45018,18 +46464,6 @@
         "table": "password_reset_requests",
         "using": null,
         "with_check": "(user_email = (( SELECT users.email\n   FROM auth.users\n  WHERE (users.id = ( SELECT auth.uid() AS uid))))::text)"
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete reset tokens",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "password_reset_tokens",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -45196,6 +46630,18 @@
         ],
         "schema": "public",
         "table": "region_cache",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "service role le o arquivo",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "service_role"
+        ],
+        "schema": "public",
+        "table": "registros_arquivados",
         "using": "true",
         "with_check": null
       },
@@ -45773,18 +47219,6 @@
         "schema": "public",
         "table": "webauthn_challenges",
         "using": "(( SELECT auth.uid() AS uid) = user_id)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete events",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "webhook_events",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
         "with_check": null
       },
       {
@@ -46593,7 +48027,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Destinos do barramento. corrida.status e assinado por loggi e champions: insert into public.evento_destinos (nome, url, tipos, segredo_env, nome_chave, ativo, max_tentativas) values ('loggi', '<url do recebedor do Loggi>', array['corrida.status'], 'PROMO_EVENTOS_HMAC_LOGGI', 'ativa', true, 8) on conflict (nome) do update set url = excluded.url, ativo = true;",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -47403,6 +48837,21 @@
         "schema": "public"
       },
       {
+        "comment": "E284: uma linha por corrida pedida pelo Loggi. lalamove_order_id UNIQUE = o mesmo pedido nao atende duas corridas.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "promo_corrida_do_loggi",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Telemetria de consultas (logica/duracao/erro) para auditoria.",
         "from_extension": false,
         "is_partition": false,
@@ -47438,6 +48887,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "region_cache",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E167: copia integral do que as telas tiraram de uso. So cresce: nao apague.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "registros_arquivados",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -48956,12 +50420,28 @@
       },
       {
         "comment": "Pedido para as telas sem dado de pessoa inteiro; quem consulta precisa de papel (admin, manager, operator, viewer). Manter security_invoker = false e sem SELECT de tabela.",
-        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders t\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role);",
+        "definition": " SELECT id,\n    lalamove_id,\n    status,\n    vehicle_type,\n    customer_name,\n        CASE\n            WHEN has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) THEN customer_phone\n            ELSE '***RESTRITO***'::text\n        END AS customer_phone,\n    pickup_address,\n    delivery_address,\n    total_cost,\n    currency,\n    scheduled_at,\n    estimated_delivery,\n    actual_delivery,\n    driver_id,\n    share_link,\n    tags,\n    metadata,\n    internal_notes,\n    internal_order_id,\n    internal_status,\n    department,\n    cost_center,\n    quotation_id,\n    is_urgent,\n    outcome,\n    delay_minutes,\n    custom_rating,\n    distance_meters,\n    duration_minutes,\n    pickup_latitude,\n    pickup_longitude,\n    delivery_latitude,\n    delivery_longitude,\n    created_at,\n    updated_at\n   FROM lalamove_orders t\n  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);",
         "depends_on": [
           "public.lalamove_orders"
         ],
         "kind": "view",
         "name": "orders_safe_view",
+        "options": [
+          "security_invoker=false"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": "E284: corrida do Loggi que chegou e nao casou com pedido Lalamove. security_invoker=false + WHERE por papel; a tabela base nao tem SELECT para authenticated.",
+        "definition": " SELECT loggi_corrida_id,\n    tipo,\n    valor_maximo,\n    pedida_em,\n    criada_por,\n    ultimo_erro,\n        CASE\n            WHEN lalamove_order_id IS NULL THEN 'sem_pedido_lalamove'::text\n            ELSE 'vinculada'::text\n        END AS situacao\n   FROM promo_corrida_do_loggi c\n  WHERE lalamove_order_id IS NULL AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role));",
+        "depends_on": [
+          "public.promo_corrida_do_loggi"
+        ],
+        "kind": "view",
+        "name": "promo_corridas_a_vincular",
         "options": [
           "security_invoker=false"
         ],
@@ -49008,11 +50488,6 @@
     ],
     "webhooks": []
   },
-  "errors": [
-    {
-      "error": "canceling statement due to statement timeout",
-      "section": "grants"
-    }
-  ],
+  "errors": [],
   "format_version": 2
 }

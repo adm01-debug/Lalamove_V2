@@ -682,7 +682,34 @@ SELECT id,
     created_at,
     updated_at
    FROM lalamove_orders t
-  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role);
+  WHERE has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role) OR has_role(auth.uid(), 'viewer'::app_role);
+```
+
+## public.promo_corridas_a_vincular (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções | security_invoker=false |
+| depende de | public.promo_corrida_do_loggi |
+| populada | n/a |
+| comentário | E284: corrida do Loggi que chegou e nao casou com pedido Lalamove. security_invoker=false + WHERE por papel; a tabela base nao tem SELECT para authenticated. |
+
+
+```sql
+SELECT loggi_corrida_id,
+    tipo,
+    valor_maximo,
+    pedida_em,
+    criada_por,
+    ultimo_erro,
+        CASE
+            WHEN lalamove_order_id IS NULL THEN 'sem_pedido_lalamove'::text
+            ELSE 'vinculada'::text
+        END AS situacao
+   FROM promo_corrida_do_loggi c
+  WHERE lalamove_order_id IS NULL AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role) OR has_role(auth.uid(), 'operator'::app_role));
 ```
 
 ## public.vw_cadastros_externos (view)

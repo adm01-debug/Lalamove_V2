@@ -9,7 +9,7 @@
 | public.alerts | order_id | public.lalamove_orders | id | SET NULL | NO ACTION |
 | public.alerts_sent | alert_id | public.alerts | id | CASCADE | NO ACTION |
 | public.audit_log | user_id | auth.users | id | SET NULL | NO ACTION |
-| public.contacts | owner_id | auth.users | id | CASCADE | NO ACTION |
+| public.contacts | owner_id | auth.users | id | RESTRICT | NO ACTION |
 | public.driver_approval_queue | driver_id | public.drivers | id | CASCADE | NO ACTION |
 | public.driver_approval_queue | order_id | public.lalamove_orders | id | CASCADE | NO ACTION |
 | public.driver_evaluations | driver_id | public.drivers | id | CASCADE | NO ACTION |
@@ -52,6 +52,7 @@
 | public.outbox_entregas | evento_id | public.outbox | evento_id | NO ACTION | NO ACTION |
 | public.password_reset_requests | reviewed_by | auth.users | id | SET NULL | NO ACTION |
 | public.pedido_telefones_digitados | order_id | public.lalamove_orders | id | RESTRICT | NO ACTION |
+| public.promo_corrida_do_loggi | lalamove_order_id | public.lalamove_orders | id | SET NULL | NO ACTION |
 | public.report_presets | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.role_permissions | permission_id | public.permissions | id | CASCADE | NO ACTION |
 | public.tracking_events | driver_id | public.drivers | id | CASCADE | NO ACTION |
@@ -1047,6 +1048,21 @@ erDiagram
         text action
         timestamp_with_time_zone created_at
     }
+    public_promo_corrida_do_loggi {
+        text loggi_corrida_id PK
+        uuid lalamove_order_id FK
+        text loggi_coleta_id
+        text loggi_entrega_id
+        text champions_pedido_id
+        text tipo
+        numeric_12_2_ valor_maximo
+        timestamp_with_time_zone pedida_em
+        uuid pedida_pelo_evento
+        timestamp_with_time_zone criada_em
+        text criada_por
+        text ultimo_erro
+        timestamp_with_time_zone atualizada_em
+    }
     public_query_telemetry {
         uuid id PK
         text operation
@@ -1080,6 +1096,14 @@ erDiagram
         text region
         timestamp_with_time_zone created_at
         timestamp_with_time_zone updated_at
+    }
+    public_registros_arquivados {
+        uuid id PK
+        text tabela
+        text chave
+        jsonb registro
+        uuid arquivado_por
+        timestamp_with_time_zone arquivado_em
     }
     public_report_presets {
         uuid id PK
@@ -1293,6 +1317,7 @@ erDiagram
     public_outbox ||--o{ public_outbox_entregas : "outbox_entregas_evento_id_fkey"
     auth_users ||--o{ public_password_reset_requests : "password_reset_requests_reviewed_by_fkey"
     public_lalamove_orders ||--o{ public_pedido_telefones_digitados : "pedido_telefones_digitados_order_id_fkey"
+    public_lalamove_orders ||--o{ public_promo_corrida_do_loggi : "promo_corrida_do_loggi_lalamove_order_id_fkey"
     auth_users ||--o{ public_report_presets : "report_presets_user_id_fkey"
     public_permissions ||--o{ public_role_permissions : "role_permissions_permission_id_fkey"
     public_drivers ||--o{ public_tracking_events : "tracking_events_driver_id_fkey"

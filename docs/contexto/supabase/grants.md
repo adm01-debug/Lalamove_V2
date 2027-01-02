@@ -1,7 +1,5 @@
 # Grants
 
-> ⚠️ Seção `grants` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 
 Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypass RLS). Grants de sistema (postgres, supabase_*) omitidos.
 
@@ -9,16 +7,20 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | objeto | role | privilégios |
 |---|---|---|
-| public.active_tracking | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.active_tracking | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.active_tracking | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.alert_configurations | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.alert_configurations | authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | public.alert_configurations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.alert_configurations_operator_view | authenticated | SELECT |
+| public.alert_configurations_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.alert_dedup | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.alert_dedup | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.alerts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.alerts | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.alerts_sent | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.alerts_sent | authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | public.alerts_sent | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.alerts_sent_operator_view | authenticated | SELECT |
+| public.alerts_sent_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_log | authenticated | INSERT, SELECT |
 | public.audit_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auth_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -31,7 +33,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.cache_refresh_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cache_status | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cache_status | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.contacts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.contacts | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.contacts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contract_version_usage | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.contract_version_usage | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -40,20 +42,20 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.contratos_produzidos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cron_job_logs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.cron_job_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.driver_approval_queue | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.driver_approval_queue | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.driver_approval_queue | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.driver_evaluations | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.driver_evaluations | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.driver_evaluations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.driver_incidents | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.driver_incidents | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.driver_incidents | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.driver_locations | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.driver_locations | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.driver_locations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.drivers | authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
+| public.drivers | authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | public.drivers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.drivers_safe_view | authenticated | SELECT |
 | public.drivers_safe_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.edge_secrets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.email_verifications | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.email_verifications | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.email_verifications | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_destinos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_fila_motivos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -64,19 +66,19 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.evento_publicacao_falha | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_rota_entrada | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.evento_rota_saude | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_cargos | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_cargos | authenticated | SELECT |
 | public.ext_cargos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_colaboradores | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_colaboradores | authenticated | SELECT |
 | public.ext_colaboradores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_contatos | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_contatos | authenticated | SELECT |
 | public.ext_contatos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_departamentos | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_departamentos | authenticated | SELECT |
 | public.ext_departamentos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_empresas | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_empresas | authenticated | SELECT |
 | public.ext_empresas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_fornecedores | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_fornecedores | authenticated | SELECT |
 | public.ext_fornecedores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.ext_transportadoras | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.ext_transportadoras | authenticated | SELECT |
 | public.ext_transportadoras | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feature_flags | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.feature_flags | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -103,9 +105,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.job_queue_processing_log | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.job_queue_processing_log | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_cotacao_ref | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_order_replacements | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_order_replacements | authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | public.lalamove_order_replacements | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_orders | authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_orders | authenticated | INSERT, REFERENCES, TRIGGER, UPDATE |
 | public.lalamove_orders | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_priority_fee_history | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_priority_fee_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -113,11 +115,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lalamove_quotations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_rate_limits | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_rate_limits | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_status_history | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_status_history | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.lalamove_status_history | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_stop_proofs | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.lalamove_stop_proofs | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.lalamove_stop_proofs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.lalamove_stops | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_stops | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_stops_operator_view | authenticated | SELECT |
 | public.lalamove_stops_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -129,7 +130,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lalamove_uapi_write_queue | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_webhook_config | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.lalamove_webhook_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.login_attempts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.login_attempts | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.login_attempts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.map_settings_overrides | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.map_settings_overrides | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -145,15 +146,14 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.mfa_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.new_device_alerts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.new_device_alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.notification_messages | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_messages | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_messages_operator_view | authenticated | SELECT |
 | public.notification_messages_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.notification_optouts | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.notification_optouts | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.notification_optouts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_routes | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.notification_routes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.order_geo_events | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.order_geo_events | authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | public.order_geo_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.orders_operator_view | authenticated | SELECT |
 | public.orders_operator_view | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -163,18 +163,22 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.outbox_entregas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_requests | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.password_reset_tokens | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.password_reset_tokens | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.password_reset_tokens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pedido_telefones_digitados | authenticated | SELECT |
 | public.pedido_telefones_digitados | service_role | SELECT |
 | public.permissions | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.permissions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.promo_corrida_do_loggi | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.promo_corridas_a_vincular | authenticated | SELECT |
+| public.promo_corridas_a_vincular | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.query_telemetry | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.query_telemetry | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_logs | authenticated | REFERENCES, SELECT, TRIGGER |
 | public.rate_limit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.region_cache | authenticated | INSERT, SELECT |
 | public.region_cache | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.registros_arquivados | service_role | SELECT |
 | public.report_presets | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.report_presets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.risk_rules | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -207,6 +211,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.tracking_events_y2027m01 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tracking_events_y2027m02 | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.tracking_events_y2027m02 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tracking_events_y2027m03 | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tracking_events_y2027m03 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ui_navigation_events | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ui_navigation_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_devices | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -217,15 +223,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_preferences | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_roles | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_roles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_cadastros_externos | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_cadastros_externos | authenticated | SELECT |
 | public.vw_cadastros_externos | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.vw_colaboradores | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.vw_colaboradores | authenticated | SELECT |
 | public.vw_colaboradores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.web_vitals | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.web_vitals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.webauthn_challenges | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.webauthn_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.webhook_events | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.webhook_events | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.webhook_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.bucket_lifecycle_states | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.buckets | anon | DELETE, INSERT, SELECT, UPDATE |
@@ -256,6 +262,40 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | coluna | role | privilégios |
 |---|---|---|
+| public.alert_configurations.alert_type | authenticated | SELECT |
+| public.alert_configurations.channel | authenticated | SELECT |
+| public.alert_configurations.conditions | authenticated | SELECT |
+| public.alert_configurations.created_at | authenticated | SELECT |
+| public.alert_configurations.created_by | authenticated | SELECT |
+| public.alert_configurations.dedup_window_seconds | authenticated | SELECT |
+| public.alert_configurations.email_addresses | authenticated | SELECT |
+| public.alert_configurations.escalation_after_seconds | authenticated | SELECT |
+| public.alert_configurations.escalation_email_addresses | authenticated | SELECT |
+| public.alert_configurations.escalation_enabled | authenticated | SELECT |
+| public.alert_configurations.escalation_slack_channels | authenticated | SELECT |
+| public.alert_configurations.escalation_whatsapp_numbers | authenticated | SELECT |
+| public.alert_configurations.fallback_channel | authenticated | SELECT |
+| public.alert_configurations.fallback_recipients | authenticated | SELECT |
+| public.alert_configurations.id | authenticated | SELECT |
+| public.alert_configurations.is_enabled | authenticated | SELECT |
+| public.alert_configurations.message_template | authenticated | SELECT |
+| public.alert_configurations.min_interval_seconds | authenticated | SELECT |
+| public.alert_configurations.n8n_webhook_url | authenticated | SELECT |
+| public.alert_configurations.name | authenticated | SELECT |
+| public.alert_configurations.notify_email | authenticated | SELECT |
+| public.alert_configurations.notify_n8n_webhook | authenticated | SELECT |
+| public.alert_configurations.notify_slack | authenticated | SELECT |
+| public.alert_configurations.notify_sms | authenticated | SELECT |
+| public.alert_configurations.notify_whatsapp | authenticated | SELECT |
+| public.alert_configurations.notify_zapp_group | authenticated | SELECT |
+| public.alert_configurations.notify_zapp_message | authenticated | SELECT |
+| public.alert_configurations.recipients | authenticated | SELECT |
+| public.alert_configurations.slack_channels | authenticated | SELECT |
+| public.alert_configurations.sms_numbers | authenticated | SELECT |
+| public.alert_configurations.updated_at | authenticated | SELECT |
+| public.alert_configurations.whatsapp_numbers | authenticated | SELECT |
+| public.alert_configurations.zapp_group_jids | authenticated | SELECT |
+| public.alert_configurations.zapp_recipients | authenticated | SELECT |
 | public.drivers.avg_delay_minutes | authenticated | SELECT |
 | public.drivers.blacklist_reason | authenticated | SELECT |
 | public.drivers.blacklisted | authenticated | SELECT |
@@ -291,6 +331,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.drivers.whatsapp_checked_at | authenticated | SELECT |
 | public.drivers.whatsapp_status | authenticated | SELECT |
 | public.drivers.whitelisted | authenticated | SELECT |
+| public.lalamove_order_replacements.created_at | authenticated | SELECT |
+| public.lalamove_order_replacements.id | authenticated | SELECT |
+| public.lalamove_order_replacements.new_lalamove_id | authenticated | SELECT |
+| public.lalamove_order_replacements.order_id | authenticated | SELECT |
+| public.lalamove_order_replacements.previous_lalamove_id | authenticated | SELECT |
+| public.lalamove_order_replacements.reason | authenticated | SELECT |
 | public.lalamove_orders.actual_delivery | authenticated | SELECT |
 | public.lalamove_orders.approach_eta_min | authenticated | SELECT |
 | public.lalamove_orders.approach_radius_m | authenticated | SELECT |
@@ -359,6 +405,71 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.lalamove_orders.total_cost | authenticated | SELECT |
 | public.lalamove_orders.updated_at | authenticated | SELECT |
 | public.lalamove_orders.vehicle_type | authenticated | SELECT |
+| public.lalamove_stops.address | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.address_components | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.arrived_at | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.completed_at | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.contact_name | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.contact_phone | authenticated | INSERT, UPDATE |
+| public.lalamove_stops.created_at | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.geocode_match_confidence | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.geocode_precision | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.id | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.latitude | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.longitude | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.order_id | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.place_id | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.pod_delivered_at | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.pod_image_url | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.pod_status | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.remarks | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.stop_id | authenticated | INSERT, SELECT, UPDATE |
+| public.lalamove_stops.stop_index | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.alert_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.attempt | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.body_preview | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.channel | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.client_message_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.cost_cents | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.created_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.delivered_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.direction | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.driver_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.error_code | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.event | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.expires_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.failed_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.fallback_of | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.metadata | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.occurred_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.order_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.provider | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.provider_message_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.provider_sequence | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.read_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.recipient_phone | authenticated | INSERT, UPDATE |
+| public.notification_messages.role | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.segments | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.sent_at | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.status | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.stop_id | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.template_key | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.template_version | authenticated | INSERT, SELECT, UPDATE |
+| public.notification_messages.updated_at | authenticated | INSERT, SELECT, UPDATE |
+| public.order_geo_events.alert_id | authenticated | SELECT |
+| public.order_geo_events.distance_m | authenticated | SELECT |
+| public.order_geo_events.driver_lat | authenticated | SELECT |
+| public.order_geo_events.driver_lng | authenticated | SELECT |
+| public.order_geo_events.eta_min | authenticated | SELECT |
+| public.order_geo_events.event_type | authenticated | SELECT |
+| public.order_geo_events.id | authenticated | SELECT |
+| public.order_geo_events.job_id | authenticated | SELECT |
+| public.order_geo_events.notification_status | authenticated | SELECT |
+| public.order_geo_events.notified_at | authenticated | SELECT |
+| public.order_geo_events.order_id | authenticated | SELECT |
+| public.order_geo_events.stop_index | authenticated | SELECT |
+| public.order_geo_events.triggered_at | authenticated | SELECT |
 
 
 ## Sequences (roles da API)

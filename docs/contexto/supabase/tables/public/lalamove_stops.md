@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -73,16 +73,6 @@
 
 ## Policies (RLS)
 
-### `Admins can delete stops`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) AND current_aal2())` |
-| WITH CHECK |  |
-
 ### `Admins managers can view all stops`
 
 | campo | valor |
@@ -135,5 +125,30 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| address | authenticated | INSERT, SELECT, UPDATE |
+| address_components | authenticated | INSERT, SELECT, UPDATE |
+| arrived_at | authenticated | INSERT, SELECT, UPDATE |
+| completed_at | authenticated | INSERT, SELECT, UPDATE |
+| contact_name | authenticated | INSERT, SELECT, UPDATE |
+| contact_phone | authenticated | INSERT, UPDATE |
+| created_at | authenticated | INSERT, SELECT, UPDATE |
+| geocode_match_confidence | authenticated | INSERT, SELECT, UPDATE |
+| geocode_precision | authenticated | INSERT, SELECT, UPDATE |
+| id | authenticated | INSERT, SELECT, UPDATE |
+| latitude | authenticated | INSERT, SELECT, UPDATE |
+| longitude | authenticated | INSERT, SELECT, UPDATE |
+| order_id | authenticated | INSERT, SELECT, UPDATE |
+| place_id | authenticated | INSERT, SELECT, UPDATE |
+| pod_delivered_at | authenticated | INSERT, SELECT, UPDATE |
+| pod_image_url | authenticated | INSERT, SELECT, UPDATE |
+| pod_status | authenticated | INSERT, SELECT, UPDATE |
+| remarks | authenticated | INSERT, SELECT, UPDATE |
+| stop_id | authenticated | INSERT, SELECT, UPDATE |
+| stop_index | authenticated | INSERT, SELECT, UPDATE |

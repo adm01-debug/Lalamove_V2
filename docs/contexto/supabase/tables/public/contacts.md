@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -35,7 +35,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | contacts_kind_check | CHECK | `CHECK (kind = ANY (ARRAY['sender'::text, 'recipient'::text, 'both'::text]))` |  |  | sim |
-| contacts_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| contacts_owner_id_fkey | FOREIGN KEY | `FOREIGN KEY (owner_id) REFERENCES auth.users(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | contacts_owner_phone_unique | UNIQUE | `UNIQUE (owner_id, phone_e164)` |  |  | sim |
 | contacts_phone_e164_format | CHECK | `CHECK (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'::text)` |  |  | sim |
 | contacts_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -55,15 +55,35 @@
 
 ## Policies (RLS)
 
-### `Users manage their own contacts`
+### `Dono altera contato`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `(( SELECT auth.uid() AS uid) = owner_id)` |
 | WITH CHECK | `(( SELECT auth.uid() AS uid) = owner_id)` |
+
+### `Dono cria contato`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT auth.uid() AS uid) = owner_id)` |
+
+### `Dono le os contatos`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(( SELECT auth.uid() AS uid) = owner_id)` |
+| WITH CHECK |  |
 
 
 ## Triggers
@@ -77,5 +97,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

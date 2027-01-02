@@ -352,6 +352,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231220000 | [cron_jobs_so_service_role](migrations/20261231220000_cron_jobs_so_service_role.sql) | 10 |
 | 20261231230000 | [alert_configs_select_fechado](migrations/20261231230000_alert_configs_select_fechado.sql) | 0 |
 | 20270101000000 | [retry_job_manager_e_enfileirar](migrations/20270101000000_retry_job_manager_e_enfileirar.sql) | 8 |
+| 20270101120000 | [stops_sem_delete](migrations/20270101120000_stops_sem_delete.sql) | 0 |
+| 20270101120100 | [segundo_fator_nas_funcoes_de_motorista](migrations/20270101120100_segundo_fator_nas_funcoes_de_motorista.sql) | 0 |
+| 20270101120200 | [aprovacao_motorista_papel_igual_a_main](migrations/20270101120200_aprovacao_motorista_papel_igual_a_main.sql) | 0 |
 | 20270103000000 | [performance_por_periodo](migrations/20270103000000_performance_por_periodo.sql) | 4 |
 | 20270104000000 | [aprovacao_motorista_exige_papel](migrations/20270104000000_aprovacao_motorista_exige_papel.sql) | 11 |
 | 20270104000100 | [etapa_do_pedido_grava_prazo](migrations/20270104000100_etapa_do_pedido_grava_prazo.sql) | 8 |
@@ -384,7 +387,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270110009000 | [visoes_de_paradas_e_mensagens](migrations/20270110009000_visoes_de_paradas_e_mensagens.sql) | 0 |
 | 20270110009500 | [telefone_digitado_fica_no_pedido](migrations/20270110009500_telefone_digitado_fica_no_pedido.sql) | 0 |
 | 20270110017000 | [visoes_e_telefone_por_papel](migrations/20270110017000_visoes_e_telefone_por_papel.sql) | 0 |
+| 20270110019000 | [paradas_de_emergencia_das_integracoes](migrations/20270110019000_paradas_de_emergencia_das_integracoes.sql) | 0 |
 | 20270110021000 | [telefone_por_papel_demais_leituras](migrations/20270110021000_telefone_por_papel_demais_leituras.sql) | 0 |
 | 20270110023000 | [telefones_e_visoes_de_operador](migrations/20270110023000_telefones_e_visoes_de_operador.sql) | 0 |
 | 20270110024000 | [alerta_enviado_sem_telefone_cru](migrations/20270110024000_alerta_enviado_sem_telefone_cru.sql) | 0 |
 | 20270110025000 | [observacoes_das_visoes_mascaradas](migrations/20270110025000_observacoes_das_visoes_mascaradas.sql) | 0 |
+| 20270110026000 | [corrida_loggi_ponta_a_ponta](migrations/20270110026000_corrida_loggi_ponta_a_ponta.sql) | 0 |
+| 20270110026100 | [stops_sem_select_de_tabela](migrations/20270110026100_stops_sem_select_de_tabela.sql) | 0 |
+| 20270110160000 | [cadastros_externos_e_mascara_nova](migrations/20270110160000_cadastros_externos_e_mascara_nova.sql) | 0 |
+| 20270110170000 | [nada_de_dado_de_pessoa_se_apaga](migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql) | 0 |

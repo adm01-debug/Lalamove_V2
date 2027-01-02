@@ -77,5 +77,24 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| alert_id | authenticated | SELECT |
+| distance_m | authenticated | SELECT |
+| driver_lat | authenticated | SELECT |
+| driver_lng | authenticated | SELECT |
+| eta_min | authenticated | SELECT |
+| event_type | authenticated | SELECT |
+| id | authenticated | SELECT |
+| job_id | authenticated | SELECT |
+| notification_status | authenticated | SELECT |
+| notified_at | authenticated | SELECT |
+| order_id | authenticated | SELECT |
+| stop_index | authenticated | SELECT |
+| triggered_at | authenticated | SELECT |
