@@ -5,6 +5,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
 import { getHighestRole } from '@/lib/roles';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { AvisoSegundoFator } from '@/components/auth/AvisoSegundoFator';
+import { rotaDeDadoProtegido } from '@/lib/rotaDeDadoProtegido';
 import { SaidaProtegidaProvider } from '@/components/layout/saida-protegida';
 import { VoltarBloqueadoProvider } from '@/components/layout/voltar-bloqueado';
 import { useSaidaProtegida } from '@/components/layout/saida-protegida-contexto';
@@ -340,6 +342,14 @@ function AppLayoutInterno() {
             key={location.pathname}
             className="min-h-full animate-fade-in rota-conteudo"
           >
+            {/* Aviso de segundo fator: so nas telas que leem telefone ou cadastros
+                externos quando a chave estiver ligada; sem ele quem falta
+                cadastrar so descobre na hora do erro. */}
+            {rotaDeDadoProtegido(location.pathname) && (
+              <div className="px-4 pt-4">
+                <AvisoSegundoFator />
+              </div>
+            )}
             <Outlet />
           </div>
         </main>
