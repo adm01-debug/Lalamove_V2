@@ -375,6 +375,13 @@ echo "--- agregados_de_entrega.test.sql"
   cat "$HERE/agregados_de_entrega.test.sql"
 } | run_sql
 
+# Painel de SLA: hora de Brasilia e status "Em entrega", sobre as migrations reais.
+echo "--- sla_metricas.test.sql"
+cat "$HERE/sla_metricas.setup.sql" \
+  "$MIG/20261206200000_sla_metrics_rpc.sql" \
+  "$MIG/20261231163000_sla_em_hora_de_brasilia.sql" \
+  "$HERE/sla_metricas.test.sql" | run_sql
+
 # AT-12: suite negativa de RLS. Roda por ultimo porque liga RLS nas tabelas
 # (05_policies_rls.sql), o que mudaria o resultado dos cenarios acima caso
 # rodasse antes; os cenarios rodam como superusuario e nao sao afetados.
