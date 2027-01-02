@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useActiveAlerts, useAlertActions } from '@/hooks/useActiveAlerts';
+import { usePermissions } from '@/hooks/usePermissions';
 import { getSeverityConfig } from './header/header-utils';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -20,14 +21,19 @@ export function HeaderNotifications() {
   const { data: alerts = [], isLoading: alertsLoading } = useActiveAlerts();
   const { dismissMutation, restoreMutation, markAsReadMutation, markAsUnreadMutation } = useAlertActions();
 
+  // E012: dispensar exige operador, como no painel inicial.
+  const { hasRole, isManagerOrAbove } = usePermissions();
+  const podeDispensar = isManagerOrAbove() || hasRole('operator');
   const unreadCount = alerts.filter(a => !a.isRead).length;
 
   const handleDismissAlert = useCallback(
     (alertId: string) => {
-      dismissMutation.mutate(alertId);
-      toast.success('Alerta dispensado', {
-        duration: 8000,
-        action: { label: 'Desfazer', onClick: () => restoreMutation.mutate(alertId) },
+      dismissMutation.mutate(alertId, {
+        onSuccess: () =>
+          toast.success('Alerta dispensado', {
+            duration: 8000,
+            action: { label: 'Desfazer', onClick: () => restoreMutation.mutate(alertId) },
+          }),
       });
     },
     [dismissMutation, restoreMutation],
@@ -161,18 +167,20 @@ export function HeaderNotifications() {
                                 <Clock aria-hidden="true" className="w-3 h-3" />
                                 {formatDistanceToNow(alert.createdAt, { addSuffix: true, locale: ptBR })}
                               </div>
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Dispensar alerta"
-                                className="w-6 h-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleDismissAlert(alert.id);
-                                }}
-                              >
-                                <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
-                              </Button>
+                              {podeDispensar && (
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  aria-label="Dispensar alerta"
+                                  className="w-6 h-6 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 transition-opacity"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleDismissAlert(alert.id);
+                                  }}
+                                >
+                                  <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
+                                </Button>
+                              )}
                             </div>
                           </div>
                         </div>

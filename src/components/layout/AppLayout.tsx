@@ -28,7 +28,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { rotaPorPath, tituloDaPagina } from '@/routes/route-config';
-import { NAVEGACAO_POR_LETRA, destinoDoAtalho } from '@/lib/shortcuts';
+import { NAVEGACAO_POR_LETRA, alcancaDestino, destinoDoAtalho } from '@/lib/shortcuts';
 import { ehAtalhoDeVoltar, temVoltar, useVoltarComAtalho } from '@/hooks/useVoltarComAtalho';
 
 function AppLayoutInterno() {
@@ -147,6 +147,7 @@ function AppLayoutInterno() {
     return actionKeys
       .map(key => allActions[key])
       .filter((action): action is ActionConfig => Boolean(action))
+      .filter((action) => alcancaDestino(action.path, papelDoUsuario))
       .map(action => ({
         icon: action.icon,
         label: action.label,
@@ -154,7 +155,7 @@ function AppLayoutInterno() {
         ...(action.variant && { variant: action.variant }),
         ...(action.badgeKey && { badge: badgeCounts[action.badgeKey] }),
       }));
-  }, [location.pathname, sairPara, badgeCounts, allActions]);
+  }, [location.pathname, sairPara, badgeCounts, allActions, papelDoUsuario]);
 
   // Memoizado: recriado a cada render, invalidava o listener de teclado.
   const fabActions = useMemo(() => getContextualActions(), [getContextualActions]);
@@ -361,7 +362,7 @@ function AppLayoutInterno() {
       {isMobile && <MobileBottomNav />}
 
       {/* Floating Action Button - hidden on mobile (using bottom nav instead) */}
-      {!isMobile && (
+      {!isMobile && fabActions.length > 0 && (
         <FloatingActionButton 
           ref={fabRef}
           actions={fabActions} 
