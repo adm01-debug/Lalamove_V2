@@ -364,6 +364,15 @@ echo "--- telefone_digitado.test.sql"
   printf '\\connect :DBNAME\n'
 } | run_sql -v DBNAME="${PGDATABASE:-postgres}"
 
+# Pendencia de aprovacao de motorista: o indice unico parcial da migration real.
+echo "--- fila_aprovacao.test.sql"
+{
+  printf '%s\n' 'DROP DATABASE IF EXISTS lalamove_fila;' 'CREATE DATABASE lalamove_fila;' \
+    '\c lalamove_fila' \
+    "CREATE TABLE public.driver_approval_queue (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), driver_id uuid NOT NULL, order_id uuid NOT NULL, status text NOT NULL DEFAULT 'PENDING', requested_at timestamptz NOT NULL DEFAULT now());"
+  cat "$MIG/20270109120000_fila_de_aprovacao_por_motorista.sql" "$HERE/fila_aprovacao.test.sql"
+} | run_sql
+
 # RPCs de Metricas de Entregas e Mapa de Calor, sobre a migration real e o
 # mesmo fixture do vitest de paridade. Banco proprio (ver o setup).
 echo "--- agregados_de_entrega.test.sql"
