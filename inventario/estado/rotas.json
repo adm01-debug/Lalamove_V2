@@ -2251,7 +2251,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2584,7 +2584,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useLalamoveActionMutation",

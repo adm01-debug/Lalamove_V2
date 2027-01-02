@@ -31,7 +31,7 @@ const REGRAS_DE_CAMPO: [RegExp, RegExp][] = [
   [/^(scheduleAt|expiresAt|createdAt|updatedAt)$/, /^\d{4}-\d{2}-\d{2}$|^\d{4}-\d{2}-\d{2}T[\d:.+Z-]{1,24}$/],
 ];
 
-export const OMITIDO = '[omitido]';
+const OMITIDO = '[omitido]';
 
 /** Cópia de uma resposta de API: mantém a estrutura e só os valores de identificação, situação e valor. */
 export function jsonSemDadoDePessoa(dado: unknown, campo = ''): unknown {
