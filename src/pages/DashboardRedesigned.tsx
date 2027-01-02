@@ -163,12 +163,14 @@ export function DashboardRedesigned() {
     [navigate],
   );
 
-  const handleDismissAlert = useCallback(
+  const dispensarAlerta = useCallback(
     (alert: Alert) => {
       dismissMutation.mutate(alert.id);
     },
     [dismissMutation],
   );
+  // Sem a funcao, o painel nao desenha o botao.
+  const handleDismissAlert = podeDispensar ? dispensarAlerta : undefined;
 
   // Mapa de erros por métrica (item 61): quando uma das 7 queries falha (ex.: RLS negada),
   // o KPI correspondente mostra "—" em vez de "0".
@@ -436,7 +438,7 @@ export function DashboardRedesigned() {
           <CardBoundary name="alertas ativos" height="h-64">
             <AlertsPanel
               alerts={alerts ?? []}
-              onDismiss={podeDispensar ? handleDismissAlert : undefined}
+              onDismiss={handleDismissAlert}
               onView={handleViewAlert}
             />
           </CardBoundary>

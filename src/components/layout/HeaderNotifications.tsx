@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, CheckCircle, Clock, ChevronRight, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,15 @@ import { toast } from 'sonner';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 /**
+ * E012: dispensar exige operador, como no painel inicial. O papel e lido aqui, so
+ * com o sino aberto, para o cabecalho continuar sem depender dele.
+ */
+function SoParaQuemDispensa({ children }: { children: ReactNode }) {
+  const { hasRole, isManagerOrAbove } = usePermissions();
+  return isManagerOrAbove() || hasRole('operator') ? <>{children}</> : null;
+}
+
+/**
  * Sino com os alertas ativos. `useActiveAlerts` refaz a consulta a cada 30 s;
  * mantendo o hook aqui dentro, esse ciclo re-renderiza so o sino - o titulo,
  * a busca e o menu do usuario ficam parados.
@@ -21,9 +30,6 @@ export function HeaderNotifications() {
   const { data: alerts = [], isLoading: alertsLoading } = useActiveAlerts();
   const { dismissMutation, restoreMutation, markAsReadMutation, markAsUnreadMutation } = useAlertActions();
 
-  // E012: dispensar exige operador, como no painel inicial.
-  const { hasRole, isManagerOrAbove } = usePermissions();
-  const podeDispensar = isManagerOrAbove() || hasRole('operator');
   const unreadCount = alerts.filter(a => !a.isRead).length;
 
   const handleDismissAlert = useCallback(
@@ -167,7 +173,7 @@ export function HeaderNotifications() {
                                 <Clock aria-hidden="true" className="w-3 h-3" />
                                 {formatDistanceToNow(alert.createdAt, { addSuffix: true, locale: ptBR })}
                               </div>
-                              {podeDispensar && (
+                              <SoParaQuemDispensa>
                                 <Button
                                   variant="ghost"
                                   size="icon"
@@ -180,7 +186,7 @@ export function HeaderNotifications() {
                                 >
                                   <Trash2 aria-hidden="true" className="w-3 h-3 text-muted-foreground hover:text-destructive" />
                                 </Button>
-                              )}
+                              </SoParaQuemDispensa>
                             </div>
                           </div>
                         </div>
