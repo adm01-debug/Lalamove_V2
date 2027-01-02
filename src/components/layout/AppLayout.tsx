@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import { Loader2, Package, Users, AlertTriangle, Map, Settings, FileText, ClipboardCheck } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { usePermissions } from '@/hooks/usePermissions';
@@ -18,7 +18,6 @@ import { useAcessibilidadeDeRota } from '@/hooks/useFocoDeRota';
 import { useSincroniaEntreAbas } from '@/hooks/useSincroniaEntreAbas';
 import { useRegistroDeNavegacao } from '@/hooks/useRegistroDeNavegacao';
 import { FloatingActionButton, FloatingActionButtonRef } from '@/components/ui/floating-action-button';
-import { KeyboardShortcutsModal } from '@/components/ui/keyboard-shortcuts-modal';
 import { useActiveAlerts, useAlertsRealtimeSubscription } from '@/hooks/useActiveAlerts';
 import { useOrdersRealtime } from '@/hooks/useRealtimeSubscriptions';
 import { useApprovalStats } from '@/hooks/usePendingApprovals';
@@ -30,6 +29,11 @@ import { cn } from '@/lib/utils';
 import { rotaPorPath, tituloDaPagina } from '@/routes/route-config';
 import { NAVEGACAO_POR_LETRA, alcancaDestino, destinoDoAtalho } from '@/lib/shortcuts';
 import { ehAtalhoDeVoltar, temVoltar, useVoltarComAtalho } from '@/hooks/useVoltarComAtalho';
+
+// So carrega quando a pessoa abre: a navegacao tem teto de tamanho.
+const KeyboardShortcutsModal = lazy(() =>
+  import('@/components/ui/keyboard-shortcuts-modal').then((m) => ({ default: m.KeyboardShortcutsModal })),
+);
 
 function AppLayoutInterno() {
   const { user, loading } = useAuth();
@@ -376,10 +380,11 @@ function AppLayoutInterno() {
       )}
 
       {/* Keyboard Shortcuts Help Modal */}
-      <KeyboardShortcutsModal 
-        open={shortcutsModalOpen} 
-        onOpenChange={setShortcutsModalOpen} 
-      />
+      {shortcutsModalOpen && (
+        <Suspense fallback={null}>
+          <KeyboardShortcutsModal open onOpenChange={setShortcutsModalOpen} />
+        </Suspense>
+      )}
 
     </div>
     </HeaderActionsProvider>
