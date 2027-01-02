@@ -104,6 +104,9 @@ export function RecipientSection({
           customerPhone={pickupGeo ? form.senderPhone || null : null}
           placeholder="Endereço de entrega"
         />
+        {serverFieldError?.field === 'address' && (
+          <p className="text-xs text-destructive" role="alert">{serverFieldError.message}</p>
+        )}
         <ConfirmacaoNoMapa geo={deliveryGeo} lado="entrega" />
       </div>
       <div className="space-y-1">

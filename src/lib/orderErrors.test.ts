@@ -57,3 +57,39 @@ describe('etapa 015: pedido pago sem gravacao local', () => {
     expect(parsed.field).toBeNull();
   });
 });
+
+describe('motivo da recusa da Lalamove (campo /data/... repassado pela edge)', () => {
+  it.each([
+    ['/data/stops', 'address', /coleta e a entrega/],
+    ['/data/serviceType', 'vehicle', /veículo escolhido não é aceito/],
+    ['/data/scheduleAt', 'schedule', /30 dias/],
+    ['/data/specialRequests/0', 'specialRequests', /não é compatível/],
+    ['/data/sender/phone', 'senderPhone', /remetente/],
+  ])('%s aponta o campo %s', (ponteiro, field, texto) => {
+    const r = parseOrderError(`ERR_INVALID_FIELD: value is not valid (${ponteiro})`);
+    expect(r.field).toBe(field);
+    expect(r.description).toMatch(texto);
+  });
+
+  it('identifica qual destinatário teve o telefone recusado', () => {
+    const r = parseOrderError('ERR_INVALID_FIELD: invalid (/data/recipients/1/phone)');
+    expect(r.field).toBe('recipientPhone');
+    expect(r.recipientIndex).toBe(1);
+  });
+
+  it('campo desconhecido aparece na mensagem em vez de sumir', () => {
+    const r = parseOrderError('ERR_INVALID_FIELD: invalid (/data/item/weight)');
+    expect(r.field).toBeNull();
+    expect(r.description).toContain('item/weight');
+  });
+
+  it('ERR_INVALID_FIELD sem ponteiro mantém o texto genérico', () => {
+    expect(parseOrderError('ERR_INVALID_FIELD: invalid').title).toBe('Dados inválidos');
+  });
+
+  it('fora da área de atendimento sai em português e aponta o endereço', () => {
+    const r = parseOrderError('ERR_OUT_OF_SERVICE_AREA: Out of service area');
+    expect(r.field).toBe('address');
+    expect(r.title).toMatch(/fora da área/i);
+  });
+});

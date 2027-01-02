@@ -382,8 +382,7 @@ export function useOrderSubmission({
       setError(parsed.description);
       setServerFieldError({ field: parsed.field, message: parsed.description });
       // Se o problema for corrigível no formulário, volta para o form; caso contrário mantém no quoted.
-      const backToForm = parsed.field === 'senderPhone' || parsed.field === 'recipientPhone' || parsed.field === 'schedule' || parsed.field === 'address';
-      setStep(backToForm ? 'form' : 'quoted');
+      setStep(parsed.field ? 'form' : 'quoted');
       toast.error(parsed.title, { description: parsed.description });
     } finally {
       submittingRef.current = false;

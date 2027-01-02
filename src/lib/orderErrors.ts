@@ -6,7 +6,14 @@
 
 import { V3_ERROR_MAP } from '@/lib/lalamoveErrors';
 
-export type OrderErrorField = 'senderPhone' | 'recipientPhone' | 'schedule' | 'address' | null;
+export type OrderErrorField =
+  | 'senderPhone'
+  | 'recipientPhone'
+  | 'schedule'
+  | 'address'
+  | 'vehicle'
+  | 'specialRequests'
+  | null;
 
 export interface ParsedOrderError {
   /** Título curto exibido no toast/alerta. */
@@ -21,6 +28,67 @@ export interface ParsedOrderError {
 
 const RECIPIENTS_REGEX = /recipients\[(\d+)\]/i;
 
+/** Campo recusado, no formato que a edge repassa: `ERR_INVALID_FIELD: ... (/data/scheduleAt)`. */
+const REJECTED_FIELD_REGEX = /\(\/data\/([A-Za-z]+)([\w/]*)\)/;
+
+/** Traduz o ponteiro `/data/<campo>` da API v3 no motivo e no campo do formulário. */
+function parseRejectedField(msg: string): ParsedOrderError | null {
+  const match = msg.match(REJECTED_FIELD_REGEX);
+  if (!match) return null;
+  const [, campo, resto] = match;
+
+  if (campo === 'scheduleAt') {
+    return {
+      title: 'Agendamento recusado',
+      description: 'O agendamento deve estar no futuro e no máximo 30 dias à frente.',
+      field: 'schedule',
+    };
+  }
+  if (campo === 'serviceType') {
+    return {
+      title: 'Veículo não aceito',
+      description: 'O tipo de veículo escolhido não é aceito nesta cidade. Escolha outro veículo.',
+      field: 'vehicle',
+    };
+  }
+  if (campo === 'specialRequests') {
+    return {
+      title: 'Solicitação especial não aceita',
+      description:
+        'Uma das solicitações especiais não é compatível com o veículo selecionado. Desmarque-a ou troque o veículo.',
+      field: 'specialRequests',
+    };
+  }
+  if (campo === 'stops') {
+    return {
+      title: 'Endereço recusado',
+      description: 'A Lalamove não aceitou os endereços. Confira a coleta e a entrega.',
+      field: 'address',
+    };
+  }
+  if (campo === 'sender' && resto === '/phone') {
+    return {
+      title: 'Telefone do remetente recusado',
+      description: 'A Lalamove recusou o telefone do remetente. Confira o DDD e o número.',
+      field: 'senderPhone',
+    };
+  }
+  const destinatario = campo === 'recipients' ? resto.match(/^\/(\d+)\/phone$/) : null;
+  if (destinatario) {
+    return {
+      title: 'Telefone do destinatário recusado',
+      description: 'A Lalamove recusou o telefone do destinatário. Confira o DDD e o número.',
+      field: 'recipientPhone',
+      recipientIndex: Number.parseInt(destinatario[1], 10),
+    };
+  }
+  return {
+    title: 'Dados inválidos',
+    description: `A Lalamove recusou um campo do pedido (campo: ${campo}${resto}).`,
+    field: null,
+  };
+}
+
 /**
  * Extrai contexto estruturado de mensagens como:
  *   "Telefone inválido em sender: esperado formato E.164 (+5511...)"
@@ -34,11 +102,15 @@ export function parseOrderError(raw: string): ParsedOrderError {
   // 0) Código canônico ERR_* propagado pela API v3 (Etapa 5).
   const codeMatch = msg.match(/ERR_[A-Z_]+/);
   if (codeMatch && V3_ERROR_MAP[codeMatch[0]] && !lower.includes('telefone')) {
+    if (codeMatch[0] === 'ERR_INVALID_FIELD') {
+      const rejected = parseRejectedField(msg);
+      if (rejected) return rejected;
+    }
     const info = V3_ERROR_MAP[codeMatch[0]];
     return {
       title: info.title,
       description: info.description,
-      field: null,
+      field: codeMatch[0] === 'ERR_OUT_OF_SERVICE_AREA' ? 'address' : null,
     };
   }
 

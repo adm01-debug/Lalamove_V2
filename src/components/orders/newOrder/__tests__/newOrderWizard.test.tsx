@@ -23,7 +23,7 @@ function controller(overrides: Partial<NewOrderController> = {}) {
     availableVehicleTypes: vehicleTypesForCity('BR CWB'),
     acceptsItem: false,
     weightOptions: [],
-    activeService: 'MOTORCYCLE',
+    activeService: vehicleTypesForCity('BR CWB')[0].value,
     availableSpecialRequests: [],
     toggleSpecialRequest: vi.fn(),
     scheduleValidation: { valid: true, iso: '', error: '' },
@@ -80,11 +80,14 @@ describe('newOrder/passos (UX-117)', () => {
   });
 });
 
-function renderView(onCancel: () => void = vi.fn()) {
+function renderView(
+  onCancel: () => void = vi.fn(),
+  overrides: Partial<NewOrderController> = {},
+) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <NewOrderFormView controller={controller()} onCancel={onCancel} />
+      <NewOrderFormView controller={controller(overrides)} onCancel={onCancel} />
     </QueryClientProvider>,
   );
 }
@@ -120,5 +123,24 @@ describe('useDirtyTracker (UX-126)', () => {
     expect(result.current).toBe(true);
     rerender({ atual: initialNewOrderForm });
     expect(result.current).toBe(false);
+  });
+});
+
+describe('volta da recusa da Lalamove no passo do campo', () => {
+  it.each([
+    ['address', 1],
+    ['recipientPhone', 2],
+    ['vehicle', 3],
+    ['schedule', 4],
+    ['specialRequests', 4],
+  ] as const)('campo %s abre o passo %i com o motivo ao lado', (field, passo) => {
+    renderView(vi.fn(), { serverFieldError: { field, message: 'Motivo da recusa' } });
+    expect(screen.getByText(`Passo ${passo} de 4`)).toBeTruthy();
+    expect(screen.getByRole('alert').textContent).toContain('Motivo da recusa');
+  });
+
+  it('sem campo identificado comeca no passo 1', () => {
+    renderView(vi.fn(), { serverFieldError: { field: null, message: 'x' } });
+    expect(screen.getByText('Passo 1 de 4')).toBeTruthy();
   });
 });
