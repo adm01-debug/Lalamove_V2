@@ -1,6 +1,10 @@
 import type { Database, Json } from "../types";
 
 export type functions_t = {
+      arquivar_registro: {
+        Args: { p_tabela: string; p_chave: string }
+        Returns: boolean
+      }
       admin_assign_user_role: {
         Args: {
           p_user_id: string | null

@@ -200,20 +200,10 @@ async function executeExternalQuery(
     };
   }
 
+  // E167: cadastro do banco externo nao se apaga por aqui. A operacao continua no contrato e
+  // responde a recusa; nada chega ao outro banco.
   if (payload.operation === "delete") {
-    if (!payload.filters || Object.keys(payload.filters).length === 0) {
-      return { data: null, count: null, error: "Delete requires filters" };
-    }
-    let query = externalClient.from(payload.table).delete();
-    for (const [col, val] of Object.entries(payload.filters)) {
-      query = query.eq(col, val as string | number | boolean);
-    }
-    const { data, error } = await query.select();
-    return {
-      data,
-      count: Array.isArray(data) ? data.length : null,
-      error: error?.message || null,
-    };
+    return { data: null, count: null, error: "Apagar registro nao e permitido: arquive no sistema de origem" };
   }
 
   return { data: null, count: null, error: `Unknown operation: ${payload.operation}` };

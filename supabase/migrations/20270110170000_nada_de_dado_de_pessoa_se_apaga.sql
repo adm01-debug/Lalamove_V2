@@ -4,7 +4,8 @@
 --    opt-out), arquivar_registro() move a linha inteira para registros_arquivados.
 --    Nenhuma leitura muda (site, funcoes e visoes) e o mesmo telefone pode ser cadastrado de novo.
 -- 3. Apagar uma conta de acesso deixa de levar os contatos junto.
--- Volta: supabase/rollbacks/, mesmo nome. Rodar de novo da o mesmo resultado.
+-- Rodar de novo da o mesmo resultado.
+-- Reversao: supabase/rollbacks/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql
 begin;
 
 create table if not exists public.registros_arquivados (

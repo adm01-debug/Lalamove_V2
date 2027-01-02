@@ -471,7 +471,7 @@ export function WebhooksPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Remover Webhook</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja remover este webhook? Esta ação não pode ser desfeita.
+              Tem certeza que deseja arquivar este evento? Ele sai da lista e fica guardado no sistema.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

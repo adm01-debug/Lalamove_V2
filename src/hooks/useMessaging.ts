@@ -7,6 +7,7 @@
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { arquivarRegistro } from '@/lib/arquivar';
 import type { Database } from '@/integrations/supabase/types';
 
 type Tables = Database['public']['Tables'];
@@ -281,14 +282,7 @@ export function useRemoveNotificationOptout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (phone: string) => {
-      // RLS que barra o DELETE responde sucesso com zero linhas; o opt-out continuava
-      // ativo (e o contato seguia sem receber mensagem) sem nenhum aviso (item 856).
-      const { error, count } = await supabase
-        .from('notification_optouts')
-        .delete({ count: 'exact' })
-        .eq('phone', phone);
-      if (error) throw error;
-      if (!count) throw new Error('Nenhum opt-out foi removido (sem permissao ou ja removido).');
+      await arquivarRegistro('notification_optouts', phone, 'Nenhum opt-out foi removido (sem permissao ou ja removido).');
     },
     onSuccess: () => invalidate(queryClient, [OPTOUTS_KEY]),
   });
