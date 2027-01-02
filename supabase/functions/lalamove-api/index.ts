@@ -2172,7 +2172,8 @@ serve(async (req) => {
 
       // --- Priority Fee (Doc §5) — só pode aumentar, nunca reduzir. ---
       case 'priority-fee': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
+        // E166: cobrar taxa de prioridade altera o pedido e gera custo.
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req), { requireMfa: true }); if (re) return re; }
         const pfOrderId = body.orderId as string;
         // `fee` é o nome que a lalamove-gateway envia na query (src/lib/lalamove-api.ts:133).
         const rawAmount = body.amount ?? body.priorityFee ?? body.fee;

@@ -209,10 +209,6 @@ export async function fetchRoleResolution(
   const user = userResult.data?.user;
   if (!userResult.error && user?.id) {
     userId = user.id;
-    // E166: `getUser()` nem sempre devolve `aal`; o nivel de garantia que importa
-    // e o do JWT conferido por `getClaims` (aal2 = segundo fator validado).
-    const aalClaim = (user as { aal?: unknown }).aal;
-    if (typeof aalClaim === "string") aal = aalClaim;
     const appMetadata = (user.app_metadata ?? {}) as Record<string, unknown>;
     if (typeof appMetadata.role === "string") claimRole = appMetadata.role;
   } else {
