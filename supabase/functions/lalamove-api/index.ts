@@ -1938,7 +1938,8 @@ serve(async (req) => {
       }
 
       case 'edit-order': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
+        // E166: cancelar/editar pedido exige papel E segundo fator na sessao.
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req), { requireMfa: true }); if (re) return re; }
         const editOrderId = body.orderId as string;
         // `orderId` identifica o pedido na URL do PATCH e não pode viajar
         // dentro do `data` enviado à Lalamove.
@@ -1963,7 +1964,8 @@ serve(async (req) => {
       }
 
       case 'cancel': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
+        // E166: cancelar/editar pedido exige papel E segundo fator na sessao.
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req), { requireMfa: true }); if (re) return re; }
         const cancelOrderId = body.orderId as string;
 
         // Valid cancellation reasons per Lalamove v3 spec + internal audit
@@ -2287,7 +2289,8 @@ serve(async (req) => {
 
       // --- Change Driver (Doc Section 6) ---
       case 'change-driver': {
-        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req)); if (re) return re; }
+        // E166: cancelar/editar pedido exige papel E segundo fator na sessao.
+        { const { error: re } = await requireRole(req, ['admin', 'manager', 'operator'], corsFor(req), { requireMfa: true }); if (re) return re; }
         const cdOrderId = body.orderId as string;
         const cdDriverId = body.driverId as string;
         const cdReason = (body.reason as string) || '';
