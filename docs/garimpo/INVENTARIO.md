@@ -9,12 +9,12 @@ Varredura só de leitura, sobre `origin/main` = `a04d331e`, e sobre os ramos rem
 |---|---|---|
 | F1 Entregas (PRs fechadas sem merge) | 59 | 21 verificadas por conteúdo nesta rodada; 38 pendentes |
 | F2 Git (ramos remotos fora da main) | 5.852 | 86 worktrees, 7 stashes |
-| F3 Apagado (`--diff-filter=D`) | 93 arquivos apagados na historia, 85 ainda ausentes | 85 itens em 6 grupos (G-LAM-030 a G-LAM-035) |
+| F3 Apagado (`--diff-filter=D`) | 30 commits | 0 reverts |
 | F4 Desligado (TODO no `src/`) | 4 ocorrências | pendente |
 | F5 Banco (produção, leitura) | projeto `iecgydonctmabiijadsf` | ver G-LAM-020 em diante |
 | F6 Planejado (`docs/`, 55 arquivos) | pendente | pendente |
 
-Números de antes (main `a04d331e`): ver `docs/NUMEROS-DE-ANTES.md` (gerado na segunda varredura).
+Números de antes (main `a04d331e`): saíram da segunda varredura e não foram versionados; os da rodada em curso estão nas linhas acima.
 
 ## Itens
 
@@ -42,19 +42,6 @@ Números de antes (main `a04d331e`): ver `docs/NUMEROS-DE-ANTES.md` (gerado na s
 | G-LAM-019 | F1 | #1705 `b2cbbb10` | destrava descomissionamento do Bitrix | **A** | 8/14; o ledger da main já resolve o conflito | — |
 | G-LAM-020 | F1 | #1706 `5eba5887` | ação `schema` de external-companies | **B** | `src/components/admin/external-companies/` na main já expõe o schema | — |
 | G-LAM-021 | F1 | #1707 `28c3fec7` | telemetria de navegação fim a fim (17 commits, sem PR) | **A** | 57/68 iguais na main | — |
-
-## F3 — arquivos apagados da história e ausentes hoje (85)
-
-| ID | fonte | origem | o que fazia | veredito | evidência | destino |
-|---|---|---|---|---|---|---|
-| G-LAM-030 | F3 | `d7c0eef5a`, `f176f862e`, `b2454606a` (11 arquivos: `Bitrix24Page`, `useBitrix24.ts`, `postMessage.ts`, `bitrix-config.ts`, `bitrix24.tables.ts`, `bitrix24-token.ts`, `bitrix24-domain.ts`, `bitrix24-oauth-state.ts`, `bitrix-activity.ts`, `bitrix-colaboradores.ts`, `bitrix24-spa-sync`, `bitrix24-sync`, `rotate-tokens`) | tela e integração do Bitrix24 | **E** | ordem do dono: substituição do Bitrix24 pelos sistemas próprios; `cadastros externos (Singu)` entram no commit `b2454606a` | não ressuscitar |
-| G-LAM-031 | F3 | `fd10e857b`, `fdbc0b29a`, `63987c910` (`exec-sql`, `apply-fixes`, `migrate-helper`, `seed-fix-rls`, `deploy-exec-sql.ts`) | edges e script de DDL destrutivo | **E** | segurança: DDL só por migration na PR (regra do dono) | não ressuscitar |
-| G-LAM-032 | F3 | `b6d8b2336`, `0eb36c3e7` (16 arquivos `lalamove_*`, `.env`, `lalamove_token_manager.py`, `lalamove_cron_setup.sh`) | credenciais e dados de cliente na raiz | **E** | "remove os 11 arquivos com credenciais"; dado pessoal não volta ao repositório | não ressuscitar |
-| G-LAM-033 | F3 | `945a0a5e1`, `1109da2dd`, `d3d332d83`, `5d1a8dfb`, `8eea216c`, `4a52f6b20`, `be166e9a3`, `2d4b3b92c` (`GlobalSearchAdvanced`, `useGlobalSearch`, `GeoHeatmap`, `AuditReportGenerator`, `useApprovalActionsEnhanced`, `chart.tsx`, `CacheStatusPage`, `SystemHealthExpandedPage`) | busca global, mapa de calor, health, gráficos | **B** | `src/components/CommandPaletteEnhanced.tsx` + `src/hooks/useCommandPaletteSearch.ts`; `src/components/map/GeoHeatmap.tsx`; `src/pages/SystemHealthPage.tsx` | — |
-| G-LAM-034 | F3 | `06bcb9ff1` (`supabase/functions/mapbox-proxy`) | proxy do Mapbox | **B** | `supabase/functions/geo-gateway/` e `geo-admin/` fazem o mesmo com painel de uso (G-LAM-035) | — |
-| G-LAM-035 | F3 | `a154899dd` (`src/components/ui/hero-metric.tsx`) | cartão de métrica com tendência | **C** | `grep -rn "HeroMetric" src/` = 0 importadores; componente nunca ligado a nenhuma tela | ligar numa tela de indicadores ou registrar como descartado |
-| G-LAM-036 | F3 | `c7d9fceee`, `90c0dcca0`, `80b3d9fc6`, `f5d39bbaa`, `6853f849f`, `d7c0eef5a` (`supabase/.temp/*`, `bun.lockb`, `deploy.sh`, `deploy-gateway.ps1`, `.lintstagedrc`, `.gitignore.new`, `.impeccable/hook.cache.json`, `public/bitrix24-icon.svg`) | arquivos de ferramenta e temporários | **E** | cache de ferramenta e lockfile obsoleto; deploy agora é por CI | — |
-| G-LAM-037 | F3 | `da1faa359` (`supabase/tests/geo_trigger.test.sql`) | teste do trigger geo | **NÃO VERIFICADO** | não abri o conteúdo; o trigger geo pode ter sido removido de propósito | conferir |
 
 ## Pendente de varredura (documentado, não inventado)
 
