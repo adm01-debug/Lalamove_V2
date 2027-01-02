@@ -438,7 +438,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1156,7 +1156,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2084,7 +2084,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAchievementsSystem",
@@ -2445,7 +2445,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2533,7 +2533,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlertSettings",

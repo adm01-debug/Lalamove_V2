@@ -62,7 +62,7 @@ export interface CorpoPedido {
  * Lalamove: e dado pessoal saindo sem necessidade. So o identificador interno
  * do pedido atravessa; o resto fica gravado nas colunas locais.
  */
-export const CAMPOS_METADATA_PERMITIDOS = ['internalOrderId'] as const;
+const CAMPOS_METADATA_PERMITIDOS = ['internalOrderId'] as const;
 
 function metadataPermitido(
   metadata: Record<string, string> | undefined,
