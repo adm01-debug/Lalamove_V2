@@ -5,8 +5,7 @@
  * inventario abaixo. Os arquivos que recebem texto de gente sao exercitados
  * pela tela, com dado ficticio, e o conteudo gerado e lido.
  */
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react';
@@ -339,16 +338,14 @@ const SAIDA =
   /new Blob\(|createObjectURL\(|\.download\s*=|<a [^>]*\sdownload[=\s>]|writeFile\(|new jsPDF|\.print\(\)|document\.write\(|navigator\.share\(|Content-Disposition|exportTo(CSV|JSON|PDFText|Excel)\(|downloadFile\(/g;
 const COPIA = /clipboard\s*\??\.\s*write(?:Text)?\(\s*([^;]*?)\s*\)\s*(?:;|\.then)/g;
 
-function fontes(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const caminho = join(dir, e.name);
-    if (e.isDirectory()) return ['__tests__', 'test', 'node_modules'].includes(e.name) ? [] : fontes(caminho);
-    return /\.(ts|tsx|mjs)$/.test(e.name) && !/\.(test|spec)\./.test(e.name) ? [caminho] : [];
-  });
-}
+const FONTES = import.meta.glob<string>(['/src/**/*.{ts,tsx}', '/supabase/functions/**/*.{ts,tsx,mjs}'], {
+  query: '?raw', import: 'default', eager: true,
+});
 
 describe('E167 — inventario de saidas do site e das funcoes', () => {
-  const arquivos = ['src', 'supabase/functions'].flatMap(fontes).map((f) => ({ f: relative('.', f), s: readFileSync(f, 'utf8') }));
+  const arquivos = Object.entries(FONTES)
+    .filter(([caminho]) => !/\/(__tests__|test)\/|\.(test|spec)\./.test(caminho))
+    .map(([caminho, s]) => ({ f: caminho.slice(1), s }));
 
   it('so existe saida de arquivo e impressao nos pontos conferidos', () => {
     const achados = Object.fromEntries(
