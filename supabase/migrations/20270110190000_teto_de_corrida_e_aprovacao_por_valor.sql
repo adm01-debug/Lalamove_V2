@@ -545,13 +545,23 @@ begin
   if v_municipios = 0 then
     v_dentro := false;
   elsif p_stops is not null and jsonb_typeof(p_stops) = 'array' and jsonb_array_length(p_stops) > 0 then
+    -- Cada parada precisa comprovar que esta na Grande SP. Sem coordenada na parada
+    -- (so `stopId`, formato do carrinho), vale a posicao do cadastro do ponto
+    -- (`stopId` no metadata) ou a que a edge manda no metadata (`pickup`/`delivery`,
+    -- enderecos capturados no autocomplete).
     for v_fora in
-      select not public.corrida_ponto_na_grandesp(s.value)
-        from jsonb_array_elements(p_stops) as s
+      select not (
+               public.corrida_ponto_na_grandesp(s.value)
+            or public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> (s.value ->> 'stopId'), '{}'::jsonb))
+            or (s.ord = 1 and public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> 'pickup', '{}'::jsonb)))
+            or (s.ord = n and public.corrida_ponto_na_grandesp(coalesce(p_stops_metadata -> 'delivery', '{}'::jsonb)))
+             )
+        from jsonb_array_elements(p_stops) with ordinality as s(value, ord),
+             lateral (select jsonb_array_length(p_stops) as n) total
     loop
       if v_fora then v_dentro := false; exit; end if;
     end loop;
-  elsif p_stops_metadata is not null then
+  elsif p_stops_metadata is not null and p_stops_metadata <> '{}'::jsonb then
     if not public.corrida_ponto_na_grandesp(p_stops_metadata->'pickup')
        or not public.corrida_ponto_na_grandesp(p_stops_metadata->'delivery') then
       v_dentro := false;
@@ -559,7 +569,6 @@ begin
   else
     v_dentro := false;
   end if;
-
   if v_valor > v_teto and not v_dentro then
     v_motivo := 'valor_e_regiao';
   elsif v_valor > v_teto then

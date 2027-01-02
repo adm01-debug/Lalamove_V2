@@ -437,15 +437,15 @@ export function fleetDriverMatches(driver: RawFleetDriver, search: string): bool
 /** Tamanho da página da frota — o painel avisa quando a lista vem cheia (etapa 267). */
 export const FLEET_PAGE_SIZE = 50;
 
-export function useUapiFleet(kind: FleetKind, search?: string) {
+export function useUapiFleet(kind: FleetKind, search?: string, page = 1) {
   // Item 554: estado vem do servidor, nao do localStorage.
   const configurada = useLalamoveConfigured();
-  return useQuery<UapiList<UapiFleetDriver>, UapiError>({
-    queryKey: ['uapi', 'fleet', kind, search ?? ''],
+  return useQuery<UapiList<UapiFleetDriver> & { paginaCheia?: boolean }, UapiError>({
+    queryKey: ['uapi', 'fleet', kind, search ?? '', page],
     queryFn: async () => {
       const { data: raw, freshness } = await invokeUapiRaw<unknown>(
         kind === 'favorites' ? 'fleet-favorites' : 'fleet-blocked',
-        { page_no: 1, page_size: FLEET_PAGE_SIZE, ...(search ? { search } : {}) },
+        { page_no: page, page_size: FLEET_PAGE_SIZE, ...(search ? { search } : {}) },
       );
       if (!raw || typeof raw !== 'object') return { items: [], freshness };
       const record = raw as Record<string, unknown>;
@@ -473,6 +473,7 @@ export function useUapiFleet(kind: FleetKind, search?: string) {
             };
           }),
         freshness,
+        paginaCheia: drivers.length >= FLEET_PAGE_SIZE,
       };
     },
     staleTime: 60_000,

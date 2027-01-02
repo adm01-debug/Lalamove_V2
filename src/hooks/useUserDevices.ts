@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from './useAuth';
 import { toast } from 'sonner';
 import { qk } from '@/lib/queryKeys';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 
 export interface UserDevice {
   id: string;
@@ -42,13 +43,15 @@ export function useUserDevices() {
 
   const trustDeviceMutation = useMutation({
     mutationFn: async (deviceId: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('user_devices')
         .update({ is_trusted: true })
         .eq('id', deviceId)
-        .eq('user_id', user!.id);
+        .eq('user_id', user!.id)
+        .select('id');
 
       if (error) throw error;
+      exigirLinhasGravadas(data, 'confiar neste dispositivo');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });
@@ -61,13 +64,15 @@ export function useUserDevices() {
 
   const removeDeviceMutation = useMutation({
     mutationFn: async (deviceId: string) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('user_devices')
         .delete()
         .eq('id', deviceId)
-        .eq('user_id', user!.id);
+        .eq('user_id', user!.id)
+        .select('id');
 
       if (error) throw error;
+      exigirLinhasGravadas(data, 'remover este dispositivo');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });
@@ -80,13 +85,15 @@ export function useUserDevices() {
 
   const renameDeviceMutation = useMutation({
     mutationFn: async ({ deviceId, name }: { deviceId: string; name: string }) => {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('user_devices')
         .update({ device_name: name })
         .eq('id', deviceId)
-        .eq('user_id', user!.id);
+        .eq('user_id', user!.id)
+        .select('id');
 
       if (error) throw error;
+      exigirLinhasGravadas(data, 'renomear este dispositivo');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.userDevices.all() });

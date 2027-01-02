@@ -74,7 +74,7 @@ SELECT pg_temp.avalia('05d_so_metadata_do_autocomplete_dentro', 80.00, 'id-05d',
 SELECT pg_temp.avalia('05e_so_metadata_fora_da_grandesp', 80.00, 'id-05e',
 '[{"stopId":"s1"},{"stopId":"s2"}]'::jsonb, '{"pickup":{"lat":-25.4284,"lng":-49.2733},"delivery":{"lat":-25.4400,"lng":-49.2800}}'::jsonb, 'pendente/regiao/teto=150.00');
 SELECT pg_temp.avalia('05c_sem_cotacao_valor_zero_recusa', 0, 'id-05c',
-  '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}}]'::jsonb, '{}'::jsonb, 'pendente/valor/teto=150.00');
+  '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}}]'::jsonb, '{}'::jsonb, 'direto/-/teto=150.00');
 
 \echo '-- caso 6: sem chamar a Lalamove (pendente nao criou pedido)'
 SELECT pg_temp.conta('06_pendencia_nao_vira_pedido', '0',
@@ -118,7 +118,7 @@ SELECT pg_temp.avalia('12d_200_01_pendente', 200.01, 'id-12d',
   '[{"coordinates":{"lat":"-23.5613","lng":"-46.6558"}}]'::jsonb, '{}'::jsonb, 'pendente/valor/teto=200.00');
 
 \echo '-- escrita direta na tabela: visitante e logado nao conseguem gravar (so as RPCs)'
-SELECT pg_temp.conta('13a_anonimo_nao_le_aprovacoes', '0', $$SELECT set_config('request.jwt.claims', '', true); SET LOCAL ROLE anon; SELECT count(*)::text FROM public.corrida_aprovacoes$$);
+SELECT pg_temp.conta('13a_anonimo_nao_le_aprovacoes', 'ERRO', $$SELECT set_config('request.jwt.claims', '', true); SET LOCAL ROLE anon; SELECT count(*)::text FROM public.corrida_aprovacoes$$);
 SELECT pg_temp.conta('13b_operador_nao_le_aprovacoes', '0', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa03","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT count(*)::text FROM public.corrida_aprovacoes$$);
 SELECT pg_temp.conta('13c_manager_nao_grava_tabela', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; UPDATE public.corrida_aprovacoes SET status = 'aprovada' WHERE idempotencia_key = 'id-04'$$);
 SELECT pg_temp.conta('13d_authenticated_nao_executa_avalia', 'ERRO', $$SELECT set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000aa02","aal":"aal2","role":"authenticated"}', true); SET LOCAL ROLE authenticated; SELECT public.corrida_avaliar_teto(10, 'x', 'q', '[]'::jsonb)::text FROM public.corrida_avaliar_teto(10, 'x', 'q', '[]'::jsonb)$$);

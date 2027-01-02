@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { jsonSemDadoDePessoa } from '@/lib/saidaSegura';
 import { toast } from 'sonner';
 import { Terminal, Play, Copy, RefreshCw } from 'lucide-react';
 
@@ -214,7 +215,7 @@ export function LalamoveV3Explorer() {
               size="icon"
               className="absolute top-2 right-2 h-7 w-7"
               onClick={() => {
-                navigator.clipboard.writeText(JSON.stringify(resultado, null, 2));
+                navigator.clipboard.writeText(JSON.stringify(jsonSemDadoDePessoa(resultado), null, 2));
                 toast.success('Copiado!');
               }}
             >

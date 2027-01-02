@@ -1,8 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { arquivarRegistro } from '@/lib/arquivar';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import { toast } from 'sonner';
 import { toastErroComRetry } from '@/lib/toastErroComRetry';
-import { exigirLinhasGravadas } from '@/lib/writeGuard';
 import type { Database, Json } from '@/integrations/supabase/types';
 import { qk } from '@/lib/queryKeys';
 import type { AlertType } from '@/types';
@@ -97,6 +98,9 @@ async function updateAlertConfiguration(
 
   if (error) throw error;
   if (esperadoUpdatedAt && (!data || data.length === 0)) throw new AlertConfigConflictError();
+  // Sem `updated_at` esperado nao havia conferencia: zero linha (policy barrada)
+  // passava como sucesso. O guard levanta SemPermissaoError com a explicacao.
+  if (!esperadoUpdatedAt) exigirLinhasGravadas(data, 'salvar esta configuracao de alerta');
 }
 
 async function createAlertConfiguration(
@@ -145,14 +149,7 @@ async function createAlertConfiguration(
 }
 
 async function deleteAlertConfiguration(id: string): Promise<void> {
-  const { data, error } = await supabase
-    .from('alert_configurations')
-    .delete()
-    .eq('id', id)
-    .select('id');
-
-  if (error) throw error;
-  exigirLinhasGravadas(data, 'excluir esta configuração de alerta');
+  await arquivarRegistro('alert_configurations', id, 'Não foi possível arquivar esta configuração de alerta (sem permissão ou já removida).');
 }
 
 export function useAlertConfigurations() {
@@ -220,12 +217,12 @@ export function useDeleteAlertConfiguration() {
     mutationFn: deleteAlertConfiguration,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: qk.alertConfigurations.all() });
-      toast.success('Configuração excluída', {
+      toast.success('Configuração arquivada', {
         description: 'A configuração foi removida com sucesso.',
       });
     },
     onError: (error, id) => {
-      toastErroComRetry('Erro ao excluir', error.message, () => deleteMutation.mutate(id));
+      toastErroComRetry('Erro ao arquivar', error.message, () => deleteMutation.mutate(id));
     },
   });
 

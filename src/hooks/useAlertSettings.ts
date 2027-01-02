@@ -5,6 +5,7 @@ import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { toastErroComRetry } from '@/lib/toastErroComRetry';
 import { ALERT_RULE_CHANNEL, pickAlertRuleRows } from '@/lib/alertRuleChannel';
+import { exigirLinhasGravadas } from '@/lib/writeGuard';
 
 export interface AlertSettings {
   stopped_alert_enabled: boolean;
@@ -142,7 +143,7 @@ recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers`)
         if (lookupError) throw lookupError;
 
         if (existing) {
-          const { error } = await supabase
+          const { data: linhas, error } = await supabase
             .from('alert_configurations')
             .update({
               is_enabled: config.is_enabled,
@@ -153,11 +154,16 @@ recipients,slack_channels,sms_numbers,updated_at,whatsapp_numbers`)
             // retorno de coluna liberada; o erro nao pode passar em silencio.
             .select('id');
           if (error) throw error;
+          // Zero linha = policy barrou (falta de 2FA, por exemplo). Sem esta
+          // checagem o toast dizia "salvas com sucesso" e o banco ficava igual.
+          exigirLinhasGravadas(linhas, 'salvar as configuracoes de alerta');
         } else {
-          const { error } = await supabase
+          const { data: linhas, error } = await supabase
             .from('alert_configurations')
-            .insert(config);
+            .insert(config)
+            .select('id');
           if (error) throw error;
+          exigirLinhasGravadas(linhas, 'criar a configuracao de alerta');
         }
       }
 

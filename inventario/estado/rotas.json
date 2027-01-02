@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/route-config.ts, src/App.tsx, src/components/layout/sidebar-config.ts e os imports de cada pagina)",
   "resumo": {
-    "rotas": 56,
-    "rotas_protegidas": 45,
+    "rotas": 57,
+    "rotas_protegidas": 46,
     "rotas_com_mfa": 16,
     "itens_de_menu": 45,
     "hooks_distintos": 240,
-    "problemas": 0
+    "problemas": 1
   },
   "rotas": [
     {
@@ -49,7 +49,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 70,
+      "arquivos_lidos": 71,
       "hooks": [
         {
           "nome": "useActiveAlerts",
@@ -167,7 +167,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlertConfigurations",
@@ -206,7 +206,9 @@
       "edges": [
         "test-notification"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "arquivar_registro"
+      ],
       "tabelas": [
         "alert_configurations",
         "alert_configurations_operator_view"
@@ -429,6 +431,33 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/aprovacoes-de-corrida",
+      "componente": "AprovacoesDeCorridaPage",
+      "arquivo": "src/pages/AprovacoesDeCorridaPage.tsx",
+      "layout": "AppLayout",
+      "protegida": true,
+      "papel": "manager",
+      "requer_mfa": false,
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 9,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "corrida_aprovar",
+        "corrida_definir_teto",
+        "corrida_recusar",
+        "corrida_teto_vigente",
+        "upsert_runtime_error"
+      ],
+      "tabelas": [
+        "corrida_aprovacoes",
+        "corrida_parametros_historico"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/auth",
       "componente": "AuthPage",
       "arquivo": "src/pages/AuthPage.tsx",
@@ -438,7 +467,7 @@
       "requer_mfa": false,
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -587,7 +616,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useContacts",
@@ -608,7 +637,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "arquivar_registro"
+      ],
       "tabelas": [
         "contacts"
       ],
@@ -697,7 +728,7 @@
         "papel_efetivo": "operator",
         "badge": null
       },
-      "arquivos_lidos": 44,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAddToBlacklist",
@@ -789,6 +820,7 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "arquivar_registro",
         "classificar_motorista_da_fila",
         "get_user_permissions",
         "registrar_eventos_navegacao",
@@ -1077,7 +1109,7 @@
         "papel_efetivo": "operator",
         "badge": "incidents"
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useCreateIncident",
@@ -1125,6 +1157,7 @@
         "evaluate-driver"
       ],
       "rpcs": [
+        "arquivar_registro",
         "classificar_motorista_da_fila",
         "registrar_eventos_navegacao",
         "upsert_runtime_error"
@@ -1156,7 +1189,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2084,7 +2117,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAchievementsSystem",
@@ -2245,7 +2278,7 @@
         "papel_efetivo": null,
         "badge": null
       },
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAdvancedReports",
@@ -2445,7 +2478,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2533,7 +2566,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlertSettings",
@@ -2578,7 +2611,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useLalamoveActionMutation",
@@ -2778,7 +2811,7 @@
         "papel_efetivo": "admin",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAddNotificationOptout",
@@ -2854,6 +2887,7 @@
         "test-notification"
       ],
       "rpcs": [
+        "arquivar_registro",
         "messaging_month_cost_cents"
       ],
       "tabelas": [
@@ -3229,7 +3263,7 @@
         "papel_efetivo": "manager",
         "badge": null
       },
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3274,6 +3308,7 @@
         "lalamove-webhook"
       ],
       "rpcs": [
+        "arquivar_registro",
         "get_user_permissions",
         "upsert_runtime_error"
       ],
@@ -4842,5 +4877,11 @@
       ]
     }
   },
-  "problemas": []
+  "problemas": [
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/aprovacoes-de-corrida",
+      "detalhe": "AprovacoesDeCorridaPage so e alcancavel por URL ou pela command palette: sem item em src/components/layout/sidebar-config.ts"
+    }
+  ]
 }

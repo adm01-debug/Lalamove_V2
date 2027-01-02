@@ -1637,10 +1637,6 @@
   },
   {
     "arquivo": "src/routes/route-config.ts",
-    "nome": "papelRequerido"
-  },
-  {
-    "arquivo": "src/routes/route-config.ts",
     "nome": "Redirecionamento"
   },
   {

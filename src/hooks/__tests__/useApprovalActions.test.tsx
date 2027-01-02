@@ -97,6 +97,18 @@ describe('etapa 094: decisao da fila de aprovacao', () => {
     expect(logger.error).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['approveMutation', 'Falha ao aprovar'],
+    ['rejectMutation', 'Falha ao rejeitar'],
+  ] as const)('E018: falha comum em %s aparece na tela', async (mutacao, texto) => {
+    rpcErro = new Error('falha de rede');
+    const { result } = renderHook(() => useApprovalActions(), { wrapper });
+    await act(async () => {
+      await result.current[mutacao].mutateAsync({ approvalId: 'a1', driverId: 'd1' }).catch(() => undefined);
+    });
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(expect.stringContaining(texto)));
+  });
+
   it('segunda decisao nao sobrescreve: fila ja decidida vira erro tratado', async () => {
     rpcAplicou = false;
     const { result } = renderHook(() => useApprovalActions(), { wrapper });

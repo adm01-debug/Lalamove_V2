@@ -70,7 +70,7 @@ export default function AdminTelemetriaPage() {
   // === Export CSV ===
   const handleExportCSV = () => {
     if (rows.length === 0) { toast.error("Nenhum dado para exportar"); return; }
-    const headers = ["Data/Hora", "Operação", "Tabela/RPC", "Duração (ms)", "Severidade", "Registros", "Limit", "Offset", "Count Mode", "Erro"];
+    const headers = ["Data/Hora", "Operação", "Tabela/RPC", "Duração (ms)", "Severidade", "Registros", "Limit", "Offset", "Count Mode", "Teve erro"];
     const csvRows = rows.map(r => [
       new Date(r.created_at).toLocaleString("pt-BR"),
       r.operation,
@@ -81,7 +81,7 @@ export default function AdminTelemetriaPage() {
       r.query_limit ?? "-",
       r.query_offset ?? "-",
       r.count_mode ?? "-",
-      (r.error_message || "").replace(/"/g, '""'),
+      r.error_message ? "Sim" : "Não",
     ]);
     const csvContent = [headers.join(";"), ...csvRows.map(r => r.map(v => `"${v}"`).join(";"))].join("\n");
     const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
@@ -113,7 +113,7 @@ export default function AdminTelemetriaPage() {
       doc.setFontSize(9);
       doc.text(`Exportado em ${now.toLocaleString("pt-BR")} · Período: ${periodLabels[timeFilter]} · ${rows.length} registros`, 14, 22);
 
-      const headers = ["Data/Hora", "Operação", "Tabela/RPC", "Duração", "Severidade", "Records", "Limit", "Offset", "Count", "Erro"];
+      const headers = ["Data/Hora", "Operação", "Tabela/RPC", "Duração", "Severidade", "Records", "Limit", "Offset", "Count", "Teve erro"];
       const body = rows.map(r => [
         formatTime(r.created_at),
         r.operation,
@@ -124,7 +124,7 @@ export default function AdminTelemetriaPage() {
         r.query_limit ?? "-",
         r.query_offset ?? "-",
         r.count_mode ?? "-",
-        (r.error_message || "-").substring(0, 60),
+        r.error_message ? "Sim" : "Não",
       ]);
 
       autoTable(doc, {

@@ -74,7 +74,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
       const { data, error } = await supabase.functions.invoke('lalamove-api', {
         body: { action: 'change-driver', orderId, driverId: driverLalamoveId, reason },
       });
-      if (error) throw error;
+      if (error) throw new Error(await mensagemDeErro(error, 'Falha ao trocar o motorista'));
       return data;
     },
     onSuccess: (_data, vars) => {
@@ -160,7 +160,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
       const { data, error } = await supabase.functions.invoke('lalamove-api', {
         body: { action: 'priority-fee', orderId, amount, reason: reason || undefined },
       });
-      if (error) throw error;
+      if (error) throw new Error(await mensagemDeErro(error, 'Falha ao aplicar o bônus de prioridade'));
       if (
         data &&
         typeof data === 'object' &&
@@ -240,7 +240,7 @@ export function useOrderActionsController(order: Order, onOpenChange: (open: boo
       const { data, error } = await supabase.functions.invoke('lalamove-api', {
         body: { action: 'edit-order', orderId, stops: buildEditOrderStopsPatch(stops) },
       });
-      if (error) throw error;
+      if (error) throw new Error(await mensagemDeErro(error, 'Falha ao editar o pedido'));
       if (data && typeof data === 'object' && 'error' in data && (data as { error?: string }).error) {
         throw new Error((data as { error: string }).error);
       }

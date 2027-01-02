@@ -22,5 +22,6 @@ drop function if exists public.corrida_texto_motivo(text);
 drop function if exists public.corrida_definir_teto(numeric, text);
 drop function if exists public.corrida_teto_vigente();
 drop function if exists public.corrida_teto_inicial();
+drop function if exists public.corrida_uid();
 
 commit;

@@ -85,6 +85,8 @@ export interface GeoRow {
   avgDistanceKm: number;
   avgDelay: number;
   onTimeRate: number;
+  /** `region` saiu do endereço digitado (nenhum pedido do grupo tem região geocodificada). */
+  doEndereco?: boolean;
 }
 
 /** Ponto de entrega com métricas para ponderar o heatmap geográfico. */
