@@ -21,6 +21,8 @@ export function UapiStatementPanel() {
   const accountingRows = useMemo(() => toAccountingRows(rows), [rows]);
   const totals = useMemo(() => summarizeAccountingRows(accountingRows), [accountingRows]);
   const fileBase = `extrato-lalamove-pagina-${page}`;
+  // E167 — a observacao da Lalamove e texto aberto: fica na tela, nao no arquivo.
+  const linhasDoArquivo = accountingRows.map((r) => ({ ...r, descricao: 'Movimentação Lalamove' }));
 
   return (
     <Card>
@@ -100,7 +102,7 @@ export function UapiStatementPanel() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => exportToCSV(accountingRows, fileBase)}
+                onClick={() => exportToCSV(linhasDoArquivo, fileBase)}
               >
                 <FileDown aria-hidden="true" className="mr-1 h-4 w-4" />
                 CSV contábil
@@ -112,7 +114,7 @@ export function UapiStatementPanel() {
                   void import('@/lib/exportExcel').then((m) =>
                     m.exportToExcel(
                       [
-                        { name: 'Lançamentos', rows: accountingRows },
+                        { name: 'Lançamentos', rows: linhasDoArquivo },
                         { name: 'Resumo', rows: [{ ...totals }] },
                       ],
                       fileBase,

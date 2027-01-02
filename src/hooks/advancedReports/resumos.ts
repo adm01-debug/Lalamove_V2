@@ -3,6 +3,7 @@ import { ptBR } from 'date-fns/locale';
 import { dominantCurrency, sumCents } from '@/lib/money';
 import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
 import { coordKey } from '@/hooks/useRegionResolver';
+import { regiaoSegura } from '@/lib/saidaSegura';
 import {
   extractRegion,
   isCancelled,
@@ -189,7 +190,7 @@ export function buildGeography(
       r.delivery_latitude != null && r.delivery_longitude != null
         ? resolvedRegions[coordKey(Number(r.delivery_latitude), Number(r.delivery_longitude))]
         : undefined;
-    const region = geocoded || extractRegion(r.delivery_address);
+    const region = regiaoSegura(geocoded) || extractRegion(r.delivery_address);
     const g =
       map.get(region) ||
       { count: 0, cost: 0, distance: 0, distCount: 0, delay: 0, delayCount: 0, onTime: 0, completed: 0 };

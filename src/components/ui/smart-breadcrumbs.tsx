@@ -41,6 +41,7 @@ import { getHighestRole, meetsRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
 import { ALIASES_DE_ROTA, breadcrumbDoPath, rotaPorPath } from '@/routes/route-config';
 import { trilhaDoPath, useRouteMeta } from '@/hooks/useRouteMeta';
+import { linkSemTextoDigitado } from '@/lib/saidaSegura';
 
 interface SmartBreadcrumbsProps {
   className?: string;
@@ -135,13 +136,13 @@ export function SmartBreadcrumbs({
     });
   };
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(window.location.href);
+    navigator.clipboard.writeText(linkSemTextoDigitado(window.location.href));
     toast.success('Link copiado!');
   };
   const handleShare = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: currentPageInfo.label, url: window.location.href });
+        await navigator.share({ title: currentPageInfo.label, url: linkSemTextoDigitado(window.location.href) });
       } catch {
         // Item 256: usuario cancelou ou o share nativo nao esta disponivel — nada a recuperar.
       }
