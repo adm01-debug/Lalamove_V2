@@ -248,6 +248,11 @@ Deno.serve(async (req) => {
       return jsonResponse({ providers: status, settings }, 200, corsFor(req), version);
     }
 
+    // Servico pago por uso: so pessoa com papel, ou outra funcao com a chave de servico (`job-worker`,
+    // `lalamove-api`). O limite por minuto abaixo vale para cada pessoa.
+    const acesso = await requireRole(req, ["admin", "manager", "operator", "viewer"], corsFor(req));
+    if (acesso.error) return acesso.error;
+
     const fn = ACTION_FUNCTION[action];
     if (!userAllowed(uid, fn)) {
       return jsonResponse(buildErrorBody(ERROR_CODES.RATE_LIMITED, "Muitas requisições; aguarde 1 minuto.", [], version), 429, corsFor(req), version);
