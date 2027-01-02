@@ -673,6 +673,10 @@ export type functions_t = {
           usuarios_com_fab: number
         }[]
       }
+      corrida_devolver_aprovacao: {
+        Args: { p_id: string }
+        Returns: boolean
+      }
       corrida_teto_inicial: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -734,6 +738,7 @@ export type functions_t = {
           p_quotation_id: string
           p_stops: Json
           p_stops_metadata?: Json | null
+          p_solicitante?: string | null
         }
         Returns: {
           status: string
