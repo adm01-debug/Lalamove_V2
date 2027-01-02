@@ -3,7 +3,6 @@ import { ptBR } from 'date-fns/locale';
 import { dominantCurrency, sumCents } from '@/lib/money';
 import { onTimeRate as onTimeRateOf } from '@/lib/onTimeRate';
 import { coordKey } from '@/hooks/useRegionResolver';
-import { regiaoSegura } from '@/lib/saidaSegura';
 import {
   extractRegion,
   isCancelled,
@@ -183,17 +182,18 @@ export function buildGeography(
 ): GeoRow[] {
   const map = new Map<
     string,
-    { count: number; cost: number; distance: number; distCount: number; delay: number; delayCount: number; onTime: number; completed: number }
+    { count: number; cost: number; distance: number; distCount: number; delay: number; delayCount: number; onTime: number; completed: number; doEndereco: boolean }
   >();
   filtered.forEach((r) => {
     const geocoded =
       r.delivery_latitude != null && r.delivery_longitude != null
         ? resolvedRegions[coordKey(Number(r.delivery_latitude), Number(r.delivery_longitude))]
         : undefined;
-    const region = regiaoSegura(geocoded) || extractRegion(r.delivery_address);
+    const region = geocoded || extractRegion(r.delivery_address);
     const g =
       map.get(region) ||
-      { count: 0, cost: 0, distance: 0, distCount: 0, delay: 0, delayCount: 0, onTime: 0, completed: 0 };
+      { count: 0, cost: 0, distance: 0, distCount: 0, delay: 0, delayCount: 0, onTime: 0, completed: 0, doEndereco: true };
+    if (geocoded) g.doEndereco = false;
     g.count += 1;
     g.cost += r.total_cost || 0;
     if (r.distance_meters) {
@@ -214,6 +214,7 @@ export function buildGeography(
   return Array.from(map.entries())
     .map(([region, g]) => ({
       region,
+      doEndereco: g.doEndereco,
       count: g.count,
       totalCost: round(g.cost, 2),
       avgDistanceKm: g.distCount ? round(g.distance / g.distCount / 1000, 1) : 0,

@@ -1,5 +1,4 @@
 import type { Coord } from '@/hooks/useRegionResolver';
-import { ufDoEndereco } from '@/lib/saidaSegura';
 
 /**
  * Filtros avançados aplicáveis ao histórico de entregas.
@@ -86,6 +85,8 @@ export interface GeoRow {
   avgDistanceKm: number;
   avgDelay: number;
   onTimeRate: number;
+  /** `region` saiu do endereço digitado (nenhum pedido do grupo tem região geocodificada). */
+  doEndereco?: boolean;
 }
 
 /** Ponto de entrega com métricas para ponderar o heatmap geográfico. */
@@ -150,12 +151,18 @@ export const round = (n: number, d = 0) => {
 };
 
 /**
- * Região de um pedido sem geocodificação: só o estado. O endereço é digitado e
- * qualquer trecho dele iria para a tela e para os arquivos (E167).
+ * Extrai uma "região" legível do endereço de entrega.
+ * Endereços brasileiros costumam ter partes separadas por vírgula; usamos
+ * o penúltimo segmento (normalmente bairro/cidade) como aproximação estável.
  */
 export function extractRegion(address: string | null): string {
-  if (!address?.trim()) return 'Sem endereço';
-  return ufDoEndereco(address) ?? 'Região não identificada';
+  if (!address) return 'Sem endereço';
+  const parts = address.split(',').map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 0) return 'Sem endereço';
+  // Remove CEP e país no final quando presentes.
+  const cleaned = parts.filter((p) => !/^\d{5}-?\d{3}$/.test(p) && !/^brasil$/i.test(p));
+  const source = cleaned.length ? cleaned : parts;
+  return source[source.length - 1] || source[0] || 'Sem endereço';
 }
 
 export const isCompleted = (s: string) => s === 'COMPLETED';

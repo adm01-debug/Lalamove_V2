@@ -15,7 +15,7 @@ import { formatDateTime } from '@/lib/format';
 import {
   containerVariants, fmtCurrency, itemVariants, STATUS_LABELS, VEHICLE_LABELS,
 } from './advancedReports/constantes';
-import { codigoSeguro } from '@/lib/saidaSegura';
+import { codigoSeguro, regiaoSegura, ufDoEndereco } from '@/lib/saidaSegura';
 import { KpiCard } from './advancedReports/StatsCards';
 import { ReportsHeader } from './advancedReports/ReportsHeader';
 import { ReportsFilters } from './advancedReports/ReportsFilters';
@@ -121,6 +121,14 @@ export default function AdvancedReportsPage() {
     })),
   });
 
+  // Regiao geocodificada sai como esta; a tirada do endereco digitado (ou com
+  // cara de endereco) sai so com o estado.
+  const geografiaParaArquivo = () =>
+    geography.map(({ doEndereco, region, ...g }) => ({
+      region: (!doEndereco && regiaoSegura(region)) || ufDoEndereco(region) || 'Região não identificada',
+      ...g,
+    }));
+
   // Do filtro sai o que foi escolhido em lista; nome de motorista e busca
   // digitada viram apenas "havia filtro".
   const filtrosParaArquivo = () => ({
@@ -155,7 +163,7 @@ export default function AdvancedReportsPage() {
         },
         {
           name: 'Geografia',
-          rows: geography.map((g) => ({
+          rows: geografiaParaArquivo().map((g) => ({
             Região: g.region,
             Entregas: g.count,
             'Custo total': g.totalCost,
@@ -171,7 +179,7 @@ export default function AdvancedReportsPage() {
 
   const handleExportJSON = () => {
     exportToJSON(
-      { filtros: filtrosParaArquivo(), custo: custoParaArquivo(), performance, geografia: geography, diario: daily },
+      { filtros: filtrosParaArquivo(), custo: custoParaArquivo(), performance, geografia: geografiaParaArquivo(), diario: daily },
       `relatorio_avancado_${filters.period}d`,
     );
   };
@@ -198,7 +206,7 @@ export default function AdvancedReportsPage() {
           },
           {
             title: 'Geografia (Top regiões)',
-            content: geography.map((g) => `• ${g.region}: ${g.count} entregas, ${fmtCurrency(g.totalCost, cost.currency)}, ${g.avgDistanceKm} km méd., atraso ${g.avgDelay} min, pontualidade ${g.onTimeRate}%`).join('\n'),
+            content: geografiaParaArquivo().map((g) => `• ${g.region}: ${g.count} entregas, ${fmtCurrency(g.totalCost, cost.currency)}, ${g.avgDistanceKm} km méd., atraso ${g.avgDelay} min, pontualidade ${g.onTimeRate}%`).join('\n'),
           },
         ],
       },

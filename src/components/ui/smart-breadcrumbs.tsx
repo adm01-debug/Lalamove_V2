@@ -41,7 +41,7 @@ import { getHighestRole, meetsRole } from '@/lib/roles';
 import { usePermissions } from '@/hooks/usePermissions';
 import { ALIASES_DE_ROTA, breadcrumbDoPath, rotaPorPath } from '@/routes/route-config';
 import { trilhaDoPath, useRouteMeta } from '@/hooks/useRouteMeta';
-import { linkSemTextoDigitado } from '@/lib/saidaSegura';
+import { linkSemTextoDigitado } from '@/lib/linkSeguro';
 
 interface SmartBreadcrumbsProps {
   className?: string;
