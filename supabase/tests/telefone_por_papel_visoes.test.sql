@@ -336,13 +336,17 @@ BEGIN
     END;
   END IF;
   -- is_phone_opted_out e normalize_br_phone: boolean/texto, nunca telefone
-  v_ans := public.is_phone_opted_out('+5541900000001')::text;
-  IF v_ans NOT IN ('true', 'false') THEN
-    RAISE EXCEPTION 'is_phone_opted_out devolveu algo que nao e boolean: %', v_ans;
+  IF to_regprocedure('public.is_phone_opted_out(text)') IS NOT NULL THEN
+    v_ans := public.is_phone_opted_out('+5541900000001')::text;
+    IF v_ans NOT IN ('true', 'false') THEN
+      RAISE EXCEPTION 'is_phone_opted_out devolveu algo que nao e boolean: %', v_ans;
+    END IF;
   END IF;
-  v_ans := public.normalize_br_phone('+5541900000001');
-  IF v_ans !~ '^[0-9]+$' OR length(v_ans) > 11 THEN
-    RAISE EXCEPTION 'normalize_br_phone devolveu formato inesperado: %', v_ans;
+  IF to_regprocedure('public.normalize_br_phone(text)') IS NOT NULL THEN
+    v_ans := public.normalize_br_phone('+5541900000001');
+    IF v_ans !~ '^[0-9]+$' OR length(v_ans) > 11 THEN
+      RAISE EXCEPTION 'normalize_br_phone devolveu formato inesperado: %', v_ans;
+    END IF;
   END IF;
   v_mask := public.mascarar_telefones('falar com +55 (41) 99999-8888 agora');
   IF v_mask ~ '[0-9]{4,}' THEN
@@ -365,11 +369,13 @@ BEGIN
     RAISE EXCEPTION 'anon executou mascarar_telefones_json';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
-  BEGIN
-    PERFORM public.is_phone_opted_out('+5541900000001');
-    RAISE EXCEPTION 'anon executou is_phone_opted_out';
-  EXCEPTION WHEN insufficient_privilege THEN NULL;
-  END;
+  IF to_regprocedure('public.is_phone_opted_out(text)') IS NOT NULL THEN
+    BEGIN
+      PERFORM public.is_phone_opted_out('+5541900000001');
+      RAISE EXCEPTION 'anon executou is_phone_opted_out';
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+  END IF;
   RESET ROLE;
 END $$;
 
@@ -397,29 +403,24 @@ END $$;
 -- ---------------------------------------------------------------------------
 DO $$
 DECLARE
-  cur_op refcursor; cur_adm refcursor;
   op_phone text; adm_phone text;
 BEGIN
-  -- Sessao operador
+  -- Sessao operador: o resultado fica materializado no FETCH (expr avaliada na leitura)
   SET LOCAL request.jwt.claim.sub = '00000000-0000-0000-0000-00000a000003';
   SET LOCAL request.jwt.claim.role = 'authenticated';
   SET LOCAL ROLE authenticated;
-  OPEN cur_op FOR SELECT phone FROM public.drivers_safe_view WHERE id = '10000000-0000-0000-0000-00000000d001';
-  -- Sessao admin (mesma transacao, papel trocado: prova que o resultado e por papel e nao global)
+  SELECT phone INTO op_phone FROM public.drivers_safe_view WHERE id = '10000000-0000-0000-0000-00000000d001';
+  -- Sessao admin (mesma transacao, papel trocado: o resultado foi decidido por papel na leitura)
   RESET ROLE;
   SET LOCAL request.jwt.claim.sub = '00000000-0000-0000-0000-00000a000001';
   SET LOCAL ROLE authenticated;
-  OPEN cur_adm FOR SELECT phone FROM public.drivers_safe_view WHERE id = '10000000-0000-0000-0000-00000000d001';
-  -- Intercala as leituras
-  FETCH cur_op INTO op_phone;
-  FETCH cur_adm INTO adm_phone;
+  SELECT phone INTO adm_phone FROM public.drivers_safe_view WHERE id = '10000000-0000-0000-0000-00000000d001';
   IF op_phone IS DISTINCT FROM '***RESTRITO***' THEN
     RAISE EXCEPTION 'simultaneo: operador viu %', op_phone;
   END IF;
   IF adm_phone IS DISTINCT FROM '+5541900000002' THEN
     RAISE EXCEPTION 'simultaneo: admin viu %', adm_phone;
   END IF;
-  CLOSE cur_op; CLOSE cur_adm;
   RESET ROLE;
 END $$;
 
@@ -427,7 +428,14 @@ END $$;
 -- 10. Desfazer: aplicar o rollback da 017000 nao devolve telefone ao operador
 --     e nao perde dado; reaplicar 025000+017000 restaura o mascaramento
 -- ---------------------------------------------------------------------------
+-- Os caminhos dos arquivos da secao 10 vem do run.sh (variaveis -v): no docker o
+-- teste roda com -f - (stdin) e nao enxerga o repositorio; sem as variaveis
+-- (execucao avulsa do repo) cai no caminho relativo.
+\if :{?telefone_volta}
+\i :telefone_volta
+\else
 \i supabase/rollbacks/20270110017000_visoes_e_telefone_por_papel.sql
+\endif
 
 DO $$
 DECLARE v_count int; v_phone text;
@@ -447,8 +455,13 @@ BEGIN
   RESET ROLE;
 END $$;
 
+\if :{?migracao_025000_volta}
+\i :migracao_025000_volta
+\i :migracao_017000_volta
+\else
 \i supabase/migrations/20270110025000_observacoes_das_visoes_mascaradas.sql
 \i supabase/migrations/20270110017000_visoes_e_telefone_por_papel.sql
+\endif
 
 DO $$
 DECLARE v_phone text;

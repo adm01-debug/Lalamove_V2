@@ -5,6 +5,9 @@
 -- drivers/orders, notification_messages, alerts_sent/alert_configurations e os auxiliares
 -- auth.* usados pelas visoes. Os dados de telefone sao ficticios (00000000xx).
 \set ON_ERROR_STOP on
+-- Em execucoes repetidas o banco proprio pode ja existir: recria do zero.
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'lalamove_telefone_por_papel' AND pid <> pg_backend_pid();
+DROP DATABASE IF EXISTS lalamove_telefone_por_papel;
 CREATE DATABASE lalamove_telefone_por_papel;
 \connect lalamove_telefone_por_papel
 
