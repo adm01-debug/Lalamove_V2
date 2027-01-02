@@ -2,7 +2,7 @@ import { logger } from '@/utils/logger';
 import { captureError } from '@/services/errorMonitoring';
 import React, { Component, ErrorInfo, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { linkSemTextoDigitado, pilhaSemMensagem } from '@/lib/saidaSegura';
+import { linkSemTextoDigitado, pilhaSemMensagem } from '@/lib/linkSeguro';
 import { 
   AlertTriangle, 
   RefreshCw, 

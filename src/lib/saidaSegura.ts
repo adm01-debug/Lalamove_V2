@@ -24,20 +24,6 @@ export function ufDoEndereco(endereco?: string | null): string | null {
 export const regiaoSegura = (nome?: string | null): string | null =>
   nome && nome.length <= 60 && !/[\d,]/.test(nome) ? nome : null;
 
-const PARAMETROS_DE_TELA = ['aba', 'periodo', 'page', 'size'];
-
-/** Link da tela sem busca nem outro parâmetro que receba texto digitado. */
-export function linkSemTextoDigitado(href: string): string {
-  const url = new URL(href);
-  const params = new URLSearchParams();
-  for (const chave of PARAMETROS_DE_TELA) {
-    const valor = url.searchParams.get(chave);
-    if (valor && /^[a-z0-9-]{1,32}$/.test(valor)) params.set(chave, valor);
-  }
-  const query = params.toString();
-  return `${url.origin}${url.pathname}${query ? `?${query}` : ''}`;
-}
-
 const REGRAS_DE_CAMPO: [RegExp, RegExp][] = [
   [/^(id|orderId|quotationId|stopId|driverId)$/, /^[A-Za-z0-9_-]{1,64}$/],
   [/^(status|currency|serviceType|unit|language|market)$/, /^[A-Za-z_]{1,40}$/],
@@ -63,18 +49,4 @@ export function jsonSemDadoDePessoa(dado: unknown, campo = ''): unknown {
   return REGRAS_DE_CAMPO.some(([nome, formato]) => nome.test(campo) && formato.test(texto)) ? dado : OMITIDO;
 }
 
-/** Linha de pilha: termina em arquivo:linha:coluna, ou é só o nome do componente. */
-const ARQUIVO_E_POSICAO = /[/.][^\s]*:\d+:\d+\)?$/;
-const SO_COMPONENTE = /^at [\w$.<>]+$/;
-
-/** Relatório de erro para copiar: sem a mensagem (pode repetir o que foi digitado), só os pontos do código. */
-export function pilhaSemMensagem(pilha?: string | null): string {
-  return (pilha ?? '')
-    .split('\n')
-    .filter((linha) => {
-      const l = linha.trim();
-      return SO_COMPONENTE.test(l) || (ARQUIVO_E_POSICAO.test(l) && (l.startsWith('at ') || l.includes('@')));
-    })
-    .join('\n')
-    .replace(/\?[^:\s)]*(?=:\d+:\d+)/g, '');
-}
+export { linkSemTextoDigitado, pilhaSemMensagem } from './linkSeguro';
