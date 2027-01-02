@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
+  "commit": "617069b2e110d118fdd1cf67d6ae983678f7f0d5",
   "branch": "main",
-  "data_commit": "2027-01-02T15:28:18-03:00",
+  "data_commit": "2027-01-02T15:29:44-03:00",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "ultimos_commits": [
+   {
+    "sha": "617069b",
+    "data": "2027-01-02",
+    "assunto": "fix(risco): grava a pendência na fila de aprovação de motoristas (#1897)"
+   },
    {
     "sha": "60e0dd3",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "f28364b",
     "data": "2026-12-31",
     "assunto": "ci: tarefas dos workflows rodam no GitHub, nao no computador do dono (#1907)"
-   },
-   {
-    "sha": "4d531f7",
-    "data": "2026-12-31",
-    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1894)"
    }
   ],
-  "arquivos_mudados_7d": 389,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/auditorias/orfaos-e-pendencias-2026-12-14",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "arquivo": "supabase/migrations-ledger.txt",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/tests/run.sh",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/ci/migration-data-futura-baseline.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2542,
+  "arquivos_total": 2543,
   "arquivos_codigo": 1704,
-  "linhas_codigo": 247032,
+  "linhas_codigo": 247049,
   "rotas": 56,
   "rotas_protegidas": 45,
   "rotas_com_mfa": 16,
@@ -328,7 +328,7 @@
   "tabelas": 109,
   "migrations": 392,
   "cron_jobs": 40,
-  "testes": 737,
+  "testes": 738,
   "workflows": 13,
   "scripts": 152,
   "docs_md": 195
@@ -616,7 +616,7 @@
   },
   "supabase/functions": {
    "arquivos": 388,
-   "linhas": 63658
+   "linhas": 63675
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -686,7 +686,7 @@
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/index.ts",
-   "linhas": 733
+   "linhas": 729
   },
   {
    "arquivo": "scripts/ci/lint-ratchet.mjs",

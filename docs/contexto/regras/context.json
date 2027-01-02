@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
+  "sha": "617069b2e110d118fdd1cf67d6ae983678f7f0d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
-  "generated_at": "2027-01-02 18:29 UTC",
-  "files_total": 2510,
-  "code_files": 2186,
-  "code_lines": 302840
+  "generated_at": "2027-01-02 18:33 UTC",
+  "files_total": 2511,
+  "code_files": 2187,
+  "code_lines": 302896
  },
  "version": "1.3.2",
- "facts_hash": "72c3f73367c5b012",
+ "facts_hash": "a046602c3c4946d3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -240,7 +240,7 @@
   "languages": {
    ".ts": 991,
    ".tsx": 542,
-   ".sql": 480,
+   ".sql": 481,
    ".mjs": 163,
    ".js": 8,
    ".py": 8,
@@ -20405,6 +20405,7 @@
    "supabase/tests/cadastros_externos_e_mascara.test.sql",
    "supabase/tests/corrida_loggi.setup.sql",
    "supabase/tests/corrida_loggi.test.sql",
+   "supabase/tests/fila_aprovacao.test.sql",
    "supabase/tests/fixtures/geo_trigger_schema.sql",
    "supabase/tests/geo_functions.test.sql",
    "supabase/tests/geo_trigger_recuperado.test.sql",
@@ -35004,7 +35005,7 @@
   {
    "module": "supabase/functions",
    "files": 388,
-   "lines": 63658,
+   "lines": 63675,
    "tables": [
     "active_tracking",
     "alert_configurations",
@@ -35355,8 +35356,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 35,
-   "lines": 8440,
+   "files": 36,
+   "lines": 8479,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -35378,6 +35379,7 @@
     "supabase/tests/cadastros_externos_e_mascara.test.sql",
     "supabase/tests/corrida_loggi.setup.sql",
     "supabase/tests/corrida_loggi.test.sql",
+    "supabase/tests/fila_aprovacao.test.sql",
     "supabase/tests/geo_functions.test.sql",
     "supabase/tests/geo_trigger_recuperado.test.sql",
     "supabase/tests/nada_de_dado_de_pessoa_se_apaga.setup.sql",
@@ -35594,7 +35596,8 @@
    },
    "driver_approval_queue": {
     "insert": [
-     "scripts/seed-database.ts"
+     "scripts/seed-database.ts",
+     "supabase/functions/evaluate-driver/index.ts"
     ],
     "select": [
      "scripts/seed-database.ts",
@@ -35605,14 +35608,13 @@
      "src/hooks/usePredictiveAnalysis.ts",
      "src/hooks/useSLAMetrics.ts",
      "src/hooks/useSidebarCounts.ts",
-     "src/services/drivers.ts",
-     "supabase/functions/evaluate-driver/index.ts"
+     "src/services/drivers.ts"
     ],
     "update": [
      "src/services/drivers.ts"
     ],
-    "upsert": [
-     "supabase/functions/evaluate-driver/index.ts"
+    "ref": [
+     "supabase/functions/evaluate-driver/fila.test.ts"
     ]
    },
    "driver_evaluations": {
@@ -73113,6 +73115,14 @@
    {
     "file": "supabase/functions/evaluate-driver/fila.test.ts",
     "name": "[F-9] prioridade: MEDIUM, LOW e desconhecido caem em MEDIUM"
+   },
+   {
+    "file": "supabase/functions/evaluate-driver/fila.test.ts",
+    "name": "[E016] pendencia repetida (23505) nao e falha nem alerta novo"
+   },
+   {
+    "file": "supabase/functions/evaluate-driver/fila.test.ts",
+    "name": "[E016] a fila e gravada por insert, nao por upsert"
    },
    {
     "file": "supabase/functions/evaluate-driver/risk.test.ts",
@@ -133761,25 +133771,34 @@
   },
   "supabase/functions/evaluate-driver/fila.test.ts": {
    "path": "supabase/functions/evaluate-driver/fila.test.ts",
-   "lines": 34,
+   "lines": 49,
    "is_test": true,
+   "tables": [
+    {
+     "table": "driver_approval_queue",
+     "op": "ref"
+    }
+   ],
    "tests": [
     "[F-9] revisao sem pedido vai para a fila (incidente nao se perde)",
     "[F-9] bloqueio automatico tem precedencia sobre a fila manual",
     "[F-9] aprovado sem pendencia nao cria nada",
     "[F-9] prioridade: CRITICAL sobe para CRITICAL",
     "[F-9] prioridade: HIGH sobe para HIGH",
-    "[F-9] prioridade: MEDIUM, LOW e desconhecido caem em MEDIUM"
+    "[F-9] prioridade: MEDIUM, LOW e desconhecido caem em MEDIUM",
+    "[E016] pendencia repetida (23505) nao e falha nem alerta novo",
+    "[E016] a fila e gravada por insert, nao por upsert"
    ]
   },
   "supabase/functions/evaluate-driver/fila.ts": {
    "path": "supabase/functions/evaluate-driver/fila.ts",
-   "lines": 30,
+   "lines": 36,
    "exports": [
     "interface AvaliacaoParaFila",
     "type DestinoDaAvaliacao",
     "function destinoDaAvaliacao",
-    "function prioridadeDaFila"
+    "function prioridadeDaFila",
+    "function resultadoDaFila"
    ],
    "enums": [
     {
@@ -133791,7 +133810,7 @@
   },
   "supabase/functions/evaluate-driver/index.ts": {
    "path": "supabase/functions/evaluate-driver/index.ts",
-   "lines": 733,
+   "lines": 729,
    "tables": [
     {
      "table": "rate_limit_logs",
@@ -133835,7 +133854,7 @@
     },
     {
      "table": "driver_approval_queue",
-     "op": "select,upsert"
+     "op": "insert"
     },
     {
      "table": "alerts",
@@ -133858,9 +133877,6 @@
     ],
     "risk_rules": [
      "is_active"
-    ],
-    "driver_approval_queue": [
-     "id"
     ]
    },
    "rpc": [
@@ -143400,6 +143416,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/fila_aprovacao.test.sql": {
+   "path": "supabase/tests/fila_aprovacao.test.sql",
+   "lines": 39,
+   "is_test": true
+  },
   "supabase/tests/geo_functions.test.sql": {
    "path": "supabase/tests/geo_functions.test.sql",
    "lines": 55,
@@ -143521,10 +143542,23 @@
   }
  },
  "git": {
-  "sha": "60e0dd39e1621afa522cb6be128f6f61c3d4e785",
+  "sha": "617069b2e110d118fdd1cf67d6ae983678f7f0d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Lalamove_V2",
   "commits": [
+   {
+    "sha": "617069b",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(risco): grava a pendência na fila de aprovação de motoristas (#1897)",
+    "files": [
+     "supabase/functions/evaluate-driver/fila.test.ts",
+     "supabase/functions/evaluate-driver/fila.ts",
+     "supabase/functions/evaluate-driver/index.ts",
+     "supabase/tests/fila_aprovacao.test.sql",
+     "supabase/tests/run.sh"
+    ]
+   },
    {
     "sha": "60e0dd3",
     "date": "2027-01-02",
@@ -144003,38 +144037,24 @@
      "src/integrations/supabase/types/views.barramento.tables.ts",
      "src/integrations/supabase/types/views.tables.ts"
     ]
-   },
-   {
-    "sha": "f127748",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): valida IP antes do INET, e itens.csv fala a realidade (24 itens ja entregues) (#1863)",
-    "files": [
-     "docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv",
-     "inventario/estado/rotas.json",
-     "performance-budget.json",
-     "src/lib/__tests__/rateLimitIpInet.test.ts",
-     "src/pages/RateLimitDashboardPage.tsx",
-     "src/pages/ratelimit/RateLimitDialogs.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "inventario/estado/rotas.json",
-    10
-   ],
    [
     "supabase/migrations-ledger.txt",
     10
    ],
    [
-    "scripts/ci/migration-data-futura-baseline.json",
+    "supabase/tests/run.sh",
     9
    ],
    [
-    "supabase/tests/run.sh",
-    8
+    "inventario/estado/rotas.json",
+    9
+   ],
+   [
+    "scripts/ci/migration-data-futura-baseline.json",
+    9
    ],
    [
     "src/hooks/useAlertConfigurations.ts",

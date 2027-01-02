@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60e0dd39e1` · branch `main` · 2027-01-02 18:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `617069b2e1` · branch `main` · 2027-01-02 18:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3042,7 +3042,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261230140000_pedido_arquiva_em_vez_de_apagar.sql` |
 | `admin` | `supabase/migrations/20270110170000_nada_de_dado_de_pessoa_se_apaga.sql` |
 
-## K. Testes como especificação (4833 testes em 601 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4835 testes em 601 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3251,6 +3251,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/cors.test.ts` | 8 | cors: primeira origem permitida recebe eco · cors: SEGUNDA origem permitida também recebe eco (antes quebrava) · cors: origem desconhecida não recebe header e não cai em * · cors: Vary: Origin entra mesmo quando a origem é recusada … |
 | `supabase/functions/_shared/resilienciaIntegracao.test.ts` | 8 | statusDeQueda: 5xx, 429 e rede contam; 4xx de cliente nao · circuito fecha com falhas isoladas e abre apos o limite · circuito aberto bloqueia chamadas ate o cooldown · meia-abertura com sucesso fecha; com falha reabre por outro cooldown … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
+| `supabase/functions/evaluate-driver/fila.test.ts` | 8 | [F-9] revisao sem pedido vai para a fila (incidente nao se perde) · [F-9] bloqueio automatico tem precedencia sobre a fila manual · [F-9] aprovado sem pendencia nao cria nada · [F-9] prioridade: CRITICAL sobe para CRITICAL … |
 | `supabase/functions/lalamove-api/telefoneRestrito.test.ts` | 8 | mascara intocada volta a ser o numero guardado; numero digitado fica · sem numero guardado nao manda a mascara a Lalamove · observacao: a mascara volta a ser o numero guardado, com o resto como a pessoa editou · so telefone e mascarado no texto … |
 | `supabase/functions/lalamove-webhook/signatureAggregate.test.ts` | 8 | windowStart alinha a janela em multiplos exatos · previousWindowStart devolve a janela anterior · primeira recusa da janela cria a linha com count 1 · recusa seguinte incrementa a contagem da MESMA linha … |
 | `supabase/functions/send-notification/quiet-hours.test.ts` | 8 | [quiet-hours] dentro da janela (10:00 UTC = 07:00 local, início inclusive) · [quiet-hours] 1 min antes do início é fora da janela · [quiet-hours] fim é exclusivo (23:00 UTC = 20:00 local) · [quiet-hours] madrugada (01:00 UTC = 22:00 local do dia anterior) é fora da janela … |
@@ -3337,7 +3338,6 @@ _nenhum item encontrado_
 | `src/routes/__tests__/tituloDaPagina.test.ts` | 6 | tituloDaPagina — fonte unica em route-config (item 604) · nenhuma rota cai no titulo padrao Dashboard · alias /dashboard devolve o mesmo titulo e subtitulo da raiz · preserva os titulos proprios que o menu abrevia … |
 | `src/services/__tests__/orders.telefone.test.ts` | 6 | telefone dos pedidos · nao pede telefone nem  · mostra o telefone como a visao devolve e mantem comprovante e fornecedor · falha ao ler telefone nao derruba a lista e fica visivel … |
 | `supabase/functions/_shared/lalamove/signature.test.ts` | 6 | [HMAC API] string canônica tem os 4 campos e o \\r\\n\\r\\n literal · [HMAC API] GET/DELETE vão com corpo vazio, mas o \\r\\n\\r\\n permanece · [HMAC API] corpo é serializado igual ao que vai no fio (sem espaço) · [HMAC API] assinatura bate com implementação de referência … |
-| `supabase/functions/evaluate-driver/fila.test.ts` | 6 | [F-9] revisao sem pedido vai para a fila (incidente nao se perde) · [F-9] bloqueio automatico tem precedencia sobre a fila manual · [F-9] aprovado sem pendencia nao cria nada · [F-9] prioridade: CRITICAL sobe para CRITICAL … |
 | `supabase/functions/evaluate-driver/risk.test.ts` | 6 | [risk 091] motorista limpo tem score zero e LOW · [risk 091] mais fatores de risco nunca baixam o score (divisor constante) · [risk 091] os pesos somam 1 e o score fica em 0-10 · [risk 091] criterio de bloqueio: acumulo de risco vira CRITICAL … |
 | `supabase/functions/geo-gateway/failover.test.ts` | 6 | primário OK: nenhum fallback é consultado e o provedor é o primário · primário 5xx → fallback responde em UMA chamada e o header aponta o fallback · primário 5xx sem alternativo usável → erro ORIGINAL sobe · entrada inválida NÃO troca de provedor (a falha se repetiria no outro) … |
 | `supabase/functions/geo-gateway/metering.test.ts` | 6 | resolveTtl sem config usa o TTL de codigo · geocode Mapbox temporario nunca cacheia (termos Mapbox) · config.retention reduz o TTL de codigo · config.retention nao aumenta o TTL acima do padrao … |

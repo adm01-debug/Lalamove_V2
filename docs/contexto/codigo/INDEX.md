@@ -1,7 +1,7 @@
 # Contexto de código do Lalamove V2 para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `60e0dd39e1621afa522cb6be128f6f61c3d4e785` (2027-01-02T15:28:18-03:00).
+Gerado sob demanda (não há workflow de contexto neste repo); rode o comando abaixo e commite a saída junto do fix. Gere com `node scripts/ai-context/gerar.mjs`. Commit-base: `617069b2e110d118fdd1cf67d6ae983678f7f0d5` (2027-01-02T15:29:44-03:00).
 
 As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é só o mapa do código.
 
@@ -17,7 +17,7 @@ As regras do dono estão em `AGENTS.md` e `docs/agentes/` — este diretório é
 Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1534), SQL (480), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
+- linguagens: TypeScript (1534), SQL (481), Markdown (195), JavaScript (172), JSON (60), YAML (20), Shell (11), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - bundler: Vite
@@ -35,9 +35,9 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2542 |
+| arquivos_total | 2543 |
 | arquivos_codigo | 1704 |
-| linhas_codigo | 247032 |
+| linhas_codigo | 247049 |
 | rotas | 56 |
 | rotas_protegidas | 45 |
 | rotas_com_mfa | 16 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 | tabelas | 109 |
 | migrations | 392 |
 | cron_jobs | 40 |
-| testes | 737 |
+| testes | 738 |
 | workflows | 13 |
 | scripts | 152 |
 | docs_md | 195 |
@@ -328,17 +328,17 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 17206 nós · 38029 arestas · 1191 comunidades · grafo do commit `60e0dd39`
-- comunidades maiores: cn (318), contract.ts (248), vitest (245), icones-lucide.tsx (198), notify-driver.ts (190), card.tsx (188), send-notification/index.ts (183), @tanstack/react-query (183), framer-motion (161), lalamove-api/index.ts (159), react (147), ref_node_url (144)
+- 17208 nós · 38032 arestas · 1198 comunidades · grafo do commit `617069b2`
+- comunidades maiores: cn (320), react (274), lucide-react (243), vitest (229), contract.ts (224), card.tsx (215), icones-lucide.tsx (198), lalamove-api/index.ts (151), ref_node_url (148), types/index.ts (139), ref_node_fs (136), send-notification/index.ts (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), q() (scripts/supabase_snapshot/snapshot.py), jsonResponse() (supabase/functions/_shared/contract.ts), useAuth() (src/hooks/useAuth.tsx), usePermissions() (src/hooks/usePermissions.ts), resolveContractVersion() (supabase/functions/_shared/contract.ts), buildErrorBody() (supabase/functions/_shared/contract.ts), corsFor() (supabase/functions/_shared/cors.ts), GeoProviderError (supabase/functions/geo-gateway/providers/types.ts), uapiRequest() (supabase/functions/lalamove-uapi/index.ts), useSearchParamsState() (src/hooks/useSearchParamsState.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (87)
+- docs/auditorias/orfaos-e-pendencias-2026-12-14/itens.csv (86)
 - supabase/migrations-ledger.txt (33)
 - inventario/estado/rotas.json (29)
 - package-lock.json (23)
 - package.json (20)
-- supabase/tests/run.sh (16)
+- supabase/tests/run.sh (17)
 - scripts/ci/migration-data-futura-baseline.json (15)
 - .github/workflows/ci.yml (12)
 - supabase/functions/lalamove-api/index.ts (12)
@@ -444,6 +444,7 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - CHANGELOG topo: [1.6.0] - 2026-11-22
 
 ## Últimos commits
+- 2027-01-02 `617069b` fix(risco): grava a pendência na fila de aprovação de motoristas (#1897)
 - 2027-01-02 `60e0dd3` fix(alertas): histórico de notificações volta a abrir (#1904)
 - 2027-01-02 `c40d035` test: telefone por papel nas visoes na conferencia automatica da PR (E105) (#1944)
 - 2027-01-02 `0ef00f0` fix(telas): avisos falsos, falhas escondidas e botões sem efeito (E426) (#1942)
@@ -458,7 +459,6 @@ Os JSONs são grandes: filtre com `rg`/`jq` pelo caminho/arquivo/tabela da sua t
 - 2027-01-01 `2ffbdc6` feat(e166): segundo fator nas decisoes de motorista e teste por papel (#1926)
 - 2027-01-01 `19a6a25` fix: previa da Vercel abre em somente leitura quando o banco e producao (E212) (#1887)
 - 2027-01-01 `0231c21` fix(e167): retira a exportacao de motoristas da barra de acoes (#1921)
-- 2027-01-01 `a87ec07` fix(e167): retira o apagar de parada (lalamove_stops) (#1923)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

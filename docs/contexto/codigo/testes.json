@@ -14,7 +14,7 @@
   "edges": "deno test --allow-net --allow-env supabase/functions/_shared/contract.test.ts supabase/functions/lalamove-webhook/security.test.ts",
   "guards": "node --test scripts/ci/*.unit.mjs"
  },
- "total": 737,
+ "total": 738,
  "por_tipo": {
   "contrato (deno)": 8,
   "e2e (playwright)": 40,
@@ -5509,11 +5509,11 @@
   {
    "arquivo": "supabase/functions/evaluate-driver/fila.test.ts",
    "tipo": "edge (deno)",
-   "linhas": 34,
+   "linhas": 49,
    "testa": [
     "supabase/functions/evaluate-driver/fila.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/evaluate-driver/risk.test.ts",
@@ -6533,6 +6533,7 @@
   "supabase/tests/cadastros_externos_e_mascara.test.sql",
   "supabase/tests/corrida_loggi.setup.sql",
   "supabase/tests/corrida_loggi.test.sql",
+  "supabase/tests/fila_aprovacao.test.sql",
   "supabase/tests/fixtures/geo_trigger_schema.sql",
   "supabase/tests/geo_functions.test.sql",
   "supabase/tests/geo_trigger_recuperado.test.sql",
