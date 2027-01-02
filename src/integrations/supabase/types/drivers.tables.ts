@@ -347,6 +347,9 @@ export type drivers_t = {
   },
   drivers: {
         Row: {
+          archive_reason: string | null
+          archived_at: string | null
+          archived_by: string | null
           avg_delay_minutes: number | null
           blacklist_reason: string | null
           blacklisted: boolean | null
@@ -385,6 +388,9 @@ export type drivers_t = {
           whitelisted: boolean | null
         }
         Insert: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           avg_delay_minutes?: number | null
           blacklist_reason?: string | null
           blacklisted?: boolean | null
@@ -423,6 +429,9 @@ export type drivers_t = {
           whitelisted?: boolean | null
         }
         Update: {
+          archive_reason?: string | null
+          archived_at?: string | null
+          archived_by?: string | null
           avg_delay_minutes?: number | null
           blacklist_reason?: string | null
           blacklisted?: boolean | null

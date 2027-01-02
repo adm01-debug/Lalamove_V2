@@ -117,7 +117,9 @@ CREATE VIEW public.orders_operator_view WITH (security_invoker = false) AS
         o.delivery_longitude,
         o.metadata,
         o.created_at,
-        o.updated_at
+        o.updated_at,
+        o.driver_phone,
+        o.pickup_contact_phone
    FROM public.lalamove_orders o
   WHERE has_role(auth.uid(), 'admin'::app_role)
      OR has_role(auth.uid(), 'manager'::app_role)
